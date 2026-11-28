@@ -331,6 +331,10 @@ function sortProjectList(projects) {
   const sorted = [...projects];
 
   switch (sortProjects?.value) {
+    case "default":
+      // filterProjects() already ranked these by relevance; re-sorting here discards it.
+      return sorted;
+
     case "name-asc":
       return sorted.sort((a, b) => a.title.localeCompare(b.title));
 
