@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci --prefer-offline || npm install
+      - run: npm ci --prefer-offline
       - run: npm run check-format
       - run: npm run validate:architecture
       - run: npm run validate:projects-sync
