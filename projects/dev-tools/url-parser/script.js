@@ -36,7 +36,9 @@ if (stripTrackingBtn) {
     input.value = res.url;
     if (stripStatus) {
       stripStatus.textContent = res.removed.length
-        ? `Removed ${res.removed.length} tracking parameter(s): ${res.removed.join(", ")}`
+        ? `Removed ${
+            res.removed.length
+          } tracking parameter(s): ${res.removed.join(", ")}`
         : "No tracking parameters found.";
     }
     parseURL();
@@ -185,26 +187,40 @@ function renderBuilder() {
       <div class="builder-field">
         <label for="buildProtocol">Protocol</label>
         <select id="buildProtocol">
-          <option value="https" ${builderState.protocol === "https" ? "selected" : ""}>https</option>
-          <option value="http" ${builderState.protocol === "http" ? "selected" : ""}>http</option>
-          <option value="ftp" ${builderState.protocol === "ftp" ? "selected" : ""}>ftp</option>
+          <option value="https" ${
+            builderState.protocol === "https" ? "selected" : ""
+          }>https</option>
+          <option value="http" ${
+            builderState.protocol === "http" ? "selected" : ""
+          }>http</option>
+          <option value="ftp" ${
+            builderState.protocol === "ftp" ? "selected" : ""
+          }>ftp</option>
         </select>
       </div>
       <div class="builder-field">
         <label for="buildHostname">Hostname</label>
-        <input id="buildHostname" value="${escapeHTML(builderState.hostname)}" />
+        <input id="buildHostname" value="${escapeHTML(
+          builderState.hostname
+        )}" />
       </div>
       <div class="builder-field">
         <label for="buildPort">Port</label>
-        <input id="buildPort" value="${escapeHTML(builderState.port)}" placeholder="Default" />
+        <input id="buildPort" value="${escapeHTML(
+          builderState.port
+        )}" placeholder="Default" />
       </div>
       <div class="builder-field">
         <label for="buildPathname">Path</label>
-        <input id="buildPathname" value="${escapeHTML(builderState.pathname)}" />
+        <input id="buildPathname" value="${escapeHTML(
+          builderState.pathname
+        )}" />
       </div>
       <div class="builder-field">
         <label for="buildHash">Fragment (#)</label>
-        <input id="buildHash" value="${escapeHTML(builderState.hash)}" placeholder="section" />
+        <input id="buildHash" value="${escapeHTML(
+          builderState.hash
+        )}" placeholder="section" />
       </div>
     </div>
     <div class="query-editor">
@@ -215,20 +231,32 @@ function renderBuilder() {
       <div id="queryEditorRows"></div>
     </div>
     <div class="builder-preview">
-      <input id="builtUrlOutput" class="value" readonly aria-label="Reconstructed URL" value="${escapeHTML(builtUrl)}" />
+      <input id="builtUrlOutput" class="value" readonly aria-label="Reconstructed URL" value="${escapeHTML(
+        builtUrl
+      )}" />
       <button id="copyBuiltBtn" class="copy" type="button">Copy Built URL</button>
     </div>
-    <div id="builderError" class="builder-error">${escapeHTML(built.error || "")}</div>
+    <div id="builderError" class="builder-error">${escapeHTML(
+      built.error || ""
+    )}</div>
   `;
 
   const rowsContainer = builderSection.querySelector("#queryEditorRows");
   builderState.queryParams.forEach((param, idx) => {
     const row = document.createElement("div");
-    row.className = `query-row${isTrackingParam(param.key) ? " is-tracking" : ""}`;
+    row.className = `query-row${
+      isTrackingParam(param.key) ? " is-tracking" : ""
+    }`;
     row.innerHTML = `
-      <input type="checkbox" class="param-enabled" aria-label="Enable parameter" ${param.enabled !== false ? "checked" : ""} />
-      <input type="text" class="value param-key" placeholder="key" aria-label="Parameter key" value="${escapeHTML(param.key)}" />
-      <input type="text" class="value param-value" placeholder="value" aria-label="Parameter value" value="${escapeHTML(param.value)}" />
+      <input type="checkbox" class="param-enabled" aria-label="Enable parameter" ${
+        param.enabled !== false ? "checked" : ""
+      } />
+      <input type="text" class="value param-key" placeholder="key" aria-label="Parameter key" value="${escapeHTML(
+        param.key
+      )}" />
+      <input type="text" class="value param-value" placeholder="value" aria-label="Parameter value" value="${escapeHTML(
+        param.value
+      )}" />
       <button type="button" class="remove-param-btn">Remove</button>
     `;
 
@@ -254,22 +282,28 @@ function renderBuilder() {
     rowsContainer.appendChild(row);
   });
 
-  builderSection.querySelector("#buildProtocol").addEventListener("change", e => {
-    builderState.protocol = e.target.value;
-    updateBuiltPreview();
-  });
-  builderSection.querySelector("#buildHostname").addEventListener("input", e => {
-    builderState.hostname = e.target.value;
-    updateBuiltPreview();
-  });
+  builderSection
+    .querySelector("#buildProtocol")
+    .addEventListener("change", e => {
+      builderState.protocol = e.target.value;
+      updateBuiltPreview();
+    });
+  builderSection
+    .querySelector("#buildHostname")
+    .addEventListener("input", e => {
+      builderState.hostname = e.target.value;
+      updateBuiltPreview();
+    });
   builderSection.querySelector("#buildPort").addEventListener("input", e => {
     builderState.port = e.target.value;
     updateBuiltPreview();
   });
-  builderSection.querySelector("#buildPathname").addEventListener("input", e => {
-    builderState.pathname = e.target.value;
-    updateBuiltPreview();
-  });
+  builderSection
+    .querySelector("#buildPathname")
+    .addEventListener("input", e => {
+      builderState.pathname = e.target.value;
+      updateBuiltPreview();
+    });
   builderSection.querySelector("#buildHash").addEventListener("input", e => {
     builderState.hash = e.target.value;
     updateBuiltPreview();

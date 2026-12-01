@@ -298,7 +298,10 @@ test("buildURLFromComponents reconstructs URL with edited components and active 
   });
 
   assert.equal(res.error, null);
-  assert.equal(res.url, "https://api.example.com:8443/v2/items?tag=a&tag=b#top");
+  assert.equal(
+    res.url,
+    "https://api.example.com:8443/v2/items?tag=a&tag=b#top"
+  );
 });
 
 test("buildURLFromComponents rejects invalid port or unsupported protocol", () => {

@@ -324,8 +324,8 @@
           (parsed.protocol === "https:"
             ? "443"
             : parsed.protocol === "http:"
-              ? "80"
-              : ""),
+            ? "80"
+            : ""),
         pathname: parsed.pathname,
         search: parsed.search,
         hash: parsed.hash,
@@ -535,7 +535,10 @@
     const hostname = String(parts.hostname || "").trim();
     const port = String(parts.port || "").trim();
 
-    if (port && (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535)) {
+    if (
+      port &&
+      (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535)
+    ) {
       return { url: null, error: "Port must be between 1 and 65535." };
     }
 
@@ -550,12 +553,16 @@
     }
 
     const activeParams = Array.isArray(parts.queryParams)
-      ? parts.queryParams.filter(p => p && p.enabled !== false && String(p.key || "").trim() !== "")
+      ? parts.queryParams.filter(
+          p => p && p.enabled !== false && String(p.key || "").trim() !== ""
+        )
       : [];
     const search = buildQueryString(activeParams);
 
     const authority = port ? `${hostname}:${port}` : hostname;
-    const candidate = `${protocol}//${authority}${pathname || "/"}${search}${hash}`;
+    const candidate = `${protocol}//${authority}${
+      pathname || "/"
+    }${search}${hash}`;
 
     const { components, error } = parseURLComponents(candidate);
     if (error || !components) {
