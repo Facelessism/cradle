@@ -3,6 +3,10 @@ const assert = require("node:assert/strict");
 const {
   encodeBase64,
   decodeBase64,
+  encodeBase64URL,
+  decodeBase64URL,
+  decodeJWT,
+  runPipeline,
   encodeURLText,
   decodeURLText,
   encodeHTML,
@@ -161,4 +165,60 @@ test("Base64, Hex, and Binary round-trip complex ZWJ emoji, modifiers, and flags
   assert.equal(decodeHex(encodeHex(complexEmojiText)), complexEmojiText);
   assert.equal(decodeBinary(encodeBinary(complexEmojiText)), complexEmojiText);
   assert.equal(decodeURLText(encodeURLText(complexEmojiText)), complexEmojiText);
+});
+
+test("Base64URL round-trips text without padding and rejects invalid characters", () => {
+  const input = "subjects?_d=1&name=a+b/c";
+  const encoded = encodeBase64URL(input);
+  assert.ok(!encoded.includes("="));
+  assert.ok(!encoded.includes("+"));
+  assert.ok(!encoded.includes("/"));
+  assert.equal(decodeBase64URL(encoded), input);
+
+  assert.throws(() => decodeBase64URL("abc+def="), /Invalid Base64URL/);
+  assert.throws(() => decodeBase64URL("a"), /Invalid Base64URL/);
+});
+
+test("decodeJWT parses header, payload, and numeric timestamp claims", () => {
+  const header = encodeBase64URL(JSON.stringify({ alg: "HS256", typ: "JWT" }));
+  const payload = encodeBase64URL(
+    JSON.stringify({ sub: "1234567890", name: "Ada", iat: 1700000000 })
+  );
+  const token = `${header}.${payload}.signature_part`;
+
+  const decoded = decodeJWT(token);
+  assert.equal(decoded.header.alg, "HS256");
+  assert.equal(decoded.payload.name, "Ada");
+  assert.equal(decoded.timestamps.iat, "2023-11-14T22:13:20.000Z");
+  assert.match(decoded.formatted, /"signaturePresent": true/);
+
+  assert.throws(() => decodeJWT("only.two"), /Invalid JWT/);
+  assert.throws(() => decodeJWT("notjson.notjson.sig"), /Invalid JWT header/);
+});
+
+test("runPipeline chains multiple transforms and reports step-level errors", () => {
+  const res = runPipeline("hello world!", [
+    { format: "url", mode: "encode" },
+    { format: "base64url", mode: "encode" },
+  ]);
+  assert.equal(res.error, null);
+  assert.equal(res.failedStep, -1);
+  assert.equal(res.steps.length, 2);
+  assert.equal(res.steps[0].output, "hello%20world!");
+  assert.equal(res.output, encodeBase64URL("hello%20world!"));
+
+  const roundTrip = runPipeline(res.output, [
+    { format: "base64url", mode: "decode" },
+    { format: "url", mode: "decode" },
+  ]);
+  assert.equal(roundTrip.error, null);
+  assert.equal(roundTrip.output, "hello world!");
+
+  const failed = runPipeline("not-hex", [
+    { format: "hex", mode: "decode" },
+    { format: "base64", mode: "encode" },
+  ]);
+  assert.equal(failed.output, null);
+  assert.equal(failed.failedStep, 0);
+  assert.match(failed.error, /Step 1 \(hex decode\)/);
 });

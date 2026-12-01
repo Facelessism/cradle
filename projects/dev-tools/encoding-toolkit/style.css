@@ -262,6 +262,61 @@ button.copied {
   background: var(--success-color);
 }
 
+.pipeline-section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-color);
+}
+
+.pipeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pipeline-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-accent);
+}
+
+.pipeline-steps {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pipeline-step {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-input);
+}
+
+.pipeline-step-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.pipeline-step-preview {
+  grid-column: 1 / -1;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.pipeline-output-wrap textarea {
+  min-height: 110px;
+}
+
 @media (max-width: 800px) {
   body {
     padding: 20px 15px;
