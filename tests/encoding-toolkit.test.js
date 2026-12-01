@@ -116,7 +116,8 @@ test("encodeUnicode supports surrogate pair formatting for supplementary plane c
 
 test("Unicode escape decodes mixed text containing both surrogate pairs and BMP escapes", () => {
   // "Hello 😀 World 𝄞" in Unicode escapes
-  const mixed = "\\u0048\\u0065\\u006C\\u006C\\u006F\\u0020\\uD83D\\uDE00\\u0020\\u0057\\u006F\\u0072\\u006C\\u0064\\u0020\\uD834\\uDD1E";
+  const mixed =
+    "\\u0048\\u0065\\u006C\\u006C\\u006F\\u0020\\uD83D\\uDE00\\u0020\\u0057\\u006F\\u0072\\u006C\\u0064\\u0020\\uD834\\uDD1E";
   assert.equal(decodeUnicode(mixed), "Hello 😀 World 𝄞");
 });
 
@@ -164,7 +165,10 @@ test("Base64, Hex, and Binary round-trip complex ZWJ emoji, modifiers, and flags
   assert.equal(decodeBase64(encodeBase64(complexEmojiText)), complexEmojiText);
   assert.equal(decodeHex(encodeHex(complexEmojiText)), complexEmojiText);
   assert.equal(decodeBinary(encodeBinary(complexEmojiText)), complexEmojiText);
-  assert.equal(decodeURLText(encodeURLText(complexEmojiText)), complexEmojiText);
+  assert.equal(
+    decodeURLText(encodeURLText(complexEmojiText)),
+    complexEmojiText
+  );
 });
 
 test("Base64URL round-trips text without padding and rejects invalid characters", () => {

@@ -37,7 +37,9 @@ function encodeURLText(input) {
   try {
     return encodeURIComponent(input);
   } catch {
-    throw new Error("Cannot URL-encode text containing unpaired Unicode surrogates.");
+    throw new Error(
+      "Cannot URL-encode text containing unpaired Unicode surrogates."
+    );
   }
 }
 
@@ -103,12 +105,7 @@ function decodeHTML(input) {
     (match, hexHigh, decHigh, hexLow, decLow) => {
       const high = hexHigh ? parseInt(hexHigh, 16) : parseInt(decHigh, 10);
       const low = hexLow ? parseInt(hexLow, 16) : parseInt(decLow, 10);
-      if (
-        high >= 0xd800 &&
-        high <= 0xdbff &&
-        low >= 0xdc00 &&
-        low <= 0xdfff
-      ) {
+      if (high >= 0xd800 && high <= 0xdbff && low >= 0xdc00 && low <= 0xdfff) {
         const code = 0x10000 + ((high - 0xd800) << 10) + (low - 0xdc00);
         return String.fromCodePoint(code);
       }
@@ -165,7 +162,9 @@ function surrogatePairToCodePoint(high, low) {
 /** Convert a supplementary code point (> 0xFFFF) to its high and low surrogate pair */
 function codePointToSurrogatePair(codePoint) {
   if (codePoint < 0x10000 || codePoint > 0x10ffff) {
-    throw new Error("Code point is not in supplementary planes (U+10000 to U+10FFFF).");
+    throw new Error(
+      "Code point is not in supplementary planes (U+10000 to U+10FFFF)."
+    );
   }
   const high = Math.floor((codePoint - 0x10000) / 0x400) + 0xd800;
   const low = ((codePoint - 0x10000) % 0x400) + 0xdc00;
@@ -317,12 +316,20 @@ function decodeBase64URL(input) {
 function decodeJWT(token) {
   const clean = String(token || "").trim();
   if (clean === "") {
-    return { header: null, payload: null, signature: "", timestamps: {}, formatted: "" };
+    return {
+      header: null,
+      payload: null,
+      signature: "",
+      timestamps: {},
+      formatted: "",
+    };
   }
 
   const parts = clean.split(".");
   if (parts.length !== 3 || !parts[0] || !parts[1]) {
-    throw new Error("Invalid JWT: expected 3 dot-separated segments (header.payload.signature).");
+    throw new Error(
+      "Invalid JWT: expected 3 dot-separated segments (header.payload.signature)."
+    );
   }
 
   let header;
@@ -330,13 +337,17 @@ function decodeJWT(token) {
   try {
     header = JSON.parse(decodeBase64URL(parts[0]));
   } catch {
-    throw new Error("Invalid JWT header: must be valid Base64URL-encoded JSON.");
+    throw new Error(
+      "Invalid JWT header: must be valid Base64URL-encoded JSON."
+    );
   }
 
   try {
     payload = JSON.parse(decodeBase64URL(parts[1]));
   } catch {
-    throw new Error("Invalid JWT payload: must be valid Base64URL-encoded JSON.");
+    throw new Error(
+      "Invalid JWT payload: must be valid Base64URL-encoded JSON."
+    );
   }
 
   if (
