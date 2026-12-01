@@ -205,7 +205,9 @@
     const operator = result.intercept < 0 ? "-" : "+";
     const preferred =
       result.intercept < 0
-        ? `calc(${slope} - ${formatNumber(Math.abs(result.intercept))}${result.unit})`
+        ? `calc(${slope} - ${formatNumber(Math.abs(result.intercept))}${
+            result.unit
+          })`
         : `calc(${intercept} ${operator} ${slope})`;
 
     return {
@@ -215,7 +217,13 @@
       preferred,
       clamp: `clamp(${min}, ${preferred}, ${max})`,
       cssRule: `${result.property}: clamp(${min}, ${preferred}, ${max});`,
-      explanation: `The preferred value changes by ${formatNumber(result.slope)}${result.unit} for every 100px of viewport width, starting from an intercept of ${formatNumber(result.intercept)}${result.unit}.`,
+      explanation: `The preferred value changes by ${formatNumber(
+        result.slope
+      )}${
+        result.unit
+      } for every 100px of viewport width, starting from an intercept of ${formatNumber(
+        result.intercept
+      )}${result.unit}.`,
     };
   }
 
@@ -311,7 +319,10 @@
 
     const unit = options.unit || "rem";
     const property = options.property || "font-size";
-    const minViewport = toNumber(options.minViewport ?? 320, "Minimum viewport");
+    const minViewport = toNumber(
+      options.minViewport ?? 320,
+      "Minimum viewport"
+    );
     const maxViewport = toNumber(
       options.maxViewport ?? 1280,
       "Maximum viewport"
@@ -328,9 +339,10 @@
       throw new Error("Scale ratios must be greater than 1.");
     }
 
-    const steps = Array.isArray(options.steps) && options.steps.length
-      ? options.steps
-      : DEFAULT_SCALE_STEPS;
+    const steps =
+      Array.isArray(options.steps) && options.steps.length
+        ? options.steps
+        : DEFAULT_SCALE_STEPS;
 
     const tokens = steps.map(step => {
       const exp = toNumber(step.exponent, "Step exponent");

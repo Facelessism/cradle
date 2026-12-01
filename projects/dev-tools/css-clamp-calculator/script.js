@@ -113,7 +113,8 @@ function renderCurve(result) {
   const plotW = w - padX * 2;
   const plotH = h - padY * 2;
 
-  const toX = vp => padX + ((vp - chartMinVp) / (chartMaxVp - chartMinVp)) * plotW;
+  const toX = vp =>
+    padX + ((vp - chartMinVp) / (chartMaxVp - chartMinVp)) * plotW;
   const minV = result.minValue;
   const maxV = result.maxValue;
   const spanV = maxV - minV || 1;
@@ -129,17 +130,39 @@ function renderCurve(result) {
   const yCur = toY(evalAt.value);
 
   curveSvg.innerHTML = `
-    <line x1="${padX}" y1="${padY}" x2="${padX}" y2="${h - padY}" stroke="#334155" stroke-width="1" />
-    <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#334155" stroke-width="1" />
-    <line x1="${xMin}" y1="${padY}" x2="${xMin}" y2="${h - padY}" stroke="#1e293b" stroke-dasharray="4 4" />
-    <line x1="${xMax}" y1="${padY}" x2="${xMax}" y2="${h - padY}" stroke="#1e293b" stroke-dasharray="4 4" />
+    <line x1="${padX}" y1="${padY}" x2="${padX}" y2="${
+      h - padY
+    }" stroke="#334155" stroke-width="1" />
+    <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${
+      h - padY
+    }" stroke="#334155" stroke-width="1" />
+    <line x1="${xMin}" y1="${padY}" x2="${xMin}" y2="${
+      h - padY
+    }" stroke="#1e293b" stroke-dasharray="4 4" />
+    <line x1="${xMax}" y1="${padY}" x2="${xMax}" y2="${
+      h - padY
+    }" stroke="#1e293b" stroke-dasharray="4 4" />
     <polyline fill="none" stroke="#2dd4bf" stroke-width="3" points="${x0},${yMin} ${xMin},${yMin} ${xMax},${yMax} ${xEnd},${yMax}" />
-    <line x1="${xCur}" y1="${padY}" x2="${xCur}" y2="${h - padY}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3" />
+    <line x1="${xCur}" y1="${padY}" x2="${xCur}" y2="${
+      h - padY
+    }" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3" />
     <circle cx="${xCur}" cy="${yCur}" r="5.5" fill="#f59e0b" stroke="#020617" stroke-width="2" />
-    <text x="${xMin}" y="${h - 6}" fill="#94a3b8" font-size="11" text-anchor="middle">${result.minViewport}px</text>
-    <text x="${xMax}" y="${h - 6}" fill="#94a3b8" font-size="11" text-anchor="middle">${result.maxViewport}px</text>
-    <text x="${padX - 6}" y="${yMin + 4}" fill="#94a3b8" font-size="11" text-anchor="end">${result.min}</text>
-    <text x="${padX - 6}" y="${yMax + 4}" fill="#94a3b8" font-size="11" text-anchor="end">${result.max}</text>
+    <text x="${xMin}" y="${
+      h - 6
+    }" fill="#94a3b8" font-size="11" text-anchor="middle">${
+      result.minViewport
+    }px</text>
+    <text x="${xMax}" y="${
+      h - 6
+    }" fill="#94a3b8" font-size="11" text-anchor="middle">${
+      result.maxViewport
+    }px</text>
+    <text x="${padX - 6}" y="${
+      yMin + 4
+    }" fill="#94a3b8" font-size="11" text-anchor="end">${result.min}</text>
+    <text x="${padX - 6}" y="${
+      yMax + 4
+    }" fill="#94a3b8" font-size="11" text-anchor="end">${result.max}</text>
   `;
 }
 

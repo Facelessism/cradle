@@ -94,7 +94,8 @@
           <div class="result-card">
             <span class="label">CSS Rule</span>
             <pre id="cssOutput">
-font-size: clamp(1rem, calc(0.5833rem + 2.0833vw), 2.25rem);</pre>
+font-size: clamp(1rem, calc(0.5833rem + 2.0833vw), 2.25rem);</pre
+            >
           </div>
           <div class="result-card">
             <span class="label">Preferred Value Explanation</span>
@@ -130,13 +131,43 @@ font-size: clamp(1rem, calc(0.5833rem + 2.0833vw), 2.25rem);</pre>
             aria-label="Inspect viewport width in pixels"
           />
           <div class="viewport-presets">
-            <button type="button" class="secondary-button vp-preset" data-vp="375">375px</button>
-            <button type="button" class="secondary-button vp-preset" data-vp="768">768px</button>
-            <button type="button" class="secondary-button vp-preset" data-vp="1280">1280px</button>
-            <button type="button" class="secondary-button vp-preset" data-vp="1440">1440px</button>
+            <button
+              type="button"
+              class="secondary-button vp-preset"
+              data-vp="375"
+            >
+              375px
+            </button>
+            <button
+              type="button"
+              class="secondary-button vp-preset"
+              data-vp="768"
+            >
+              768px
+            </button>
+            <button
+              type="button"
+              class="secondary-button vp-preset"
+              data-vp="1280"
+            >
+              1280px
+            </button>
+            <button
+              type="button"
+              class="secondary-button vp-preset"
+              data-vp="1440"
+            >
+              1440px
+            </button>
           </div>
         </div>
-        <svg id="curveSvg" class="curve-svg" viewBox="0 0 600 180" role="img" aria-label="Clamped value across viewport widths"></svg>
+        <svg
+          id="curveSvg"
+          class="curve-svg"
+          viewBox="0 0 600 180"
+          role="img"
+          aria-label="Clamped value across viewport widths"
+        ></svg>
       </section>
 
       <section class="scale-panel" aria-label="Fluid Scale Generator">
@@ -153,11 +184,23 @@ font-size: clamp(1rem, calc(0.5833rem + 2.0833vw), 2.25rem);</pre>
           </label>
           <label>
             <span>Min Base</span>
-            <input id="scaleMinBase" type="number" step="0.05" min="0.1" value="1" />
+            <input
+              id="scaleMinBase"
+              type="number"
+              step="0.05"
+              min="0.1"
+              value="1"
+            />
           </label>
           <label>
             <span>Max Base</span>
-            <input id="scaleMaxBase" type="number" step="0.05" min="0.1" value="1.125" />
+            <input
+              id="scaleMaxBase"
+              type="number"
+              step="0.05"
+              min="0.1"
+              value="1.125"
+            />
           </label>
           <label>
             <span>Min Ratio</span>

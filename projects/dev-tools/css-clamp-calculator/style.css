@@ -19,8 +19,7 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--text);
-  background:
-    radial-gradient(
+  background: radial-gradient(
       circle at 10% 15%,
       rgba(13, 148, 136, 0.22),
       transparent 32rem
@@ -249,8 +248,11 @@ pre {
   padding: clamp(1.5rem, calc(0rem + 4.1667vw), 4rem);
   border: 1px dashed rgba(45, 212, 191, 0.45);
   border-radius: 8px;
-  background:
-    linear-gradient(135deg, rgba(13, 148, 136, 0.14), rgba(15, 23, 42, 0.8)),
+  background: linear-gradient(
+      135deg,
+      rgba(13, 148, 136, 0.14),
+      rgba(15, 23, 42, 0.8)
+    ),
     #020617;
 }
 
