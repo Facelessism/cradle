@@ -10,6 +10,7 @@
   "scripts": {
     "generate": "node scripts/generate-projects.js && node scripts/generate-readme-table.js && node scripts/generate-sitemap.js",
     "generate:readme": "node scripts/generate-readme-table.js",
+    "new-mini": "node scripts/new-mini.js",
     "validate:architecture": "node scripts/validate-architecture-docs.js",
     "validate:mini-projects": "node scripts/validate-mini-projects.js",
     "validate:mini-contract": "node scripts/validate-mini-contract.js",
