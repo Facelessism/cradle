@@ -463,6 +463,144 @@
     return "Website URL";
   }
 
+  const TRACKING_PARAM_EXACT = new Set([
+    "fbclid",
+    "gclid",
+    "dclid",
+    "gbraid",
+    "wbraid",
+    "msclkid",
+    "mc_cid",
+    "mc_eid",
+    "igshid",
+    "_ga",
+    "_gl",
+    "yclid",
+    "wickedid",
+    "oly_enc_id",
+    "oly_anon_id",
+    "vero_id",
+    "hsctatracking",
+    "__hsfp",
+    "__hssc",
+    "__hstc",
+    "mkt_tok",
+  ]);
+
+  /**
+   * Check whether a query parameter name is a common tracking/analytics parameter.
+   */
+  function isTrackingParam(key = "") {
+    if (typeof key !== "string" || !key.trim()) {
+      return false;
+    }
+
+    const normalized = key.trim().toLowerCase();
+    return (
+      normalized.startsWith("utm_") || TRACKING_PARAM_EXACT.has(normalized)
+    );
+  }
+
+  /**
+   * Reconstruct and validate a URL string from editable components.
+   */
+  function buildURLFromComponents(parts = {}) {
+    if (!parts || typeof parts !== "object") {
+      return { url: null, error: "Invalid URL components." };
+    }
+
+    const rawProtocol = String(parts.protocol || "https")
+      .trim()
+      .toLowerCase()
+      .replace(/:$/, "");
+    const protocol = `${rawProtocol}:`;
+
+    if (!SUPPORTED_PROTOCOLS.includes(protocol)) {
+      return { url: null, error: "Unsupported protocol." };
+    }
+
+    if (protocol === "mailto:") {
+      const address = String(parts.pathname || "").trim();
+      if (!address || !address.includes("@") || address.includes("//")) {
+        return { url: null, error: "Invalid mailto address." };
+      }
+      const search = buildQueryString(
+        Array.isArray(parts.queryParams)
+          ? parts.queryParams.filter(p => p && p.enabled !== false)
+          : []
+      );
+      return { url: `mailto:${address}${search}`, error: null };
+    }
+
+    const hostname = String(parts.hostname || "").trim();
+    const port = String(parts.port || "").trim();
+
+    if (port && (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535)) {
+      return { url: null, error: "Port must be between 1 and 65535." };
+    }
+
+    let pathname = String(parts.pathname ?? "/").trim();
+    if (pathname && !pathname.startsWith("/")) {
+      pathname = `/${pathname}`;
+    }
+
+    let hash = String(parts.hash || "").trim();
+    if (hash && !hash.startsWith("#")) {
+      hash = `#${hash}`;
+    }
+
+    const activeParams = Array.isArray(parts.queryParams)
+      ? parts.queryParams.filter(p => p && p.enabled !== false && String(p.key || "").trim() !== "")
+      : [];
+    const search = buildQueryString(activeParams);
+
+    const authority = port ? `${hostname}:${port}` : hostname;
+    const candidate = `${protocol}//${authority}${pathname || "/"}${search}${hash}`;
+
+    const { components, error } = parseURLComponents(candidate);
+    if (error || !components) {
+      return { url: null, error: error || "Invalid URL." };
+    }
+
+    return { url: components.href, error: null };
+  }
+
+  /**
+   * Remove common tracking/analytics query parameters from a URL string.
+   */
+  function stripTrackingParams(urlStr = "") {
+    const { components, error } = parseURLComponents(urlStr);
+    if (error || !components) {
+      return {
+        url: null,
+        removed: [],
+        keptCount: 0,
+        error: error || "Please enter a valid URL.",
+      };
+    }
+
+    const removed = [];
+    const kept = [];
+
+    components.queryParams.forEach(param => {
+      if (isTrackingParam(param.key)) {
+        removed.push(param.key);
+      } else {
+        kept.push(param);
+      }
+    });
+
+    const parsed = new URL(components.href);
+    parsed.search = buildQueryString(kept);
+
+    return {
+      url: parsed.href,
+      removed,
+      keptCount: kept.length,
+      error: null,
+    };
+  }
+
   /**
    * Escape a value for safe interpolation into innerHTML.
    */
@@ -474,6 +612,9 @@
   return {
     parseURLComponents,
     buildQueryString,
+    buildURLFromComponents,
+    stripTrackingParams,
+    isTrackingParam,
     encodeURLComponentSafe,
     decodeURLComponentSafe,
     detectFileType,

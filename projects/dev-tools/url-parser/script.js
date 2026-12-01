@@ -1,12 +1,47 @@
 const input = document.getElementById("urlInput");
 const button = document.getElementById("parseBtn");
+const stripTrackingBtn = document.getElementById("stripTrackingBtn");
+const stripStatus = document.getElementById("stripStatus");
+const builderSection = document.getElementById("builderSection");
 const result = document.getElementById("result");
 
 // Pure helpers live in urlEngine.js (loaded first) so they can be unit-tested.
-const { detectURLType, detectFileType, escapeHTML, encodeURLComponentSafe } =
-  URLEngine;
+const {
+  detectURLType,
+  detectFileType,
+  escapeHTML,
+  encodeURLComponentSafe,
+  buildURLFromComponents,
+  stripTrackingParams,
+  isTrackingParam,
+} = URLEngine;
 
-button.addEventListener("click", parseURL);
+let builderState = null;
+
+button.addEventListener("click", () => {
+  if (stripStatus) stripStatus.textContent = "";
+  parseURL();
+});
+
+if (stripTrackingBtn) {
+  stripTrackingBtn.addEventListener("click", () => {
+    const res = stripTrackingParams(input.value);
+    if (res.error || !res.url) {
+      if (stripStatus) {
+        stripStatus.textContent = res.error || "Please enter a valid URL.";
+      }
+      return;
+    }
+
+    input.value = res.url;
+    if (stripStatus) {
+      stripStatus.textContent = res.removed.length
+        ? `Removed ${res.removed.length} tracking parameter(s): ${res.removed.join(", ")}`
+        : "No tracking parameters found.";
+    }
+    parseURL();
+  });
+}
 
 function parseURL() {
   try {
@@ -103,12 +138,177 @@ function parseURL() {
         );
       });
     }
+
+    if (builderSection && url.protocol !== "mailto:") {
+      builderState = {
+        protocol: url.protocol.replace(":", ""),
+        hostname: url.hostname,
+        port: url.port || "",
+        pathname: url.pathname,
+        hash: url.hash ? url.hash.replace(/^#/, "") : "",
+        queryParams: queryParams.map(p => ({
+          key: p.key,
+          value: p.value,
+          enabled: true,
+        })),
+      };
+      renderBuilder();
+    } else if (builderSection) {
+      builderSection.hidden = true;
+      builderSection.innerHTML = "";
+    }
   } catch (error) {
+    if (builderSection) {
+      builderSection.hidden = true;
+      builderSection.innerHTML = "";
+    }
     result.innerHTML = `
     <p class="error">
        Invalid URL
     </p>
     `;
+  }
+}
+
+function renderBuilder() {
+  if (!builderSection || !builderState) return;
+  builderSection.hidden = false;
+
+  const built = buildURLFromComponents(builderState);
+  const builtUrl = built.url || "";
+
+  builderSection.innerHTML = `
+    <div class="builder-header">
+      <h3>Interactive URL Builder</h3>
+    </div>
+    <div class="builder-grid">
+      <div class="builder-field">
+        <label for="buildProtocol">Protocol</label>
+        <select id="buildProtocol">
+          <option value="https" ${builderState.protocol === "https" ? "selected" : ""}>https</option>
+          <option value="http" ${builderState.protocol === "http" ? "selected" : ""}>http</option>
+          <option value="ftp" ${builderState.protocol === "ftp" ? "selected" : ""}>ftp</option>
+        </select>
+      </div>
+      <div class="builder-field">
+        <label for="buildHostname">Hostname</label>
+        <input id="buildHostname" value="${escapeHTML(builderState.hostname)}" />
+      </div>
+      <div class="builder-field">
+        <label for="buildPort">Port</label>
+        <input id="buildPort" value="${escapeHTML(builderState.port)}" placeholder="Default" />
+      </div>
+      <div class="builder-field">
+        <label for="buildPathname">Path</label>
+        <input id="buildPathname" value="${escapeHTML(builderState.pathname)}" />
+      </div>
+      <div class="builder-field">
+        <label for="buildHash">Fragment (#)</label>
+        <input id="buildHash" value="${escapeHTML(builderState.hash)}" placeholder="section" />
+      </div>
+    </div>
+    <div class="query-editor">
+      <div class="query-editor-header">
+        <h4>Query Parameter Editor</h4>
+        <button id="addParamBtn" class="add-param-btn secondary-btn" type="button">+ Add Parameter</button>
+      </div>
+      <div id="queryEditorRows"></div>
+    </div>
+    <div class="builder-preview">
+      <input id="builtUrlOutput" class="value" readonly aria-label="Reconstructed URL" value="${escapeHTML(builtUrl)}" />
+      <button id="copyBuiltBtn" class="copy" type="button">Copy Built URL</button>
+    </div>
+    <div id="builderError" class="builder-error">${escapeHTML(built.error || "")}</div>
+  `;
+
+  const rowsContainer = builderSection.querySelector("#queryEditorRows");
+  builderState.queryParams.forEach((param, idx) => {
+    const row = document.createElement("div");
+    row.className = `query-row${isTrackingParam(param.key) ? " is-tracking" : ""}`;
+    row.innerHTML = `
+      <input type="checkbox" class="param-enabled" aria-label="Enable parameter" ${param.enabled !== false ? "checked" : ""} />
+      <input type="text" class="value param-key" placeholder="key" aria-label="Parameter key" value="${escapeHTML(param.key)}" />
+      <input type="text" class="value param-value" placeholder="value" aria-label="Parameter value" value="${escapeHTML(param.value)}" />
+      <button type="button" class="remove-param-btn">Remove</button>
+    `;
+
+    row.querySelector(".param-enabled").addEventListener("change", e => {
+      builderState.queryParams[idx].enabled = e.target.checked;
+      updateBuiltPreview();
+    });
+    row.querySelector(".param-key").addEventListener("input", e => {
+      builderState.queryParams[idx].key = e.target.value;
+      row.classList.toggle("is-tracking", isTrackingParam(e.target.value));
+      updateBuiltPreview();
+    });
+    row.querySelector(".param-value").addEventListener("input", e => {
+      builderState.queryParams[idx].value = e.target.value;
+      updateBuiltPreview();
+    });
+    row.querySelector(".remove-param-btn").addEventListener("click", () => {
+      builderState.queryParams.splice(idx, 1);
+      renderBuilder();
+      syncMainInputFromBuilder();
+    });
+
+    rowsContainer.appendChild(row);
+  });
+
+  builderSection.querySelector("#buildProtocol").addEventListener("change", e => {
+    builderState.protocol = e.target.value;
+    updateBuiltPreview();
+  });
+  builderSection.querySelector("#buildHostname").addEventListener("input", e => {
+    builderState.hostname = e.target.value;
+    updateBuiltPreview();
+  });
+  builderSection.querySelector("#buildPort").addEventListener("input", e => {
+    builderState.port = e.target.value;
+    updateBuiltPreview();
+  });
+  builderSection.querySelector("#buildPathname").addEventListener("input", e => {
+    builderState.pathname = e.target.value;
+    updateBuiltPreview();
+  });
+  builderSection.querySelector("#buildHash").addEventListener("input", e => {
+    builderState.hash = e.target.value;
+    updateBuiltPreview();
+  });
+
+  builderSection.querySelector("#addParamBtn").addEventListener("click", () => {
+    builderState.queryParams.push({ key: "", value: "", enabled: true });
+    renderBuilder();
+  });
+
+  const copyBuiltBtn = builderSection.querySelector("#copyBuiltBtn");
+  copyBuiltBtn.addEventListener("click", () => {
+    const out = builderSection.querySelector("#builtUrlOutput");
+    if (out && out.value) {
+      navigator.clipboard.writeText(out.value);
+      copyBuiltBtn.innerText = "Copied";
+      setTimeout(() => {
+        copyBuiltBtn.innerText = "Copy Built URL";
+      }, 1000);
+    }
+  });
+}
+
+function updateBuiltPreview() {
+  if (!builderSection || !builderState) return;
+  const built = buildURLFromComponents(builderState);
+  const out = builderSection.querySelector("#builtUrlOutput");
+  const errEl = builderSection.querySelector("#builderError");
+  if (out) out.value = built.url || "";
+  if (errEl) errEl.textContent = built.error || "";
+  if (built.url) {
+    input.value = built.url;
+  }
+}
+
+function syncMainInputFromBuilder() {
+  const built = buildURLFromComponents(builderState);
+  if (built.url) {
+    input.value = built.url;
   }
 }
 
