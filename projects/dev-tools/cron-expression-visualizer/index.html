@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Parse 5-field cron expressions and presets into human-readable schedules and preview upcoming run timestamps."
+    />
+    <title>Cron Expression & Schedule Visualizer — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="mini-header">
+      <nav aria-label="Breadcrumb">
+        <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
+    </header>
+
+    <main class="cron-app">
+      <section class="cron-hero">
+        <h1>Cron Expression & Schedule Visualizer</h1>
+        <p>
+          Decode standard 5-field cron syntax, ranges, steps, lists, and macro presets
+          into plain-English schedules and upcoming execution runs.
+        </p>
+      </section>
+
+      <section class="cron-card" aria-label="Cron Expression Editor">
+        <div class="input-header">
+          <label for="cron-input">Cron Expression or Preset</label>
+          <div class="timezone-switch" role="group" aria-label="Timezone mode">
+            <label for="timezone-select" class="sr-only">Timezone</label>
+            <select id="timezone-select">
+              <option value="LOCAL" selected>Local Timezone</option>
+              <option value="UTC">UTC</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="expression-bar">
+          <input
+            type="text"
+            id="cron-input"
+            value="*/15 9-17 * * 1-5"
+            spellcheck="false"
+            autocomplete="off"
+            aria-describedby="cron-summary"
+          />
+          <button type="button" id="copy-cron-btn" class="btn-secondary">
+            Copy
+          </button>
+        </div>
+
+        <div class="preset-chips" role="group" aria-label="Quick presets">
+          <button type="button" class="chip" data-expr="@hourly">@hourly</button>
+          <button type="button" class="chip" data-expr="@daily">@daily</button>
+          <button type="button" class="chip" data-expr="@weekly">@weekly</button>
+          <button type="button" class="chip" data-expr="@monthly">@monthly</button>
+          <button type="button" class="chip" data-expr="@yearly">@yearly</button>
+          <button type="button" class="chip" data-expr="*/15 9-17 * * 1-5">
+            Every 15m (Weekdays)
+          </button>
+          <button type="button" class="chip" data-expr="0 0 29 2 *">
+            Leap Day (Feb 29)
+          </button>
+        </div>
+
+        <div id="cron-summary" class="summary-banner" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="cron-grid" aria-label="Field Breakdown and Upcoming Runs">
+        <article class="cron-card">
+          <h2>Field Breakdown</h2>
+          <div id="field-breakdown" class="field-list"></div>
+        </article>
+
+        <article class="cron-card">
+          <div class="runs-header">
+            <h2>Next 10 Scheduled Runs</h2>
+            <span id="tz-badge" class="tz-badge">LOCAL</span>
+          </div>
+          <ol id="next-runs-list" class="runs-list"></ol>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
