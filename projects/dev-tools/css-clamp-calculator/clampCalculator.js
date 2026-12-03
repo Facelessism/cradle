@@ -205,7 +205,9 @@
     const operator = result.intercept < 0 ? "-" : "+";
     const preferred =
       result.intercept < 0
-        ? `calc(${slope} - ${formatNumber(Math.abs(result.intercept))}${result.unit})`
+        ? `calc(${slope} - ${formatNumber(Math.abs(result.intercept))}${
+            result.unit
+          })`
         : `calc(${intercept} ${operator} ${slope})`;
 
     return {
@@ -215,7 +217,13 @@
       preferred,
       clamp: `clamp(${min}, ${preferred}, ${max})`,
       cssRule: `${result.property}: clamp(${min}, ${preferred}, ${max});`,
-      explanation: `The preferred value changes by ${formatNumber(result.slope)}${result.unit} for every 100px of viewport width, starting from an intercept of ${formatNumber(result.intercept)}${result.unit}.`,
+      explanation: `The preferred value changes by ${formatNumber(
+        result.slope
+      )}${
+        result.unit
+      } for every 100px of viewport width, starting from an intercept of ${formatNumber(
+        result.intercept
+      )}${result.unit}.`,
     };
   }
 
@@ -246,12 +254,143 @@
     throw new Error("Unsupported unit conversion.");
   }
 
+  const SCALE_RATIOS = {
+    "minor-second": 1.067,
+    "major-second": 1.125,
+    "minor-third": 1.2,
+    "major-third": 1.25,
+    "perfect-fourth": 1.333,
+    "augmented-fourth": 1.414,
+    "perfect-fifth": 1.5,
+    "golden-ratio": 1.618,
+  };
+
+  const DEFAULT_SCALE_STEPS = [
+    { name: "xs", exponent: -1 },
+    { name: "sm", exponent: -0.5 },
+    { name: "base", exponent: 0 },
+    { name: "lg", exponent: 1 },
+    { name: "xl", exponent: 2 },
+    { name: "2xl", exponent: 3 },
+    { name: "3xl", exponent: 4 },
+  ];
+
+  function evaluateClampAtViewport(input, viewportPx) {
+    const values = validateInput(input);
+    const vp = toNumber(viewportPx, "Viewport width");
+    if (vp <= 0) {
+      throw new Error("Viewport width must be greater than zero.");
+    }
+
+    let computed;
+    if (vp <= values.minViewport) {
+      computed = values.minValue;
+    } else if (vp >= values.maxViewport) {
+      computed = values.maxValue;
+    } else {
+      const progress =
+        (vp - values.minViewport) / (values.maxViewport - values.minViewport);
+      computed =
+        values.minValue + progress * (values.maxValue - values.minValue);
+    }
+
+    const rounded = round(computed);
+    const px = values.unit === "rem" ? remToPx(rounded) : rounded;
+    const rem = values.unit === "px" ? pxToRem(rounded) : rounded;
+
+    return {
+      viewport: vp,
+      value: rounded,
+      unit: values.unit,
+      px,
+      rem,
+      formatted: `${formatNumber(rounded)}${values.unit}`,
+    };
+  }
+
+  function generateFluidScale(options = {}) {
+    const prefix = String(options.prefix || "text")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, "");
+    if (!prefix) {
+      throw new Error("Token prefix must contain alphanumeric characters.");
+    }
+
+    const unit = options.unit || "rem";
+    const property = options.property || "font-size";
+    const minViewport = toNumber(
+      options.minViewport ?? 320,
+      "Minimum viewport"
+    );
+    const maxViewport = toNumber(
+      options.maxViewport ?? 1280,
+      "Maximum viewport"
+    );
+    const minBase = toNumber(options.minBase ?? 1, "Minimum base size");
+    const maxBase = toNumber(options.maxBase ?? 1.125, "Maximum base size");
+    const minRatio = toNumber(options.minRatio ?? 1.2, "Minimum scale ratio");
+    const maxRatio = toNumber(options.maxRatio ?? 1.25, "Maximum scale ratio");
+
+    if (minBase <= 0 || maxBase <= 0) {
+      throw new Error("Base sizes must be greater than zero.");
+    }
+    if (minRatio <= 1 || maxRatio <= 1) {
+      throw new Error("Scale ratios must be greater than 1.");
+    }
+
+    const steps =
+      Array.isArray(options.steps) && options.steps.length
+        ? options.steps
+        : DEFAULT_SCALE_STEPS;
+
+    const tokens = steps.map(step => {
+      const exp = toNumber(step.exponent, "Step exponent");
+      const rawMin = minBase * minRatio ** exp;
+      const rawMax = maxBase * maxRatio ** exp;
+      const stepMin = round(rawMin);
+      const stepMax = round(Math.max(rawMin, rawMax));
+      const result = generateClamp({
+        property,
+        unit,
+        minViewport,
+        maxViewport,
+        minValue: stepMin,
+        maxValue: stepMax,
+      });
+
+      return {
+        name: step.name,
+        variable: `--${prefix}-${step.name}`,
+        min: result.min,
+        max: result.max,
+        clamp: result.clamp,
+      };
+    });
+
+    const cssBlock = `:root {\n${tokens
+      .map(t => `  ${t.variable}: ${t.clamp};`)
+      .join("\n")}\n}`;
+
+    return {
+      prefix,
+      unit,
+      minViewport,
+      maxViewport,
+      tokens,
+      cssBlock,
+    };
+  }
+
   return {
     PRESETS,
+    SCALE_RATIOS,
     calculatePreferredValue,
     convertValue,
+    evaluateClampAtViewport,
     formatNumber,
     generateClamp,
+    generateFluidScale,
     pxToRem,
     remToPx,
     validateInput,

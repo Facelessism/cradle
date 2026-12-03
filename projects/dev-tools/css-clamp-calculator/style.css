@@ -19,8 +19,7 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--text);
-  background:
-    radial-gradient(
+  background: radial-gradient(
       circle at 10% 15%,
       rgba(13, 148, 136, 0.22),
       transparent 32rem
@@ -249,8 +248,11 @@ pre {
   padding: clamp(1.5rem, calc(0rem + 4.1667vw), 4rem);
   border: 1px dashed rgba(45, 212, 191, 0.45);
   border-radius: 8px;
-  background:
-    linear-gradient(135deg, rgba(13, 148, 136, 0.14), rgba(15, 23, 42, 0.8)),
+  background: linear-gradient(
+      135deg,
+      rgba(13, 148, 136, 0.14),
+      rgba(15, 23, 42, 0.8)
+    ),
     #020617;
 }
 
@@ -258,6 +260,95 @@ pre {
   font-size: clamp(1rem, calc(0.5833rem + 2.0833vw), 2.25rem);
   font-weight: 900;
   text-align: center;
+}
+
+.curve-panel,
+.scale-panel {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-soft);
+}
+
+.scrubber-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+#viewportScrubber {
+  flex: 1 1 240px;
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.viewport-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vp-preset {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.85rem;
+}
+
+.curve-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #020617;
+}
+
+.scale-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.scale-controls label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.scale-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.scale-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #020617;
+  font-size: 0.9rem;
+}
+
+.scale-item strong {
+  color: var(--accent-soft);
+}
+
+.scale-css-output {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #020617;
 }
 
 @media (max-width: 860px) {

@@ -100,3 +100,46 @@ test("formatNumber removes unnecessary trailing zeros", () => {
   assert.equal(ClampCalculator.formatNumber(1.5), "1.5");
   assert.equal(ClampCalculator.formatNumber(2), "2");
 });
+
+test("evaluateClampAtViewport clamps below min, interpolates in range, and clamps above max", () => {
+  const input = {
+    property: "font-size",
+    unit: "px",
+    minViewport: 400,
+    maxViewport: 1000,
+    minValue: 16,
+    maxValue: 28,
+  };
+
+  assert.equal(ClampCalculator.evaluateClampAtViewport(input, 320).value, 16);
+  assert.equal(ClampCalculator.evaluateClampAtViewport(input, 700).value, 22);
+  assert.equal(ClampCalculator.evaluateClampAtViewport(input, 1440).value, 28);
+});
+
+test("generateFluidScale produces a :root CSS custom property block with all steps", () => {
+  const scale = ClampCalculator.generateFluidScale({
+    prefix: "text",
+    unit: "rem",
+    minViewport: 320,
+    maxViewport: 1280,
+    minBase: 1,
+    maxBase: 1.125,
+    minRatio: 1.2,
+    maxRatio: 1.25,
+  });
+
+  assert.equal(scale.tokens.length, 7);
+  assert.equal(scale.tokens[2].variable, "--text-base");
+  assert.match(scale.cssBlock, /^:root \{/);
+  assert.match(scale.cssBlock, /--text-3xl: clamp\(/);
+});
+
+test("generateFluidScale validates prefix and ratios", () => {
+  assert.throws(() => {
+    ClampCalculator.generateFluidScale({ prefix: "!!!" });
+  }, /Token prefix/);
+
+  assert.throws(() => {
+    ClampCalculator.generateFluidScale({ minRatio: 0.9 });
+  }, /Scale ratios/);
+});
