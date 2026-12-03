@@ -37,7 +37,9 @@ function encodeURLText(input) {
   try {
     return encodeURIComponent(input);
   } catch {
-    throw new Error("Cannot URL-encode text containing unpaired Unicode surrogates.");
+    throw new Error(
+      "Cannot URL-encode text containing unpaired Unicode surrogates."
+    );
   }
 }
 
@@ -103,12 +105,7 @@ function decodeHTML(input) {
     (match, hexHigh, decHigh, hexLow, decLow) => {
       const high = hexHigh ? parseInt(hexHigh, 16) : parseInt(decHigh, 10);
       const low = hexLow ? parseInt(hexLow, 16) : parseInt(decLow, 10);
-      if (
-        high >= 0xd800 &&
-        high <= 0xdbff &&
-        low >= 0xdc00 &&
-        low <= 0xdfff
-      ) {
+      if (high >= 0xd800 && high <= 0xdbff && low >= 0xdc00 && low <= 0xdfff) {
         const code = 0x10000 + ((high - 0xd800) << 10) + (low - 0xdc00);
         return String.fromCodePoint(code);
       }
@@ -165,7 +162,9 @@ function surrogatePairToCodePoint(high, low) {
 /** Convert a supplementary code point (> 0xFFFF) to its high and low surrogate pair */
 function codePointToSurrogatePair(codePoint) {
   if (codePoint < 0x10000 || codePoint > 0x10ffff) {
-    throw new Error("Code point is not in supplementary planes (U+10000 to U+10FFFF).");
+    throw new Error(
+      "Code point is not in supplementary planes (U+10000 to U+10FFFF)."
+    );
   }
   const high = Math.floor((codePoint - 0x10000) / 0x400) + 0xd800;
   const low = ((codePoint - 0x10000) % 0x400) + 0xdc00;
@@ -286,12 +285,182 @@ function decodeBinary(input) {
   }
 }
 
+function encodeBase64URL(input) {
+  return encodeBase64(input)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
+function decodeBase64URL(input) {
+  const clean = input.trim();
+  if (clean === "") return "";
+
+  if (!/^[A-Za-z0-9\-_]+$/.test(clean) || clean.length % 4 === 1) {
+    throw new Error("Invalid Base64URL input.");
+  }
+
+  const paddedLength = Math.ceil(clean.length / 4) * 4;
+  const standard = clean
+    .replace(/-/g, "+")
+    .replace(/_/g, "/")
+    .padEnd(paddedLength, "=");
+
+  try {
+    return decodeBase64(standard);
+  } catch {
+    throw new Error("Invalid Base64URL input.");
+  }
+}
+
+function decodeJWT(token) {
+  const clean = String(token || "").trim();
+  if (clean === "") {
+    return {
+      header: null,
+      payload: null,
+      signature: "",
+      timestamps: {},
+      formatted: "",
+    };
+  }
+
+  const parts = clean.split(".");
+  if (parts.length !== 3 || !parts[0] || !parts[1]) {
+    throw new Error(
+      "Invalid JWT: expected 3 dot-separated segments (header.payload.signature)."
+    );
+  }
+
+  let header;
+  let payload;
+  try {
+    header = JSON.parse(decodeBase64URL(parts[0]));
+  } catch {
+    throw new Error(
+      "Invalid JWT header: must be valid Base64URL-encoded JSON."
+    );
+  }
+
+  try {
+    payload = JSON.parse(decodeBase64URL(parts[1]));
+  } catch {
+    throw new Error(
+      "Invalid JWT payload: must be valid Base64URL-encoded JSON."
+    );
+  }
+
+  if (
+    typeof header !== "object" ||
+    header === null ||
+    Array.isArray(header) ||
+    typeof payload !== "object" ||
+    payload === null ||
+    Array.isArray(payload)
+  ) {
+    throw new Error("Invalid JWT: header and payload must be JSON objects.");
+  }
+
+  const timestamps = {};
+  ["iat", "exp", "nbf"].forEach(claim => {
+    if (typeof payload[claim] === "number" && Number.isFinite(payload[claim])) {
+      timestamps[claim] = new Date(payload[claim] * 1000).toISOString();
+    }
+  });
+
+  const formattedObj = {
+    header,
+    payload,
+    ...(Object.keys(timestamps).length ? { timestamps } : {}),
+    signaturePresent: parts[2].length > 0,
+  };
+
+  return {
+    header,
+    payload,
+    signature: parts[2],
+    timestamps,
+    formatted: JSON.stringify(formattedObj, null, 2),
+  };
+}
+
+const PIPELINE_HANDLERS = {
+  base64: { encode: encodeBase64, decode: decodeBase64 },
+  base64url: { encode: encodeBase64URL, decode: decodeBase64URL },
+  url: { encode: encodeURLText, decode: decodeURLText },
+  html: { encode: encodeHTML, decode: decodeHTML },
+  unicode: { encode: encodeUnicode, decode: decodeUnicode },
+  hex: { encode: encodeHex, decode: decodeHex },
+  binary: { encode: encodeBinary, decode: decodeBinary },
+};
+
+function runPipeline(input, steps = []) {
+  if (!Array.isArray(steps)) {
+    throw new Error("Pipeline steps must be an array.");
+  }
+
+  let current = String(input ?? "");
+  const results = [];
+
+  for (let i = 0; i < steps.length; i += 1) {
+    const step = steps[i] || {};
+    const format = step.format;
+    const mode = step.mode === "decode" ? "decode" : "encode";
+    const handler = PIPELINE_HANDLERS[format];
+
+    if (!handler) {
+      return {
+        output: null,
+        failedStep: i,
+        error: `Unsupported pipeline format: "${format}".`,
+        steps: results,
+      };
+    }
+
+    try {
+      current = handler[mode](current);
+      results.push({
+        index: i,
+        format,
+        mode,
+        output: current,
+        error: null,
+      });
+    } catch (err) {
+      results.push({
+        index: i,
+        format,
+        mode,
+        output: null,
+        error: err.message,
+      });
+      return {
+        output: null,
+        failedStep: i,
+        error: `Step ${i + 1} (${format} ${mode}): ${err.message}`,
+        steps: results,
+      };
+    }
+  }
+
+  return {
+    output: current,
+    failedStep: -1,
+    error: null,
+    steps: results,
+  };
+}
+
 // UMD-style export so this file works as a plain <script> in the browser
 // AND as a require()-able module in Node test files.
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     encodeBase64,
     decodeBase64,
+    encodeBase64URL,
+    decodeBase64URL,
+    decodeJWT,
+    runPipeline,
     encodeURLText,
     decodeURLText,
     encodeHTML,
