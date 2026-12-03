@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Keyboard-accessible Kanban sprint board with customizable WIP limits, priority labels, JSON backup import/export, and scoped storage." />
+    <title>Kanban Sprint Board — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="kanban-app">
+        <section class="kanban-hero">
+            <div class="hero-top">
+                <div>
+                    <h1 id="board-title">Kanban Sprint Board</h1>
+                    <p>
+                        Organize sprint tasks with pointer drag-and-drop or accessible keyboard
+                        controls (<code>ArrowLeft</code> / <code>ArrowRight</code> to move across
+                        columns, <code>ArrowUp</code> / <code>ArrowDown</code> to reorder).
+                    </p>
+                </div>
+                <div class="board-actions">
+                    <button type="button" id="export-json-btn" class="chip">
+                        Export JSON
+                    </button>
+                    <button type="button" id="import-json-btn" class="chip">
+                        Import JSON
+                    </button>
+                    <input type="file" id="import-file-input" accept="application/json" hidden />
+                    <button type="button" id="reset-board-btn" class="chip">
+                        Reset Demo
+                    </button>
+                </div>
+            </div>
+
+            <form id="new-card-form" class="composer-card" aria-label="Create Sprint Card">
+                <div class="composer-field title-field">
+                    <label for="card-title-input">Task Title</label>
+                    <input type="text" id="card-title-input" placeholder="e.g., Add keyboard shortcut cheatsheet"
+                        required />
+                </div>
+
+                <div class="composer-field">
+                    <label for="card-column-select">Column</label>
+                    <select id="card-column-select"></select>
+                </div>
+
+                <div class="composer-field">
+                    <label for="card-priority-select">Priority</label>
+                    <select id="card-priority-select">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+
+                <div class="composer-field">
+                    <label for="card-tag-input">Tag</label>
+                    <input type="text" id="card-tag-input" placeholder="e.g., frontend" />
+                </div>
+
+                <button type="submit" class="btn-primary add-card-btn">+ Add Card</button>
+            </form>
+
+            <div id="board-announcements" class="status-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <section id="board-columns" class="board-columns" aria-label="Sprint Workflow Columns"></section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
