@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Calculate IPv4 and IPv6 CIDR subnets, binary bitmasks, usable host ranges, and visual subnet-splitting trees." />
+    <title>Subnet & CIDR Calculator — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="cidr-app">
+        <section class="cidr-hero">
+            <h1>Subnet & CIDR Calculator</h1>
+            <p>
+                Bitwise IPv4 (32-bit unsigned) and IPv6 (128-bit BigInt) subnet analyzer
+                with binary bit visualization and hierarchical subnet splitting.
+            </p>
+        </section>
+
+        <section class="cidr-card" aria-label="CIDR Input Controls">
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="cidr-input">IPv4 or IPv6 CIDR Block</label>
+                    <input type="text" id="cidr-input" value="192.168.10.0/24" spellcheck="false" autocomplete="off"
+                        aria-describedby="status-banner" />
+                </div>
+
+                <div class="input-group split-control">
+                    <label for="split-prefix-select">Split Into Child Prefix</label>
+                    <select id="split-prefix-select"></select>
+                </div>
+            </div>
+
+            <div class="preset-bar" role="group" aria-label="Sample CIDR presets">
+                <button type="button" class="chip" data-cidr="10.0.0.0/8">10.0.0.0/8</button>
+                <button type="button" class="chip" data-cidr="172.16.40.0/22">172.16.40.0/22</button>
+                <button type="button" class="chip" data-cidr="192.168.10.0/24">192.168.10.0/24</button>
+                <button type="button" class="chip" data-cidr="10.255.255.2/31">10.255.255.2/31 (P2P)</button>
+                <button type="button" class="chip" data-cidr="203.0.113.42/32">203.0.113.42/32 (Host)</button>
+                <button type="button" class="chip" data-cidr="2001:db8:abcd::/48">2001:db8:abcd::/48</button>
+            </div>
+
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <section id="results-section" class="cidr-grid" aria-label="Subnet Details">
+            <article class="cidr-card">
+                <h2>Network & Host Parameters</h2>
+                <dl id="metrics-list" class="metrics-list"></dl>
+            </article>
+
+            <article class="cidr-card">
+                <h2>Bitwise & Prefix Structure</h2>
+                <div id="binary-breakdown" class="binary-panel"></div>
+            </article>
+        </section>
+
+        <section class="cidr-card tree-card" aria-label="Subnet Splitting Tree">
+            <div class="tree-header">
+                <h2>Subnet-Splitting Tree View</h2>
+                <span id="tree-summary" class="tree-badge"></span>
+            </div>
+            <div id="subnet-tree" class="subnet-tree"></div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
