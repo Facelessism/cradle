@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Simulate Fetch and CORS preflight rules, evaluate credentialed wildcard conflicts, inspect exposed response headers, and generate valid server CORS headers." />
+    <title>HTTP Status, Header & CORS Simulator — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="cors-app">
+        <section class="cors-hero">
+            <h1>HTTP Status, Header & CORS Simulator</h1>
+            <p>
+                Evaluate Fetch specification rules for Simple vs. Preflighted
+                <code>OPTIONS</code> requests, diagnose <code>*</code> +
+                <code>credentials: "include"</code> conflicts, and inspect JS-accessible
+                response headers.
+            </p>
+        </section>
+
+        <section class="cors-card" aria-label="Scenario Presets">
+            <div class="preset-bar">
+                <span class="preset-label">Load Scenario:</span>
+                <button type="button" class="chip" data-scenario="simple-ok">
+                    Simple GET (Allowed)
+                </button>
+                <button type="button" class="chip" data-scenario="preflight-json">
+                    Preflight JSON POST
+                </button>
+                <button type="button" class="chip" data-scenario="wildcard-cred-conflict">
+                    Wildcard + Credentials Conflict
+                </button>
+                <button type="button" class="chip" data-scenario="missing-expose">
+                    Hidden Custom Response Header
+                </button>
+            </div>
+
+            <div id="verdict-banner" class="status-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="cors-grid" aria-label="Request and Server Response Configuration">
+            <article class="cors-card">
+                <h2>1. Browser Fetch Request</h2>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="client-origin">Client Page Origin</label>
+                        <input id="client-origin" type="text" value="https://app.example.com" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="target-url">Target API URL</label>
+                        <input id="target-url" type="text" value="https://api.example.com/v1/users" />
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="http-method">HTTP Method</label>
+                        <select id="http-method">
+                            <option value="GET">GET</option>
+                            <option value="HEAD">HEAD</option>
+                            <option value="POST" selected>POST</option>
+                            <option value="PUT">PUT</option>
+                            <option value="PATCH">PATCH</option>
+                            <option value="DELETE">DELETE</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="credentials-mode">Fetch Credentials Mode</label>
+                        <select id="credentials-mode">
+                            <option value="same-origin" selected>same-origin</option>
+                            <option value="include">include (Cookies / Auth)</option>
+                            <option value="omit">omit</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="request-headers">Request Headers (One per line)</label>
+                    <textarea id="request-headers" rows="4" spellcheck="false">Content-Type: application/json
+Authorization: Bearer token_123</textarea>
+                </div>
+            </article>
+
+            <article class="cors-card">
+                <h2>2. Server CORS Response Headers</h2>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="preflight-status">OPTIONS Preflight Status</label>
+                        <select id="preflight-status">
+                            <option value="204" selected>204 No Content</option>
+                            <option value="200">200 OK</option>
+                            <option value="403">403 Forbidden</option>
+                            <option value="405">405 Method Not Allowed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="preflight-headers">OPTIONS Preflight Response Headers</label>
+                    <textarea id="preflight-headers" rows="4" spellcheck="false">Access-Control-Allow-Origin: https://app.example.com
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, Authorization</textarea>
+                </div>
+
+                <div class="field-group">
+                    <label for="actual-headers">Actual Response Headers</label>
+                    <textarea id="actual-headers" rows="4" spellcheck="false">Access-Control-Allow-Origin: https://app.example.com
+Access-Control-Expose-Headers: X-Request-Id
+Content-Type: application/json
+X-Request-Id: req_98765
+X-RateLimit-Remaining: 42</textarea>
+                </div>
+            </article>
+        </section>
+
+        <section class="cors-grid" aria-label="Evaluation Trace and Recommended Fix">
+            <article class="cors-card">
+                <h2>3. Browser Evaluation Trace</h2>
+                <div id="trace-output" class="trace-list"></div>
+            </article>
+
+            <article class="cors-card">
+                <div class="card-header">
+                    <h2>4. Exposed Headers & Server Fix</h2>
+                    <button type="button" id="copy-fix-btn" class="chip">Copy Headers</button>
+                </div>
+                <div id="exposure-summary" class="exposure-box"></div>
+                <pre id="recommended-headers" class="code-block"></pre>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
