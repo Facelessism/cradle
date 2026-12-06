@@ -1,0 +1,330 @@
+:root {
+    --bg-surface: #05070d;
+    --bg-elevated: #0f1629;
+    --bg-input: #090e1c;
+    --border-color: rgba(148, 163, 184, 0.22);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-color: #38bdf8;
+}
+
+:root[data-theme="light"] {
+    --bg-surface: #f5f7fb;
+    --bg-elevated: #ffffff;
+    --bg-input: #f8fafc;
+    --border-color: rgba(15, 23, 42, 0.14);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-color: #0284c7;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        sans-serif;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.mini-header {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.back-home-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.back-home-link:hover,
+.back-home-link:focus-visible {
+    text-decoration: underline;
+}
+
+.theme-toggle,
+.chip,
+.btn-primary {
+    padding: 0.44rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-toggle:hover,
+.chip:hover {
+    border-color: var(--accent-color);
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: #082f49;
+    border-color: transparent;
+    white-space: nowrap;
+}
+
+.linalg-app {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+}
+
+.linalg-hero h1 {
+    margin: 0 0 0.4rem;
+    font-size: 1.75rem;
+}
+
+.linalg-hero p {
+    margin: 0 0 1.5rem;
+    color: var(--text-secondary);
+}
+
+.linalg-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.canvas-card,
+.controls-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.15rem;
+    min-width: 0;
+}
+
+.canvas-wrap {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    background: #060a14;
+}
+
+#transform-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.interp-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    font-size: 0.86rem;
+}
+
+.interp-bar label {
+    white-space: nowrap;
+    color: var(--text-secondary);
+}
+
+.interp-bar label strong {
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.interp-bar input[type="range"] {
+    flex: 1;
+    min-width: 120px;
+}
+
+.legend-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.legend-strip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.dot-i {
+    background: #34d399;
+}
+
+.dot-j {
+    background: #f43f5e;
+}
+
+.dot-k {
+    background: #38bdf8;
+}
+
+.dot-eigen {
+    background: #f59e0b;
+}
+
+.dim-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.dim-toolbar label,
+.matrix-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+select {
+    padding: 0.42rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.matrix-section {
+    margin-bottom: 0.9rem;
+}
+
+.matrix-label {
+    margin-bottom: 0.45rem;
+    color: var(--text-secondary);
+}
+
+.matrix-grid-2,
+.matrix-grid-3 {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+}
+
+.matrix-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.matrix-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.matrix-cell {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.preset-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+}
+
+.chip {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.62rem;
+    background: var(--bg-input);
+}
+
+.properties-box {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.properties-box h2 {
+    margin: 0 0 0.65rem;
+    font-size: 0.98rem;
+}
+
+.props-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.prop-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 7px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    font-size: 0.82rem;
+}
+
+.prop-row dt {
+    color: var(--text-secondary);
+}
+
+.prop-row dd {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.matrix-readout {
+    margin: 0;
+    padding: 0.7rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    overflow-x: auto;
+}
+
+@media (max-width: 860px) {
+    .linalg-layout {
+        grid-template-columns: 1fr;
+    }
+}
