@@ -12,6 +12,8 @@ The project is self-contained and uses mathematical models (frequency ramps and 
 
 ## Purpose & Goals
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - Provide a responsive and accessible virtual percussion interface
 - Implement realistic drum sounds (Kick, Snare, Hi-Hats, Toms, Clap, Crash) using the Web Audio API
 - Support multi-touch polyphony for simultaneous pad hits
@@ -43,11 +45,11 @@ The project follows a controller-engine pattern. `index.html` and `style.css` de
 
 ## Component Breakdown
 
-| File                  | Responsibility                                                                 |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `index.html`          | Defines the percussion pad DOM and status display                              |
-| `script.js`           | Manages input events, UI state (active pads), and coordinates with the engine  |
-| `style.css`           | Handles the visual appearance of the pads and their active states              |
+| File                  | Responsibility                                                                  |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `index.html`          | Defines the percussion pad DOM and status display                               |
+| `script.js`           | Manages input events, UI state (active pads), and coordinates with the engine   |
+| `style.css`           | Handles the visual appearance of the pads and their active states               |
 | `percussionEngine.js` | Owns pad definitions, sound synthesis, audio sample loading, and error handling |
 
 ---
@@ -92,6 +94,34 @@ script.js removes .active class after trigger duration
   - `onSampleError(callback)`: Registers error listeners to propagate diagnostics to UI alerts.
   - `clearSamples()`: Clears cached sample buffers and error records.
 - **Synthesized Voice Fallback**: When audio samples fail to load or are not configured, pad triggers seamlessly fall back to procedural Web Audio synthesis without silence or unhandled exceptions.
+
+---
+
+## Key Features
+
+- 8 synthesized percussion pads (`kick`, `snare`, `hihatClosed`, `hihatOpen`, `tomLow`, `tomHigh`, `clap`, `crash`) with mouse, touch, and keyboard triggers
+- Customizable keyboard bindings via `CradleKeybinds` (`⚙️ Key Settings` modal + `⌨️ Keys` HUD) with conflict swapping and `CradleStorage` persistence
+- Optional external sample playback with classified error diagnostics (`NOT_FOUND`, `CORS`, `NETWORK`, `DECODE`, `INVALID_INPUT`) and seamless procedural synthesis fallback
+
+---
+
+## Technologies Used
+
+| Technology         | Purpose                                                                 |
+| ------------------ | ----------------------------------------------------------------------- |
+| HTML5              | Semantic drum pad grid and control layout                               |
+| CSS3               | Responsive pad grid, visual hit animations, and light/dark theme tokens |
+| Vanilla JavaScript | Web Audio API synthesis (`AudioContext`, oscillators, noise buffers)    |
+| Shared UI (`src/`) | `CradleKeybinds`, `CradleTheme`, `CradleStorage`, and `BackToHome`      |
+
+---
+
+## File Responsibilities
+
+- **`index.html`**: Renders the 8-pad interface, keycaps, sample status alerts, and shared Cradle component scripts.
+- **`style.css`**: Styles the responsive pad grid, active hit glow states, and shared button/theme integration.
+- **`percussionEngine.js`**: Implements Web Audio synthesis models, pad mappings, and sample loading/error tracking.
+- **`script.js`**: Binds pointer and `CradleKeybinds` keyboard triggers to the engine and updates dynamic `<kbd>` hints.
 
 ---
 

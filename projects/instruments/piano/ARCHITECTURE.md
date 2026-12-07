@@ -12,6 +12,8 @@ The project is self-contained with no frontend frameworks or external audio libr
 
 ## Purpose & Goals
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - Provide a responsive and accessible virtual piano interface
 - Implement realistic note synthesis using a combination of oscillators and noise buffers
 - Support multi-note polyphony through an active voice management system
@@ -43,11 +45,11 @@ The project follows a decoupled architecture where the UI and audio logic are se
 
 ## Component Breakdown
 
-| File             | Responsibility                                                                |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `index.html`     | Defines the piano keyboard DOM and status display                             |
-| `script.js`      | Manages input events, UI state (active keys), and coordinates with the engine |
-| `style.css`      | Handles the visual appearance of white/black keys and active states           |
+| File             | Responsibility                                                                 |
+| ---------------- | ------------------------------------------------------------------------------ |
+| `index.html`     | Defines the piano keyboard DOM and status display                              |
+| `script.js`      | Manages input events, UI state (active keys), and coordinates with the engine  |
+| `style.css`      | Handles the visual appearance of white/black keys and active states            |
 | `pianoEngine.js` | Owns note frequencies, MIDI/keyboard validation, synthesis, and sample loading |
 
 ---
@@ -103,6 +105,34 @@ script.js removes .active class from key element
   - `createVoice()`: Implements additive synthesis by layering harmonics.
   - `createHammerAttack()`: Generates a short burst of filtered noise for realism.
   - `startNote()` / `stopNote()`: Public API for controlling audio playback and polyphonic voice tracking.
+
+---
+
+## Key Features
+
+- Playable multi-octave virtual piano (`C3`–`E6`) supporting mouse, touch, keyboard, and Web MIDI inputs
+- Customizable keyboard controls via `CradleKeybinds` (`⚙️ Key Settings` modal + `⌨️ Keys` HUD) with Shift/symbol support, conflict swapping, and persistence
+- Polyphonic additive synthesis with master dynamics compression and optional audio sample loading with structured error handling
+
+---
+
+## Technologies Used
+
+| Technology         | Purpose                                                                 |
+| ------------------ | ----------------------------------------------------------------------- |
+| HTML5              | Accessible piano keyboard keys, status display, and control layout      |
+| CSS3               | White/black key layout, active pressed visual states, and theme styling |
+| Vanilla JavaScript | Web Audio API additive synthesis, Web MIDI API, and DOM controller      |
+| Shared UI (`src/`) | `CradleKeybinds`, `CradleTheme`, `CradleStorage`, and `BackToHome`      |
+
+---
+
+## File Responsibilities
+
+- **`index.html`**: Defines the piano keyboard markup, keycaps, sample diagnostics banner, and shared Cradle UI scripts.
+- **`style.css`**: Styles white and black keys, responsive layout, active key highlights, and theme tokens.
+- **`pianoEngine.js`**: Owns frequency tables, keyboard/MIDI validation, polyphonic voice management, and sample loading.
+- **`script.js`**: Coordinates pointer, MIDI, and `CradleKeybinds` keyboard events and updates on-screen `<kbd>` hints.
 
 ---
 

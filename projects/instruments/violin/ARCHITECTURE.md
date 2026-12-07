@@ -228,6 +228,8 @@ load through string/fingerboard resolution to Web Audio playback.
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 See "Interaction Design" above for keyboard (`A`/`S`/`D`/`F`) and
 mouse/touch string-and-fingerboard details. In summary:
 

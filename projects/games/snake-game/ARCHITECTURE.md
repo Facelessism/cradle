@@ -116,6 +116,8 @@ Canvas renders updated snake, food, and grid; HUD updates DOM scores
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - **Precise Self-Collision Detection**: Prevents the snake from crossing or passing through any segment of its own body, immediately ending the game with clear feedback.
 - **Local Two-Player Duel**: Two snakes move on the same board. Player 1 uses WASD and Player 2 uses the arrow keys; wall, self, and snake-to-snake collisions eliminate the affected player. A sole survivor wins; simultaneous elimination is a draw.
 - **Direction Reversal Guard**: Rejects instant 180-degree reversal inputs that would cause immediate self-collision.

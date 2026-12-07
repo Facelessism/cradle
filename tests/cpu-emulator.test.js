@@ -147,23 +147,51 @@ test("calculates Negative (N) and Overflow (V) flags accurately", () => {
   // 127 + 1 = 128 (0x80) -> Signed overflow in 8-bit two's complement: positive + positive = negative
   cpu.registers.A = 127;
   cpu.registers.B = 1;
-  executeSingleInstruction(cpu, OPCODES.ADD, "A".charCodeAt(0), "B".charCodeAt(0));
+  executeSingleInstruction(
+    cpu,
+    OPCODES.ADD,
+    "A".charCodeAt(0),
+    "B".charCodeAt(0)
+  );
   assert.equal(cpu.registers.A, 128);
   assert.equal(cpu.flags.N, 1);
   assert.equal(cpu.flags.V, 1);
   assert.equal(cpu.flags.Z, 0);
   assert.equal(cpu.flags.C, 0);
 
-  // 128 - 1 = 127 (0x7F) -> Clears negative and overflow
-  executeSingleInstruction(cpu, OPCODES.SUB, "A".charCodeAt(0), "B".charCodeAt(0));
+  // 128 - 1 = 127 (0x7F): in 8-bit two's complement (-128 - 1 = +127), clears N and sets signed V
+  executeSingleInstruction(
+    cpu,
+    OPCODES.SUB,
+    "A".charCodeAt(0),
+    "B".charCodeAt(0)
+  );
   assert.equal(cpu.registers.A, 127);
+  assert.equal(cpu.flags.N, 0);
+  assert.equal(cpu.flags.V, 1);
+
+  // 10 - 1 = 9: clears both negative and overflow flags
+  cpu.registers.A = 10;
+  cpu.registers.B = 1;
+  executeSingleInstruction(
+    cpu,
+    OPCODES.SUB,
+    "A".charCodeAt(0),
+    "B".charCodeAt(0)
+  );
+  assert.equal(cpu.registers.A, 9);
   assert.equal(cpu.flags.N, 0);
   assert.equal(cpu.flags.V, 0);
 
   // Subtraction resulting in negative signed value: 5 - 10 = -5 (251 / 0xFB)
   cpu.registers.A = 5;
   cpu.registers.B = 10;
-  executeSingleInstruction(cpu, OPCODES.SUB, "A".charCodeAt(0), "B".charCodeAt(0));
+  executeSingleInstruction(
+    cpu,
+    OPCODES.SUB,
+    "A".charCodeAt(0),
+    "B".charCodeAt(0)
+  );
   assert.equal(cpu.registers.A, 251);
   assert.equal(cpu.flags.N, 1);
   assert.equal(cpu.flags.C, 1); // Borrow
@@ -201,9 +229,13 @@ test("executes PUSH, POP, CALL, and RET stack operations correctly", () => {
 
 test("disassembleInstruction decodes binary opcodes into human-readable assembly", () => {
   const ram = new Uint8Array([
-    OPCODES.MOV_LIT, "A".charCodeAt(0), 10,
-    OPCODES.PUSH, "A".charCodeAt(0),
-    OPCODES.CALL, 8,
+    OPCODES.MOV_LIT,
+    "A".charCodeAt(0),
+    10,
+    OPCODES.PUSH,
+    "A".charCodeAt(0),
+    OPCODES.CALL,
+    8,
     OPCODES.RET,
     OPCODES.HALT,
   ]);
@@ -305,7 +337,12 @@ test("tracks nested callFrames and callStack across multi-level CALL and RET", (
   });
 
   // Execute inside subroutine 2: ADD A, A (from 1 to 2)
-  executeSingleInstruction(cpu, OPCODES.ADD, "A".charCodeAt(0), "A".charCodeAt(0));
+  executeSingleInstruction(
+    cpu,
+    OPCODES.ADD,
+    "A".charCodeAt(0),
+    "A".charCodeAt(0)
+  );
   assert.equal(cpu.registers.A, 2);
   assert.equal(cpu.PC, 11); // 8 + len(ADD)=3 -> 11
 
@@ -353,7 +390,12 @@ test("executeSingleInstructionDetailed exposes instruction state, register diffs
 
   // Test CALL instruction details
   cpu.PC = 4;
-  const callResult = executeSingleInstructionDetailed(cpu, OPCODES.CALL, 10, null);
+  const callResult = executeSingleInstructionDetailed(
+    cpu,
+    OPCODES.CALL,
+    10,
+    null
+  );
   assert.equal(callResult.pc, 4);
   assert.equal(callResult.nextPC, 10);
   assert.equal(callResult.mnemonic, "CALL");
@@ -369,7 +411,12 @@ test("executeSingleInstructionDetailed exposes instruction state, register diffs
 
   // Test RET instruction details
   cpu.PC = 12;
-  const retResult = executeSingleInstructionDetailed(cpu, OPCODES.RET, null, null);
+  const retResult = executeSingleInstructionDetailed(
+    cpu,
+    OPCODES.RET,
+    null,
+    null
+  );
   assert.equal(retResult.pc, 12);
   assert.equal(retResult.nextPC, 6);
   assert.equal(retResult.mnemonic, "RET");

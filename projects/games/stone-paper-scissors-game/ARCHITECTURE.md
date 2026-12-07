@@ -89,6 +89,8 @@ In Single Round: prepareNextRound() clears arena back to "❓" and re-enables bu
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - Classic Rock-Paper-Scissors and Rock-Paper-Scissors-Lizard-Spock modes toggled from a rules selector.
 - Single Round, Best of 3, and Best of 5 tournament modes with tally dots for each side.
 - Four-step "ROCK... PAPER... SCISSORS... SHOOT!" countdown that shakes both fighter displays.

@@ -133,6 +133,7 @@ Note: `.git/` is intentionally omitted because it contains Git's internal reposi
 | Color Contrast Checker        | dev-tools    | [projects/dev-tools/color-contrast-checker/](projects/dev-tools/color-contrast-checker/)                   |
 | Color Palette Generator       | editor       | [projects/editor/color-palette-generator/](projects/editor/color-palette-generator/)                       |
 | CPU Emulator                  | dev-tools    | [projects/dev-tools/cpu-emulator/](projects/dev-tools/cpu-emulator/)                                       |
+| Cron Expression Visualizer    | dev-tools    | [projects/dev-tools/cron-expression-visualizer/](projects/dev-tools/cron-expression-visualizer/)           |
 | CSS Clamp Calculator          | dev-tools    | [projects/dev-tools/css-clamp-calculator/](projects/dev-tools/css-clamp-calculator/)                       |
 | CSS Gradient Generator        | editor       | [projects/editor/css-gradient-generator/](projects/editor/css-gradient-generator/)                         |
 | CSS Grid Generator            | dev-tools    | [projects/dev-tools/css-grid-generator/](projects/dev-tools/css-grid-generator/)                           |
@@ -141,10 +142,12 @@ Note: `.git/` is intentionally omitted because it contains Git's internal reposi
 | Cyberpunk Pixel Art Generator | misc         | [projects/misc/cyberpunk-pixel-art-generator/](projects/misc/cyberpunk-pixel-art-generator/)               |
 | Dot Game                      | games        | [projects/games/dot-game/](projects/games/dot-game/)                                                       |
 | Encoding Toolkit              | dev-tools    | [projects/dev-tools/encoding-toolkit/](projects/dev-tools/encoding-toolkit/)                               |
+| Exif Metadata Stripper        | file-tools   | [projects/file-tools/exif-metadata-stripper/](projects/file-tools/exif-metadata-stripper/)                 |
 | Feature Flag Playground       | dev-tools    | [projects/dev-tools/feature-flag-playground/](projects/dev-tools/feature-flag-playground/)                 |
 | File Difference Visualizer    | file-tools   | [projects/file-tools/file-difference-visualizer/](projects/file-tools/file-difference-visualizer/)         |
 | Flashcard Study               | productivity | [projects/productivity/flashcard-study/](projects/productivity/flashcard-study/)                           |
 | Fourier Series Visualizer     | math         | [projects/math/fourier-series-visualizer/](projects/math/fourier-series-visualizer/)                       |
+| Fractal Mandelbrot Explorer   | math         | [projects/math/fractal-mandelbrot-explorer/](projects/math/fractal-mandelbrot-explorer/)                   |
 | Graph Theory Explorer         | math         | [projects/math/graph-theory-explorer/](projects/math/graph-theory-explorer/)                               |
 | Guitar                        | instruments  | [projects/instruments/guitar/](projects/instruments/guitar/)                                               |
 | Guzheng                       | instruments  | [projects/instruments/guzheng/](projects/instruments/guzheng/)                                             |
@@ -153,6 +156,8 @@ Note: `.git/` is intentionally omitted because it contains Git's internal reposi
 | Invoice Generator             | productivity | [projects/productivity/invoice-generator/](projects/productivity/invoice-generator/)                       |
 | JSON Converter                | dev-tools    | [projects/dev-tools/json-converter/](projects/dev-tools/json-converter/)                                   |
 | JSON Tree Viewer              | dev-tools    | [projects/dev-tools/json-tree-viewer/](projects/dev-tools/json-tree-viewer/)                               |
+| Jwt Token Inspector           | dev-tools    | [projects/dev-tools/jwt-token-inspector/](projects/dev-tools/jwt-token-inspector/)                         |
+| Kanban Sprint Board           | productivity | [projects/productivity/kanban-sprint-board/](projects/productivity/kanban-sprint-board/)                   |
 | Knowledge Graph               | productivity | [projects/productivity/knowledge-graph/](projects/productivity/knowledge-graph/)                           |
 | Ludo Game                     | games        | [projects/games/ludo-game/](projects/games/ludo-game/)                                                     |
 | Markdown Editor               | editor       | [projects/editor/markdown-editor/](projects/editor/markdown-editor/)                                       |
@@ -173,9 +178,12 @@ Note: `.git/` is intentionally omitted because it contains Git's internal reposi
 | Reading Progress Tracker      | productivity | [projects/productivity/reading-progress-tracker/](projects/productivity/reading-progress-tracker/)         |
 | Regex Visualizer              | dev-tools    | [projects/dev-tools/regex-visualizer/](projects/dev-tools/regex-visualizer/)                               |
 | Snake Game                    | games        | [projects/games/snake-game/](projects/games/snake-game/)                                                   |
+| Sorting Algorithm Visualizer  | math         | [projects/math/sorting-algorithm-visualizer/](projects/math/sorting-algorithm-visualizer/)                 |
 | Sound Wave Visualizer         | misc         | [projects/misc/sound-wave-visualizer/](projects/misc/sound-wave-visualizer/)                               |
 | Stone Paper Scissors Game     | games        | [projects/games/stone-paper-scissors-game/](projects/games/stone-paper-scissors-game/)                     |
+| Subnet Cidr Calculator        | dev-tools    | [projects/dev-tools/subnet-cidr-calculator/](projects/dev-tools/subnet-cidr-calculator/)                   |
 | Sudoku Solver                 | games        | [projects/games/sudoku-solver/](projects/games/sudoku-solver/)                                             |
+| Svg Bezier Playground         | editor       | [projects/editor/svg-bezier-playground/](projects/editor/svg-bezier-playground/)                           |
 | Terminal Portfolio Generator  | productivity | [projects/productivity/terminal-portfolio-generator/](projects/productivity/terminal-portfolio-generator/) |
 | Text Diff Checker             | dev-tools    | [projects/dev-tools/text-diff-checker/](projects/dev-tools/text-diff-checker/)                             |
 | Time Blocking Planner         | productivity | [projects/productivity/time-blocking-planner/](projects/productivity/time-blocking-planner/)               |

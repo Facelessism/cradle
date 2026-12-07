@@ -643,3 +643,78 @@ document.getElementById("startFreshBtn")?.addEventListener("click", () => {
   localStorage.removeItem("ludoSave");
   if (setupModal) setupModal.classList.remove("hidden");
 });
+
+if (typeof CradleKeybinds !== "undefined") {
+  function tryMoveHumanToken(tokenIndex) {
+    const activeColor = COLORS[currentPlayerIndex];
+    if (playerTypes[activeColor] !== "human") return;
+    const tokens = state[activeColor];
+    const token = tokens && tokens[tokenIndex];
+    if (token && LudoEngine.isValidMove(token, activeColor, diceValue)) {
+      executeMove(token);
+      hoveredToken = null;
+    }
+  }
+
+  CradleKeybinds.create({
+    gameId: "ludo-game",
+    title: "Ludo Game",
+    mountButton: ".btn-group",
+    buttonTitles: {
+      rollDice: { element: "#rollDice", label: "Roll Dice" },
+      newGame: { element: "#newGame", label: "New Game Setup" },
+    },
+    actions: [
+      {
+        id: "rollDice",
+        label: "Roll Dice",
+        group: "Turn Controls",
+        defaultKey: "Space",
+      },
+      {
+        id: "token1",
+        label: "Move Token 1",
+        group: "Token Selection",
+        defaultKey: "1",
+      },
+      {
+        id: "token2",
+        label: "Move Token 2",
+        group: "Token Selection",
+        defaultKey: "2",
+      },
+      {
+        id: "token3",
+        label: "Move Token 3",
+        group: "Token Selection",
+        defaultKey: "3",
+      },
+      {
+        id: "token4",
+        label: "Move Token 4",
+        group: "Token Selection",
+        defaultKey: "4",
+      },
+      {
+        id: "newGame",
+        label: "New Game Setup",
+        group: "Game Actions",
+        defaultKey: "n",
+      },
+    ],
+    onAction: (actionId, event) => {
+      event.preventDefault();
+      if (actionId === "rollDice") {
+        if (playerTypes[COLORS[currentPlayerIndex]] === "human") {
+          rollDice();
+        }
+      } else if (actionId === "token1") tryMoveHumanToken(0);
+      else if (actionId === "token2") tryMoveHumanToken(1);
+      else if (actionId === "token3") tryMoveHumanToken(2);
+      else if (actionId === "token4") tryMoveHumanToken(3);
+      else if (actionId === "newGame") {
+        if (setupModal) setupModal.classList.remove("hidden");
+      }
+    },
+  });
+}

@@ -114,6 +114,7 @@
     "ThemeToggle/ThemeToggle.js",
     "Navbar/Navbar.js",
     "BackToHome/BackToHome.js",
+    "Keybindings/Keybindings.js",
   ];
 
   /* Non-DOM utilities that follow the same load-on-demand pattern. */

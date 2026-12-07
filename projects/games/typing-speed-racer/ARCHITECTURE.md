@@ -79,6 +79,8 @@ Final WPM calculated → Rank assigned → Results overlay displayed
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 | Feature                       | Description                                                             |
 | ----------------------------- | ----------------------------------------------------------------------- |
 | **Race Track**                | Visual lanes with player and AI cars that move based on typing progress |

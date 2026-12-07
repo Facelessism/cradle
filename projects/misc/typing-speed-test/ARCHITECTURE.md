@@ -88,6 +88,8 @@ Results section shown; history entry saved to localStorage
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - **4 difficulty levels** — Easy (simple words), Medium (sentences), Hard (complex paragraphs), Code (programming snippets)
 - **3 test durations** — 30s, 60s, 120s
 - **Real-time WPM** — calculated as `(chars typed / 5) / elapsed minutes`

@@ -55,6 +55,9 @@
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/cpu-emulator/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/dev-tools/cron-expression-visualizer/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/css-clamp-calculator/</loc>
   </url>
   <url>
@@ -79,6 +82,9 @@
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/encoding-toolkit/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/file-tools/exif-metadata-stripper/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/feature-flag-playground/</loc>
   </url>
   <url>
@@ -89,6 +95,9 @@
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/math/fourier-series-visualizer/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/math/fractal-mandelbrot-explorer/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/math/graph-theory-explorer/</loc>
@@ -113,6 +122,12 @@
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/json-tree-viewer/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/dev-tools/jwt-token-inspector/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/productivity/kanban-sprint-board/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/productivity/knowledge-graph/</loc>
@@ -175,13 +190,22 @@
     <loc>https://cradle-zeta.vercel.app/projects/games/snake-game/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/math/sorting-algorithm-visualizer/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/misc/sound-wave-visualizer/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/games/stone-paper-scissors-game/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/dev-tools/subnet-cidr-calculator/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/games/sudoku-solver/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/editor/svg-bezier-playground/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/productivity/terminal-portfolio-generator/</loc>

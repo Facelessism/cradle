@@ -319,21 +319,79 @@ keyboardButtons.forEach(button => {
    Physical Keyboard
 ========================= */
 
+const wordleKeybinds =
+  typeof CradleKeybinds !== "undefined"
+    ? CradleKeybinds.create({
+        gameId: "wordle-clone",
+        title: "Wordle Clone",
+        mountButton: "#wordleControlsMount",
+        buttonTitles: {
+          submit: {
+            element: '.keyboard button[data-key="ENTER"]',
+            label: "Submit word",
+          },
+          backspace: {
+            element: '.keyboard button[data-key="BACKSPACE"]',
+            label: "Backspace",
+          },
+          restart: { element: restartBtn, label: "Play again" },
+        },
+        actions: [
+          {
+            id: "submit",
+            label: "Submit Guess",
+            group: "Word Controls",
+            defaultKey: "Enter",
+          },
+          {
+            id: "backspace",
+            label: "Delete Letter",
+            group: "Word Controls",
+            defaultKey: "Backspace",
+          },
+          {
+            id: "restart",
+            label: "New Game / Play Again",
+            group: "Game Actions",
+            defaultKey: "F2",
+          },
+        ],
+        onAction: (actionId, event) => {
+          event.preventDefault();
+          if (actionId === "submit") submitGuess();
+          else if (actionId === "backspace") removeLetter();
+          else if (actionId === "restart") startGame();
+        },
+      })
+    : null;
+
 document.addEventListener("keydown", event => {
+  if (wordleKeybinds && wordleKeybinds.isOpen()) return;
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+  if (wordleKeybinds) {
+    const normalized = CradleKeybinds.normalizeKey(event);
+    const bindings = wordleKeybinds.getBindings();
+    if (
+      normalized === bindings.submit ||
+      normalized === bindings.backspace ||
+      normalized === bindings.restart
+    ) {
+      return;
+    }
+  } else {
+    let key = event.key.toUpperCase();
+    if (key === "BACKSPACE") {
+      removeLetter();
+      return;
+    }
+    if (key === "ENTER") {
+      submitGuess();
+      return;
+    }
+  }
+
   let key = event.key.toUpperCase();
-
-  if (key === "BACKSPACE") {
-    removeLetter();
-
-    return;
-  }
-
-  if (key === "ENTER") {
-    submitGuess();
-
-    return;
-  }
-
   if (/^[A-Z]$/.test(key)) {
     addLetter(key);
   }

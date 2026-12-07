@@ -75,6 +75,8 @@ The sound is played through the browser's audio output
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - **Glissando Support**: Allows users to "slide" across strings, triggering notes sequentially as the pointer moves.
 - **Pentatonic Tuning**: Pre-configured for D major pentatonic (D, E, F#), ensuring any combination of strings is consonant.
 - **Additive Synthesis**: Uses a combination of triangle and sine waves to approximate the metallic timbre of a zither.

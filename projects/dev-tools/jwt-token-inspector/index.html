@@ -1,101 +1,164 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Decode JWT headers and UTF-8 payloads locally, inspect claim timestamps, and verify HMAC signatures via Web Crypto." />
+    <meta
+      name="description"
+      content="Decode JWT headers and UTF-8 payloads locally, inspect claim timestamps, and verify HMAC signatures via Web Crypto."
+    />
     <title>JWT & Base64URL Token Inspector — Cradle</title>
+    <link
+      rel="canonical"
+      href="https://facelessism.github.io/cradle/projects/dev-tools/jwt-token-inspector/"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="JWT & Base64URL Token Inspector — Cradle"
+    />
+    <meta
+      property="og:description"
+      content="Decode JWT headers and UTF-8 payloads locally, inspect claim timestamps, and verify HMAC signatures via Web Crypto."
+    />
+    <meta
+      property="og:url"
+      content="https://facelessism.github.io/cradle/projects/dev-tools/jwt-token-inspector/"
+    />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
     <link rel="stylesheet" href="style.css" />
-</head>
+  </head>
 
-<body>
+  <body>
     <header class="mini-header">
-        <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
-                ← Back to Home
-            </a>
-        </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
-            title="Toggle light or dark theme">
-            Toggle Theme
-        </button>
+      <nav aria-label="Breadcrumb">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+        >
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
     </header>
 
     <main class="jwt-app">
-        <section class="jwt-hero">
-            <h1>JWT & Base64URL Token Inspector</h1>
-            <p>
-                Decode JSON Web Tokens completely offline in your browser, inspect
-                human-readable claim timestamps, and verify HMAC signatures using
-                <code>crypto.subtle</code>.
-            </p>
-        </section>
+      <section class="jwt-hero">
+        <h1>JWT & Base64URL Token Inspector</h1>
+        <p>
+          Decode JSON Web Tokens completely offline in your browser, inspect
+          human-readable claim timestamps, and verify HMAC signatures using
+          <code>crypto.subtle</code>.
+        </p>
+      </section>
 
-        <section class="jwt-card" aria-label="Encoded JWT Input">
-            <div class="toolbar-row">
-                <label for="jwt-input">Encoded JWT (Header.Payload.Signature)</label>
-                <div class="toolbar-actions">
-                    <button type="button" id="sample-valid-btn" class="chip">
-                        Load Valid Sample
-                    </button>
-                    <button type="button" id="sample-expired-btn" class="chip">
-                        Load Expired Sample
-                    </button>
-                    <button type="button" id="clear-btn" class="chip">Clear</button>
-                </div>
-            </div>
+      <section class="jwt-card" aria-label="Encoded JWT Input">
+        <div class="toolbar-row">
+          <label for="jwt-input">Encoded JWT (Header.Payload.Signature)</label>
+          <div class="toolbar-actions">
+            <button type="button" id="sample-valid-btn" class="chip">
+              Load Valid Sample
+            </button>
+            <button type="button" id="sample-expired-btn" class="chip">
+              Load Expired Sample
+            </button>
+            <button type="button" id="clear-btn" class="chip">Clear</button>
+          </div>
+        </div>
 
-            <textarea id="jwt-input" rows="4" spellcheck="false" autocomplete="off"
-                placeholder="Paste a JWT token here..." aria-describedby="decode-status"></textarea>
+        <textarea
+          id="jwt-input"
+          rows="4"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Paste a JWT token here..."
+          aria-describedby="decode-status"
+        ></textarea>
 
-            <div class="segment-preview" id="segment-preview" aria-hidden="true"></div>
-            <div id="decode-status" class="status-banner" role="status" aria-live="polite"></div>
-        </section>
+        <div
+          class="segment-preview"
+          id="segment-preview"
+          aria-hidden="true"
+        ></div>
+        <div
+          id="decode-status"
+          class="status-banner"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </section>
 
-        <section class="jwt-grid" aria-label="Decoded JWT Structure">
-            <article class="jwt-card">
-                <div class="card-header">
-                    <h2>Header (JOSE)</h2>
-                    <span id="alg-badge" class="badge">—</span>
-                </div>
-                <pre id="header-output" class="json-block">{}</pre>
-            </article>
+      <section class="jwt-grid" aria-label="Decoded JWT Structure">
+        <article class="jwt-card">
+          <div class="card-header">
+            <h2>Header (JOSE)</h2>
+            <span id="alg-badge" class="badge">—</span>
+          </div>
+          <pre id="header-output" class="json-block">{}</pre>
+        </article>
 
-            <article class="jwt-card">
-                <div class="card-header">
-                    <h2>Payload (Claims)</h2>
-                    <span id="validity-badge" class="badge">—</span>
-                </div>
-                <pre id="payload-output" class="json-block">{}</pre>
-            </article>
-        </section>
+        <article class="jwt-card">
+          <div class="card-header">
+            <h2>Payload (Claims)</h2>
+            <span id="validity-badge" class="badge">—</span>
+          </div>
+          <pre id="payload-output" class="json-block">{}</pre>
+        </article>
+      </section>
 
-        <section class="jwt-grid" aria-label="Claims Breakdown and Signature Verification">
-            <article class="jwt-card">
-                <h2>Claim & Timestamp Analysis</h2>
-                <div id="claims-table" class="claims-list"></div>
-            </article>
+      <section
+        class="jwt-grid"
+        aria-label="Claims Breakdown and Signature Verification"
+      >
+        <article class="jwt-card">
+          <h2>Claim & Timestamp Analysis</h2>
+          <div id="claims-table" class="claims-list"></div>
+        </article>
 
-            <article class="jwt-card">
-                <h2>HMAC Signature Verification</h2>
-                <p class="helper-text">
-                    Keys never leave your browser. Verification executes locally via
-                    <code>crypto.subtle.importKey</code> and <code>crypto.subtle.verify</code>.
-                </p>
-                <div class="secret-group">
-                    <label for="secret-input">HMAC Signing Secret (HS256 / HS384 / HS512)</label>
-                    <input type="text" id="secret-input" value="cradle-local-secret" spellcheck="false"
-                        autocomplete="off" />
-                </div>
-                <div id="verify-status" class="status-banner" role="status" aria-live="polite"></div>
-            </article>
-        </section>
+        <article class="jwt-card">
+          <h2>HMAC Signature Verification</h2>
+          <p class="helper-text">
+            Keys never leave your browser. Verification executes locally via
+            <code>crypto.subtle.importKey</code> and
+            <code>crypto.subtle.verify</code>.
+          </p>
+          <div class="secret-group">
+            <label for="secret-input"
+              >HMAC Signing Secret (HS256 / HS384 / HS512)</label
+            >
+            <input
+              type="text"
+              id="secret-input"
+              aria-label="HMAC Signing Secret (HS256 / HS384 / HS512)"
+              value="cradle-local-secret"
+              spellcheck="false"
+              autocomplete="off"
+            />
+          </div>
+          <div
+            id="verify-status"
+            class="status-banner"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </article>
+      </section>
     </main>
 
+    <script
+      src="../../../src/components/ui/BackToHome/BackToHome.js"
+      defer
+    ></script>
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-</body>
-
+  </body>
 </html>
