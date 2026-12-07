@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Simulate Conway's Game of Life, HighLife, Seeds, Day & Night, and custom B/S cellular automata rules with RLE pattern decoding and toroidal or bounded edges." />
+    <title>Conway's Game of Life & Cellular Automata Lab — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="ca-app">
+        <section class="ca-hero">
+            <h1>Conway's Game of Life & Cellular Automata Lab</h1>
+            <p>
+                High-speed <code>Uint8Array</code> cellular simulation supporting custom
+                <code>Bxxx/Sxxx</code> rule strings, Run-Length Encoded (RLE) pattern stamps,
+                toroidal wrap-around or bounded edges, and live population history.
+            </p>
+        </section>
+
+        <section class="ca-layout" aria-label="Cellular Grid and Simulation Controls">
+            <div class="stage-col">
+                <article class="ca-card">
+                    <div class="card-header">
+                        <h2>Simulation Lattice (72 × 48)</h2>
+                        <span id="telemetry-badge" class="badge">Gen 0 • Pop 0</span>
+                    </div>
+
+                    <div class="canvas-wrap">
+                        <canvas id="ca-canvas" width="720" height="480"
+                            aria-label="Interactive cellular automata grid. Click or drag to toggle cells."></canvas>
+                    </div>
+
+                    <div class="transport-bar" role="group" aria-label="Simulation Playback">
+                        <button type="button" id="play-pause-btn" class="btn-primary">
+                            Start
+                        </button>
+                        <button type="button" id="step-btn" class="btn-secondary">
+                            Step (+1)
+                        </button>
+                        <button type="button" id="random-btn" class="btn-secondary">
+                            Random Soup
+                        </button>
+                        <button type="button" id="clear-btn" class="btn-secondary">
+                            Clear
+                        </button>
+                    </div>
+                </article>
+
+                <article class="ca-card">
+                    <h2>Live Population History</h2>
+                    <div class="canvas-wrap">
+                        <canvas id="pop-canvas" width="720" height="120"
+                            aria-label="Population history sparkline"></canvas>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="ca-card controls-panel" aria-label="Rules and RLE Patterns">
+                <h2>Rule & Boundary Configuration</h2>
+
+                <div class="control-group">
+                    <label for="rule-preset">Rule Preset</label>
+                    <select id="rule-preset">
+                        <option value="B3/S23" selected>Conway's Life (B3/S23)</option>
+                        <option value="B36/S23">HighLife (B36/S23)</option>
+                        <option value="B2/S">Seeds (B2/S)</option>
+                        <option value="B3678/S34678">Day & Night (B3678/S34678)</option>
+                        <option value="B1357/S1357">Replicator (B1357/S1357)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="rule-input">Custom Rule String (Bxxx/Sxxx)</label>
+                    <div class="inline-row">
+                        <input id="rule-input" type="text" value="B3/S23" spellcheck="false" />
+                        <button type="button" id="apply-rule-btn" class="chip">Apply</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="boundary-select">Boundary Topology</label>
+                    <select id="boundary-select">
+                        <option value="toroidal" selected>Toroidal (Wrap-Around)</option>
+                        <option value="bounded">Bounded (Dead Edges)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="speed-range">
+                        Tick Speed: <strong id="speed-val">18 gen/s</strong>
+                    </label>
+                    <input id="speed-range" type="range" min="2" max="60" value="18" />
+                </div>
+
+                <div class="rle-section">
+                    <h2>Classic Pattern Stamps (RLE)</h2>
+                    <div class="preset-chips">
+                        <button type="button" class="chip" data-pattern="gosper">
+                            Gosper Glider Gun
+                        </button>
+                        <button type="button" class="chip" data-pattern="pulsar">
+                            Pulsar
+                        </button>
+                        <button type="button" class="chip" data-pattern="glider">
+                            Glider
+                        </button>
+                        <button type="button" class="chip" data-pattern="rpentomino">
+                            R-Pentomino
+                        </button>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="rle-input">RLE Pattern Decoder</label>
+                        <textarea id="rle-input" rows="5"
+                            spellcheck="false">x = 36, y = 9, rule = B3/S23
+24bo11b$22bobo11b$12b2o6b2o12b2o$11bo3bo4b2o12b2o$2o8bo5bo3b2o14b$2o8bo3bob2o4bobo11b$10bo5bo7bo11b$11bo3bo20b$12b2o!</textarea>
+                    </div>
+
+                    <button type="button" id="stamp-rle-btn" class="btn-primary full-btn">
+                        Decode & Stamp RLE
+                    </button>
+                </div>
+
+                <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
