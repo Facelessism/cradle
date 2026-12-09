@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Animate the Sieve of Eratosthenes step-by-step, compute canonical prime factorizations, Euler's totient phi(n), Miller-Rabin primality, and GCD/LCM."
+    />
+    <title>Prime Factorization & Sieve Visualizer — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="mini-header">
+      <nav aria-label="Breadcrumb">
+        <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
+    </header>
+
+    <main class="sieve-app">
+      <section class="sieve-hero">
+        <h1>Prime Factorization & Sieve Visualizer</h1>
+        <p>
+          Step through the Sieve of Eratosthenes on an interactive number grid,
+          click any integer to inspect its canonical prime factorization and Euler's
+          totient <code>φ(n)</code>, and compute GCD/LCM pairs.
+        </p>
+      </section>
+
+      <section class="sieve-card" aria-label="Sieve Animation Controls">
+        <div class="controls-bar">
+          <div class="control-group">
+            <label for="limit-range">
+              Upper Bound N: <strong id="limit-value">100</strong>
+            </label>
+            <input id="limit-range" type="range" min="10" max="250" step="10" value="100" />
+          </div>
+
+          <div class="transport-group" role="group" aria-label="Sieve Step Controls">
+            <button type="button" id="play-btn" class="btn-primary">Auto Play</button>
+            <button type="button" id="prev-step-btn" class="btn-secondary">
+              ← Prev
+            </button>
+            <button type="button" id="next-step-btn" class="btn-secondary">
+              Next →
+            </button>
+            <button type="button" id="complete-btn" class="btn-secondary">
+              Finish Sieve
+            </button>
+            <button type="button" id="reset-btn" class="btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <div id="step-status" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="legend-strip">
+          <span><i class="swatch sw-unvisited"></i> Unmarked</span>
+          <span><i class="swatch sw-prime"></i> Confirmed Prime</span>
+          <span><i class="swatch sw-eliminated"></i> Eliminated This Step</span>
+          <span><i class="swatch sw-composite"></i> Composite</span>
+        </div>
+
+        <div
+          id="sieve-grid"
+          class="sieve-grid"
+          role="grid"
+          aria-label="Sieve of Eratosthenes number cells"
+        ></div>
+      </section>
+
+      <section class="tools-grid" aria-label="Number Theory Calculators">
+        <article class="sieve-card">
+          <h2>Prime Factorization & Euler's Totient φ(n)</h2>
+          <div class="inline-input">
+            <label for="factor-input">Integer n</label>
+            <input id="factor-input" type="number" min="1" max="1000000000" value="360" />
+          </div>
+          <dl id="factor-metrics" class="metrics-list"></dl>
+        </article>
+
+        <article class="sieve-card">
+          <h2>Euclidean GCD & LCM Calculator</h2>
+          <div class="pair-inputs">
+            <div class="inline-input">
+              <label for="gcd-a">Integer a</label>
+              <input id="gcd-a" type="number" min="1" max="1000000000" value="84" />
+            </div>
+            <div class="inline-input">
+              <label for="gcd-b">Integer b</label>
+              <input id="gcd-b" type="number" min="1" max="1000000000" value="126" />
+            </div>
+          </div>
+          <dl id="gcd-metrics" class="metrics-list"></dl>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
