@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Visualize JavaScript regular expressions as SVG railroad syntax diagrams, inspect capture groups, detect catastrophic backtracking, and debug matches live."
+    />
+    <title>Regex Railroad & Match Debugger — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="mini-header">
+      <nav aria-label="Breadcrumb">
+        <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
+    </header>
+
+    <main class="regex-app">
+      <section class="regex-hero">
+        <h1>Regex Railroad & Match Debugger</h1>
+        <p>
+          Parse regular expressions into interactive SVG railroad diagrams, inspect
+          numbered and named capture groups, catch nested quantifier backtracking
+          risks, and test multi-line matches live.
+        </p>
+      </section>
+
+      <section class="regex-card" aria-label="Regular Expression Input">
+        <div class="pattern-bar">
+          <div class="pattern-field">
+            <label for="regex-pattern">Regular Expression Pattern</label>
+            <div class="slash-wrap">
+              <span class="slash">/</span>
+              <input
+                type="text"
+                id="regex-pattern"
+                value="(?<year>\d{4})-(?<month>0[1-9]|1[0-2])-(?<day>[0-2]\d|3[01])(?=\b)"
+                spellcheck="false"
+                autocomplete="off"
+                aria-describedby="regex-status"
+              />
+              <span class="slash">/</span>
+              <input
+                type="text"
+                id="regex-flags"
+                value="gm"
+                maxlength="8"
+                aria-label="Regex flags"
+                spellcheck="false"
+              />
+            </div>
+          </div>
+
+          <div class="preset-group" role="group" aria-label="Preset Patterns">
+            <button
+              type="button"
+              class="chip"
+              data-pattern="(?<year>\d{4})-(?<month>0[1-9]|1[0-2])-(?<day>[0-2]\d|3[01])(?=\b)"
+              data-flags="gm"
+            >
+              ISO Date + Lookahead
+            </button>
+            <button
+              type="button"
+              class="chip"
+              data-pattern="^(?<proto>https?)://(?<host>[a-z0-9.-]+)(?::(?<port>\d+))?(?<path>/[^\s]*)?$"
+              data-flags="gim"
+            >
+              URL Parser
+            </button>
+            <button
+              type="button"
+              class="chip"
+              data-pattern="(a+)+b"
+              data-flags="g"
+            >
+              Backtracking Trap
+            </button>
+          </div>
+        </div>
+
+        <div id="regex-status" class="status-banner" role="status" aria-live="polite"></div>
+        <div id="warnings-box" class="warnings-box" hidden></div>
+      </section>
+
+      <section class="regex-card diagram-card" aria-label="Railroad Syntax Diagram">
+        <div class="section-header">
+          <h2>Railroad Syntax Diagram</h2>
+          <button type="button" id="copy-svg-btn" class="chip">Copy SVG</button>
+        </div>
+        <div id="railroad-stage" class="railroad-stage"></div>
+      </section>
+
+      <section class="regex-grid" aria-label="Match Debugger and Capture Groups">
+        <article class="regex-card">
+          <h2>Test String & Highlighted Matches</h2>
+          <textarea
+            id="test-input"
+            rows="6"
+            spellcheck="false"
+          >Release dates:
+2026-12-06 (Stable)
+2027-01-15 (Beta)
+Invalid: 2026-13-45</textarea>
+          <div class="highlight-label">Highlighted Output</div>
+          <pre id="highlighted-output" class="highlight-box"></pre>
+        </article>
+
+        <article class="regex-card">
+          <h2>Capture Groups & Match Inspector</h2>
+          <div id="groups-summary" class="groups-summary"></div>
+          <div id="matches-list" class="matches-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
