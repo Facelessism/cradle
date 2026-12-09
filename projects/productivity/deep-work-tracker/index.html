@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Drift-resistant Pomodoro and deep-work focus tracker powered by Date.now() delta timestamps, daily streak analytics, tag breakdowns, and CSV/JSON exports." />
+    <title>Pomodoro & Deep-Work Session Analytics Tracker — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="focus-app">
+        <section class="focus-hero">
+            <h1>Pomodoro & Deep-Work Session Analytics Tracker</h1>
+            <p>
+                Drift-resistant focus timer computing elapsed intervals via
+                <code>Date.now()</code> target timestamps so backgrounded browser tabs stay
+                exact, paired with daily streak tracking and CSV/JSON log exports.
+            </p>
+        </section>
+
+        <section class="focus-layout" aria-label="Timer and Session Analytics">
+            <article class="focus-card timer-card">
+                <div class="mode-tabs" role="tablist" aria-label="Timer Interval Mode">
+                    <button type="button" class="mode-tab is-active" data-mode="focus">
+                        Deep Work Focus
+                    </button>
+                    <button type="button" class="mode-tab" data-mode="shortBreak">
+                        Short Break
+                    </button>
+                    <button type="button" class="mode-tab" data-mode="longBreak">
+                        Long Break
+                    </button>
+                </div>
+
+                <div class="clock-display">
+                    <div id="clock-readout" class="clock-digits" aria-live="off">25:00</div>
+                    <div id="timer-state-badge" class="state-badge">IDLE</div>
+                </div>
+
+                <div class="task-fields">
+                    <div class="field-group">
+                        <label for="task-input">Current Focus Objective</label>
+                        <input id="task-input" type="text" value="Architecture & Core Engine Design"
+                            placeholder="What are you focusing on?" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="tag-input">Category Tag</label>
+                        <input id="tag-input" type="text" value="engineering" placeholder="e.g., study" />
+                    </div>
+                </div>
+
+                <div class="transport-row">
+                    <button type="button" id="start-pause-btn" class="btn-primary">
+                        Start Focus
+                    </button>
+                    <button type="button" id="complete-now-btn" class="btn-secondary">
+                        Log & Complete
+                    </button>
+                    <button type="button" id="reset-timer-btn" class="btn-secondary">
+                        Reset
+                    </button>
+                </div>
+
+                <div class="durations-box">
+                    <h2>Interval Lengths (Minutes)</h2>
+                    <div class="duration-inputs">
+                        <label>
+                            Focus
+                            <input id="focus-mins" type="number" min="1" max="180" value="25" />
+                        </label>
+                        <label>
+                            Short Break
+                            <input id="short-mins" type="number" min="1" max="60" value="5" />
+                        </label>
+                        <label>
+                            Long Break
+                            <input id="long-mins" type="number" min="1" max="90" value="15" />
+                        </label>
+                    </div>
+                </div>
+            </article>
+
+            <div class="analytics-col">
+                <section class="focus-card" aria-label="Deep-Work Metrics">
+                    <h2>Deep-Work Analytics</h2>
+                    <div class="kpi-grid">
+                        <div class="kpi-tile">
+                            <span class="kpi-label">Today Focus</span>
+                            <strong id="kpi-today">0 min</strong>
+                        </div>
+                        <div class="kpi-tile">
+                            <span class="kpi-label">Total Focus</span>
+                            <strong id="kpi-total">0 min</strong>
+                        </div>
+                        <div class="kpi-tile">
+                            <span class="kpi-label">Completed Blocks</span>
+                            <strong id="kpi-count">0</strong>
+                        </div>
+                        <div class="kpi-tile">
+                            <span class="kpi-label">Active Streak</span>
+                            <strong id="kpi-streak">0 days</strong>
+                        </div>
+                    </div>
+
+                    <div id="tag-breakdown" class="tag-breakdown"></div>
+                </section>
+
+                <section class="focus-card" aria-label="Completed Session History">
+                    <div class="log-header">
+                        <h2>Session History Log</h2>
+                        <div class="log-actions">
+                            <button type="button" id="export-csv-btn" class="chip">CSV</button>
+                            <button type="button" id="export-json-btn" class="chip">JSON</button>
+                            <button type="button" id="clear-logs-btn" class="chip">Clear</button>
+                        </div>
+                    </div>
+                    <div id="session-log-list" class="session-log-list"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
