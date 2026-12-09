@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Run offline SQL queries with INNER/LEFT joins, WHERE predicates, aggregate functions, visual execution steps, and CSV/JSON export." />
+    <title>SQL Query Sandbox & Visual Explainer — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="sql-app">
+        <section class="sql-hero">
+            <h1>SQL Query Sandbox & Visual Explainer</h1>
+            <p>
+                Execute <code>SELECT</code>, <code>INNER/LEFT JOIN</code>, <code>WHERE</code>,
+                <code>GROUP BY</code>, and <code>COUNT/SUM/AVG/MIN/MAX</code> queries in-memory
+                while inspecting the step-by-step relational execution pipeline.
+            </p>
+        </section>
+
+        <section class="sql-layout" aria-label="Schema Explorer and Query Workspace">
+            <aside class="sql-card schema-panel" aria-label="Available Database Tables">
+                <h2>Relational Schema</h2>
+                <div id="schema-list" class="schema-list"></div>
+            </aside>
+
+            <div class="workspace-col">
+                <section class="sql-card" aria-label="SQL Editor">
+                    <div class="editor-toolbar">
+                        <label for="sql-editor">SQL Query</label>
+                        <div class="preset-row">
+                            <button type="button" class="chip" data-preset="agg">
+                                Aggregates + GROUP BY
+                            </button>
+                            <button type="button" class="chip" data-preset="left-join">
+                                LEFT JOIN (Unmatched)
+                            </button>
+                            <button type="button" class="chip" data-preset="pr-activity">
+                                Multi-Table JOIN
+                            </button>
+                        </div>
+                    </div>
+
+                    <textarea id="sql-editor" rows="7" spellcheck="false"></textarea>
+
+                    <div class="action-bar">
+                        <button type="button" id="run-sql-btn" class="btn-primary">
+                            Run Query (Ctrl+Enter)
+                        </button>
+                        <button type="button" id="export-csv-btn" class="btn-secondary">
+                            Export CSV
+                        </button>
+                        <button type="button" id="export-json-btn" class="btn-secondary">
+                            Export JSON
+                        </button>
+                    </div>
+
+                    <div id="sql-status" class="status-banner" role="status" aria-live="polite"></div>
+                </section>
+
+                <section class="sql-card" aria-label="Execution Pipeline">
+                    <h2>Execution Pipeline Breakdown</h2>
+                    <ol id="plan-steps" class="plan-list"></ol>
+                </section>
+
+                <section class="sql-card" aria-label="Query Results Table">
+                    <div class="results-header">
+                        <h2>Query Results</h2>
+                        <span id="row-count-badge" class="badge">0 rows</span>
+                    </div>
+                    <div id="results-table-wrap" class="table-wrap"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
