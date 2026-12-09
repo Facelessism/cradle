@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Visually configure CSS Flexbox and CSS Grid container and child properties, inspect live track overlays, and export shorthand-optimized CSS." />
+    <title>CSS Flexbox & Grid Layout Sandbox — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="layout-app">
+        <section class="layout-hero">
+            <h1>CSS Flexbox & Grid Layout Sandbox</h1>
+            <p>
+                Toggle Flexbox and CSS Grid container/child rules visually, inspect track
+                boundaries, and export clean shorthand-optimized CSS with optional vendor
+                fallbacks.
+            </p>
+        </section>
+
+        <section class="sandbox-workspace" aria-label="Layout Controls and Live Stage">
+            <aside class="sandbox-card controls-col" aria-label="Container and Item Controls">
+                <div class="mode-switch" role="group" aria-label="Layout Engine Mode">
+                    <button type="button" id="mode-flex-btn" class="mode-btn is-active">
+                        Flexbox
+                    </button>
+                    <button type="button" id="mode-grid-btn" class="mode-btn">
+                        CSS Grid
+                    </button>
+                </div>
+
+                <div id="flex-controls" class="control-section">
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="flex-direction">flex-direction</label>
+                            <select id="flex-direction">
+                                <option value="row" selected>row</option>
+                                <option value="row-reverse">row-reverse</option>
+                                <option value="column">column</option>
+                                <option value="column-reverse">column-reverse</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="flex-wrap">flex-wrap</label>
+                            <select id="flex-wrap">
+                                <option value="nowrap">nowrap</option>
+                                <option value="wrap" selected>wrap</option>
+                                <option value="wrap-reverse">wrap-reverse</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="flex-justify">justify-content</label>
+                            <select id="flex-justify">
+                                <option value="flex-start">flex-start</option>
+                                <option value="center">center</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="space-between" selected>space-between</option>
+                                <option value="space-around">space-around</option>
+                                <option value="space-evenly">space-evenly</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="flex-align">align-items</label>
+                            <select id="flex-align">
+                                <option value="stretch">stretch</option>
+                                <option value="flex-start">flex-start</option>
+                                <option value="center" selected>center</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="baseline">baseline</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="grid-controls" class="control-section" hidden>
+                    <div class="field-group">
+                        <label for="grid-cols">grid-template-columns</label>
+                        <input id="grid-cols" type="text" value="repeat(3, minmax(0, 1fr))" spellcheck="false" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="grid-rows">grid-template-rows</label>
+                        <input id="grid-rows" type="text" value="auto" spellcheck="false" />
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="grid-justify-items">justify-items</label>
+                            <select id="grid-justify-items">
+                                <option value="stretch" selected>stretch</option>
+                                <option value="start">start</option>
+                                <option value="center">center</option>
+                                <option value="end">end</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="grid-align-items">align-items</label>
+                            <select id="grid-align-items">
+                                <option value="stretch" selected>stretch</option>
+                                <option value="start">start</option>
+                                <option value="center">center</option>
+                                <option value="end">end</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="row-gap-input">row-gap (px)</label>
+                        <input id="row-gap-input" type="number" min="0" max="64" value="12" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="col-gap-input">column-gap (px)</label>
+                        <input id="col-gap-input" type="number" min="0" max="64" value="12" />
+                    </div>
+                </div>
+
+                <div class="item-inspector">
+                    <div class="inspector-head">
+                        <h2>Selected Child Item (<span id="selected-item-label">#1</span>)</h2>
+                        <div class="item-count-btns">
+                            <button type="button" id="add-item-btn" class="chip">+ Item</button>
+                            <button type="button" id="remove-item-btn" class="chip">− Item</button>
+                        </div>
+                    </div>
+
+                    <div id="flex-item-controls" class="field-row">
+                        <div class="field-group">
+                            <label for="item-grow">flex-grow</label>
+                            <input id="item-grow" type="number" min="0" max="10" value="0" />
+                        </div>
+
+                        <div class="field-group">
+                            <label for="item-basis">flex-basis</label>
+                            <input id="item-basis" type="text" value="auto" spellcheck="false" />
+                        </div>
+                    </div>
+
+                    <div id="grid-item-controls" class="field-row" hidden>
+                        <div class="field-group">
+                            <label for="item-grid-col">grid-column</label>
+                            <input id="item-grid-col" type="text" value="auto" spellcheck="false" />
+                        </div>
+
+                        <div class="field-group">
+                            <label for="item-grid-row">grid-row</label>
+                            <input id="item-grid-row" type="text" value="auto" spellcheck="false" />
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="item-align-self">align-self</label>
+                            <select id="item-align-self">
+                                <option value="auto" selected>auto</option>
+                                <option value="flex-start">flex-start</option>
+                                <option value="center">center</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="stretch">stretch</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="item-order">order</label>
+                            <input id="item-order" type="number" min="-10" max="10" value="0" />
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="preview-col">
+                <section class="sandbox-card" aria-label="Interactive Layout Stage">
+                    <div class="stage-header">
+                        <h2>Live Container Preview</h2>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="guides-toggle" checked />
+                            Show Track Guides
+                        </label>
+                    </div>
+
+                    <div id="live-stage" class="live-stage show-guides"></div>
+                </section>
+
+                <section class="sandbox-card" aria-label="Generated CSS Output">
+                    <div class="stage-header">
+                        <h2>Optimized CSS Output</h2>
+                        <div class="export-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="shorthand-toggle" checked />
+                                Shorthand
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="vendor-toggle" />
+                                Vendor Fallbacks
+                            </label>
+                            <button type="button" id="copy-css-btn" class="btn-primary">
+                                Copy CSS
+                            </button>
+                        </div>
+                    </div>
+
+                    <pre id="css-output" class="css-block"></pre>
+                    <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
