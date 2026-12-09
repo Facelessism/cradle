@@ -782,15 +782,194 @@ if (isBrowser) {
     });
   });
 
-  document.addEventListener("keydown", event => {
-    const key = event.key;
-    if (/^[1-9]$/.test(key)) {
-      enterNumber(Number(key));
+  function moveSelection(dRow, dCol) {
+    if (!selectedCell) {
+      selectCell(0, 0);
+      return;
     }
-    if (key === "Backspace" || key === "Delete" || key === "0") {
-      enterNumber(0);
-    }
-  });
+    const nextRow = (selectedCell.row + dRow + 9) % 9;
+    const nextCol = (selectedCell.col + dCol + 9) % 9;
+    selectCell(nextRow, nextCol);
+  }
+
+  const sudokuKeybinds =
+    typeof CradleKeybinds !== "undefined"
+      ? CradleKeybinds.create({
+          gameId: "sudoku-solver",
+          title: "Sudoku Solver",
+          mountButton: ".left-sidebar .panel",
+          buttonTitles: {
+            hint: { element: hintButton, label: "Get a hint" },
+            solve: { element: solveButton, label: "Solve the Sudoku puzzle" },
+            reset: { element: resetButton, label: "Reset the Sudoku puzzle" },
+            newGame: {
+              element: newGameButton,
+              label: "Generate a new Sudoku puzzle",
+            },
+          },
+          presets: [
+            {
+              label: "Arrow Keys",
+              bindings: {
+                navUp: "ArrowUp",
+                navDown: "ArrowDown",
+                navLeft: "ArrowLeft",
+                navRight: "ArrowRight",
+              },
+            },
+            {
+              label: "WASD",
+              bindings: {
+                navUp: "w",
+                navDown: "s",
+                navLeft: "a",
+                navRight: "d",
+              },
+            },
+          ],
+          actions: [
+            {
+              id: "navUp",
+              label: "Move Cell Up",
+              group: "Board Navigation",
+              defaultKey: "ArrowUp",
+              defaultAliases: ["w"],
+            },
+            {
+              id: "navDown",
+              label: "Move Cell Down",
+              group: "Board Navigation",
+              defaultKey: "ArrowDown",
+              defaultAliases: ["s"],
+            },
+            {
+              id: "navLeft",
+              label: "Move Cell Left",
+              group: "Board Navigation",
+              defaultKey: "ArrowLeft",
+              defaultAliases: ["a"],
+            },
+            {
+              id: "navRight",
+              label: "Move Cell Right",
+              group: "Board Navigation",
+              defaultKey: "ArrowRight",
+              defaultAliases: ["d"],
+            },
+            {
+              id: "digit1",
+              label: "Enter 1",
+              group: "Number Entry",
+              defaultKey: "1",
+            },
+            {
+              id: "digit2",
+              label: "Enter 2",
+              group: "Number Entry",
+              defaultKey: "2",
+            },
+            {
+              id: "digit3",
+              label: "Enter 3",
+              group: "Number Entry",
+              defaultKey: "3",
+            },
+            {
+              id: "digit4",
+              label: "Enter 4",
+              group: "Number Entry",
+              defaultKey: "4",
+            },
+            {
+              id: "digit5",
+              label: "Enter 5",
+              group: "Number Entry",
+              defaultKey: "5",
+            },
+            {
+              id: "digit6",
+              label: "Enter 6",
+              group: "Number Entry",
+              defaultKey: "6",
+            },
+            {
+              id: "digit7",
+              label: "Enter 7",
+              group: "Number Entry",
+              defaultKey: "7",
+            },
+            {
+              id: "digit8",
+              label: "Enter 8",
+              group: "Number Entry",
+              defaultKey: "8",
+            },
+            {
+              id: "digit9",
+              label: "Enter 9",
+              group: "Number Entry",
+              defaultKey: "9",
+            },
+            {
+              id: "erase",
+              label: "Erase Cell",
+              group: "Number Entry",
+              defaultKey: "Backspace",
+              defaultAliases: ["Delete", "0"],
+            },
+            {
+              id: "hint",
+              label: "Hint",
+              group: "Game Actions",
+              defaultKey: "h",
+            },
+            {
+              id: "solve",
+              label: "Solve Puzzle",
+              group: "Game Actions",
+              defaultKey: "v",
+            },
+            {
+              id: "reset",
+              label: "Reset Puzzle",
+              group: "Game Actions",
+              defaultKey: "r",
+            },
+            {
+              id: "newGame",
+              label: "New Puzzle",
+              group: "Game Actions",
+              defaultKey: "n",
+            },
+          ],
+          onAction: (actionId, event) => {
+            event.preventDefault();
+            if (actionId === "navUp") moveSelection(-1, 0);
+            else if (actionId === "navDown") moveSelection(1, 0);
+            else if (actionId === "navLeft") moveSelection(0, -1);
+            else if (actionId === "navRight") moveSelection(0, 1);
+            else if (actionId.startsWith("digit")) {
+              enterNumber(Number(actionId.slice(5)));
+            } else if (actionId === "erase") enterNumber(0);
+            else if (actionId === "hint") giveHint();
+            else if (actionId === "solve") solvePuzzle();
+            else if (actionId === "reset") resetPuzzle();
+            else if (actionId === "newGame") startNewGame();
+          },
+        })
+      : null;
+
+  if (!sudokuKeybinds) {
+    document.addEventListener("keydown", event => {
+      const key = event.key;
+      if (/^[1-9]$/.test(key)) {
+        enterNumber(Number(key));
+      }
+      if (key === "Backspace" || key === "Delete" || key === "0") {
+        enterNumber(0);
+      }
+    });
+  }
 
   newGameButton.addEventListener("click", startNewGame);
   solveButton.addEventListener("click", solvePuzzle);

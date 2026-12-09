@@ -90,6 +90,8 @@ UI event bindings, HUD update controller, vanilla-JS animation loops.
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - Real-time one-player reaction gameplay with a countdown timer
 - Randomised computer shot angle and position each round
 - Score multipliers, defense streaks, and accuracy tracking

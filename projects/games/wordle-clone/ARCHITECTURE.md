@@ -49,6 +49,8 @@ The application is built using HTML, CSS, and JavaScript.
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - Five-letter word guessing
 - Limited number of attempts
 - Correct-position letter feedback

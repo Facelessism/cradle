@@ -894,3 +894,75 @@ function showCardModal(type, card, onClose) {
     { once: true }
   );
 }
+
+if (typeof CradleKeybinds !== "undefined") {
+  CradleKeybinds.create({
+    gameId: "monopoly",
+    title: "Monopoly",
+    mountButton: ".box .btn-row",
+    buttonTitles: {
+      roll: { element: rollBtn, label: "Roll Dice" },
+      buy: { element: buyBtn, label: "Buy Property" },
+      endTurn: { element: endTurnBtn, label: "End Turn" },
+    },
+    actions: [
+      {
+        id: "roll",
+        label: "Roll Dice",
+        group: "Turn Controls",
+        defaultKey: "Space",
+      },
+      {
+        id: "buy",
+        label: "Buy Property",
+        group: "Turn Controls",
+        defaultKey: "b",
+      },
+      {
+        id: "endTurn",
+        label: "End Turn",
+        group: "Turn Controls",
+        defaultKey: "e",
+      },
+      {
+        id: "confirmModal",
+        label: "Confirm Card / Start",
+        group: "Dialogs",
+        defaultKey: "Enter",
+      },
+    ],
+    onAction: (actionId, event) => {
+      const setupOverlay = document.getElementById("setupOverlay");
+      const modalOverlay = document.getElementById("modalOverlay");
+
+      if (actionId === "confirmModal") {
+        if (modalOverlay && modalOverlay.style.display === "flex") {
+          event.preventDefault();
+          document.getElementById("modalOkBtn")?.click();
+        } else if (setupOverlay && setupOverlay.style.display !== "none") {
+          event.preventDefault();
+          document.getElementById("startGameBtn")?.click();
+        }
+        return;
+      }
+
+      if (setupOverlay && setupOverlay.style.display !== "none") return;
+      if (modalOverlay && modalOverlay.style.display === "flex") return;
+
+      if (actionId === "roll" && rollBtn && !rollBtn.disabled) {
+        event.preventDefault();
+        rollBtn.click();
+      } else if (
+        actionId === "buy" &&
+        buyBtn &&
+        buyBtn.style.display !== "none"
+      ) {
+        event.preventDefault();
+        buyBtn.click();
+      } else if (actionId === "endTurn" && endTurnBtn && !endTurnBtn.disabled) {
+        event.preventDefault();
+        endTurnBtn.click();
+      }
+    },
+  });
+}

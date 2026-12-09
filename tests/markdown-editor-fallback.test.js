@@ -31,6 +31,7 @@ function createElement() {
       remove() {},
       toggle() {},
     },
+    setAttribute() {},
     addEventListener(type, handler) {
       listeners.set(type, handler);
     },
@@ -83,6 +84,9 @@ function runEditor(marked, katex = null) {
     },
     setInterval: () => 0,
     clearInterval: () => {},
+    requestAnimationFrame: cb => cb(),
+    setTimeout,
+    clearTimeout,
     console,
     Blob: class {
       constructor(parts, options) {
@@ -194,9 +198,7 @@ test("KaTeX renders mathematical formulas (inline and block) when available", ()
     "Should render both inline and block math"
   );
   assert.ok(
-    renderedFormulas.some(
-      f => f.formula.includes("E = mc^2") && !f.displayMode
-    )
+    renderedFormulas.some(f => f.formula.includes("E = mc^2") && !f.displayMode)
   );
   assert.ok(
     renderedFormulas.some(f => f.formula.includes("\\int") && f.displayMode)

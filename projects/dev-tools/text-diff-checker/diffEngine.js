@@ -57,7 +57,8 @@ function areTokensEqual(a, b, options = {}) {
  * Compares two arrays using an equality predicate.
  */
 function myersDiff(a, b, options = {}) {
-  const areEqual = options.areEqual || ((x, y) => areTokensEqual(x, y, options));
+  const areEqual =
+    options.areEqual || ((x, y) => areTokensEqual(x, y, options));
   const n = a.length;
   const m = b.length;
   const max = n + m;
@@ -68,7 +69,11 @@ function myersDiff(a, b, options = {}) {
 
   // Trim common prefix
   let prefixCount = 0;
-  while (prefixCount < n && prefixCount < m && areEqual(a[prefixCount], b[prefixCount])) {
+  while (
+    prefixCount < n &&
+    prefixCount < m &&
+    areEqual(a[prefixCount], b[prefixCount])
+  ) {
     prefixCount++;
   }
 
@@ -152,16 +157,19 @@ function computeMyersPath(a, b, areEqual) {
 }
 
 function backtrackMyers(trace, a, b, d, k, offset, areEqual) {
-  let x = trace[d][offset + k];
-  let y = x - k;
+  let x = a.length;
+  let y = b.length;
   const ops = [];
 
   for (let step = d; step > 0; step--) {
-    const vPrev = trace[step - 1];
+    const vPrev = trace[step];
     let prevK;
     let isDown;
 
-    if (k === -step || (k !== step && vPrev[offset + k - 1] < vPrev[offset + k + 1])) {
+    if (
+      k === -step ||
+      (k !== step && vPrev[offset + k - 1] < vPrev[offset + k + 1])
+    ) {
       prevK = k + 1;
       isDown = true;
     } else {
@@ -259,9 +267,18 @@ function inlineCharDiff(oldLine, newLine, options = {}) {
  * Generates a standard Git Unified Diff (.patch) representation.
  */
 function generateUnifiedPatch(originalText, modifiedText, options = {}) {
-  const oldHeader = options.oldHeader || "--- a/original.txt";
-  const newHeader = options.newHeader || "+++ b/modified.txt";
-  const contextLines = typeof options.context === "number" ? options.context : 3;
+  const oldHeader =
+    options.oldHeader ||
+    (options.oldFilename
+      ? `--- a/${options.oldFilename}`
+      : "--- a/original.txt");
+  const newHeader =
+    options.newHeader ||
+    (options.newFilename
+      ? `+++ b/${options.newFilename}`
+      : "+++ b/modified.txt");
+  const contextLines =
+    typeof options.context === "number" ? options.context : 3;
 
   const oldLines = toLines(originalText);
   const newLines = toLines(modifiedText);
@@ -271,7 +288,7 @@ function generateUnifiedPatch(originalText, modifiedText, options = {}) {
   // Check if there are any differences
   const hasChanges = ops.some(op => op.type !== "equal");
   if (!hasChanges) {
-    return `# No differences found\n`;
+    return "# No differences found. Files are identical.\n";
   }
 
   // Tag operations with 1-based original and modified line numbers

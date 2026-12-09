@@ -110,7 +110,10 @@ function processMathInMarkdown(md, marked) {
     if (item.displayMode) {
       const pRegex = new RegExp(`<p>\\s*${item.id}\\s*<\\/p>`, "g");
       if (pRegex.test(html)) {
-        html = html.replace(pRegex, `<div class="math-block">${rendered}</div>`);
+        html = html.replace(
+          pRegex,
+          `<div class="math-block">${rendered}</div>`
+        );
       } else {
         html = html.replace(
           new RegExp(item.id, "g"),
@@ -202,7 +205,7 @@ let isSyncingScroll = false;
 const raf =
   typeof requestAnimationFrame === "function"
     ? requestAnimationFrame
-    : cb => setTimeout(cb, 0);
+    : cb => (typeof setTimeout === "function" ? setTimeout(cb, 0) : cb());
 
 /* ── Core Render ────────────────────────────────────────────────── */
 

@@ -114,29 +114,119 @@ function restartGame() {
   renderBoard();
 }
 
-function handleKeydown(event) {
-  const map = {
-    ArrowUp: "up",
-    ArrowDown: "down",
-    ArrowLeft: "left",
-    ArrowRight: "right",
-    w: "up",
-    s: "down",
-    a: "left",
-    d: "right",
-  };
+const keybindsController =
+  typeof CradleKeybinds !== "undefined"
+    ? CradleKeybinds.create({
+        gameId: "2048-game",
+        title: "2048 Game",
+        mountButton: ".controls",
+        buttonTitles: {
+          undo: { element: undoButton, label: "Undo Move" },
+          restart: { element: restartButton, label: "Restart Game" },
+        },
+        presets: [
+          {
+            label: "Arrow Keys",
+            bindings: {
+              up: "ArrowUp",
+              down: "ArrowDown",
+              left: "ArrowLeft",
+              right: "ArrowRight",
+            },
+          },
+          {
+            label: "WASD",
+            bindings: { up: "w", down: "s", left: "a", right: "d" },
+          },
+          {
+            label: "IJKL",
+            bindings: { up: "i", down: "k", left: "j", right: "l" },
+          },
+        ],
+        actions: [
+          {
+            id: "up",
+            label: "Move Up",
+            group: "Board Moves",
+            defaultKey: "ArrowUp",
+            defaultAliases: ["w"],
+          },
+          {
+            id: "down",
+            label: "Move Down",
+            group: "Board Moves",
+            defaultKey: "ArrowDown",
+            defaultAliases: ["s"],
+          },
+          {
+            id: "left",
+            label: "Move Left",
+            group: "Board Moves",
+            defaultKey: "ArrowLeft",
+            defaultAliases: ["a"],
+          },
+          {
+            id: "right",
+            label: "Move Right",
+            group: "Board Moves",
+            defaultKey: "ArrowRight",
+            defaultAliases: ["d"],
+          },
+          {
+            id: "undo",
+            label: "Undo Move",
+            group: "Game Actions",
+            defaultKey: "z",
+          },
+          {
+            id: "restart",
+            label: "Restart Game",
+            group: "Game Actions",
+            defaultKey: "r",
+          },
+        ],
+        onAction: (actionId, event) => {
+          event.preventDefault();
+          if (
+            actionId === "up" ||
+            actionId === "down" ||
+            actionId === "left" ||
+            actionId === "right"
+          ) {
+            handleMove(actionId);
+          } else if (actionId === "undo") {
+            handleUndo();
+          } else if (actionId === "restart") {
+            restartGame();
+          }
+        },
+      })
+    : null;
 
-  const direction = map[event.key];
-  if (!direction) {
-    return;
-  }
+if (!keybindsController) {
+  document.addEventListener("keydown", event => {
+    const map = {
+      ArrowUp: "up",
+      ArrowDown: "down",
+      ArrowLeft: "left",
+      ArrowRight: "right",
+      w: "up",
+      s: "down",
+      a: "left",
+      d: "right",
+    };
 
-  event.preventDefault();
-  handleMove(direction);
+    const direction = map[event.key];
+    if (!direction) {
+      return;
+    }
+
+    event.preventDefault();
+    handleMove(direction);
+  });
 }
 
 restartButton.addEventListener("click", restartGame);
-document.addEventListener("keydown", handleKeydown);
 
 if (undoButton) {
   undoButton.addEventListener("click", handleUndo);

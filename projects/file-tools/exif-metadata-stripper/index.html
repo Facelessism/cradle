@@ -1,98 +1,159 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Inspect and strip EXIF, XMP, IPTC, and comment metadata segments from JPEG, PNG, and WebP images locally in your browser." />
+    <meta
+      name="description"
+      content="Inspect and strip EXIF, XMP, IPTC, and comment metadata segments from JPEG, PNG, and WebP images locally in your browser."
+    />
     <title>EXIF & Privacy Metadata Stripper — Cradle</title>
+    <link
+      rel="canonical"
+      href="https://facelessism.github.io/cradle/projects/file-tools/exif-metadata-stripper/"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="EXIF & Privacy Metadata Stripper — Cradle"
+    />
+    <meta
+      property="og:description"
+      content="Inspect and strip EXIF, XMP, IPTC, and comment metadata segments from JPEG, PNG, and WebP images locally in your browser."
+    />
+    <meta
+      property="og:url"
+      content="https://facelessism.github.io/cradle/projects/file-tools/exif-metadata-stripper/"
+    />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
     <link rel="stylesheet" href="style.css" />
-</head>
+  </head>
 
-<body>
+  <body>
     <header class="mini-header">
-        <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
-                ← Back to Home
-            </a>
-        </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
-            title="Toggle light or dark theme">
-            Toggle Theme
-        </button>
+      <nav aria-label="Breadcrumb">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+        >
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
     </header>
 
     <main class="exif-app">
-        <section class="exif-hero">
-            <h1>EXIF & Privacy Metadata Stripper</h1>
-            <p>
-                Losslessly strip binary <code>APP1</code> (EXIF/XMP), <code>APP13</code>, and
-                <code>COM</code> segments from JPEG byte buffers directly—with automatic
-                Canvas re-encoding fallback for PNG and WebP files. Zero server uploads.
-            </p>
-        </section>
+      <section class="exif-hero">
+        <h1>EXIF & Privacy Metadata Stripper</h1>
+        <p>
+          Losslessly strip binary <code>APP1</code> (EXIF/XMP),
+          <code>APP13</code>, and <code>COM</code> segments from JPEG byte
+          buffers directly—with automatic Canvas re-encoding fallback for PNG
+          and WebP files. Zero server uploads.
+        </p>
+      </section>
 
-        <section class="exif-card" aria-label="Image Dropzone and Options">
-            <div id="drop-zone" class="drop-zone" tabindex="0" role="button"
-                aria-label="Select or drop a JPEG, PNG, or WebP image file">
-                <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden />
-                <p class="drop-title">Drop a JPEG, PNG, or WebP image here, or click to browse</p>
-                <p class="drop-subtitle">
-                    All binary inspection and metadata scrubbing runs 100% locally in memory.
-                </p>
+      <section class="exif-card" aria-label="Image Dropzone and Options">
+        <div
+          id="drop-zone"
+          class="drop-zone"
+          tabindex="0"
+          role="button"
+          aria-label="Select or drop a JPEG, PNG, or WebP image file"
+        >
+          <input
+            type="file"
+            id="file-input"
+            accept="image/jpeg,image/png,image/webp"
+            aria-label="Select JPEG, PNG, or WebP image file"
+            hidden
+          />
+          <p class="drop-title">
+            Drop a JPEG, PNG, or WebP image here, or click to browse
+          </p>
+          <p class="drop-subtitle">
+            All binary inspection and metadata scrubbing runs 100% locally in
+            memory.
+          </p>
+        </div>
+
+        <div class="options-bar">
+          <label class="checkbox-label">
+            <input type="checkbox" id="strip-all-app-toggle" />
+            Aggressive JPEG mode (strip all <code>APP1</code>–<code>APP15</code>
+            markers)
+          </label>
+          <button type="button" id="sample-jpeg-btn" class="chip">
+            Test with Synthetic EXIF JPEG
+          </button>
+        </div>
+
+        <div
+          id="status-banner"
+          class="status-banner"
+          role="status"
+          aria-live="polite"
+        >
+          Awaiting image file selection.
+        </div>
+      </section>
+
+      <section
+        id="results-grid"
+        class="exif-grid"
+        hidden
+        aria-label="Metadata Audit and Download"
+      >
+        <article class="exif-card">
+          <h2>Detected & Stripped Metadata Segments</h2>
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-label">Pipeline</span>
+              <strong id="stat-method">—</strong>
             </div>
-
-            <div class="options-bar">
-                <label class="checkbox-label">
-                    <input type="checkbox" id="strip-all-app-toggle" />
-                    Aggressive JPEG mode (strip all <code>APP1</code>–<code>APP15</code> markers)
-                </label>
-                <button type="button" id="sample-jpeg-btn" class="chip">
-                    Test with Synthetic EXIF JPEG
-                </button>
+            <div class="stat-box">
+              <span class="stat-label">Original Size</span>
+              <strong id="stat-original">—</strong>
             </div>
-
-            <div id="status-banner" class="status-banner" role="status" aria-live="polite">
-                Awaiting image file selection.
+            <div class="stat-box">
+              <span class="stat-label">Cleaned Size</span>
+              <strong id="stat-cleaned">—</strong>
             </div>
-        </section>
+          </div>
 
-        <section id="results-grid" class="exif-grid" hidden aria-label="Metadata Audit and Download">
-            <article class="exif-card">
-                <h2>Detected & Stripped Metadata Segments</h2>
-                <div class="stats-row">
-                    <div class="stat-box">
-                        <span class="stat-label">Pipeline</span>
-                        <strong id="stat-method">—</strong>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-label">Original Size</span>
-                        <strong id="stat-original">—</strong>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-label">Cleaned Size</span>
-                        <strong id="stat-cleaned">—</strong>
-                    </div>
-                </div>
+          <div id="segments-list" class="segments-list"></div>
+        </article>
 
-                <div id="segments-list" class="segments-list"></div>
-            </article>
-
-            <article class="exif-card">
-                <h2>Sanitized Image Preview</h2>
-                <div class="preview-frame">
-                    <img id="preview-img" alt="Sanitized output preview" />
-                </div>
-                <button type="button" id="download-btn" class="btn-primary download-btn">
-                    Download Clean Image
-                </button>
-            </article>
-        </section>
+        <article class="exif-card">
+          <h2>Sanitized Image Preview</h2>
+          <div class="preview-frame">
+            <img id="preview-img" alt="Sanitized output preview" />
+          </div>
+          <button
+            type="button"
+            id="download-btn"
+            class="btn-primary download-btn"
+          >
+            Download Clean Image
+          </button>
+        </article>
+      </section>
     </main>
 
+    <script
+      src="../../../src/components/ui/BackToHome/BackToHome.js"
+      defer
+    ></script>
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-</body>
-
+  </body>
 </html>

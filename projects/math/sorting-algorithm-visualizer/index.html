@@ -1,127 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Visualize Bubble, Selection, Insertion, Merge, Quick, and Heap Sort step-by-step with deterministic forward/backward frame playback." />
+    <meta
+      name="description"
+      content="Visualize Bubble, Selection, Insertion, Merge, Quick, and Heap Sort step-by-step with deterministic forward/backward frame playback."
+    />
     <title>Sorting Algorithm Visualizer — Cradle</title>
+    <link
+      rel="canonical"
+      href="https://facelessism.github.io/cradle/projects/math/sorting-algorithm-visualizer/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sorting Algorithm Visualizer — Cradle" />
+    <meta
+      property="og:description"
+      content="Visualize Bubble, Selection, Insertion, Merge, Quick, and Heap Sort step-by-step with deterministic forward/backward frame playback."
+    />
+    <meta
+      property="og:url"
+      content="https://facelessism.github.io/cradle/projects/math/sorting-algorithm-visualizer/"
+    />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
     <link rel="stylesheet" href="style.css" />
-</head>
+  </head>
 
-<body>
+  <body>
     <header class="mini-header">
-        <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
-                ← Back to Home
-            </a>
-        </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
-            title="Toggle light or dark theme">
-            Toggle Theme
-        </button>
+      <nav aria-label="Breadcrumb">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+        >
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
     </header>
 
     <main class="sort-app">
-        <section class="sort-hero">
-            <h1>Sorting Algorithm Visualizer</h1>
-            <p>
-                Deterministic generator-based frame playback across Bubble, Selection,
-                Insertion, Merge, Quick, and Heap Sort with single-step scrubbing.
-            </p>
-        </section>
+      <section class="sort-hero">
+        <h1>Sorting Algorithm Visualizer</h1>
+        <p>
+          Deterministic generator-based frame playback across Bubble, Selection,
+          Insertion, Merge, Quick, and Heap Sort with single-step scrubbing.
+        </p>
+      </section>
 
-        <section class="sort-card" aria-label="Simulation Controls">
-            <div class="controls-grid">
-                <div class="control-group">
-                    <label for="algorithm-select">Algorithm</label>
-                    <select id="algorithm-select">
-                        <option value="bubble">Bubble Sort — O(n²)</option>
-                        <option value="selection">Selection Sort — O(n²)</option>
-                        <option value="insertion">Insertion Sort — O(n²)</option>
-                        <option value="merge">Merge Sort — O(n log n)</option>
-                        <option value="quick" selected>Quick Sort — O(n log n)</option>
-                        <option value="heap">Heap Sort — O(n log n)</option>
-                    </select>
-                </div>
+      <section class="sort-card" aria-label="Simulation Controls">
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="algorithm-select">Algorithm</label>
+            <select id="algorithm-select">
+              <option value="bubble">Bubble Sort — O(n²)</option>
+              <option value="selection">Selection Sort — O(n²)</option>
+              <option value="insertion">Insertion Sort — O(n²)</option>
+              <option value="merge">Merge Sort — O(n log n)</option>
+              <option value="quick" selected>Quick Sort — O(n log n)</option>
+              <option value="heap">Heap Sort — O(n log n)</option>
+            </select>
+          </div>
 
-                <div class="control-group">
-                    <label for="distribution-select">Array Distribution</label>
-                    <select id="distribution-select">
-                        <option value="random" selected>Random Shuffle</option>
-                        <option value="nearly-sorted">Nearly Sorted</option>
-                        <option value="reversed">Reversed (Worst Case)</option>
-                    </select>
-                </div>
+          <div class="control-group">
+            <label for="distribution-select">Array Distribution</label>
+            <select id="distribution-select">
+              <option value="random" selected>Random Shuffle</option>
+              <option value="nearly-sorted">Nearly Sorted</option>
+              <option value="reversed">Reversed (Worst Case)</option>
+            </select>
+          </div>
 
-                <div class="control-group">
-                    <label for="size-range">
-                        Array Size: <strong id="size-value">28</strong>
-                    </label>
-                    <input id="size-range" type="range" min="8" max="64" value="28" />
-                </div>
+          <div class="control-group">
+            <label for="size-range">
+              Array Size: <strong id="size-value">28</strong>
+            </label>
+            <input
+              id="size-range"
+              type="range"
+              min="8"
+              max="64"
+              value="28"
+              aria-label="Array size"
+              title="Array size: 28 elements"
+              aria-valuetext="28 elements"
+            />
+          </div>
 
-                <div class="control-group">
-                    <label for="speed-range">
-                        Speed: <strong id="speed-value">60 ms</strong>
-                    </label>
-                    <input id="speed-range" type="range" min="10" max="400" step="10" value="60" />
-                </div>
-            </div>
+          <div class="control-group">
+            <label for="speed-range">
+              Speed: <strong id="speed-value">60 ms</strong>
+            </label>
+            <input
+              id="speed-range"
+              type="range"
+              min="10"
+              max="400"
+              step="10"
+              value="60"
+              aria-label="Playback step delay in milliseconds"
+              title="Playback step delay: 60 ms"
+              aria-valuetext="60 ms"
+            />
+          </div>
+        </div>
 
-            <div class="playback-bar" role="group" aria-label="Playback Transport">
-                <button type="button" id="play-pause-btn" class="btn btn-primary">
-                    Play
-                </button>
-                <button type="button" id="step-back-btn" class="btn btn-secondary">
-                    ← Step Back
-                </button>
-                <button type="button" id="step-forward-btn" class="btn btn-secondary">
-                    Step Forward →
-                </button>
-                <button type="button" id="reset-btn" class="btn btn-secondary">
-                    Reset
-                </button>
-                <button type="button" id="new-array-btn" class="btn btn-secondary">
-                    New Array
-                </button>
-                <label class="audio-toggle">
-                    <input type="checkbox" id="sound-toggle" />
-                    Audio Tone
-                </label>
-            </div>
+        <div class="playback-bar" role="group" aria-label="Playback Transport">
+          <button type="button" id="play-pause-btn" class="btn btn-primary">
+            Play
+          </button>
+          <button type="button" id="step-back-btn" class="btn btn-secondary">
+            ← Step Back
+          </button>
+          <button type="button" id="step-forward-btn" class="btn btn-secondary">
+            Step Forward →
+          </button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">
+            Reset
+          </button>
+          <button type="button" id="new-array-btn" class="btn btn-secondary">
+            New Array
+          </button>
+          <label class="audio-toggle">
+            <input type="checkbox" id="sound-toggle" />
+            Audio Tone
+          </label>
+        </div>
 
-            <div class="scrubber-row">
-                <label for="frame-scrubber">
-                    Frame <strong id="frame-counter">0 / 0</strong>
-                </label>
-                <input id="frame-scrubber" type="range" min="0" max="0" value="0" />
-            </div>
-        </section>
+        <div class="scrubber-row">
+          <label for="frame-scrubber">
+            Frame <strong id="frame-counter">0 / 0</strong>
+          </label>
+          <input
+            id="frame-scrubber"
+            type="range"
+            min="0"
+            max="0"
+            value="0"
+            aria-label="Timeline frame scrubber"
+            title="Scrub sorting timeline frame"
+            aria-valuetext="Frame 0"
+          />
+        </div>
+      </section>
 
-        <section class="sort-card stage-card" aria-label="Visualization Stage">
-            <div class="metrics-bar">
-                <span>Comparisons: <strong id="metric-comparisons">0</strong></span>
-                <span>Swaps / Writes: <strong id="metric-swaps">0</strong></span>
-                <span>Time: <strong id="metric-time">O(n log n)</strong></span>
-                <span>Space: <strong id="metric-space">O(log n)</strong></span>
-            </div>
+      <section class="sort-card stage-card" aria-label="Visualization Stage">
+        <div class="metrics-bar" role="status" aria-live="polite">
+          <span>Comparisons: <strong id="metric-comparisons">0</strong></span>
+          <span>Swaps / Writes: <strong id="metric-swaps">0</strong></span>
+          <span>Time: <strong id="metric-time">O(n log n)</strong></span>
+          <span>Space: <strong id="metric-space">O(log n)</strong></span>
+        </div>
 
-            <div id="bars-stage" class="bars-stage" role="img"
-                aria-label="Animated bar chart representing array values"></div>
+        <div
+          id="bars-stage"
+          class="bars-stage"
+          role="img"
+          aria-label="Animated bar chart representing array values"
+        ></div>
 
-            <div class="legend-bar">
-                <span><i class="swatch swatch-default"></i> Unsorted</span>
-                <span><i class="swatch swatch-comparing"></i> Comparing</span>
-                <span><i class="swatch swatch-swapping"></i> Swapping / Writing</span>
-                <span><i class="swatch swatch-sorted"></i> Sorted</span>
-            </div>
-        </section>
+        <div class="legend-bar">
+          <span><i class="swatch swatch-default"></i> Unsorted</span>
+          <span><i class="swatch swatch-comparing"></i> Comparing</span>
+          <span><i class="swatch swatch-swapping"></i> Swapping / Writing</span>
+          <span><i class="swatch swatch-sorted"></i> Sorted</span>
+        </div>
+      </section>
     </main>
 
+    <script
+      src="../../../src/components/ui/BackToHome/BackToHome.js"
+      defer
+    ></script>
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-</body>
-
+  </body>
 </html>

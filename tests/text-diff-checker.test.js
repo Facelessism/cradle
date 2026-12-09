@@ -76,7 +76,7 @@ test("toWordTokens returns empty array for empty text", () => {
 test("escapeHtml escapes HTML-sensitive characters", () => {
   assert.equal(
     escapeHtml('<script>alert("XSS & test")</script>'),
-    '&lt;script&gt;alert("XSS &amp; test")&lt;/script&gt;'
+    "&lt;script&gt;alert(&quot;XSS &amp; test&quot;)&lt;/script&gt;"
   );
 });
 
@@ -130,8 +130,14 @@ test("myersDiff handles empty arrays and one-sided emptiness", () => {
 });
 
 test("normalizeToken applies whitespace, case, and line ending ignore rules", () => {
-  assert.equal(normalizeToken("  Hello  ", { ignoreWhitespace: true }), "Hello");
-  assert.equal(normalizeToken("Hello World", { ignoreCase: true }), "hello world");
+  assert.equal(
+    normalizeToken("  Hello  ", { ignoreWhitespace: true }),
+    "Hello"
+  );
+  assert.equal(
+    normalizeToken("Hello World", { ignoreCase: true }),
+    "hello world"
+  );
   assert.equal(normalizeToken("Hello\r", { trimLineEndings: true }), "Hello");
   assert.equal(
     normalizeToken("  Hello World\r\n  ", {
@@ -144,9 +150,15 @@ test("normalizeToken applies whitespace, case, and line ending ignore rules", ()
 });
 
 test("areTokensEqual compares tokens respecting ignore rules", () => {
-  assert.equal(areTokensEqual("  test  ", "test", { ignoreWhitespace: true }), true);
+  assert.equal(
+    areTokensEqual("  test  ", "test", { ignoreWhitespace: true }),
+    true
+  );
   assert.equal(areTokensEqual("TEST", "test", { ignoreCase: true }), true);
-  assert.equal(areTokensEqual("line\r", "line", { trimLineEndings: true }), true);
+  assert.equal(
+    areTokensEqual("line\r", "line", { trimLineEndings: true }),
+    true
+  );
   assert.equal(areTokensEqual("foo", "bar"), false);
 });
 
@@ -155,7 +167,10 @@ test("myersDiff respects ignore rules when matching", () => {
   const newArr = ["hello world", "foo"];
   const diff = myersDiff(oldArr, newArr, { ignoreCase: true });
 
-  assert.equal(diff.every((d) => d.type === "equal"), true);
+  assert.equal(
+    diff.every(d => d.type === "equal"),
+    true
+  );
 });
 
 test("inlineCharDiff highlights character-level additions and deletions", () => {
@@ -191,6 +206,9 @@ test("generateUnifiedPatch produces standard git patch format", () => {
 });
 
 test("generateUnifiedPatch returns clean message when identical", () => {
-  const patch = generateUnifiedPatch("identical\ncontent", "identical\ncontent");
+  const patch = generateUnifiedPatch(
+    "identical\ncontent",
+    "identical\ncontent"
+  );
   assert.equal(patch, "# No differences found. Files are identical.\n");
 });

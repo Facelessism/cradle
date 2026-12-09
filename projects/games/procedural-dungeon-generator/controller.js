@@ -38,4 +38,98 @@ document.addEventListener("DOMContentLoaded", () => {
     .addEventListener("change", () => {
       generateDungeon();
     });
+
+  if (typeof window.CradleKeybinds !== "undefined") {
+    window.CradleKeybinds.create({
+      gameId: "procedural-dungeon-generator",
+      title: "Procedural Dungeon Generator",
+      mountButton: ".controls",
+      buttonTitles: {
+        generate: { element: btnGenerate, label: "Generate New Dungeon" },
+      },
+      presets: [
+        {
+          label: "Arrow Keys",
+          bindings: {
+            wider: "ArrowRight",
+            narrower: "ArrowLeft",
+            taller: "ArrowDown",
+            shorter: "ArrowUp",
+          },
+        },
+        {
+          label: "WASD",
+          bindings: { wider: "d", narrower: "a", taller: "s", shorter: "w" },
+        },
+      ],
+      actions: [
+        {
+          id: "generate",
+          label: "Generate Dungeon",
+          group: "Generator Controls",
+          defaultKey: "g",
+          defaultAliases: ["Space"],
+        },
+        {
+          id: "randomSeed",
+          label: "New Random Seed",
+          group: "Generator Controls",
+          defaultKey: "r",
+        },
+        {
+          id: "wider",
+          label: "Increase Map Width",
+          group: "Dimensions",
+          defaultKey: "ArrowRight",
+          defaultAliases: ["d"],
+        },
+        {
+          id: "narrower",
+          label: "Decrease Map Width",
+          group: "Dimensions",
+          defaultKey: "ArrowLeft",
+          defaultAliases: ["a"],
+        },
+        {
+          id: "taller",
+          label: "Increase Map Height",
+          group: "Dimensions",
+          defaultKey: "ArrowDown",
+          defaultAliases: ["s"],
+        },
+        {
+          id: "shorter",
+          label: "Decrease Map Height",
+          group: "Dimensions",
+          defaultKey: "ArrowUp",
+          defaultAliases: ["w"],
+        },
+      ],
+      onAction: (actionId, event) => {
+        event.preventDefault();
+        const clampDim = (input, delta) => {
+          const val = parseInt(input.value, 10) || 40;
+          input.value = String(Math.max(20, Math.min(100, val + delta)));
+        };
+        if (actionId === "generate") {
+          generateDungeon();
+        } else if (actionId === "randomSeed") {
+          inputSeed.value = "";
+          generateDungeon();
+        } else if (actionId === "wider") {
+          clampDim(inputWidth, 5);
+          generateDungeon();
+        } else if (actionId === "narrower") {
+          clampDim(inputWidth, -5);
+          generateDungeon();
+        } else if (actionId === "taller") {
+          clampDim(inputHeight, 5);
+          generateDungeon();
+        } else if (actionId === "shorter") {
+          clampDim(inputHeight, -5);
+          generateDungeon();
+        }
+      },
+    });
+  }
 });

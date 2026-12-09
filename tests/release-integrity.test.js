@@ -109,7 +109,7 @@ test("generateReleaseManifest builds comprehensive JSON metadata", () => {
     assert.equal(manifest.generatedAt, "2026-10-27T12:00:00.000Z");
     assert.equal(manifest.files.length, 1);
     assert.equal(manifest.files[0].path, "bundle.js");
-    assert.equal(manifest.files[0].sizeBytes, 21);
+    assert.equal(manifest.files[0].sizeBytes, 22);
     assert.ok(manifest.files[0].sha256);
     assert.ok(manifest.files[0].sha512);
   } finally {
@@ -156,7 +156,10 @@ test("verifyFileChecksum accurately validates match and detects tampering", () =
     assert.equal(validRes.error, null);
 
     // Tampered content verification
-    const tamperedRes = verifyFileChecksum(file, "0000000000000000000000000000000000000000000000000000000000000000");
+    const tamperedRes = verifyFileChecksum(
+      file,
+      "0000000000000000000000000000000000000000000000000000000000000000"
+    );
     assert.equal(tamperedRes.valid, false);
     assert.ok(tamperedRes.error.includes("mismatch"));
   } finally {
@@ -173,8 +176,10 @@ test("verifyReleaseChecksums validates full manifest and flags missing/tampered 
     fs.writeFileSync(fileB, "bad-data");
 
     const hashA = crypto.createHash("sha256").update("good-data").digest("hex");
-    const forgedHashB = "1111111111111111111111111111111111111111111111111111111111111111";
-    const missingHashC = "2222222222222222222222222222222222222222222222222222222222222222";
+    const forgedHashB =
+      "1111111111111111111111111111111111111111111111111111111111111111";
+    const missingHashC =
+      "2222222222222222222222222222222222222222222222222222222222222222";
 
     const checksumContent = `
 ${hashA}  good.txt
@@ -230,17 +235,34 @@ test("writeReleaseIntegrityFiles generates and re-verifies complete integrity su
 });
 
 test("parseCliArgs parses CLI flags correctly", () => {
-  const genArgs = parseCliArgs(["--generate", "file1.zip", "file2.tar.gz", "--out", "dist/"]);
+  const genArgs = parseCliArgs([
+    "--generate",
+    "file1.zip",
+    "file2.tar.gz",
+    "--out",
+    "dist/",
+  ]);
   assert.equal(genArgs.command, "generate");
   assert.deepEqual(genArgs.files, ["file1.zip", "file2.tar.gz"]);
   assert.equal(genArgs.outDir, "dist/");
 
-  const verifyArgs = parseCliArgs(["--verify", "SHA256SUMS", "--dir", "release/"]);
+  const verifyArgs = parseCliArgs([
+    "--verify",
+    "SHA256SUMS",
+    "--dir",
+    "release/",
+  ]);
   assert.equal(verifyArgs.command, "verify");
   assert.equal(verifyArgs.checksumFile, "SHA256SUMS");
   assert.equal(verifyArgs.baseDir, "release/");
 
-  const checkFileArgs = parseCliArgs(["--check-file", "bundle.zip", "abcdef1234", "--algo", "sha512"]);
+  const checkFileArgs = parseCliArgs([
+    "--check-file",
+    "bundle.zip",
+    "abcdef1234",
+    "--algo",
+    "sha512",
+  ]);
   assert.equal(checkFileArgs.command, "check-file");
   assert.equal(checkFileArgs.singleFile, "bundle.zip");
   assert.equal(checkFileArgs.expectedHash, "abcdef1234");

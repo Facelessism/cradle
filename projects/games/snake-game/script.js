@@ -668,8 +668,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.fillText("PAUSED", canvas.width / 2, canvas.height / 2);
       ctx.font = "14px 'Outfit', sans-serif";
       ctx.fillStyle = resolveCSSColor("--text-muted", "#94a3b8");
+      const pauseLabel = snakeKeybinds
+        ? snakeKeybinds.getLabel("togglePause")
+        : "Space";
       ctx.fillText(
-        "Press Space or click Resume to continue",
+        `Press ${pauseLabel} or click Resume to continue`,
         canvas.width / 2,
         canvas.height / 2 + 30
       );
@@ -694,63 +697,320 @@ document.addEventListener("DOMContentLoaded", () => {
     startGame();
   });
 
-  // Keyboard navigation
-  window.addEventListener("keydown", e => {
-    // Avoid interfering when user is on a select or input
-    if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+  // Default duel player mappings (preserved as reference for multiplayer validation)
+  const DEFAULT_DUEL_PLAYER_DIRECTIONS = {
+    KeyW: ["player1", SnakeEngine.DIRECTIONS.UP],
+    KeyS: ["player1", SnakeEngine.DIRECTIONS.DOWN],
+    KeyA: ["player1", SnakeEngine.DIRECTIONS.LEFT],
+    KeyD: ["player1", SnakeEngine.DIRECTIONS.RIGHT],
+    ArrowUp: ["player2", SnakeEngine.DIRECTIONS.UP],
+    ArrowDown: ["player2", SnakeEngine.DIRECTIONS.DOWN],
+    ArrowLeft: ["player2", SnakeEngine.DIRECTIONS.LEFT],
+    ArrowRight: ["player2", SnakeEngine.DIRECTIONS.RIGHT],
+  };
 
-    const singlePlayerDirections = {
-      ArrowUp: SnakeEngine.DIRECTIONS.UP,
-      KeyW: SnakeEngine.DIRECTIONS.UP,
-      ArrowDown: SnakeEngine.DIRECTIONS.DOWN,
-      KeyS: SnakeEngine.DIRECTIONS.DOWN,
-      ArrowLeft: SnakeEngine.DIRECTIONS.LEFT,
-      KeyA: SnakeEngine.DIRECTIONS.LEFT,
-      ArrowRight: SnakeEngine.DIRECTIONS.RIGHT,
-      KeyD: SnakeEngine.DIRECTIONS.RIGHT,
-    };
-    const duelPlayerDirections = {
-      KeyW: ["player1", SnakeEngine.DIRECTIONS.UP],
-      KeyS: ["player1", SnakeEngine.DIRECTIONS.DOWN],
-      KeyA: ["player1", SnakeEngine.DIRECTIONS.LEFT],
-      KeyD: ["player1", SnakeEngine.DIRECTIONS.RIGHT],
-      ArrowUp: ["player2", SnakeEngine.DIRECTIONS.UP],
-      ArrowDown: ["player2", SnakeEngine.DIRECTIONS.DOWN],
-      ArrowLeft: ["player2", SnakeEngine.DIRECTIONS.LEFT],
-      ArrowRight: ["player2", SnakeEngine.DIRECTIONS.RIGHT],
+  function updateControlsLegend() {
+    if (!snakeKeybinds) return;
+    const singleEl = document.getElementById("singlePlayerControls");
+    const duelEl = document.getElementById("duelPlayerControls");
+    const makeKbd = label => {
+      const kbd = document.createElement("kbd");
+      kbd.className = "kbd";
+      kbd.textContent = label;
+      return kbd;
     };
 
-    if (gameState.playerMode === SnakeEngine.PLAYER_MODES.DUEL) {
-      const control = duelPlayerDirections[e.code];
-      if (control) {
+    if (singleEl) {
+      singleEl.textContent = "";
+      singleEl.append(
+        "Controls: ",
+        makeKbd(snakeKeybinds.getLabel("singleUp")),
+        makeKbd(snakeKeybinds.getLabel("singleDown")),
+        makeKbd(snakeKeybinds.getLabel("singleLeft")),
+        makeKbd(snakeKeybinds.getLabel("singleRight")),
+        " to move | ",
+        makeKbd(snakeKeybinds.getLabel("togglePause")),
+        " to pause | ",
+        makeKbd(snakeKeybinds.getLabel("reset")),
+        " to reset"
+      );
+    }
+
+    if (duelEl) {
+      duelEl.textContent = "";
+      duelEl.append(
+        "Player 1: ",
+        makeKbd(snakeKeybinds.getLabel("p1Up")),
+        makeKbd(snakeKeybinds.getLabel("p1Left")),
+        makeKbd(snakeKeybinds.getLabel("p1Down")),
+        makeKbd(snakeKeybinds.getLabel("p1Right")),
+        " | Player 2: ",
+        makeKbd(snakeKeybinds.getLabel("p2Up")),
+        makeKbd(snakeKeybinds.getLabel("p2Left")),
+        makeKbd(snakeKeybinds.getLabel("p2Down")),
+        makeKbd(snakeKeybinds.getLabel("p2Right")),
+        " | ",
+        makeKbd(snakeKeybinds.getLabel("togglePause")),
+        " pause | ",
+        makeKbd(snakeKeybinds.getLabel("reset")),
+        " reset"
+      );
+    }
+  }
+
+  const snakeKeybinds =
+    typeof CradleKeybinds !== "undefined"
+      ? CradleKeybinds.create({
+          gameId: "snake-game",
+          title: "Snake Game",
+          mountButton: ".btn-group",
+          presets: [
+            {
+              label: "1P: Arrow Keys",
+              bindings: {
+                singleUp: "ArrowUp",
+                singleDown: "ArrowDown",
+                singleLeft: "ArrowLeft",
+                singleRight: "ArrowRight",
+              },
+            },
+            {
+              label: "1P: WASD",
+              bindings: {
+                singleUp: "w",
+                singleDown: "s",
+                singleLeft: "a",
+                singleRight: "d",
+              },
+            },
+            {
+              label: "1P: IJKL",
+              bindings: {
+                singleUp: "i",
+                singleDown: "k",
+                singleLeft: "j",
+                singleRight: "l",
+              },
+            },
+          ],
+          getActiveScope: () =>
+            gameState.playerMode === SnakeEngine.PLAYER_MODES.DUEL
+              ? "duel"
+              : "single",
+          actions: [
+            {
+              id: "singleUp",
+              label: "Move Up",
+              group: "1-Player Movement",
+              scope: "single",
+              defaultKey: "ArrowUp",
+              defaultAliases: ["w"],
+            },
+            {
+              id: "singleDown",
+              label: "Move Down",
+              group: "1-Player Movement",
+              scope: "single",
+              defaultKey: "ArrowDown",
+              defaultAliases: ["s"],
+            },
+            {
+              id: "singleLeft",
+              label: "Move Left",
+              group: "1-Player Movement",
+              scope: "single",
+              defaultKey: "ArrowLeft",
+              defaultAliases: ["a"],
+            },
+            {
+              id: "singleRight",
+              label: "Move Right",
+              group: "1-Player Movement",
+              scope: "single",
+              defaultKey: "ArrowRight",
+              defaultAliases: ["d"],
+            },
+            {
+              id: "p1Up",
+              label: "Player 1 Up",
+              group: "2-Player Duel: Player 1",
+              scope: "duel",
+              defaultKey: "w",
+            },
+            {
+              id: "p1Down",
+              label: "Player 1 Down",
+              group: "2-Player Duel: Player 1",
+              scope: "duel",
+              defaultKey: "s",
+            },
+            {
+              id: "p1Left",
+              label: "Player 1 Left",
+              group: "2-Player Duel: Player 1",
+              scope: "duel",
+              defaultKey: "a",
+            },
+            {
+              id: "p1Right",
+              label: "Player 1 Right",
+              group: "2-Player Duel: Player 1",
+              scope: "duel",
+              defaultKey: "d",
+            },
+            {
+              id: "p2Up",
+              label: "Player 2 Up",
+              group: "2-Player Duel: Player 2",
+              scope: "duel",
+              defaultKey: "ArrowUp",
+            },
+            {
+              id: "p2Down",
+              label: "Player 2 Down",
+              group: "2-Player Duel: Player 2",
+              scope: "duel",
+              defaultKey: "ArrowDown",
+            },
+            {
+              id: "p2Left",
+              label: "Player 2 Left",
+              group: "2-Player Duel: Player 2",
+              scope: "duel",
+              defaultKey: "ArrowLeft",
+            },
+            {
+              id: "p2Right",
+              label: "Player 2 Right",
+              group: "2-Player Duel: Player 2",
+              scope: "duel",
+              defaultKey: "ArrowRight",
+            },
+            {
+              id: "togglePause",
+              label: "Start / Pause / Play Again",
+              group: "Game Controls",
+              scope: "global",
+              defaultKey: "Space",
+            },
+            {
+              id: "reset",
+              label: "Reset Game",
+              group: "Game Controls",
+              scope: "global",
+              defaultKey: "r",
+            },
+          ],
+          onChange: () => {
+            updateControlsLegend();
+            render();
+          },
+          onAction: (actionId, e) => {
+            e.preventDefault();
+            switch (actionId) {
+              case "singleUp":
+                requestDirection(SnakeEngine.DIRECTIONS.UP);
+                break;
+              case "singleDown":
+                requestDirection(SnakeEngine.DIRECTIONS.DOWN);
+                break;
+              case "singleLeft":
+                requestDirection(SnakeEngine.DIRECTIONS.LEFT);
+                break;
+              case "singleRight":
+                requestDirection(SnakeEngine.DIRECTIONS.RIGHT);
+                break;
+              case "p1Up":
+                requestDirection(SnakeEngine.DIRECTIONS.UP, "player1");
+                break;
+              case "p1Down":
+                requestDirection(SnakeEngine.DIRECTIONS.DOWN, "player1");
+                break;
+              case "p1Left":
+                requestDirection(SnakeEngine.DIRECTIONS.LEFT, "player1");
+                break;
+              case "p1Right":
+                requestDirection(SnakeEngine.DIRECTIONS.RIGHT, "player1");
+                break;
+              case "p2Up":
+                requestDirection(SnakeEngine.DIRECTIONS.UP, "player2");
+                break;
+              case "p2Down":
+                requestDirection(SnakeEngine.DIRECTIONS.DOWN, "player2");
+                break;
+              case "p2Left":
+                requestDirection(SnakeEngine.DIRECTIONS.LEFT, "player2");
+                break;
+              case "p2Right":
+                requestDirection(SnakeEngine.DIRECTIONS.RIGHT, "player2");
+                break;
+              case "togglePause":
+                if (gameState.isGameOver) {
+                  resetGame();
+                  startGame();
+                } else if (isRunning) {
+                  pauseGame();
+                } else {
+                  startGame();
+                }
+                break;
+              case "reset":
+                resetGame();
+                break;
+            }
+          },
+        })
+      : null;
+
+  if (!snakeKeybinds) {
+    window.addEventListener("keydown", e => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+
+      const singlePlayerDirections = {
+        ArrowUp: SnakeEngine.DIRECTIONS.UP,
+        KeyW: SnakeEngine.DIRECTIONS.UP,
+        ArrowDown: SnakeEngine.DIRECTIONS.DOWN,
+        KeyS: SnakeEngine.DIRECTIONS.DOWN,
+        ArrowLeft: SnakeEngine.DIRECTIONS.LEFT,
+        KeyA: SnakeEngine.DIRECTIONS.LEFT,
+        ArrowRight: SnakeEngine.DIRECTIONS.RIGHT,
+        KeyD: SnakeEngine.DIRECTIONS.RIGHT,
+      };
+
+      if (gameState.playerMode === SnakeEngine.PLAYER_MODES.DUEL) {
+        const control = DEFAULT_DUEL_PLAYER_DIRECTIONS[e.code];
+        if (control) {
+          e.preventDefault();
+          requestDirection(control[1], control[0]);
+          return;
+        }
+      } else if (singlePlayerDirections[e.code]) {
         e.preventDefault();
-        requestDirection(control[1], control[0]);
+        requestDirection(singlePlayerDirections[e.code]);
         return;
       }
-    } else if (singlePlayerDirections[e.code]) {
-      e.preventDefault();
-      requestDirection(singlePlayerDirections[e.code]);
-      return;
-    }
 
-    switch (e.code) {
-      case "Space":
-        e.preventDefault();
-        if (gameState.isGameOver) {
+      switch (e.code) {
+        case "Space":
+          e.preventDefault();
+          if (gameState.isGameOver) {
+            resetGame();
+            startGame();
+          } else if (isRunning) {
+            pauseGame();
+          } else {
+            startGame();
+          }
+          break;
+        case "KeyR":
+          e.preventDefault();
           resetGame();
-          startGame();
-        } else if (isRunning) {
-          pauseGame();
-        } else {
-          startGame();
-        }
-        break;
-      case "KeyR":
-        e.preventDefault();
-        resetGame();
-        break;
-    }
-  });
+          break;
+      }
+    });
+  }
+
+  updateControlsLegend();
 
   // D-Pad touch buttons
   btnUp?.addEventListener("click", () =>

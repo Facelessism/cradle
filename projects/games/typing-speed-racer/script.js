@@ -353,16 +353,13 @@ function calculateCorrectCharacters(gameState = state) {
 function calculateWpm(gameState = state) {
   if (!gameState || !gameState.startTime) return 0;
 
-  const elapsedMinutes =
-    (Date.now() - gameState.startTime) / 1000 / 60;
+  const elapsedMinutes = (Date.now() - gameState.startTime) / 1000 / 60;
 
   if (elapsedMinutes <= 0) return 0;
 
   const correctCharacters = calculateCorrectCharacters(gameState);
 
-  return Math.round(
-    (correctCharacters / 5) / elapsedMinutes
-  );
+  return Math.round(correctCharacters / 5 / elapsedMinutes);
 }
 
 function recalculateStreak(typedWords, targetWords) {
@@ -560,7 +557,7 @@ function startGame() {
     bestStreak: 0,
     timeLimit: parseInt(timeLimit?.value || "60", 10),
     timeLeft: parseInt(timeLimit?.value || "60", 10),
-    
+
     timerId: null,
     startTime: Date.now(),
     wpm: 0,
@@ -749,14 +746,81 @@ typeInput?.addEventListener("input", e => {
   }
 });
 
-// Prevent form submission and handle word-boundary backspacing
-typeInput?.addEventListener("keydown", e => {
-  if (e.key === "Enter") {
-    e.preventDefault();
-  } else if (e.key === "Backspace") {
-    handleBackspace(e);
-  }
-});
+const racerKeybinds =
+  typeof document !== "undefined" && typeof CradleKeybinds !== "undefined"
+    ? CradleKeybinds.create({
+        gameId: "typing-speed-racer",
+        title: "Typing Speed Racer",
+        mountButton: ".controls",
+        buttonTitles: {
+          startRace: { element: startBtn, label: "Start Race" },
+          resetRace: { element: resetBtn, label: "Reset Race" },
+        },
+        allowInInputs: true,
+        actions: [
+          {
+            id: "startRace",
+            label: "Start / Race Again",
+            group: "Race Controls",
+            defaultKey: "Enter",
+          },
+          {
+            id: "resetRace",
+            label: "Reset Race",
+            group: "Race Controls",
+            defaultKey: "Escape",
+          },
+          {
+            id: "stepBack",
+            label: "Step Back Previous Word",
+            description: "Works when the typing input is empty",
+            group: "Typing Controls",
+            defaultKey: "Backspace",
+          },
+        ],
+        shouldIgnoreEvent: e => {
+          // While racing inside typeInput, don't hijack single-letter typing keys
+          if (e.target === typeInput && state.running) {
+            const key = CradleKeybinds.normalizeKey(e);
+            if (key.length === 1) return true;
+          }
+          return false;
+        },
+        onAction: (actionId, e) => {
+          if (actionId === "startRace") {
+            if (e.target === typeInput && state.running) {
+              e.preventDefault();
+              return;
+            }
+            if (!state.running) {
+              e.preventDefault();
+              if (resultsOverlay) resultsOverlay.hidden = true;
+              startGame();
+            }
+          } else if (actionId === "resetRace") {
+            if (state.running || (resultsOverlay && !resultsOverlay.hidden)) {
+              e.preventDefault();
+              resetGame();
+            }
+          } else if (actionId === "stepBack") {
+            if (e.target === typeInput && state.running) {
+              handleBackspace(e);
+            }
+          }
+        },
+      })
+    : null;
+
+if (!racerKeybinds) {
+  // Prevent form submission and handle word-boundary backspacing
+  typeInput?.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+    } else if (e.key === "Backspace") {
+      handleBackspace(e);
+    }
+  });
+}
 
 // ─── Event Listeners ───────────────────────────────────────────────
 startBtn?.addEventListener("click", startGame);

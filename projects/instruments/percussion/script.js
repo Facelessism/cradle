@@ -124,25 +124,78 @@ pads.forEach(pad => {
   });
 });
 
-document.addEventListener("keydown", event => {
-  const padId = PercussionEngine.getPadFromKey(event.key);
+if (typeof CradleKeybinds !== "undefined") {
+  const padActions = [
+    { id: "kick", label: "Kick", group: "Drum Pads", defaultKey: "q" },
+    { id: "snare", label: "Snare", group: "Drum Pads", defaultKey: "w" },
+    {
+      id: "hihatClosed",
+      label: "Closed Hi-Hat",
+      group: "Drum Pads",
+      defaultKey: "e",
+    },
+    {
+      id: "hihatOpen",
+      label: "Open Hi-Hat",
+      group: "Drum Pads",
+      defaultKey: "r",
+    },
+    { id: "tomLow", label: "Low Tom", group: "Drum Pads", defaultKey: "a" },
+    { id: "tomHigh", label: "High Tom", group: "Drum Pads", defaultKey: "s" },
+    { id: "clap", label: "Clap", group: "Drum Pads", defaultKey: "d" },
+    { id: "crash", label: "Crash", group: "Drum Pads", defaultKey: "f" },
+  ];
 
-  if (!padId || pressedKeyboardKeys.has(event.code)) {
-    return;
+  function syncPercussionLabels(kb) {
+    padActions.forEach(a => {
+      const pad = getPadElement(a.id);
+      if (!pad) return;
+      pad.dataset.key = kb.getKey(a.id);
+      const kbd = pad.querySelector("kbd");
+      if (kbd) kbd.textContent = kb.getLabel(a.id);
+    });
   }
 
-  event.preventDefault();
+  const percussionKeybinds = CradleKeybinds.create({
+    gameId: "percussion",
+    title: "Virtual Percussion Set",
+    mountButton: ".percussion-header",
+    ignoreRepeat: true,
+    actions: padActions,
+    onChange: () => syncPercussionLabels(percussionKeybinds),
+    onAction: (actionId, event) => {
+      if (pressedKeyboardKeys.has(event.code)) return;
+      event.preventDefault();
+      pressedKeyboardKeys.add(event.code);
+      const pad = getPadElement(actionId);
+      hitPad(pad);
+    },
+    onActionRelease: (_actionId, event) => {
+      pressedKeyboardKeys.delete(event.code);
+    },
+  });
+  syncPercussionLabels(percussionKeybinds);
+} else {
+  document.addEventListener("keydown", event => {
+    const padId = PercussionEngine.getPadFromKey(event.key);
 
-  pressedKeyboardKeys.add(event.code);
+    if (!padId || pressedKeyboardKeys.has(event.code)) {
+      return;
+    }
 
-  const pad = getPadElement(padId);
+    event.preventDefault();
 
-  hitPad(pad);
-});
+    pressedKeyboardKeys.add(event.code);
 
-document.addEventListener("keyup", event => {
-  pressedKeyboardKeys.delete(event.code);
-});
+    const pad = getPadElement(padId);
+
+    hitPad(pad);
+  });
+
+  document.addEventListener("keyup", event => {
+    pressedKeyboardKeys.delete(event.code);
+  });
+}
 
 window.addEventListener("blur", () => {
   pressedKeyboardKeys.clear();

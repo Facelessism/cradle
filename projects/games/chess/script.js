@@ -54,6 +54,7 @@ const MAX_AI_RETRIES = 3;
 const INITIAL_AI_BACKOFF_DELAY = 500;
 let isComputerThinking = false;
 let pendingPromotion = null;
+let kbCursor = { row: 6, col: 4 };
 let aiSearchId = 0;
 
 function squareName(row, col) {
@@ -106,6 +107,16 @@ function render() {
 
     if (selected && selected.row === row && selected.col === col) {
       square.classList.add("selected");
+    }
+
+    if (
+      kbCursor &&
+      kbCursor.row === row &&
+      kbCursor.col === col &&
+      square.style
+    ) {
+      square.style.outline = "3px solid #38bdf8";
+      square.style.outlineOffset = "-3px";
     }
 
     if (legalKeys.has(`${row},${col}`)) {
@@ -250,7 +261,9 @@ function isValidMove(move) {
 function makeMove(move) {
   if (!isValidMove(move)) {
     console.error("Invalid move received:", move);
-    fallbackToLocalMode("AI returned an invalid move, switched to 2-player mode.");
+    fallbackToLocalMode(
+      "AI returned an invalid move, switched to 2-player mode."
+    );
     return;
   }
 
@@ -258,7 +271,9 @@ function makeMove(move) {
 
   if (!movingPiece) {
     console.error("No piece found for move:", move);
-    fallbackToLocalMode("AI returned an invalid move, switched to 2-player mode.");
+    fallbackToLocalMode(
+      "AI returned an invalid move, switched to 2-player mode."
+    );
     return;
   }
 
@@ -1017,6 +1032,124 @@ document.getElementById("flipBoard")?.addEventListener("click", () => {
   flipped = !flipped;
   render();
 });
+
+function moveChessCursor(dRow, dCol) {
+  const dir = flipped ? -1 : 1;
+  kbCursor = {
+    row: (kbCursor.row + dRow * dir + 8) % 8,
+    col: (kbCursor.col + dCol * dir + 8) % 8,
+  };
+  render();
+}
+
+if (typeof CradleKeybinds !== "undefined") {
+  CradleKeybinds.create({
+    gameId: "chess",
+    title: "Chess Game",
+    mountButton: ".controls",
+    buttonTitles: {
+      undo: { element: "#undoMove", label: "Undo Move" },
+      redo: { element: "#redoMove", label: "Redo Move" },
+      flip: { element: "#flipBoard", label: "Flip Board" },
+      newGame: { element: "#newGame", label: "New Game" },
+    },
+    presets: [
+      {
+        label: "Arrow Keys",
+        bindings: {
+          navUp: "ArrowUp",
+          navDown: "ArrowDown",
+          navLeft: "ArrowLeft",
+          navRight: "ArrowRight",
+        },
+      },
+      {
+        label: "WASD",
+        bindings: { navUp: "w", navDown: "s", navLeft: "a", navRight: "d" },
+      },
+    ],
+    actions: [
+      {
+        id: "navUp",
+        label: "Move Cursor Up",
+        group: "Board Navigation",
+        defaultKey: "ArrowUp",
+        defaultAliases: ["w"],
+      },
+      {
+        id: "navDown",
+        label: "Move Cursor Down",
+        group: "Board Navigation",
+        defaultKey: "ArrowDown",
+        defaultAliases: ["s"],
+      },
+      {
+        id: "navLeft",
+        label: "Move Cursor Left",
+        group: "Board Navigation",
+        defaultKey: "ArrowLeft",
+        defaultAliases: ["a"],
+      },
+      {
+        id: "navRight",
+        label: "Move Cursor Right",
+        group: "Board Navigation",
+        defaultKey: "ArrowRight",
+        defaultAliases: ["d"],
+      },
+      {
+        id: "selectSquare",
+        label: "Select / Place Piece",
+        group: "Board Navigation",
+        defaultKey: "Enter",
+        defaultAliases: ["Space"],
+      },
+      {
+        id: "undo",
+        label: "Undo Move",
+        group: "Game Actions",
+        defaultKey: "z",
+      },
+      {
+        id: "redo",
+        label: "Redo Move",
+        group: "Game Actions",
+        defaultKey: "y",
+      },
+      {
+        id: "flip",
+        label: "Flip Board",
+        group: "Game Actions",
+        defaultKey: "f",
+      },
+      {
+        id: "newGame",
+        label: "New Game",
+        group: "Game Actions",
+        defaultKey: "n",
+      },
+    ],
+    onAction: (actionId, event) => {
+      event.preventDefault();
+      if (actionId === "navUp") moveChessCursor(-1, 0);
+      else if (actionId === "navDown") moveChessCursor(1, 0);
+      else if (actionId === "navLeft") moveChessCursor(0, -1);
+      else if (actionId === "navRight") moveChessCursor(0, 1);
+      else if (actionId === "selectSquare") {
+        handleSquareClick(kbCursor.row, kbCursor.col);
+      } else if (actionId === "undo") {
+        undoMove();
+      } else if (actionId === "redo") {
+        redoMove();
+      } else if (actionId === "flip") {
+        flipped = !flipped;
+        render();
+      } else if (actionId === "newGame") {
+        newGame();
+      }
+    },
+  });
+}
 
 document.getElementById("gameMode")?.addEventListener("change", e => {
   const aiDiff = document.getElementById("aiDifficulty");
