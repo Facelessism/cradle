@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Build and simulate Deterministic and Nondeterministic Finite Automata (epsilon-NFA), inspect state diagrams, step through traces, and convert NFAs to DFAs." />
+    <title>Finite Automaton (DFA / NFA) State Machine Builder — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="automata-app">
+        <section class="automata-hero">
+            <h1>Finite Automaton (DFA / NFA) State Machine Builder</h1>
+            <p>
+                Define states, transitions, and <code>ε</code>-moves, step through
+                input strings with live active-state highlighting, inspect formal transition
+                tables, and convert any <code>ε</code>-NFA to an equivalent DFA via
+                powerset construction.
+            </p>
+        </section>
+
+        <section class="automata-card" aria-label="Presets and Automaton Actions">
+            <div class="toolbar-row">
+                <div class="preset-group" role="group" aria-label="Preset Automata">
+                    <button type="button" class="chip" data-preset="ends-with-ab">
+                        NFA: Ends in "ab"
+                    </button>
+                    <button type="button" class="chip" data-preset="epsilon-union">
+                        ε-NFA: (a)* ∪ (b)+
+                    </button>
+                    <button type="button" class="chip" data-preset="even-zeros">
+                        DFA: Even 0s
+                    </button>
+                </div>
+
+                <button type="button" id="convert-dfa-btn" class="btn-primary">
+                    Convert NFA → DFA (Powerset)
+                </button>
+            </div>
+
+            <div id="automaton-status" class="status-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="automata-grid" aria-label="State Diagram and Formal Definition">
+            <article class="automata-card">
+                <div class="card-header">
+                    <h2>State Transition Diagram</h2>
+                    <span id="machine-type-badge" class="badge">NFA</span>
+                </div>
+                <div id="diagram-stage" class="diagram-stage"></div>
+                <div class="diagram-legend">
+                    <span>Start State: Incoming Arrow</span>
+                    <span>Accept State: Double Ring</span>
+                    <span>Highlighted: Active ε-Closure</span>
+                </div>
+            </article>
+
+            <article class="automata-card">
+                <h2>Formal 5-Tuple Definition</h2>
+                <div class="form-grid">
+                    <div class="field-group">
+                        <label for="states-input">States Q (comma-separated)</label>
+                        <input id="states-input" type="text" value="q0, q1, q2" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="alphabet-input">Alphabet Σ (comma-separated)</label>
+                        <input id="alphabet-input" type="text" value="a, b" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="start-input">Start State q<sub>0</sub></label>
+                        <input id="start-input" type="text" value="q0" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="accept-input">Accept States F</label>
+                        <input id="accept-input" type="text" value="q2" />
+                    </div>
+                </div>
+
+                <div class="field-group transitions-field">
+                    <label for="transitions-input">
+                        Transitions δ (one per line: <code>from, symbol, to</code>; use
+                        <code>eps</code> or <code>ε</code> for epsilon)
+                    </label>
+                    <textarea id="transitions-input" rows="6" spellcheck="false">q0, a, q0
+q0, b, q0
+q0, a, q1
+q1, b, q2</textarea>
+                </div>
+            </article>
+        </section>
+
+        <section class="automata-grid" aria-label="String Simulation and Transition Table">
+            <article class="automata-card">
+                <h2>Step-by-Step Input Simulator</h2>
+                <div class="sim-bar">
+                    <label for="sim-input" class="sr-only">Input String</label>
+                    <input id="sim-input" type="text" value="baab" placeholder="Input string..." />
+                    <button type="button" id="step-prev-btn" class="chip">← Prev</button>
+                    <button type="button" id="step-next-btn" class="chip">Next →</button>
+                    <button type="button" id="step-end-btn" class="chip">Run All</button>
+                </div>
+
+                <div id="sim-verdict" class="verdict-pill"></div>
+                <ol id="trace-list" class="trace-list"></ol>
+            </article>
+
+            <article class="automata-card">
+                <h2>Formal Transition Table δ</h2>
+                <div id="transition-table-wrap" class="table-wrap"></div>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
