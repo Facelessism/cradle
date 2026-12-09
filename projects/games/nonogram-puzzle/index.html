@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Play Nonogram (Picross) logic puzzles in 5x5, 10x10, and 15x15 grids with live row/column clue validation, mark-X flagging, and procedural puzzle generation." />
+    <title>Nonogram (Picross) Logic Puzzle Game — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="nono-app">
+        <section class="nono-hero">
+            <h1>Nonogram (Picross) Logic Puzzle Game</h1>
+            <p>
+                Deduce the hidden pixel picture from row and column run-length clues.
+                Left-click or drag to fill cells; right-click (or toggle Mark-X mode) to
+                rule out empty squares.
+            </p>
+        </section>
+
+        <section class="nono-card" aria-label="Puzzle Selection and Tools">
+            <div class="toolbar-row">
+                <div class="control-inline">
+                    <label for="puzzle-select">Puzzle</label>
+                    <select id="puzzle-select">
+                        <option value="heart5" selected>Pixel Heart (5×5)</option>
+                        <option value="invader5">Space Drone (5×5)</option>
+                        <option value="rocket10">Orbital Rocket (10×10)</option>
+                        <option value="anchor10">Harbor Anchor (10×10)</option>
+                        <option value="monitor15">Workstation Display (15×15)</option>
+                    </select>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="gen-5-btn" class="chip">Random 5×5</button>
+                    <button type="button" id="gen-10-btn" class="chip">Random 10×10</button>
+                    <button type="button" id="gen-15-btn" class="chip">Random 15×15</button>
+                    <button type="button" id="tool-mode-btn" class="chip">
+                        Tool: Fill (■)
+                    </button>
+                    <button type="button" id="check-btn" class="chip">Check Errors</button>
+                    <button type="button" id="clear-grid-btn" class="chip">Reset Grid</button>
+                </div>
+            </div>
+
+            <div id="puzzle-status" class="status-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="nono-card board-card" aria-label="Nonogram Puzzle Grid">
+            <div class="board-scroll">
+                <div id="nonogram-board" class="nonogram-board" role="grid" aria-label="Nonogram interactive board">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
