@@ -149,9 +149,18 @@ function isCacheableRequest(request) {
 function isCacheableResponse(response) {
   if (!response) return false;
 
-  // Never cache responses with no-store or private cache-control directives
+  // Never cache responses with no-store or private cache-control directives.
+  // HTTP cache directives are case-insensitive.
   const cacheControl = getHeader(response.headers, "cache-control");
-  if (cacheControl.includes("no-store") || cacheControl.includes("private")) {
+
+  const cacheDirectives = cacheControl
+    .split(",")
+    .map(directive => directive.trim().split("=")[0].trim().toLowerCase());
+
+  if (
+    cacheDirectives.includes("no-store") ||
+    cacheDirectives.includes("private")
+  ) {
     return false;
   }
 
@@ -164,7 +173,8 @@ function isCacheableResponse(response) {
     return false;
   }
 
-  // Accept standard 200 OK responses or opaque cross-origin assets (e.g. CDN fonts/scripts)
+  // Accept standard 200 OK responses or opaque cross-origin assets
+  // (e.g. CDN fonts/scripts)
   if (response.status === 200 || response.type === "opaque") {
     return true;
   }
