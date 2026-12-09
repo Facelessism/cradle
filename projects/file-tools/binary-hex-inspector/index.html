@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Inspect binary files in an offset/hex/ASCII dump table, decode multi-byte integers and floats via DataView, identify magic bytes, and compute SHA-256 hashes locally." />
+    <title>Base64, Hex & Binary Stream Inspector — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="hex-app">
+        <section class="hex-hero">
+            <h1>Base64, Hex & Binary Stream Inspector</h1>
+            <p>
+                Zero-copy <code>DataView</code> binary analyzer with synchronized
+                offset/hex/ASCII inspection, multi-byte integer and IEEE-754 float decoding,
+                magic-byte signature identification, and local <code>SHA-256</code> hashing.
+            </p>
+        </section>
+
+        <section class="hex-card" aria-label="Binary Input Source">
+            <div class="toolbar-row">
+                <div class="input-actions">
+                    <button type="button" id="browse-btn" class="btn-primary">
+                        Open Binary File
+                    </button>
+                    <input type="file" id="file-input" hidden />
+                    <button type="button" class="chip" data-sample="png">
+                        Sample PNG Header
+                    </button>
+                    <button type="button" class="chip" data-sample="wasm">
+                        Sample WASM Module
+                    </button>
+                    <button type="button" class="chip" data-sample="struct">
+                        Sample Mixed Struct
+                    </button>
+                </div>
+
+                <div class="page-controls">
+                    <label for="page-select">Window Offset</label>
+                    <select id="page-select"></select>
+                </div>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-tile">
+                    <span class="tile-label">Detected Signature</span>
+                    <strong id="sig-name">—</strong>
+                </div>
+                <div class="summary-tile">
+                    <span class="tile-label">Size & Shannon Entropy</span>
+                    <strong id="size-entropy">—</strong>
+                </div>
+                <div class="summary-tile hash-tile">
+                    <span class="tile-label">SHA-256 Checksum (crypto.subtle)</span>
+                    <strong id="sha256-readout">—</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="inspector-layout" aria-label="Hex Dump and Primitive Decoder">
+            <article class="hex-card dump-card">
+                <div class="card-header">
+                    <h2>Synchronized Hex & ASCII Dump</h2>
+                    <span id="cursor-badge" class="badge">Offset 0x00000000</span>
+                </div>
+                <div id="hex-dump-container" class="hex-dump-scroll"></div>
+            </article>
+
+            <aside class="hex-card decoder-card" aria-label="DataView Primitive Inspector">
+                <div class="card-header">
+                    <h2>DataView Inspector</h2>
+                    <select id="endian-select" aria-label="Byte Order">
+                        <option value="le" selected>Little-Endian (LE)</option>
+                        <option value="be">Big-Endian (BE)</option>
+                    </select>
+                </div>
+
+                <p class="helper-note">
+                    Click any byte cell in the hex or ASCII dump to decode multi-byte primitives
+                    at that offset.
+                </p>
+
+                <dl id="primitives-list" class="primitives-list"></dl>
+
+                <div class="base64-box">
+                    <div class="base64-head">
+                        <span>Base64 Slice (First 96 Bytes)</span>
+                        <button type="button" id="copy-b64-btn" class="chip">Copy</button>
+                    </div>
+                    <pre id="base64-preview" class="b64-output"></pre>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
