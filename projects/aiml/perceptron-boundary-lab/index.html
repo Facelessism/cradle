@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Train a multi-layer perceptron from scratch in JavaScript on XOR, spirals, circles, and clusters with live decision boundary heatmaps and loss curves." />
+    <title>Neural Network Perceptron & Decision Boundary Lab — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="mlp-app">
+        <section class="mlp-hero">
+            <h1>Neural Network Perceptron & Decision Boundary Lab</h1>
+            <p>
+                Train a pure JavaScript Multi-Layer Perceptron with backpropagation on
+                non-linear 2D datasets while watching decision regions and binary cross-entropy
+                loss evolve in real time.
+            </p>
+        </section>
+
+        <section class="mlp-layout" aria-label="Decision Boundary Stage and Controls">
+            <div class="stage-col">
+                <article class="mlp-card">
+                    <div class="card-header">
+                        <h2>2D Decision Boundary Heatmap</h2>
+                        <span id="telemetry-badge" class="badge">Epoch 0 • Acc 0%</span>
+                    </div>
+                    <div class="canvas-wrap">
+                        <canvas id="boundary-canvas" width="460" height="460"
+                            aria-label="2D decision boundary classification probability map"></canvas>
+                    </div>
+                    <div class="legend-row">
+                        <span><i class="dot dot-c0"></i> Class 0 Region</span>
+                        <span><i class="dot dot-c1"></i> Class 1 Region</span>
+                        <span>Click canvas to add custom points (Shift+Click for Class 1)</span>
+                    </div>
+                </article>
+
+                <article class="mlp-card">
+                    <h2>Training Loss Curve</h2>
+                    <div class="canvas-wrap">
+                        <canvas id="loss-canvas" width="460" height="150"
+                            aria-label="Training loss progression chart"></canvas>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="mlp-card controls-panel" aria-label="Hyperparameters">
+                <h2>Network & Training Controls</h2>
+
+                <div class="transport-bar">
+                    <button type="button" id="train-toggle-btn" class="btn-primary">
+                        Start Training
+                    </button>
+                    <button type="button" id="step-epoch-btn" class="btn-secondary">
+                        +10 Epochs
+                    </button>
+                    <button type="button" id="reset-net-btn" class="btn-secondary">
+                        Reset Weights
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <label for="dataset-select">Synthetic Dataset</label>
+                    <select id="dataset-select">
+                        <option value="xor" selected>XOR Quadrants</option>
+                        <option value="circle">Concentric Circles</option>
+                        <option value="spirals">Two Intertwined Spirals</option>
+                        <option value="clusters">Linearly Separable Clusters</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="activation-select">Hidden Activation</label>
+                    <select id="activation-select">
+                        <option value="tanh" selected>Hyperbolic Tangent (tanh)</option>
+                        <option value="relu">Rectified Linear Unit (ReLU)</option>
+                        <option value="sigmoid">Logistic Sigmoid</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="hidden-units-range">
+                        Hidden Layer Width (2 Layers): <strong id="hidden-units-val">8</strong>
+                    </label>
+                    <input id="hidden-units-range" type="range" min="3" max="16" value="8" />
+                </div>
+
+                <div class="control-group">
+                    <label for="lr-range">
+                        Learning Rate (α): <strong id="lr-val">0.08</strong>
+                    </label>
+                    <input id="lr-range" type="range" min="0.005" max="0.3" step="0.005" value="0.08" />
+                </div>
+
+                <div class="control-group">
+                    <label for="l2-range">
+                        L2 Regularization (λ): <strong id="l2-val">0.001</strong>
+                    </label>
+                    <input id="l2-range" type="range" min="0" max="0.02" step="0.001" value="0.001" />
+                </div>
+
+                <div class="control-group">
+                    <label for="seed-input">Weight Initialization Seed</label>
+                    <input id="seed-input" type="number" min="1" max="99999" value="42" />
+                </div>
+
+                <dl class="metrics-list">
+                    <div class="metric-row">
+                        <dt>Architecture</dt>
+                        <dd id="arch-readout">2 → 8 → 8 → 1</dd>
+                    </div>
+                    <div class="metric-row">
+                        <dt>Current Loss</dt>
+                        <dd id="loss-readout">0.6931</dd>
+                    </div>
+                    <div class="metric-row">
+                        <dt>Training Accuracy</dt>
+                        <dd id="acc-readout">50.0%</dd>
+                    </div>
+                </dl>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
