@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Visualize 2x2 and 3x3 linear transformations, basis vectors, determinant scaling, eigenvectors, inverses, and smooth matrix interpolation." />
+    <title>Matrix & Linear Transformation Visualizer — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="linalg-app">
+        <section class="linalg-hero">
+            <h1>Matrix & Linear Transformation Visualizer</h1>
+            <p>
+                Explore 2×2 and 3×3 linear operators with real-time basis vector
+                warping, determinant area/volume scaling, eigenvalues, eigenvectors, matrix
+                inverses, and smooth interpolation from Identity.
+            </p>
+        </section>
+
+        <section class="linalg-layout" aria-label="Interactive Transformation Stage">
+            <div class="canvas-card">
+                <div class="canvas-wrap">
+                    <canvas id="transform-canvas" width="680" height="480"
+                        aria-label="2D and 3D projected linear transformation coordinate grid"></canvas>
+                </div>
+
+                <div class="interp-bar">
+                    <button type="button" id="animate-btn" class="btn-primary">
+                        Animate I → A
+                    </button>
+                    <label for="interp-slider">
+                        Interpolation <code>t</code>: <strong id="interp-val">1.00</strong>
+                    </label>
+                    <input id="interp-slider" type="range" min="0" max="1" step="0.01" value="1" />
+                </div>
+
+                <div class="legend-strip">
+                    <span><i class="dot dot-i"></i> Basis î</span>
+                    <span><i class="dot dot-j"></i> Basis ĵ</span>
+                    <span id="legend-k"><i class="dot dot-k"></i> Basis k̂</span>
+                    <span><i class="dot dot-eigen"></i> Eigenvectors</span>
+                </div>
+            </div>
+
+            <aside class="controls-card" aria-label="Matrix Controls and Properties">
+                <div class="dim-toolbar">
+                    <label for="dimension-select">Matrix Dimension</label>
+                    <select id="dimension-select">
+                        <option value="2" selected>2 × 2 (Planar)</option>
+                        <option value="3">3 × 3 (3D Projected)</option>
+                    </select>
+                </div>
+
+                <div class="matrix-section">
+                    <div class="matrix-label">Transformation Matrix A</div>
+                    <div id="matrix-inputs" class="matrix-grid-2"></div>
+                </div>
+
+                <div class="preset-group" role="group" aria-label="Transformation Presets">
+                    <button type="button" class="chip" data-preset="shear">Shear</button>
+                    <button type="button" class="chip" data-preset="rotation">Rotate 45°</button>
+                    <button type="button" class="chip" data-preset="scale">Scale (2, 0.5)</button>
+                    <button type="button" class="chip" data-preset="reflection">Reflect Y=X</button>
+                    <button type="button" class="chip" data-preset="singular">Singular (Rank 1)</button>
+                </div>
+
+                <div class="properties-box">
+                    <h2>Algebraic Properties</h2>
+                    <dl id="properties-list" class="props-list"></dl>
+                </div>
+
+                <div class="properties-box">
+                    <h2>Inverse Matrix A<sup>−1</sup></h2>
+                    <pre id="inverse-output" class="matrix-readout"></pre>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
