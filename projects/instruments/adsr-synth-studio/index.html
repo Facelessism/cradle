@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Play a polyphonic Web Audio synthesizer with dual detunable oscillators, biquad resonant filter, interactive SVG ADSR envelope editor, and keyboard octave controls." />
+    <title>Polyphonic Synthesizer & ADSR Envelope Studio — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="synth-app">
+        <section class="synth-hero">
+            <h1>Polyphonic Synthesizer & ADSR Envelope Studio</h1>
+            <p>
+                Dual detunable oscillators routed through a resonant biquad filter and
+                exponential ADSR amplitude shaper. Click piano keys or play with your
+                computer keyboard (<code>A</code>–<code>K</code> white keys,
+                <code>W</code>/<code>E</code>/<code>T</code>/<code>Y</code>/<code>U</code> sharps).
+            </p>
+        </section>
+
+        <section class="synth-grid" aria-label="Oscillator, Filter, and Envelope Modules">
+            <article class="synth-card">
+                <h2>1. Dual Oscillators</h2>
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="osc1-wave">Oscillator 1 Waveform</label>
+                        <select id="osc1-wave">
+                            <option value="sawtooth" selected>Sawtooth</option>
+                            <option value="square">Square</option>
+                            <option value="triangle">Triangle</option>
+                            <option value="sine">Sine</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="osc2-wave">Oscillator 2 Waveform</label>
+                        <select id="osc2-wave">
+                            <option value="triangle" selected>Triangle</option>
+                            <option value="sawtooth">Sawtooth</option>
+                            <option value="square">Square</option>
+                            <option value="sine">Sine</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="detune-range">
+                        Osc 2 Detune: <strong id="detune-val">+7 cents</strong>
+                    </label>
+                    <input id="detune-range" type="range" min="-50" max="50" step="1" value="7" />
+                </div>
+
+                <div class="field-group">
+                    <label for="mix-range">
+                        Oscillator Mix (Osc 1 / Osc 2): <strong id="mix-val">45%</strong>
+                    </label>
+                    <input id="mix-range" type="range" min="0" max="1" step="0.05" value="0.45" />
+                </div>
+            </article>
+
+            <article class="synth-card">
+                <h2>2. Biquad Filter & Output</h2>
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="filter-type">Filter Topology</label>
+                        <select id="filter-type">
+                            <option value="lowpass" selected>Low-Pass (LPF)</option>
+                            <option value="highpass">High-Pass (HPF)</option>
+                            <option value="bandpass">Band-Pass (BPF)</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="octave-select">Base Octave</label>
+                        <select id="octave-select">
+                            <option value="3">Octave 3 (C3)</option>
+                            <option value="4" selected>Octave 4 (C4)</option>
+                            <option value="5">Octave 5 (C5)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="cutoff-range">
+                        Cutoff Frequency: <strong id="cutoff-val">2600 Hz</strong>
+                    </label>
+                    <input id="cutoff-range" type="range" min="100" max="12000" step="20" value="2600" />
+                </div>
+
+                <div class="field-group">
+                    <label for="resonance-range">
+                        Filter Resonance (Q): <strong id="resonance-val">1.8</strong>
+                    </label>
+                    <input id="resonance-range" type="range" min="0.5" max="14" step="0.1" value="1.8" />
+                </div>
+            </article>
+
+            <article class="synth-card adsr-card">
+                <h2>3. ADSR Amplitude Envelope</h2>
+                <div class="envelope-stage">
+                    <svg id="envelope-svg" viewBox="0 0 420 160" role="img"
+                        aria-label="ADSR envelope curve visualization">
+                        <path id="env-area" d="" fill="rgba(56, 189, 248, 0.16)" />
+                        <path id="env-line" d="" fill="none" stroke="#38bdf8" stroke-width="2.5"
+                            stroke-linejoin="round" />
+                        <g id="env-nodes"></g>
+                    </svg>
+                </div>
+
+                <div class="adsr-sliders">
+                    <div class="field-group">
+                        <label for="attack-range">Attack: <strong id="attack-val">0.04s</strong></label>
+                        <input id="attack-range" type="range" min="0.005" max="1.5" step="0.005" value="0.04" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="decay-range">Decay: <strong id="decay-val">0.22s</strong></label>
+                        <input id="decay-range" type="range" min="0.01" max="1.5" step="0.01" value="0.22" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="sustain-range">Sustain: <strong id="sustain-val">65%</strong></label>
+                        <input id="sustain-range" type="range" min="0" max="1" step="0.02" value="0.65" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="release-range">Release: <strong id="release-val">0.45s</strong></label>
+                        <input id="release-range" type="range" min="0.02" max="2.5" step="0.02" value="0.45" />
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="synth-card keyboard-card" aria-label="Polyphonic Keyboard">
+            <div class="keyboard-header">
+                <h2>Polyphonic Performance Keyboard</h2>
+                <span id="note-telemetry" class="badge">Ready — Click or Press Keys</span>
+            </div>
+            <div id="piano-keyboard" class="piano-keyboard" role="group" aria-label="Piano Keys"></div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
