@@ -838,7 +838,7 @@ html.light-theme .footer-link:hover {
   color: var(--text-secondary);
 }
 
-/* ── Keyboard Focus Indicators (WCAG 2.1 Focus Visible) ──────────────── */
+/* â”€â”€ Keyboard Focus Indicators (WCAG 2.1 Focus Visible) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 :focus-visible {
   outline: 2px solid var(--color-accent, var(--accent-hover, #2563eb));
   outline-offset: 2px;
@@ -876,7 +876,7 @@ select:focus:not(:focus-visible),
   outline: none;
 }
 
-/* ── Service Worker Update Prompt Toast ──────────────────────────────── */
+/* â”€â”€ Service Worker Update Prompt Toast â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .cradle-update-toast {
   position: fixed;
   bottom: 24px;
@@ -960,7 +960,7 @@ select:focus:not(:focus-visible),
   background: rgba(128, 128, 128, 0.15);
 }
 
-/* ── Your Data Modal & Footer Button ────────────────────────────── */
+/* â”€â”€ Your Data Modal & Footer Button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .footer-separator {
   margin: 0 0.5rem;
   color: var(--muted);
@@ -1198,7 +1198,7 @@ select:focus:not(:focus-visible),
   outline-offset: 2px;
 }
 
-/* ── Accessibility: High Contrast & Forced Colors Adaptation ─────────── */
+/* â”€â”€ Accessibility: High Contrast & Forced Colors Adaptation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (prefers-contrast: more) {
   :root {
     --border: #64748b;
@@ -1328,4 +1328,54 @@ select:focus-visible {
 .your-data-close-btn:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
+}
+/* ==========================================
+   ONLINE / OFFLINE CONNECTION STATUS
+========================================== */
+
+.connection-status {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1040;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.connection-status[hidden] {
+  display: none;
+}
+
+.connection-status[data-state="offline"] {
+  background: #991b1b;
+  color: #ffffff;
+}
+
+.connection-status[data-state="online"] {
+  background: #166534;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connection-status:not([hidden]) {
+    animation: connection-status-enter 0.2s ease-out;
+  }
+
+  @keyframes connection-status-enter {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 8px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
 }

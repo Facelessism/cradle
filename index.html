@@ -14,7 +14,7 @@
 
     <meta
       name="description"
-      content="Cradle — A curated archive of experiments."
+      content="Cradle â€” A curated archive of experiments."
     />
     <meta name="theme-color" content="#05070d" />
     <link rel="canonical" href="https://cradle-zeta.vercel.app/" />
@@ -28,7 +28,7 @@
     <meta property="og:url" content="https://cradle-zeta.vercel.app/" />
     <meta
       property="og:title"
-      content="Cradle — A curated archive of experiments"
+      content="Cradle â€” A curated archive of experiments"
     />
     <meta
       property="og:description"
@@ -47,7 +47,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Cradle — A curated archive of interactive mini-projects, games, and tools"
+      content="Cradle â€” A curated archive of interactive mini-projects, games, and tools"
     />
     <meta
       property="og:image"
@@ -62,7 +62,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Cradle — A curated archive of interactive mini-projects, games, and tools"
+      content="Cradle â€” A curated archive of interactive mini-projects, games, and tools"
     />
     <meta
       property="og:image"
@@ -77,7 +77,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Cradle — A curated archive of interactive mini-projects, games, and tools"
+      content="Cradle â€” A curated archive of interactive mini-projects, games, and tools"
     />
 
     <!-- Twitter -->
@@ -85,7 +85,7 @@
     <meta name="twitter:url" content="https://cradle-zeta.vercel.app/" />
     <meta
       name="twitter:title"
-      content="Cradle — A curated archive of experiments"
+      content="Cradle â€” A curated archive of experiments"
     />
     <meta
       name="twitter:description"
@@ -97,7 +97,7 @@
     />
     <meta
       name="twitter:image:alt"
-      content="Cradle — A curated archive of interactive mini-projects, games, and tools"
+      content="Cradle â€” A curated archive of interactive mini-projects, games, and tools"
     />
 
     <link
@@ -189,12 +189,12 @@
               title="Clear search"
               hidden
             >
-              ×
+              Ã—
             </button>
           </div>
 
           <span class="search-kbd-hint" title="Press '/' or Ctrl+K to search"
-            ><kbd>×</kbd></span
+            ><kbd>Ã—</kbd></span
           >
           <div
             id="search-suggestions"
@@ -213,7 +213,7 @@
           hidden
           aria-label="Clear all filters"
         >
-          ✕ Clear Filters
+          âœ• Clear Filters
         </button>
 
         <button
@@ -224,7 +224,7 @@
           aria-label="Keyboard Shortcuts"
           title="Keyboard Shortcuts (?)"
         >
-          ⌨️ Shortcuts
+          âŒ¨ï¸ Shortcuts
         </button>
       </div>
 
@@ -239,13 +239,13 @@
         <div class="shortcuts-modal-overlay" id="shortcuts-overlay"></div>
         <div class="shortcuts-modal-content">
           <div class="shortcuts-modal-header">
-            <h3 id="shortcuts-title">⌨️ Keyboard Shortcuts</h3>
+            <h3 id="shortcuts-title">âŒ¨ï¸ Keyboard Shortcuts</h3>
             <button
               id="close-shortcuts"
               class="shortcuts-close-btn"
               aria-label="Close modal"
             >
-              ✕
+              âœ•
             </button>
           </div>
           <div class="shortcuts-list">
@@ -256,7 +256,7 @@
               <span class="shortcut-desc">Focus Search Bar</span>
             </div>
             <div class="shortcut-item">
-              <span class="shortcut-keys"><kbd>↑</kbd> / <kbd>↓</kbd></span>
+              <span class="shortcut-keys"><kbd>â†‘</kbd> / <kbd>â†“</kbd></span>
               <span class="shortcut-desc">Navigate Matching Projects</span>
             </div>
             <div class="shortcut-item">
@@ -279,6 +279,14 @@
         </div>
       </div>
     </header>
+    <div
+      id="connection-status"
+      class="connection-status"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    ></div>
 
     <main>
       <section id="categories"></section>
@@ -337,8 +345,8 @@
             <label for="sort-projects" class="sr-only">Sort projects</label>
             <select id="sort-projects">
               <option value="default">Default</option>
-              <option value="name-asc">Name: A–Z</option>
-              <option value="name-desc">Name: Z–A</option>
+              <option value="name-asc">Name: Aâ€“Z</option>
+              <option value="name-desc">Name: Zâ€“A</option>
               <option value="newest">Newest</option>
               <option value="oldest">Oldest</option>
               <option value="category">Category</option>
@@ -408,13 +416,13 @@
       <div class="your-data-modal-overlay" id="your-data-overlay"></div>
       <div class="your-data-modal-content">
         <div class="your-data-modal-header">
-          <h3 id="your-data-title">💾 Your data</h3>
+          <h3 id="your-data-title">ðŸ’¾ Your data</h3>
           <button
             id="close-your-data"
             class="your-data-close-btn"
             aria-label="Close Your data modal"
           >
-            ✕
+            âœ•
           </button>
         </div>
         <div id="your-data-body" class="your-data-modal-body">
@@ -433,10 +441,10 @@
           rel="noopener noreferrer"
           class="footer-link"
         >
-          ★ Star the repository on GitHub
+          â˜… Star the repository on GitHub
         </a>
 
-        <span class="footer-separator" aria-hidden="true">·</span>
+        <span class="footer-separator" aria-hidden="true">Â·</span>
 
         <button
           type="button"

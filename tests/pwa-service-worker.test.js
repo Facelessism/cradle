@@ -550,3 +550,95 @@ test("Service Worker offline fetch handles bare URL without slash when index.htm
   );
   assert.equal(matched.body, "Snake Game Content");
 });
+
+// Connection status behavior
+test("Connection status handles offline, recovery, timeout, and cleanup", async () => {
+  const source = fs.readFileSync(
+    path.join(REPO_ROOT, "src/utils/serviceWorkerRegistration.js"),
+    "utf8"
+  );
+
+  // Import the browser ES module without changing the project's module configuration.
+  const encoded = Buffer.from(source).toString("base64");
+  const module = await import(`data:text/javascript;base64,${encoded}`);
+
+  const listeners = new Map();
+  let scheduledCallback;
+
+  const status = {
+    hidden: true,
+    textContent: "",
+    dataset: {},
+    removeAttribute(name) {
+      delete this.dataset[name];
+    },
+  };
+
+  const fakeWindow = {
+    navigator: { onLine: true },
+
+    addEventListener(event, callback) {
+      listeners.set(event, callback);
+    },
+
+    removeEventListener(event, callback) {
+      if (listeners.get(event) === callback) {
+        listeners.delete(event);
+      }
+    },
+
+    setTimeout(callback, delay) {
+      assert.equal(delay, 5000);
+      scheduledCallback = callback;
+      return 123;
+    },
+  };
+
+  const originalWindow = global.window;
+  const originalDocument = global.document;
+
+  global.window = fakeWindow;
+  global.document = {
+    getElementById(id) {
+      return id === "connection-status" ? status : null;
+    },
+  };
+
+  try {
+    const cleanup = module.initializeConnectionStatus();
+
+    assert.equal(status.hidden, true);
+    assert.ok(listeners.has("offline"));
+    assert.ok(listeners.has("online"));
+
+    // Simulate losing connectivity.
+    listeners.get("offline")();
+
+    assert.equal(status.hidden, false);
+    assert.equal(status.dataset.state, "offline");
+    assert.match(status.textContent, /offline/i);
+
+    // Simulate connectivity recovery.
+    listeners.get("online")();
+
+    assert.equal(status.hidden, false);
+    assert.equal(status.dataset.state, "online");
+    assert.match(status.textContent, /restored/i);
+    assert.equal(typeof scheduledCallback, "function");
+
+    // Simulate the five-second dismissal timer.
+    scheduledCallback();
+
+    assert.equal(status.hidden, true);
+    assert.equal(status.textContent, "");
+
+    // Verify event listeners are removed.
+    cleanup();
+
+    assert.equal(listeners.has("offline"), false);
+    assert.equal(listeners.has("online"), false);
+  } finally {
+    global.window = originalWindow;
+    global.document = originalDocument;
+  }
+});
