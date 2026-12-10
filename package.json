@@ -27,6 +27,8 @@
     "release:checksums": "node scripts/release-integrity.js --generate",
     "verify:release-integrity": "node scripts/release-integrity.js --verify",
     "test": "node --test",
+    "audit:a11y": "node scripts/accessibility-audit.js",
+    "test:a11y": "node --test tests/accessibility-audit.test.js",
     "dev": "npm run generate && live-server",
     "build": "npm run generate",
     "format": "prettier --write .",
@@ -40,10 +42,12 @@
     "lhci:assert": "lhci assert --config=.lighthouserc.json"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.14.0",
+    "axe-core": "^4.14.1",
     "fake-indexeddb": "^6.2.7",
     "live-server": "^1.2.2",
-    "prettier": "^3.0.0",
-    "@lhci/cli": "^0.14.0"
+    "playwright": "^1.65.2",
+    "prettier": "^3.0.0"
   },
   "repository": {
     "type": "git",
