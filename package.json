@@ -37,7 +37,10 @@
     "validate:sitemap": "node scripts/generate-sitemap.js --check",
     "lhci": "lhci autorun --config=.lighthouserc.json",
     "lhci:collect": "lhci collect --config=.lighthouserc.json",
-    "lhci:assert": "lhci assert --config=.lighthouserc.json"
+    "lhci:assert": "lhci assert --config=.lighthouserc.json",
+    "health:check": "node scripts/runtime-health.js",
+    "health:check:static": "node scripts/runtime-health.js --static",
+    "test:runtime-health": "node --test tests/runtime-health.test.js"
   },
   "devDependencies": {
     "fake-indexeddb": "^6.2.7",
