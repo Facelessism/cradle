@@ -413,7 +413,7 @@
     }
   }
 
-  function loadUploadedImage(file) {
+  async function loadUploadedImage(file) {
     if (!file) {
       return;
     }

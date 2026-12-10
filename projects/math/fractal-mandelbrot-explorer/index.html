@@ -1,129 +1,212 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Explore Mandelbrot and Julia sets with deep pan-and-zoom, Web Worker scanline rendering, and smooth escape-time palettes." />
+    <meta
+      name="description"
+      content="Explore Mandelbrot and Julia sets with deep pan-and-zoom, Web Worker scanline rendering, and smooth escape-time palettes."
+    />
     <title>Fractal & Mandelbrot Explorer — Cradle</title>
+    <link
+      rel="canonical"
+      href="https://facelessism.github.io/cradle/projects/math/fractal-mandelbrot-explorer/"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Fractal & Mandelbrot Explorer — Cradle"
+    />
+    <meta
+      property="og:description"
+      content="Explore Mandelbrot and Julia sets with deep pan-and-zoom, Web Worker scanline rendering, and smooth escape-time palettes."
+    />
+    <meta
+      property="og:url"
+      content="https://facelessism.github.io/cradle/projects/math/fractal-mandelbrot-explorer/"
+    />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
     <link rel="stylesheet" href="style.css" />
-</head>
+  </head>
 
-<body>
+  <body>
     <header class="mini-header">
-        <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
-                ← Back to Home
-            </a>
-        </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
-            title="Toggle light or dark theme">
-            Toggle Theme
-        </button>
+      <nav aria-label="Breadcrumb">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+        >
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
     </header>
 
     <main class="fractal-app">
-        <section class="fractal-hero">
-            <h1>Fractal & Mandelbrot Explorer</h1>
-            <p>
-                Interactive complex-plane escape-time renderer supporting Mandelbrot and
-                Julia sets, progressive Web Worker scanlines, and automatic main-thread
-                fallback.
-            </p>
-        </section>
+      <section class="fractal-hero">
+        <h1>Fractal & Mandelbrot Explorer</h1>
+        <p>
+          Interactive complex-plane escape-time renderer supporting Mandelbrot
+          and Julia sets, progressive Web Worker scanlines, and automatic
+          main-thread fallback.
+        </p>
+      </section>
 
-        <section class="fractal-layout" aria-label="Fractal Canvas and Controls">
-            <div class="canvas-card">
-                <div class="canvas-wrapper">
-                    <canvas id="fractal-canvas" width="720" height="520"
-                        aria-label="Interactive fractal viewport. Click or drag to pan, scroll to zoom."></canvas>
-                </div>
+      <section class="fractal-layout" aria-label="Fractal Canvas and Controls">
+        <div class="canvas-card">
+          <div class="canvas-wrapper">
+            <canvas
+              id="fractal-canvas"
+              width="720"
+              height="520"
+              aria-label="Interactive fractal viewport. Click or drag to pan, scroll to zoom."
+            ></canvas>
+          </div>
 
-                <div class="telemetry-bar">
-                    <span id="coord-readout">Center: -0.500000 + 0.000000i</span>
-                    <span id="zoom-readout">Zoom: 1.00×</span>
-                    <span id="engine-badge" class="engine-badge">Worker Ready</span>
-                </div>
+          <div class="telemetry-bar" role="status" aria-live="polite">
+            <span id="coord-readout">Center: -0.500000 + 0.000000i</span>
+            <span id="zoom-readout">Zoom: 1.00×</span>
+            <span id="engine-badge" class="engine-badge">Worker Ready</span>
+          </div>
+        </div>
+
+        <aside class="controls-card" aria-label="Render Parameters">
+          <div class="control-group">
+            <label for="fractal-mode">Fractal Set</label>
+            <select id="fractal-mode">
+              <option value="mandelbrot" selected>
+                Mandelbrot Set (z² + c)
+              </option>
+              <option value="julia">Julia Set (Fixed c)</option>
+            </select>
+          </div>
+
+          <div id="julia-params" class="julia-panel" hidden>
+            <div class="control-group">
+              <label for="julia-re">
+                Julia Re(c): <strong id="julia-re-val">-0.7269</strong>
+              </label>
+              <input
+                id="julia-re"
+                type="range"
+                min="-1.5"
+                max="1.5"
+                step="0.0001"
+                value="-0.7269"
+                aria-label="Julia real component Re(c)"
+                title="Julia real component Re(c)"
+                aria-valuetext="-0.7269"
+              />
             </div>
 
-            <aside class="controls-card" aria-label="Render Parameters">
-                <div class="control-group">
-                    <label for="fractal-mode">Fractal Set</label>
-                    <select id="fractal-mode">
-                        <option value="mandelbrot" selected>Mandelbrot Set (z² + c)</option>
-                        <option value="julia">Julia Set (Fixed c)</option>
-                    </select>
-                </div>
+            <div class="control-group">
+              <label for="julia-im">
+                Julia Im(c): <strong id="julia-im-val">0.1889</strong>
+              </label>
+              <input
+                id="julia-im"
+                type="range"
+                min="-1.5"
+                max="1.5"
+                step="0.0001"
+                value="0.1889"
+                aria-label="Julia imaginary component Im(c)"
+                title="Julia imaginary component Im(c)"
+                aria-valuetext="0.1889"
+              />
+            </div>
+          </div>
 
-                <div id="julia-params" class="julia-panel" hidden>
-                    <div class="control-group">
-                        <label for="julia-re">
-                            Julia Re(c): <strong id="julia-re-val">-0.7269</strong>
-                        </label>
-                        <input id="julia-re" type="range" min="-1.5" max="1.5" step="0.0001" value="-0.7269" />
-                    </div>
+          <div class="control-group">
+            <label for="iterations-range">
+              Max Iterations: <strong id="iterations-val">160</strong>
+            </label>
+            <input
+              id="iterations-range"
+              type="range"
+              min="40"
+              max="1000"
+              step="20"
+              value="160"
+              aria-label="Maximum fractal iterations"
+              title="Maximum fractal iterations"
+              aria-valuetext="160 iterations"
+            />
+          </div>
 
-                    <div class="control-group">
-                        <label for="julia-im">
-                            Julia Im(c): <strong id="julia-im-val">0.1889</strong>
-                        </label>
-                        <input id="julia-im" type="range" min="-1.5" max="1.5" step="0.0001" value="0.1889" />
-                    </div>
-                </div>
+          <div class="control-group">
+            <label for="palette-select">Color Palette</label>
+            <select id="palette-select">
+              <option value="oceanic" selected>Oceanic Abyss</option>
+              <option value="inferno">Solar Inferno</option>
+              <option value="emerald">Emerald Matrix</option>
+              <option value="monochrome">High-Contrast Mono</option>
+            </select>
+          </div>
 
-                <div class="control-group">
-                    <label for="iterations-range">
-                        Max Iterations: <strong id="iterations-val">160</strong>
-                    </label>
-                    <input id="iterations-range" type="range" min="40" max="1000" step="20" value="160" />
-                </div>
+          <div class="button-grid">
+            <button type="button" id="zoom-in-btn" class="btn btn-primary">
+              Zoom In (2×)
+            </button>
+            <button type="button" id="zoom-out-btn" class="btn btn-secondary">
+              Zoom Out (0.5×)
+            </button>
+            <button type="button" id="reset-view-btn" class="btn btn-secondary">
+              Reset View
+            </button>
+            <button type="button" id="export-png-btn" class="btn btn-secondary">
+              Export PNG
+            </button>
+          </div>
 
-                <div class="control-group">
-                    <label for="palette-select">Color Palette</label>
-                    <select id="palette-select">
-                        <option value="oceanic" selected>Oceanic Abyss</option>
-                        <option value="inferno">Solar Inferno</option>
-                        <option value="emerald">Emerald Matrix</option>
-                        <option value="monochrome">High-Contrast Mono</option>
-                    </select>
-                </div>
-
-                <div class="button-grid">
-                    <button type="button" id="zoom-in-btn" class="btn btn-primary">
-                        Zoom In (2×)
-                    </button>
-                    <button type="button" id="zoom-out-btn" class="btn btn-secondary">
-                        Zoom Out (0.5×)
-                    </button>
-                    <button type="button" id="reset-view-btn" class="btn btn-secondary">
-                        Reset View
-                    </button>
-                    <button type="button" id="export-png-btn" class="btn btn-secondary">
-                        Export PNG
-                    </button>
-                </div>
-
-                <div class="landmarks-box">
-                    <h2>Notable Coordinates</h2>
-                    <button type="button" class="chip" data-re="-0.743643887037151" data-im="0.13182590420533"
-                        data-zoom="180">
-                        Seahorse Valley
-                    </button>
-                    <button type="button" class="chip" data-re="0.281717921930775" data-im="0.5771052841488505"
-                        data-zoom="120">
-                        Elephant Valley
-                    </button>
-                    <button type="button" class="chip" data-re="-1.7497591451303665" data-im="0.0" data-zoom="240">
-                        Mini-Brot Island
-                    </button>
-                </div>
-            </aside>
-        </section>
+          <div class="landmarks-box">
+            <h2>Notable Coordinates</h2>
+            <button
+              type="button"
+              class="chip"
+              data-re="-0.743643887037151"
+              data-im="0.13182590420533"
+              data-zoom="180"
+            >
+              Seahorse Valley
+            </button>
+            <button
+              type="button"
+              class="chip"
+              data-re="0.281717921930775"
+              data-im="0.5771052841488505"
+              data-zoom="120"
+            >
+              Elephant Valley
+            </button>
+            <button
+              type="button"
+              class="chip"
+              data-re="-1.7497591451303665"
+              data-im="0.0"
+              data-zoom="240"
+            >
+              Mini-Brot Island
+            </button>
+          </div>
+        </aside>
+      </section>
     </main>
 
+    <script
+      src="../../../src/components/ui/BackToHome/BackToHome.js"
+      defer
+    ></script>
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-</body>
-
+  </body>
 </html>

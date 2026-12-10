@@ -16,7 +16,15 @@
     },
     {
       "url": "projects/games/chess/chessLogic.js",
-      "sha256": "286adeff0606fdca0b0734280d4833dce04a3c24d54a343637da812893a02ea6"
+      "sha256": "b57acc1442ea4c9e529244aeb9ffa41c2f8b087b42df6b9297ddcc0b329eb510"
+    },
+    {
+      "url": "projects/math/fractal-mandelbrot-explorer/fractalWorker.js",
+      "sha256": "86deb69362c5ad15f74d4662ef3fb1aff8170b0208c530105cb6da43d02a0565"
+    },
+    {
+      "url": "projects/misc/audio-spectrogram-analyzer/visualizer-worker.js",
+      "sha256": "482040c79f1b64b236b89ddfc2302185f0efd1d51dc7b84d7d988ec43e385805"
     },
     {
       "url": "scripts/worker.js",

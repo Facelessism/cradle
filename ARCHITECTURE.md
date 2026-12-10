@@ -48,7 +48,8 @@ cradle/
 │           ├── Card/Card.js
 │           ├── ThemeToggle/ThemeToggle.js
 │           ├── Navbar/Navbar.js
-│           └── BackToHome/BackToHome.js
+│           ├── BackToHome/BackToHome.js
+│           └── Keybindings/Keybindings.js
 │
 ├── projects/                     # Every experiment, grouped by category
 │   ├── aiml/                     # ai-circuit-builder, image-classifier, neural-network-playground
@@ -123,7 +124,7 @@ graph TD
 | `scripts/generate-readme-table.js`       | Renders and synchronizes the available projects table in `README.md` from `data/projects.json`                                                                                                                                |
 | `scripts/theme.js`                       | Light/dark theme state, `localStorage` persistence, toggle button wiring                                                                                                                                                      |
 | `scripts/worker.js`                      | Web Worker that filters the project list by category and search query off the main thread                                                                                                                                     |
-| `src/components/ui/*`                    | Shared UI primitives (Button, Card, ThemeToggle, Navbar, BackToHome), the shared HTML escaping utility (`escapeHtml.js`), and design tokens                                                                                   |
+| `src/components/ui/*`                    | Shared UI primitives (Button, Card, ThemeToggle, Navbar, BackToHome, Keybindings), the shared HTML escaping utility (`escapeHtml.js`), and design tokens                                                                      |
 | `projects/<category>/<name>/`            | One self-contained experiment with its own HTML/CSS/JS and ARCHITECTURE.md                                                                                                                                                    |
 | `tests/*.test.js`                        | Node's built-in test runner exercising pure logic exported by individual projects                                                                                                                                             |
 | `sw.js`                                  | Service Worker providing PWA offline capabilities, precaching the landing shell, runtime caching opened minis, and managing updates                                                                                           |

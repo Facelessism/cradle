@@ -55,34 +55,45 @@ test("StorageEngine filters items by query and type", () => {
 });
 
 test("StorageEngine calculates storage quota estimate from navigator.storage.estimate()", async () => {
-  // Mock navigator.storage
-  const originalNavigator = global.navigator;
-  global.navigator = {
-    storage: {
-      estimate: async () => ({
-        usage: 25 * 1024 * 1024, // 25 MB
-        quota: 100 * 1024 * 1024, // 100 MB
-        usageDetails: {
-          indexedDB: 20 * 1024 * 1024,
-          caches: 5 * 1024 * 1024,
-        },
-      }),
+  // Mock navigator.storage (Node 24 defines globalThis.navigator as a read-only getter)
+  const originalDescriptor = Object.getOwnPropertyDescriptor(
+    global,
+    "navigator"
+  );
+  Object.defineProperty(global, "navigator", {
+    configurable: true,
+    value: {
+      storage: {
+        estimate: async () => ({
+          usage: 25 * 1024 * 1024, // 25 MB
+          quota: 100 * 1024 * 1024, // 100 MB
+          usageDetails: {
+            indexedDB: 20 * 1024 * 1024,
+            caches: 5 * 1024 * 1024,
+          },
+        }),
+      },
     },
-  };
+  });
 
-  const estimate = await engine.getStorageQuotaEstimate();
+  try {
+    const estimate = await engine.getStorageQuotaEstimate();
 
-  assert.equal(estimate.supported, true);
-  assert.equal(estimate.usage, 26214400);
-  assert.equal(estimate.quota, 104857600);
-  assert.equal(estimate.percentUsed, 25);
-  assert.equal(estimate.formattedUsage, "25.00 MB");
-  assert.equal(estimate.formattedQuota, "100.00 MB");
-  assert.equal(estimate.formattedRemaining, "75.00 MB");
-  assert.equal(estimate.details.indexedDB, 20971520);
-
-  // Restore navigator
-  global.navigator = originalNavigator;
+    assert.equal(estimate.supported, true);
+    assert.equal(estimate.usage, 26214400);
+    assert.equal(estimate.quota, 104857600);
+    assert.equal(estimate.percentUsed, 25);
+    assert.equal(estimate.formattedUsage, "25.00 MB");
+    assert.equal(estimate.formattedQuota, "100.00 MB");
+    assert.equal(estimate.formattedRemaining, "75.00 MB");
+    assert.equal(estimate.details.indexedDB, 20971520);
+  } finally {
+    if (originalDescriptor) {
+      Object.defineProperty(global, "navigator", originalDescriptor);
+    } else {
+      delete global.navigator;
+    }
+  }
 });
 
 test("StorageEngine handles unsupported navigator.storage.estimate() gracefully", async () => {
@@ -174,7 +185,9 @@ test("StorageExporter creates unified multi-store CSV exports", () => {
   assert.ok(
     csvStr.includes('sessionStorage,"","","session_id",number,12,"99"')
   );
-  assert.ok(csvStr.includes('indexedDB,"TestDB","meta","user",string,14,"Ada"'));
+  assert.ok(
+    csvStr.includes('indexedDB,"TestDB","meta","user",string,14,"Ada"')
+  );
 });
 
 test("StorageExporter parses RFC-4180 CSV with escaped quotes and commas", () => {

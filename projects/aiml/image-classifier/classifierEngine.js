@@ -247,7 +247,11 @@ function validateAndClampImage(imageInput, maxDimension = MAX_IMAGE_DIMENSION) {
  */
 async function validateImageFile(blob) {
   if (!blob) {
-    return { valid: false, error: "No image file provided.", detectedType: null };
+    return {
+      valid: false,
+      error: "No image file provided.",
+      detectedType: null,
+    };
   }
 
   if (
@@ -265,7 +269,11 @@ async function validateImageFile(blob) {
 
   const declaredType = (blob.type || "").trim().toLowerCase();
   const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-  if (declaredType && !allowed.includes(declaredType) && declaredType !== "image/jpg") {
+  if (
+    declaredType &&
+    !allowed.includes(declaredType) &&
+    declaredType !== "image/jpg"
+  ) {
     return {
       valid: false,
       error: `Unsupported image MIME type: "${declaredType}". Please upload a JPEG, PNG, WebP, or GIF image.`,
@@ -273,21 +281,33 @@ async function validateImageFile(blob) {
     };
   }
 
-  if (typeof blob.slice === "function" || blob instanceof Uint8Array || ArrayBuffer.isView(blob)) {
+  if (
+    typeof blob.slice === "function" ||
+    typeof blob.arrayBuffer === "function" ||
+    blob instanceof Uint8Array ||
+    ArrayBuffer.isView(blob)
+  ) {
     try {
       let b;
       if (blob instanceof Uint8Array) {
         b = blob;
       } else if (ArrayBuffer.isView(blob)) {
         b = new Uint8Array(blob.buffer, blob.byteOffset, blob.byteLength);
-      } else {
+      } else if (typeof blob.slice === "function") {
         const slice = blob.slice(0, 16);
         const ab = await slice.arrayBuffer();
         b = new Uint8Array(ab);
+      } else {
+        const ab = await blob.arrayBuffer();
+        b = new Uint8Array(ab, 0, Math.min(16, ab.byteLength));
       }
 
       if (b.length < 3) {
-        return { valid: false, error: "Image file is empty or corrupted.", detectedType: null };
+        return {
+          valid: false,
+          error: "Image file is empty or corrupted.",
+          detectedType: null,
+        };
       }
 
       const isJpeg = b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
@@ -329,7 +349,8 @@ async function validateImageFile(blob) {
       if (!detected) {
         return {
           valid: false,
-          error: "File signature does not match any supported image format (JPEG, PNG, WebP, GIF).",
+          error:
+            "File signature does not match any supported image format (JPEG, PNG, WebP, GIF).",
           detectedType: null,
         };
       }
@@ -348,7 +369,11 @@ async function validateImageFile(blob) {
 
       return { valid: true, error: null, detectedType: detected };
     } catch (err) {
-      return { valid: false, error: "Failed to read image file signature.", detectedType: null };
+      return {
+        valid: false,
+        error: "Failed to read image file signature.",
+        detectedType: null,
+      };
     }
   }
 

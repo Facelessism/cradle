@@ -214,15 +214,21 @@
   // COLUMN TYPE PROFILING & ANOMALY DETECTION
   // =========================================================
 
-  const DATE_ISO_REGEX = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
-  const DATE_COMMON_REGEX = /^(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}[/-]\d{1,2}[/-]\d{1,2})(?:[T ]\d{1,2}:\d{2}(?::\d{2})?)?$/;
-  const NUMERIC_REGEX = /^[+-]?(?:\$|€|£|¥)?\s*[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?%?$/;
+  const DATE_ISO_REGEX =
+    /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+  const DATE_COMMON_REGEX =
+    /^(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}[/-]\d{1,2}[/-]\d{1,2})(?:[T ]\d{1,2}:\d{2}(?::\d{2})?)?$/;
+  const NUMERIC_REGEX =
+    /^[+-]?(?:\$|€|£|¥)?\s*[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?%?$/;
   const BOOLEAN_REGEX = /^(?:true|false|yes|no|1|0|t|f)$/i;
 
   function parseNumericValue(raw) {
     if (typeof raw === "number") return raw;
     if (typeof raw !== "string") return NaN;
-    const cleaned = raw.trim().replace(/[\$,€£¥%]/g, "").replace(/\s+/g, "");
+    const cleaned = raw
+      .trim()
+      .replace(/[\$,€£¥%]/g, "")
+      .replace(/\s+/g, "");
     if (!cleaned) return NaN;
     const num = Number(cleaned);
     return Number.isFinite(num) ? num : NaN;
@@ -262,7 +268,9 @@
     const totalRows = dataset.rows.length;
 
     return dataset.headers.map((header, columnIndex) => {
-      const rawValues = dataset.rows.map(row => (row[columnIndex] !== undefined ? String(row[columnIndex]) : ""));
+      const rawValues = dataset.rows.map(row =>
+        row[columnIndex] !== undefined ? String(row[columnIndex]) : ""
+      );
       const nonBlankValues = rawValues.filter(val => val.trim() !== "");
       const missingCount = totalRows - nonBlankValues.length;
       const missingPct = totalRows > 0 ? (missingCount / totalRows) * 100 : 0;
@@ -306,7 +314,10 @@
       const count = nonBlankValues.length;
       let inferredType = "String";
 
-      if (booleanCount === count || (count >= 3 && booleanCount / count >= 0.95)) {
+      if (
+        booleanCount === count ||
+        (count >= 3 && booleanCount / count >= 0.95)
+      ) {
         inferredType = "Boolean";
       } else if (numericCount / count >= 0.85) {
         inferredType = "Numeric";
@@ -314,8 +325,11 @@
         inferredType = "DateTime";
       } else {
         const uniqueCount = freqMap.size;
-        // Categorical if small discrete set or high repetition ratio
-        if (uniqueCount <= 10 || (count >= 6 && uniqueCount / count <= 0.4)) {
+        // Categorical if repeated values form a discrete set
+        if (
+          (uniqueCount <= 10 && uniqueCount < count) ||
+          (count >= 6 && uniqueCount / count <= 0.4)
+        ) {
           inferredType = "Categorical";
         } else {
           inferredType = "String";
@@ -394,7 +408,12 @@
         }
 
         // 1. Check for unexpected whitespace anomalies
-        if (cell !== trimmed || /\s{2,}/.test(cell) || cell.includes("\t") || cell.includes("\u00A0")) {
+        if (
+          cell !== trimmed ||
+          /\s{2,}/.test(cell) ||
+          cell.includes("\t") ||
+          cell.includes("\u00A0")
+        ) {
           anomalies.push({
             rowIndex,
             columnIndex: colIdx,
@@ -418,7 +437,10 @@
             });
           } else if (profile.stats && profile.stats.iqr > 0) {
             const numVal = parseNumericValue(trimmed);
-            if (numVal < profile.stats.outlierLower || numVal > profile.stats.outlierUpper) {
+            if (
+              numVal < profile.stats.outlierLower ||
+              numVal > profile.stats.outlierUpper
+            ) {
               anomalies.push({
                 rowIndex,
                 columnIndex: colIdx,
@@ -478,16 +500,39 @@
       const colIdx = profile.columnIndex;
       let replacement = "";
 
-      if (strategy === "mean" && profile.inferredType === "Numeric" && profile.stats) {
+      if (
+        strategy === "mean" &&
+        profile.inferredType === "Numeric" &&
+        profile.stats
+      ) {
         replacement = String(profile.stats.mean);
-      } else if (strategy === "median" && profile.inferredType === "Numeric" && profile.stats) {
+      } else if (
+        strategy === "median" &&
+        profile.inferredType === "Numeric" &&
+        profile.stats
+      ) {
         replacement = String(profile.stats.median);
-      } else if (strategy === "mode" || (strategy === "auto" && profile.inferredType !== "Numeric")) {
-        if (profile.stats && profile.stats.topValues && profile.stats.topValues.length > 0) {
+      } else if (
+        strategy === "mode" ||
+        (strategy === "auto" && profile.inferredType !== "Numeric")
+      ) {
+        if (
+          profile.stats &&
+          profile.stats.topValues &&
+          profile.stats.topValues.length > 0
+        ) {
           replacement = profile.stats.topValues[0].value;
         }
-      } else if (strategy === "auto" && profile.inferredType === "Numeric" && profile.stats) {
-        replacement = String(profile.stats.median !== undefined ? profile.stats.median : profile.stats.mean);
+      } else if (
+        strategy === "auto" &&
+        profile.inferredType === "Numeric" &&
+        profile.stats
+      ) {
+        replacement = String(
+          profile.stats.median !== undefined
+            ? profile.stats.median
+            : profile.stats.mean
+        );
       }
 
       if (replacement) {
@@ -513,7 +558,10 @@
       },
       imputedCount,
       imputationMap: Object.fromEntries(
-        Array.from(imputationMap.entries()).map(([idx, val]) => [dataset.headers[idx] || idx, val])
+        Array.from(imputationMap.entries()).map(([idx, val]) => [
+          dataset.headers[idx] || idx,
+          val,
+        ])
       ),
     };
   }
@@ -531,9 +579,9 @@
     const newRows = dataset.rows.map(row => {
       return row.map(cell => {
         if (typeof cell !== "string") return cell;
-        // Trim and collapse multiple spaces/tabs
+        // Trim, normalize control/whitespace separators, and collapse multiple spaces
         const normalized = cell
-          .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "") // Strip control characters
+          .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]+/g, " ") // Normalize control chars as whitespace
           .replace(/[\t\u00A0]/g, " ") // Convert tabs and non-breaking spaces
           .replace(/\s{2,}/g, " ") // Collapse multiple spaces
           .trim();
@@ -574,9 +622,17 @@
         } else if (typed && profiles) {
           const profile = profiles[colIdx];
           const trimmed = String(val).trim();
-          if (profile && profile.inferredType === "Numeric" && isNumericString(trimmed)) {
+          if (
+            profile &&
+            profile.inferredType === "Numeric" &&
+            isNumericString(trimmed)
+          ) {
             record[header] = parseNumericValue(trimmed);
-          } else if (profile && profile.inferredType === "Boolean" && isBooleanString(trimmed)) {
+          } else if (
+            profile &&
+            profile.inferredType === "Boolean" &&
+            isBooleanString(trimmed)
+          ) {
             record[header] = /^(true|yes|1|t)$/i.test(trimmed);
           } else {
             record[header] = val;

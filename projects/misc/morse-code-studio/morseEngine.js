@@ -94,14 +94,23 @@
    * In Farnsworth timing, dits, dahs, and intra-character gaps use charWpm,
    * while inter-character and inter-word gaps are lengthened to match overall farnsworthWpm.
    */
-  function calculateTiming(charWpm = 20, farnsworthWpm = null, frequency = 650) {
+  function calculateTiming(
+    charWpm = 20,
+    farnsworthWpm = null,
+    frequency = 650
+  ) {
     const safeCharWpm = Math.max(5, Math.min(60, Number(charWpm) || 20));
     const safeFarnsworthWpm =
-      farnsworthWpm !== null && farnsworthWpm !== undefined && Number(farnsworthWpm) > 0
+      farnsworthWpm !== null &&
+      farnsworthWpm !== undefined &&
+      Number(farnsworthWpm) > 0
         ? Math.max(5, Math.min(safeCharWpm, Number(farnsworthWpm)))
         : safeCharWpm;
 
-    const safeFrequency = Math.max(300, Math.min(1000, Number(frequency) || 650));
+    const safeFrequency = Math.max(
+      300,
+      Math.min(1000, Number(frequency) || 650)
+    );
 
     const ditMs = Math.round(1200 / safeCharWpm);
     const dahMs = ditMs * 3;
@@ -113,7 +122,8 @@
     // ARRL Farnsworth calculation if overall WPM is slower than character WPM
     if (safeFarnsworthWpm < safeCharWpm) {
       // Delay per space unit: (60000/farnsworth - 37200/charWpm) / 19
-      const unitSpaceDelayMs = (60000 / safeFarnsworthWpm - 37200 / safeCharWpm) / 19;
+      const unitSpaceDelayMs =
+        (60000 / safeFarnsworthWpm - 37200 / safeCharWpm) / 19;
       charPauseMs = Math.max(charPauseMs, Math.round(3 * unitSpaceDelayMs));
       wordPauseMs = Math.max(wordPauseMs, Math.round(7 * unitSpaceDelayMs));
     }
@@ -164,7 +174,12 @@
    * Supports positional arguments: (morseString, wpm, frequency, farnsworthWpm)
    * or options object: (morseString, { wpm, frequency, farnsworthWpm })
    */
-  function generateAudioSequence(morseString = "", wpm = 20, frequency = 650, farnsworthWpm = null) {
+  function generateAudioSequence(
+    morseString = "",
+    wpm = 20,
+    frequency = 650,
+    farnsworthWpm = null
+  ) {
     if (typeof morseString !== "string" || !morseString.trim()) {
       return [];
     }
@@ -187,8 +202,15 @@
     const wordPauseMs = timing.wordPauseMs;
     const toneFreq = timing.frequency;
 
+    const normalizedMorse = /^[.\-/\s]+$/.test(morseString.trim())
+      ? morseString
+      : textToMorse(morseString);
+    if (!normalizedMorse.trim()) {
+      return [];
+    }
+
     const sequence = [];
-    const tokens = morseString.trim().split(/\s+/);
+    const tokens = normalizedMorse.trim().split(/\s+/);
 
     tokens.forEach((token, tokenIndex) => {
       if (token === "/") {
@@ -264,7 +286,12 @@
   /**
    * Detects the dominant peak frequency within [minFreq, maxFreq] in FFT magnitude array.
    */
-  function detectPeakFrequency(freqData, sampleRate = 48000, minFreq = 300, maxFreq = 1000) {
+  function detectPeakFrequency(
+    freqData,
+    sampleRate = 48000,
+    minFreq = 300,
+    maxFreq = 1000
+  ) {
     if (!freqData || freqData.length === 0 || !sampleRate) {
       return { frequency: 0, magnitude: 0, bin: 0, snr: 0 };
     }
@@ -273,7 +300,10 @@
     const binResolution = sampleRate / fftSize;
 
     const minBin = Math.max(0, Math.floor(minFreq / binResolution));
-    const maxBin = Math.min(freqData.length - 1, Math.ceil(maxFreq / binResolution));
+    const maxBin = Math.min(
+      freqData.length - 1,
+      Math.ceil(maxFreq / binResolution)
+    );
 
     let maxMag = -Infinity;
     let peakBin = minBin;
@@ -301,7 +331,7 @@
       const gamma = freqData[peakBin + 1];
       const denom = alpha - 2 * beta + gamma;
       if (denom !== 0) {
-        fineBin = peakBin + 0.5 * (alpha - gamma) / denom;
+        fineBin = peakBin + (0.5 * (alpha - gamma)) / denom;
       }
     }
 
@@ -318,7 +348,13 @@
   /**
    * Checks whether a tone at targetFreq is active in the frequency spectrum data.
    */
-  function isTonePresent(freqData, sampleRate = 48000, targetFreq = 650, bandwidth = 120, threshold = 45) {
+  function isTonePresent(
+    freqData,
+    sampleRate = 48000,
+    targetFreq = 650,
+    bandwidth = 120,
+    threshold = 45
+  ) {
     if (!freqData || freqData.length === 0) {
       return { active: false, level: 0, peakFreq: targetFreq };
     }
@@ -326,8 +362,14 @@
     const fftSize = freqData.length * 2;
     const binResolution = sampleRate / fftSize;
 
-    const minBin = Math.max(0, Math.floor((targetFreq - bandwidth / 2) / binResolution));
-    const maxBin = Math.min(freqData.length - 1, Math.ceil((targetFreq + bandwidth / 2) / binResolution));
+    const minBin = Math.max(
+      0,
+      Math.floor((targetFreq - bandwidth / 2) / binResolution)
+    );
+    const maxBin = Math.min(
+      freqData.length - 1,
+      Math.ceil((targetFreq + bandwidth / 2) / binResolution)
+    );
 
     let maxMag = 0;
     let peakBin = minBin;
@@ -365,10 +407,14 @@
     let lastCharDecodedTime = 0;
     let lastWordAppended = false;
 
-    const onSymbol = typeof options.onSymbol === "function" ? options.onSymbol : null;
-    const onCharacter = typeof options.onCharacter === "function" ? options.onCharacter : null;
-    const onWordSpace = typeof options.onWordSpace === "function" ? options.onWordSpace : null;
-    const onUpdate = typeof options.onUpdate === "function" ? options.onUpdate : null;
+    const onSymbol =
+      typeof options.onSymbol === "function" ? options.onSymbol : null;
+    const onCharacter =
+      typeof options.onCharacter === "function" ? options.onCharacter : null;
+    const onWordSpace =
+      typeof options.onWordSpace === "function" ? options.onWordSpace : null;
+    const onUpdate =
+      typeof options.onUpdate === "function" ? options.onUpdate : null;
 
     function notifyUpdate() {
       if (onUpdate) {
@@ -398,7 +444,11 @@
     }
 
     function appendSpace() {
-      if (decodedText.length === 0 || decodedText.endsWith(" ") || lastWordAppended) {
+      if (
+        decodedText.length === 0 ||
+        decodedText.endsWith(" ") ||
+        lastWordAppended
+      ) {
         return;
       }
       decodedText += " ";
@@ -466,7 +516,12 @@
         const gapMs = timestamp - toneEndTime;
         if (currentBuffer.length > 0 && gapMs >= ditMs * 2.5) {
           flushBuffer();
-        } else if (gapMs >= ditMs * 6.5 && !lastWordAppended && decodedText.length > 0 && !decodedText.endsWith(" ")) {
+        } else if (
+          gapMs >= ditMs * 6.5 &&
+          !lastWordAppended &&
+          decodedText.length > 0 &&
+          !decodedText.endsWith(" ")
+        ) {
           appendSpace();
         }
       }

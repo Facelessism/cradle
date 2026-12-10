@@ -144,7 +144,25 @@ function startGame() {
     board.appendChild(card);
   });
 
+  memoryKbIndex = 0;
+  updateMemoryCursor();
   showScreen("game");
+}
+
+let memoryKbIndex = 0;
+
+function updateMemoryCursor() {
+  if (!board || !board.children) return;
+  const cards = Array.from(board.children);
+  if (!cards.length) return;
+  memoryKbIndex = Math.max(0, Math.min(cards.length - 1, memoryKbIndex));
+  cards.forEach((c, idx) => {
+    if (c.style) {
+      c.style.outline =
+        idx === memoryKbIndex ? "3px solid var(--cradle-accent, #38bdf8)" : "";
+      c.style.outlineOffset = idx === memoryKbIndex ? "2px" : "";
+    }
+  });
 }
 
 // ---------------------------------------------------------
@@ -259,3 +277,103 @@ document.getElementById("playAgainBtn")?.addEventListener("click", startGame);
 
 // Initialize High Scores on load
 updateHighScoreDisplays();
+
+if (typeof CradleKeybinds !== "undefined") {
+  CradleKeybinds.create({
+    gameId: "memory-flip-game",
+    title: "Pairwise Memory Flip",
+    mountButton: ".navbar",
+    buttonTitles: {
+      flip: { element: "#startBtn", label: "Start Game" },
+      restart: { element: "#restartBtn", label: "Restart Game" },
+    },
+    presets: [
+      {
+        label: "Arrow Keys",
+        bindings: {
+          navUp: "ArrowUp",
+          navDown: "ArrowDown",
+          navLeft: "ArrowLeft",
+          navRight: "ArrowRight",
+        },
+      },
+      {
+        label: "WASD",
+        bindings: { navUp: "w", navDown: "s", navLeft: "a", navRight: "d" },
+      },
+    ],
+    actions: [
+      {
+        id: "navUp",
+        label: "Move Cursor Up",
+        group: "Board Navigation",
+        defaultKey: "ArrowUp",
+        defaultAliases: ["w"],
+      },
+      {
+        id: "navDown",
+        label: "Move Cursor Down",
+        group: "Board Navigation",
+        defaultKey: "ArrowDown",
+        defaultAliases: ["s"],
+      },
+      {
+        id: "navLeft",
+        label: "Move Cursor Left",
+        group: "Board Navigation",
+        defaultKey: "ArrowLeft",
+        defaultAliases: ["a"],
+      },
+      {
+        id: "navRight",
+        label: "Move Cursor Right",
+        group: "Board Navigation",
+        defaultKey: "ArrowRight",
+        defaultAliases: ["d"],
+      },
+      {
+        id: "flip",
+        label: "Flip Card / Start",
+        group: "Game Actions",
+        defaultKey: "Enter",
+        defaultAliases: ["Space"],
+      },
+      {
+        id: "restart",
+        label: "Restart Game",
+        group: "Game Actions",
+        defaultKey: "r",
+      },
+    ],
+    onAction: (actionId, event) => {
+      event.preventDefault();
+      const total = board?.children?.length || 64;
+      const cols = 8;
+      if (actionId === "navUp") {
+        memoryKbIndex = (memoryKbIndex - cols + total) % total;
+        updateMemoryCursor();
+      } else if (actionId === "navDown") {
+        memoryKbIndex = (memoryKbIndex + cols) % total;
+        updateMemoryCursor();
+      } else if (actionId === "navLeft") {
+        memoryKbIndex = (memoryKbIndex - 1 + total) % total;
+        updateMemoryCursor();
+      } else if (actionId === "navRight") {
+        memoryKbIndex = (memoryKbIndex + 1) % total;
+        updateMemoryCursor();
+      } else if (actionId === "flip") {
+        if (
+          gameScreen &&
+          !gameScreen.hidden &&
+          board?.children?.[memoryKbIndex]
+        ) {
+          onCardClick(board.children[memoryKbIndex]);
+        } else {
+          startGame();
+        }
+      } else if (actionId === "restart") {
+        startGame();
+      }
+    },
+  });
+}

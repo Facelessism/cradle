@@ -94,6 +94,8 @@ First player to get all 4 tokens to the centre wins
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - Up to four players, each independently set to Human or Bot from the setup modal.
 - HTML5 Canvas board with a 15x15 cell layout, four colored homes, a 52-cell global track, 8 safe star squares, and colored victory paths into the center triangles.
 - 3D CSS dice cube that rotates to show the rolled face.

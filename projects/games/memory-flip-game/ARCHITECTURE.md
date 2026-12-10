@@ -79,6 +79,8 @@ User clicks "Play Again" → startGame() restarts
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - 8×8 board with 64 tiles hiding 32 matched emoji pairs.
 - CSS 3D flip animation using `perspective`, `preserve-3d`, and `backface-visibility`.
 - Standard Mode (unlimited flips) and Challenge Mode (50-flip limit).

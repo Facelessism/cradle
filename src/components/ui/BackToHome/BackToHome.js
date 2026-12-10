@@ -252,6 +252,21 @@
       }
 
       /* ── Light theme adaptation ── */
+      html.light-theme .cradle-back-home:not(.cradle-back-home--minimal),
+      [data-theme="light"] .cradle-back-home:not(.cradle-back-home--minimal) {
+        background: rgba(255, 255, 255, 0.92);
+        color: #0f172a;
+        border-color: rgba(15, 23, 42, 0.14);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      }
+
+      html.light-theme .cradle-back-home:not(.cradle-back-home--minimal):hover,
+      [data-theme="light"] .cradle-back-home:not(.cradle-back-home--minimal):hover {
+        background: #ffffff;
+        color: #020617;
+        border-color: rgba(37, 99, 235, 0.4);
+      }
+
       html.light-theme .cradle-breadcrumb,
       [data-theme="light"] .cradle-breadcrumb {
         background: rgba(248, 250, 252, 0.85);
@@ -495,7 +510,35 @@
       return false;
     }
     const p = window.location.pathname;
-    return p === "/" || (p.endsWith("/index.html") && !p.includes("/projects/"));
+    return (
+      p === "/" || (p.endsWith("/index.html") && !p.includes("/projects/"))
+    );
+  }
+
+  /* ── Home Prefetch on Hover / Focus ──────────────────── */
+  const _prefetchedUrls = new Set();
+
+  function prefetchHome(targetUrl) {
+    if (
+      !targetUrl ||
+      _prefetchedUrls.has(targetUrl) ||
+      typeof document === "undefined" ||
+      !document.head
+    ) {
+      return;
+    }
+    _prefetchedUrls.add(targetUrl);
+    try {
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.href = targetUrl;
+      if ("as" in link) {
+        link.as = "document";
+      }
+      document.head.appendChild(link);
+    } catch {
+      // Ignore environments where link prefetching is unsupported
+    }
   }
 
   /* ── Global Alt+H Keyboard Shortcut ────────────────────── */
@@ -519,6 +562,13 @@
           target &&
           (target.isContentEditable ||
             ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
+        ) {
+          return;
+        }
+        if (
+          typeof document !== "undefined" &&
+          typeof document.querySelector === "function" &&
+          document.querySelector(".cradle-keybinds-key-btn.is-listening")
         ) {
           return;
         }
@@ -707,6 +757,10 @@
         }
       });
 
+      const triggerPrefetch = () => prefetchHome(href);
+      link.addEventListener("pointerenter", triggerPrefetch, { once: true });
+      link.addEventListener("focus", triggerPrefetch, { once: true });
+
       /* Icon wrapper */
       const iconWrapper = document.createElement("span");
       iconWrapper.className = "cradle-back-home__icon";
@@ -749,6 +803,15 @@
       if (isHomepage()) return;
       injectStyles();
 
+      if (
+        typeof document !== "undefined" &&
+        typeof document.querySelector === "function" &&
+        (document.querySelector(".cradle-back-home") ||
+          document.querySelector("[data-cradle-back-to-home]"))
+      ) {
+        return;
+      }
+
       const retainCategory = options.retainCategory !== false;
       const activeCat = getActiveCategory(options);
       const homeUrl = computeHomeUrl();
@@ -762,6 +825,7 @@
         to: targetUrl,
         category: activeCat,
         retainCategory,
+        showShortcutBadge: options.showShortcutBadge !== false,
         ...options,
       });
 
@@ -855,16 +919,16 @@
     appendCategoryParam,
   };
 
-  /* Auto-inject on load (same behaviour as existing script) */
+  /* Auto-inject on load (upgrade declarative nodes first to prevent duplicates) */
   if (typeof document !== "undefined") {
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => {
-        CradleBackToHome.autoInject();
-        CradleBackToHome.upgradeAll();
-      });
-    } else {
-      CradleBackToHome.autoInject();
+    const bootstrap = () => {
       CradleBackToHome.upgradeAll();
+      CradleBackToHome.autoInject();
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootstrap);
+    } else {
+      bootstrap();
     }
   }
 

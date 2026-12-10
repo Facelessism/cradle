@@ -141,6 +141,8 @@ Provides the full visual design: board colours, piece glyphs (Unicode chess symb
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - Two-player local play and single-player mode vs an AI opponent
 - Legal move generation with castling, en passant, and pawn promotion
 - Check, checkmate, and stalemate detection

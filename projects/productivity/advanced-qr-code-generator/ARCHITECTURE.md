@@ -57,9 +57,9 @@ graph TD
 | File          | Responsibility                                                                                         |
 | ------------- | ------------------------------------------------------------------------------------------------------ |
 | `index.html`  | Accessible controls for content, colors, gradients, geometry, corner eyes, logo upload, and resolution |
-| `qrEngine.js` | Option sanitation, automatic Level H elevation, gradient configuration, diamond geometry, SVG-to-EPS  |
-| `script.js`   | DOM event listeners, live SVG generation, offscreen canvas 4000px rasterizer, multi-format export       |
-| `style.css`   | Theme variables, gradient control panels, auto-elevation notification badge, responsive layout        |
+| `qrEngine.js` | Option sanitation, automatic Level H elevation, gradient configuration, diamond geometry, SVG-to-EPS   |
+| `script.js`   | DOM event listeners, live SVG generation, offscreen canvas 4000px rasterizer, multi-format export      |
+| `style.css`   | Theme variables, gradient control panels, auto-elevation notification badge, responsive layout         |
 
 ---
 
@@ -118,13 +118,13 @@ triggerDownload() dispatches browser file download with sanitized filename
 
 ## Technologies Used
 
-| Technology                | Purpose                                                                |
-| ------------------------- | ---------------------------------------------------------------------- |
-| HTML5                     | Form controls, file input, canvas, semantic layout                     |
-| CSS3                      | Design tokens, dark/light themes, elevation badges, responsive grids   |
-| Vanilla JavaScript (ES6+) | UMD engine module, SVG parsing, EPS compilation, DOM event handling    |
-| PostScript (EPSF-3.0)     | Vector print specification output format                               |
-| QRCodeStyling CDN         | Base QR matrix generation and mathematical placement                   |
+| Technology                | Purpose                                                              |
+| ------------------------- | -------------------------------------------------------------------- |
+| HTML5                     | Form controls, file input, canvas, semantic layout                   |
+| CSS3                      | Design tokens, dark/light themes, elevation badges, responsive grids |
+| Vanilla JavaScript (ES6+) | UMD engine module, SVG parsing, EPS compilation, DOM event handling  |
+| PostScript (EPSF-3.0)     | Vector print specification output format                             |
+| QRCodeStyling CDN         | Base QR matrix generation and mathematical placement                 |
 
 ---
 

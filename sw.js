@@ -33,6 +33,7 @@ const SHELL_ASSETS = [
   "./src/components/ui/Button/Button.js",
   "./src/components/ui/Card/Card.js",
   "./src/components/ui/ThemeToggle/ThemeToggle.js",
+  "./src/components/ui/Keybindings/Keybindings.js",
   "./src/components/ui/utils/categoryFilter.js",
   "./src/utils/projectSearch.js",
   "./src/utils/assetUrl.js",

@@ -69,15 +69,22 @@
       </header>
 
       <!-- ── STORAGE QUOTA DASHBOARD ───────────────────────── -->
-      <section class="quota-dashboard" id="quotaDashboard" aria-label="Storage quota usage">
+      <section
+        class="quota-dashboard"
+        id="quotaDashboard"
+        aria-label="Storage quota usage"
+      >
         <div class="quota-header">
           <div class="quota-title-group">
             <div class="quota-title-row">
               <span class="quota-eyebrow">Origin Storage Quota</span>
-              <span class="quota-status-pill" id="quotaStatusPill">Calculating...</span>
+              <span class="quota-status-pill" id="quotaStatusPill"
+                >Calculating...</span
+              >
             </div>
             <p class="quota-meta" id="quotaMeta">
-              Estimating origin storage footprint via navigator.storage.estimate()...
+              Estimating origin storage footprint via
+              navigator.storage.estimate()...
             </p>
           </div>
           <div class="quota-metric-box">
@@ -96,7 +103,11 @@
             aria-valuemax="100"
             aria-label="Storage quota usage"
           >
-            <div class="quota-progress-fill" id="quotaProgressFill" style="width: 0%"></div>
+            <div
+              class="quota-progress-fill"
+              id="quotaProgressFill"
+              style="width: 0%"
+            ></div>
           </div>
         </div>
 
@@ -115,7 +126,9 @@
           </div>
           <div class="quota-stat-item">
             <span class="stat-label">Quota Health</span>
-            <strong class="stat-value health-optimal" id="quotaHealthVal">Optimal</strong>
+            <strong class="stat-value health-optimal" id="quotaHealthVal"
+              >Optimal</strong
+            >
           </div>
         </div>
       </section>
@@ -216,6 +229,7 @@
             type="file"
             id="importFileInput"
             accept=".json,.csv"
+            aria-label="Import backup JSON or CSV file"
             style="display: none"
           />
         </div>

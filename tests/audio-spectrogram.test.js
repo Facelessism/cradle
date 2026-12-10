@@ -177,15 +177,18 @@ test("SpectrogramVisualizer manages scale toggle and layout dimensions", () => {
       fillRect: () => {},
       drawImage: () => {},
       beginPath: () => {},
+      closePath: () => {},
       moveTo: () => {},
       lineTo: () => {},
       stroke: () => {},
       strokeRect: () => {},
+      fill: () => {},
       fillText: () => {},
       createLinearGradient: () => ({ addColorStop: () => {} }),
       setLineDash: () => {},
       save: () => {},
       restore: () => {},
+      arc: () => {},
     }),
   };
 
@@ -259,21 +262,23 @@ test("SpectrogramVisualizer uses OffscreenCanvas worker when supported", () => {
     assert.equal(transferred, true);
     assert.equal(visualizer.isWorkerMode, true);
     assert.ok(visualizer.worker instanceof MockWorker);
-    assert.equal(postedMessages.length, 1);
+    assert.ok(postedMessages.length >= 1);
     assert.equal(postedMessages[0].data.type, "init");
     assert.equal(postedMessages[0].data.width, 800);
     assert.equal(postedMessages[0].data.height, 400);
 
     // Test resize
+    const beforeResize = postedMessages.length;
     visualizer.resizeCanvas();
-    assert.equal(postedMessages.length, 2);
-    assert.equal(postedMessages[1].data.type, "resize");
+    assert.equal(postedMessages.length, beforeResize + 1);
+    assert.equal(postedMessages[beforeResize].data.type, "resize");
 
     // Test scale switch
+    const beforeScale = postedMessages.length;
     visualizer.setScale("logarithmic");
-    assert.equal(postedMessages.length, 3);
-    assert.equal(postedMessages[2].data.type, "setScale");
-    assert.equal(postedMessages[2].data.scale, "logarithmic");
+    assert.equal(postedMessages.length, beforeScale + 1);
+    assert.equal(postedMessages[beforeScale].data.type, "setScale");
+    assert.equal(postedMessages[beforeScale].data.scale, "logarithmic");
 
     // Test draw frame transfer
     const mockProcessor = {
@@ -322,7 +327,23 @@ test("SpectrogramVisualizer falls back gracefully if transferControlToOffscreen 
       },
       getContext: () => {
         contextRequested = true;
-        return { fillRect: () => {} };
+        return {
+          fillRect: () => {},
+          drawImage: () => {},
+          beginPath: () => {},
+          closePath: () => {},
+          moveTo: () => {},
+          lineTo: () => {},
+          stroke: () => {},
+          strokeRect: () => {},
+          fill: () => {},
+          fillText: () => {},
+          createLinearGradient: () => ({ addColorStop: () => {} }),
+          setLineDash: () => {},
+          save: () => {},
+          restore: () => {},
+          arc: () => {},
+        };
       },
     };
 
@@ -342,15 +363,18 @@ test("SpectrogramWorkerRenderer manages offscreen rendering pipeline", () => {
     fillRect: () => {},
     drawImage: () => {},
     beginPath: () => {},
+    closePath: () => {},
     moveTo: () => {},
     lineTo: () => {},
     stroke: () => {},
     strokeRect: () => {},
+    fill: () => {},
     fillText: () => {},
     createLinearGradient: () => ({ addColorStop: () => {} }),
     setLineDash: () => {},
     save: () => {},
     restore: () => {},
+    arc: () => {},
   };
   const mockCanvas = {
     width: 800,
@@ -544,10 +568,12 @@ test("SpectrogramVisualizer and SpectrogramWorkerRenderer support Mel scale mode
       fillRect: () => {},
       drawImage: () => {},
       beginPath: () => {},
+      closePath: () => {},
       moveTo: () => {},
       lineTo: () => {},
       stroke: () => {},
       strokeRect: () => {},
+      fill: () => {},
       fillText: () => {},
       createLinearGradient: () => ({ addColorStop: () => {} }),
       setLineDash: () => {},

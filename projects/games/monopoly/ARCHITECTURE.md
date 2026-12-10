@@ -87,6 +87,8 @@ When only one player is left → that player wins, buttons are disabled
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - Full 40-space board matching the official US layout and names (Mediterranean Avenue through Boardwalk).
 - Hotseat play for 2–4 players, each with a color token, a letter, and $1500 starting cash.
 - Dice rendered as CSS pips with doubles detection and a running sum display.

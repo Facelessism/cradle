@@ -1,150 +1,244 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Design and edit SVG paths interactively with draggable cubic/quadratic Bezier handles, grid snapping, live viewBox fitting, and clean SVG export." />
+    <meta
+      name="description"
+      content="Design and edit SVG paths interactively with draggable cubic/quadratic Bezier handles, grid snapping, live viewBox fitting, and clean SVG export."
+    />
     <title>SVG Path & Bezier Curve Playground — Cradle</title>
+    <link
+      rel="canonical"
+      href="https://facelessism.github.io/cradle/projects/editor/svg-bezier-playground/"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="SVG Path & Bezier Curve Playground — Cradle"
+    />
+    <meta
+      property="og:description"
+      content="Design and edit SVG paths interactively with draggable cubic/quadratic Bezier handles, grid snapping, live viewBox fitting, and clean SVG export."
+    />
+    <meta
+      property="og:url"
+      content="https://facelessism.github.io/cradle/projects/editor/svg-bezier-playground/"
+    />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
     <link rel="stylesheet" href="style.css" />
-</head>
+  </head>
 
-<body>
+  <body>
     <header class="mini-header">
-        <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
-                ← Back to Home
-            </a>
-        </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
-            title="Toggle light or dark theme">
-            Toggle Theme
-        </button>
+      <nav aria-label="Breadcrumb">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+        >
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
     </header>
 
     <main class="bezier-app">
-        <section class="bezier-hero">
-            <h1>SVG Path & Bezier Curve Playground</h1>
-            <p>
-                Drag anchor nodes and Bezier control handles on a snap-enabled vector grid,
-                construct <code>M</code>, <code>L</code>, <code>Q</code>, <code>C</code>,
-                <code>S</code>, and <code>Z</code> segments, and export auto-fitted SVG markup.
-            </p>
-        </section>
+      <section class="bezier-hero">
+        <h1>SVG Path & Bezier Curve Playground</h1>
+        <p>
+          Drag anchor nodes and Bezier control handles on a snap-enabled vector
+          grid, construct <code>M</code>, <code>L</code>, <code>Q</code>,
+          <code>C</code>, <code>S</code>, and <code>Z</code> segments, and
+          export auto-fitted SVG markup.
+        </p>
+      </section>
 
-        <section class="bezier-workspace" aria-label="Interactive Vector Canvas and Inspector">
-            <div class="stage-card">
-                <div class="toolbar-top">
-                    <div class="add-buttons" role="group" aria-label="Append Path Command">
-                        <button type="button" class="chip" data-add="L">+ Line (L)</button>
-                        <button type="button" class="chip" data-add="Q">+ Quad (Q)</button>
-                        <button type="button" class="chip" data-add="C">+ Cubic (C)</button>
-                        <button type="button" class="chip" data-add="S">+ Smooth (S)</button>
-                        <button type="button" id="toggle-close-btn" class="chip">Toggle Z</button>
-                        <button type="button" id="reset-path-btn" class="chip">Reset</button>
-                    </div>
-                </div>
+      <section
+        class="bezier-workspace"
+        aria-label="Interactive Vector Canvas and Inspector"
+      >
+        <div class="stage-card">
+          <div class="toolbar-top">
+            <div
+              class="add-buttons"
+              role="group"
+              aria-label="Append Path Command"
+            >
+              <button type="button" class="chip" data-add="L">
+                + Line (L)
+              </button>
+              <button type="button" class="chip" data-add="Q">
+                + Quad (Q)
+              </button>
+              <button type="button" class="chip" data-add="C">
+                + Cubic (C)
+              </button>
+              <button type="button" class="chip" data-add="S">
+                + Smooth (S)
+              </button>
+              <button type="button" id="toggle-close-btn" class="chip">
+                Toggle Z
+              </button>
+              <button type="button" id="reset-path-btn" class="chip">
+                Reset
+              </button>
+            </div>
+          </div>
 
-                <div class="svg-stage-wrap">
-                    <svg id="editor-svg" viewBox="0 0 620 420" role="img"
-                        aria-label="Interactive SVG Bezier editor canvas. Drag handles to reshape the path.">
-                        <defs>
-                            <pattern id="minor-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08"
-                                    stroke-width="1" />
-                            </pattern>
-                            <pattern id="major-grid" width="100" height="100" patternUnits="userSpaceOnUse">
-                                <rect width="100" height="100" fill="url(#minor-grid)" />
-                                <path d="M 100 0 L 0 0 0 100" fill="none" stroke="currentColor" stroke-opacity="0.16"
-                                    stroke-width="1" />
-                            </pattern>
-                        </defs>
-                        <rect width="620" height="420" fill="url(#major-grid)" />
-                        <g id="guides-layer"></g>
-                        <path id="active-path" d="" fill="rgba(56, 189, 248, 0.14)" stroke="#38bdf8" stroke-width="3"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                        <g id="handles-layer"></g>
-                    </svg>
-                </div>
+          <div class="svg-stage-wrap">
+            <svg
+              id="editor-svg"
+              viewBox="0 0 620 420"
+              role="img"
+              aria-label="Interactive SVG Bezier editor canvas. Drag handles to reshape the path."
+            >
+              <defs>
+                <pattern
+                  id="minor-grid"
+                  width="20"
+                  height="20"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M 20 0 L 0 0 0 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-opacity="0.08"
+                    stroke-width="1"
+                  />
+                </pattern>
+                <pattern
+                  id="major-grid"
+                  width="100"
+                  height="100"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect width="100" height="100" fill="url(#minor-grid)" />
+                  <path
+                    d="M 100 0 L 0 0 0 100"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-opacity="0.16"
+                    stroke-width="1"
+                  />
+                </pattern>
+              </defs>
+              <rect width="620" height="420" fill="url(#major-grid)" />
+              <g id="guides-layer"></g>
+              <path
+                id="active-path"
+                d=""
+                fill="rgba(56, 189, 248, 0.14)"
+                stroke="#38bdf8"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <g id="handles-layer"></g>
+            </svg>
+          </div>
 
-                <div class="stage-footer">
-                    <span id="pointer-coords">Pointer: (0, 0)</span>
-                    <span id="viewbox-readout">Auto viewBox: 0 0 620 420</span>
-                </div>
+          <div class="stage-footer">
+            <span id="pointer-coords">Pointer: (0, 0)</span>
+            <span id="viewbox-readout">Auto viewBox: 0 0 620 420</span>
+          </div>
+        </div>
+
+        <aside class="inspector-card" aria-label="Path Settings and Export">
+          <div class="settings-grid">
+            <label class="checkbox-row">
+              <input type="checkbox" id="snap-toggle" checked />
+              Snap to Grid (<span id="grid-size-label">10</span>px)
+            </label>
+
+            <div class="control-group">
+              <label for="grid-size-select">Grid Step</label>
+              <select id="grid-size-select">
+                <option value="5">5 px</option>
+                <option value="10" selected>10 px</option>
+                <option value="20">20 px</option>
+                <option value="25">25 px</option>
+              </select>
             </div>
 
-            <aside class="inspector-card" aria-label="Path Settings and Export">
-                <div class="settings-grid">
-                    <label class="checkbox-row">
-                        <input type="checkbox" id="snap-toggle" checked />
-                        Snap to Grid (<span id="grid-size-label">10</span>px)
-                    </label>
+            <div class="control-group">
+              <label for="precision-select">Decimal Precision</label>
+              <select id="precision-select">
+                <option value="0">0 (Integers)</option>
+                <option value="1">1 decimal</option>
+                <option value="2" selected>2 decimals</option>
+                <option value="3">3 decimals</option>
+              </select>
+            </div>
 
-                    <div class="control-group">
-                        <label for="grid-size-select">Grid Step</label>
-                        <select id="grid-size-select">
-                            <option value="5">5 px</option>
-                            <option value="10" selected>10 px</option>
-                            <option value="20">20 px</option>
-                            <option value="25">25 px</option>
-                        </select>
-                    </div>
+            <div class="control-group">
+              <label for="stroke-color">Stroke Color</label>
+              <input type="color" id="stroke-color" value="#38bdf8" />
+            </div>
 
-                    <div class="control-group">
-                        <label for="precision-select">Decimal Precision</label>
-                        <select id="precision-select">
-                            <option value="0">0 (Integers)</option>
-                            <option value="1">1 decimal</option>
-                            <option value="2" selected>2 decimals</option>
-                            <option value="3">3 decimals</option>
-                        </select>
-                    </div>
+            <div class="control-group">
+              <label for="fill-mode">Fill Mode</label>
+              <select id="fill-mode">
+                <option value="tinted" selected>Translucent Fill</option>
+                <option value="none">None (Stroke Only)</option>
+                <option value="solid">Solid Accent</option>
+              </select>
+            </div>
 
-                    <div class="control-group">
-                        <label for="stroke-color">Stroke Color</label>
-                        <input type="color" id="stroke-color" value="#38bdf8" />
-                    </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="minify-toggle" />
+              Minify Output
+            </label>
+          </div>
 
-                    <div class="control-group">
-                        <label for="fill-mode">Fill Mode</label>
-                        <select id="fill-mode">
-                            <option value="tinted" selected>Translucent Fill</option>
-                            <option value="none">None (Stroke Only)</option>
-                            <option value="solid">Solid Accent</option>
-                        </select>
-                    </div>
+          <div class="command-list-section">
+            <h2>Path Segments</h2>
+            <div id="segments-list" class="segments-list"></div>
+          </div>
 
-                    <label class="checkbox-row">
-                        <input type="checkbox" id="minify-toggle" />
-                        Minify Output
-                    </label>
-                </div>
-
-                <div class="command-list-section">
-                    <h2>Path Segments</h2>
-                    <div id="segments-list" class="segments-list"></div>
-                </div>
-
-                <div class="export-section">
-                    <div class="export-header">
-                        <label for="svg-output">Generated SVG Snippet</label>
-                        <div class="export-buttons">
-                            <button type="button" id="copy-d-btn" class="chip">Copy d=""</button>
-                            <button type="button" id="copy-svg-btn" class="btn-primary">
-                                Copy SVG
-                            </button>
-                        </div>
-                    </div>
-                    <textarea id="svg-output" rows="6" readonly spellcheck="false"></textarea>
-                    <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
-                </div>
-            </aside>
-        </section>
+          <div class="export-section">
+            <div class="export-header">
+              <label for="svg-output">Generated SVG Snippet</label>
+              <div class="export-buttons">
+                <button type="button" id="copy-d-btn" class="chip">
+                  Copy d=""
+                </button>
+                <button type="button" id="copy-svg-btn" class="btn-primary">
+                  Copy SVG
+                </button>
+              </div>
+            </div>
+            <textarea
+              id="svg-output"
+              rows="6"
+              readonly
+              spellcheck="false"
+            ></textarea>
+            <p
+              id="copy-status"
+              class="copy-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+        </aside>
+      </section>
     </main>
 
+    <script
+      src="../../../src/components/ui/BackToHome/BackToHome.js"
+      defer
+    ></script>
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-</body>
-
+  </body>
 </html>
