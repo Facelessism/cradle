@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Encode UTF-8 text or URLs into ISO/IEC 18004 QR Code matrices with GF(256) Reed-Solomon error correction, 8-mask penalty scoring, module role overlays, and SVG/PNG export." />
+    <title>QR Code Matrix Encoder & Error-Correction Inspector — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="qr-app">
+        <section class="qr-hero">
+            <h1>QR Code Matrix Encoder & Error-Correction Inspector</h1>
+            <p>
+                Encode UTF-8 strings into ISO/IEC 18004 QR matrices using Galois Field
+                <code>GF(256)</code> Reed-Solomon error correction, inspect finder/timing/ECC
+                module zones, compare all 8 mask penalty scores, and export crisp SVG or PNG
+                barcodes.
+            </p>
+        </section>
+
+        <section class="qr-layout" aria-label="QR Preview and Encoding Controls">
+            <article class="qr-card preview-card">
+                <div class="card-header">
+                    <h2>QR Matrix Output</h2>
+                    <span id="matrix-badge" class="badge">v1 • 21×21 • Mask 0</span>
+                </div>
+
+                <div class="qr-stage">
+                    <canvas id="qr-canvas" width="340" height="340" aria-label="Scannable QR code canvas"></canvas>
+                </div>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="anatomy-toggle" />
+                    Highlight Module Anatomy (Finder, Timing, Data, Reed-Solomon ECC)
+                </label>
+
+                <div id="anatomy-legend" class="anatomy-legend" hidden>
+                    <span><i class="sw sw-finder"></i> Finder/Alignment</span>
+                    <span><i class="sw sw-timing"></i> Timing/Format</span>
+                    <span><i class="sw sw-data"></i> Data Bits</span>
+                    <span><i class="sw sw-ecc"></i> RS ECC Bits</span>
+                </div>
+
+                <div class="export-row">
+                    <button type="button" id="download-svg-btn" class="btn-primary">
+                        Download SVG
+                    </button>
+                    <button type="button" id="download-png-btn" class="btn-secondary">
+                        Download PNG
+                    </button>
+                </div>
+            </article>
+
+            <aside class="qr-card controls-card" aria-label="Payload and ECC Parameters">
+                <div class="field-group">
+                    <label for="qr-text-input">Payload Text or URL (UTF-8)</label>
+                    <textarea id="qr-text-input" rows="3"
+                        spellcheck="false">https://github.com/Facelessism/cradle</textarea>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="ecc-select">Error Correction Level</label>
+                        <select id="ecc-select">
+                            <option value="L">Level L (~7% Recovery)</option>
+                            <option value="M" selected>Level M (~15% Recovery)</option>
+                            <option value="Q">Level Q (~25% Recovery)</option>
+                            <option value="H">Level H (~30% Recovery)</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="mask-select">Data Mask Pattern</label>
+                        <select id="mask-select">
+                            <option value="auto" selected>Auto (Lowest Penalty)</option>
+                            <option value="0">Mask 0: (r + c) mod 2 == 0</option>
+                            <option value="1">Mask 1: r mod 2 == 0</option>
+                            <option value="2">Mask 2: c mod 3 == 0</option>
+                            <option value="3">Mask 3: (r + c) mod 3 == 0</option>
+                            <option value="4">Mask 4: (⌊r/2⌋ + ⌊c/3⌋) mod 2 == 0</option>
+                            <option value="5">Mask 5: ((rc) mod 2 + (rc) mod 3) == 0</option>
+                            <option value="6">Mask 6: ((rc) mod 2 + (rc) mod 3) mod 2 == 0</option>
+                            <option value="7">Mask 7: ((r+c) mod 2 + (rc) mod 3) mod 2 == 0</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="qr-status" class="status-banner" role="status" aria-live="polite"></div>
+
+                <dl id="qr-metrics" class="metrics-list"></dl>
+
+                <div class="mask-table-box">
+                    <h2>8-Mask ISO Penalty Evaluation</h2>
+                    <div id="mask-scores-grid" class="mask-scores-grid"></div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
