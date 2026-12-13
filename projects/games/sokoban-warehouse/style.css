@@ -1,0 +1,376 @@
+:root {
+    --bg-surface: #05070d;
+    --bg-elevated: #0f1629;
+    --bg-input: #090e1c;
+    --border-color: rgba(148, 163, 184, 0.22);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-color: #38bdf8;
+    --ok-bg: rgba(16, 185, 129, 0.14);
+    --ok-border: rgba(52, 211, 153, 0.45);
+    --ok-text: #6ee7b7;
+    --warn-bg: rgba(239, 68, 68, 0.14);
+    --warn-border: rgba(248, 113, 113, 0.45);
+    --warn-text: #fca5a5;
+}
+
+:root[data-theme="light"] {
+    --bg-surface: #f5f7fb;
+    --bg-elevated: #ffffff;
+    --bg-input: #f8fafc;
+    --border-color: rgba(15, 23, 42, 0.14);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-color: #0284c7;
+    --ok-bg: rgba(5, 150, 105, 0.1);
+    --ok-border: rgba(5, 150, 105, 0.35);
+    --ok-text: #047857;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --warn-border: rgba(220, 38, 38, 0.35);
+    --warn-text: #b91c1c;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        sans-serif;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.mini-header {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.back-home-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.back-home-link:hover,
+.back-home-link:focus-visible {
+    text-decoration: underline;
+}
+
+.theme-toggle,
+.chip,
+.dpad-btn,
+.btn-primary {
+    padding: 0.44rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-toggle:hover,
+.chip:hover:not(:disabled),
+.dpad-btn:hover {
+    border-color: var(--accent-color);
+}
+
+.chip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: #082f49;
+    border-color: transparent;
+}
+
+.soko-app {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+}
+
+.soko-hero h1 {
+    margin: 0 0 0.4rem;
+    font-size: 1.75rem;
+}
+
+.soko-hero p {
+    margin: 0 0 1.5rem;
+    color: var(--text-secondary);
+}
+
+.soko-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.85fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.soko-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.2rem;
+    min-width: 0;
+}
+
+.soko-card h2 {
+    margin: 0 0 0.8rem;
+    font-size: 1.04rem;
+}
+
+.board-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.level-picker {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+select {
+    padding: 0.44rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    color: var(--accent-color);
+}
+
+.stats-strip {
+    display: flex;
+    gap: 0.95rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+}
+
+.stats-strip strong {
+    color: var(--text-primary);
+}
+
+.status-banner {
+    margin-top: 0.85rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-banner.is-solved {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+}
+
+.status-banner.is-deadlock {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn-text);
+}
+
+.board-stage {
+    margin-top: 1rem;
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+}
+
+.warehouse-grid {
+    display: grid;
+    gap: 3px;
+    user-select: none;
+}
+
+.soko-cell {
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 800;
+    font-size: 0.95rem;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.soko-cell.is-wall {
+    background: #334155;
+    border-color: #475569;
+}
+
+.soko-cell.is-goal {
+    background: rgba(16, 185, 129, 0.16);
+    border: 2px dashed #10b981;
+}
+
+.soko-cell.is-box {
+    background: #d97706;
+    border-color: #f59e0b;
+    color: #ffffff;
+}
+
+.soko-cell.is-box.is-on-goal {
+    background: #059669;
+    border-color: #34d399;
+}
+
+.soko-cell.is-box.is-deadlock {
+    background: #dc2626;
+    border-color: #f87171;
+}
+
+.soko-cell.is-player {
+    background: var(--accent-color);
+    border-color: #bae6fd;
+    color: #082f49;
+}
+
+.legend-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.legend-strip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.tile-key {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.key-player {
+    background: var(--accent-color);
+}
+
+.key-box {
+    background: #d97706;
+}
+
+.key-goal {
+    border: 2px dashed #10b981;
+}
+
+.key-deadlock {
+    background: #dc2626;
+}
+
+.history-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+}
+
+.chip {
+    padding: 0.36rem 0.55rem;
+    font-size: 0.78rem;
+    background: var(--bg-input);
+}
+
+.dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    justify-content: center;
+    gap: 0.4rem;
+    margin: 1rem 0;
+}
+
+.dpad-btn {
+    height: 44px;
+    padding: 0;
+    font-size: 1.15rem;
+    background: var(--bg-input);
+}
+
+.custom-map-box {
+    margin-top: 1rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.helper-note {
+    margin: 0 0 0.55rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+textarea {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.35;
+}
+
+.full-btn {
+    width: 100%;
+    margin-top: 0.6rem;
+}
+
+@media (max-width: 860px) {
+    .soko-layout {
+        grid-template-columns: 1fr;
+    }
+}
