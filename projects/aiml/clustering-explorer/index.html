@@ -24,7 +24,7 @@
                 ← Back to Home
             </a>
         </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle color theme"
             title="Toggle light or dark theme">
             Toggle Theme
         </button>
@@ -101,6 +101,18 @@
                     <button type="button" id="clear-points-btn" class="btn-secondary">Clear Points</button>
                 </div>
 
+                <div class="control-group">
+                    <label for="point-x-input">New Point X (-1 to 1)</label>
+                    <input type="number" id="point-x-input" min="-1" max="1" step="0.1" value="0" />
+                </div>
+                <div class="control-group">
+                    <label for="point-y-input">New Point Y (-1 to 1)</label>
+                    <input type="number" id="point-y-input" min="-1" max="1" step="0.1" value="0" />
+                </div>
+                <div class="button-row">
+                    <button type="button" id="add-point-btn" class="btn-secondary">Add Point</button>
+                </div>
+
                 <dl id="metrics-list" class="metrics-list" aria-label="Clustering metrics"></dl>
             </article>
 
@@ -114,7 +126,7 @@
                         aria-label="Scatter plot of clustered points. Click to add a point."></canvas>
                 </div>
                 <div class="legend-strip">
-                    <span>Click canvas to add points</span>
+                    <span>Click canvas to add points, or use the X/Y controls</span>
                     <span>× markers are K-Means centroids</span>
                     <span>○ hollow points are DBSCAN noise</span>
                 </div>

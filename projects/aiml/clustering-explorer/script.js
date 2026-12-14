@@ -152,6 +152,9 @@ function init() {
     const minPtsVal = document.getElementById("minpts-val");
     const regenBtn = document.getElementById("regenerate-btn");
     const clearBtn = document.getElementById("clear-points-btn");
+    const pointXInput = document.getElementById("point-x-input");
+    const pointYInput = document.getElementById("point-y-input");
+    const addPointBtn = document.getElementById("add-point-btn");
     const summaryBadge = document.getElementById("summary-badge");
     const metricsList = document.getElementById("metrics-list");
 
@@ -258,15 +261,25 @@ function init() {
         evaluate();
     });
 
+    function addPoint(x, y) {
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+        points.push({
+            x: Math.max(-0.96, Math.min(0.96, x)),
+            y: Math.max(-0.96, Math.min(0.96, y)),
+        });
+        evaluate();
+    }
+
+    addPointBtn?.addEventListener("click", () => {
+        if (pointXInput?.value.trim() === "" || pointYInput?.value.trim() === "") return;
+        addPoint(Number(pointXInput.value), Number(pointYInput.value));
+    });
+
     canvas.addEventListener("click", (e) => {
         const rect = canvas.getBoundingClientRect();
         const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         const ny = 1 - ((e.clientY - rect.top) / rect.height) * 2;
-        points.push({
-            x: Math.max(-0.96, Math.min(0.96, nx)),
-            y: Math.max(-0.96, Math.min(0.96, ny)),
-        });
-        evaluate();
+        addPoint(nx, ny);
     });
 
     evaluate();

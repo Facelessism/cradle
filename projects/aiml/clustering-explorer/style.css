@@ -8,7 +8,7 @@
     --accent-color: #38bdf8;
 }
 
-:root[data-theme="light"] {
+:root.light-theme {
     --bg-surface: #f5f7fb;
     --bg-elevated: #ffffff;
     --bg-input: #f8fafc;
