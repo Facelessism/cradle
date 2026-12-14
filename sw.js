@@ -11,7 +11,7 @@
  *  - Supports skipWaiting to enable instant refresh upon new deploy
  */
 
-const CACHE_VERSION = "cradle-v1";
+const CACHE_VERSION = "cradle-v2";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -214,6 +214,18 @@ function getUrlVariants(urlString) {
   }
 }
 
+function isShellAsset(url) {
+  try {
+    const path = new URL(url).pathname.replace(/^\//, "");
+    return SHELL_ASSETS.some(asset => {
+      const clean = asset.replace(/^\.\//, "");
+      return clean === path || (clean !== "" && path.endsWith("/" + clean));
+    });
+  } catch {
+    return false;
+  }
+}
+
 /* ── Service Worker Lifecycle ──────────────────────────── */
 
 const swScope = typeof self !== "undefined" ? self : globalThis;
@@ -284,12 +296,24 @@ if (typeof swScope.addEventListener === "function") {
           if (isCacheableResponse(networkResponse)) {
             const cache = await caches.open(RUNTIME_CACHE);
             cache.put(request, networkResponse.clone());
+            // Refresh precached shell entries in place; otherwise the
+            // install-time copy shadows this fresher response offline.
+            if (isShellAsset(request.url)) {
+              const shellCache = await caches.open(SHELL_CACHE);
+              shellCache.put(request, networkResponse.clone());
+            }
           }
 
           return networkResponse;
         } catch (networkError) {
-          // 2. Network unavailable (offline) -> Serve from cache
-          const cachedResponse = await caches.match(request);
+          // 2. Network unavailable (offline) -> Serve from cache.
+          // Check the runtime cache first: caches.match() without a
+          // cacheName searches in creation order, so the older shell
+          // cache would otherwise shadow fresher runtime copies.
+          const runtimeCache = await caches.open(RUNTIME_CACHE);
+          const cachedResponse =
+            (await runtimeCache.match(request)) ||
+            (await caches.match(request));
           if (cachedResponse) {
             return cachedResponse;
           }
@@ -297,7 +321,9 @@ if (typeof swScope.addEventListener === "function") {
           // Handle directory vs index.html URL variants
           const variants = getUrlVariants(request.url);
           for (const variant of variants) {
-            const match = await caches.match(variant);
+            const match =
+              (await runtimeCache.match(variant)) ||
+              (await caches.match(variant));
             if (match) return match;
           }
 

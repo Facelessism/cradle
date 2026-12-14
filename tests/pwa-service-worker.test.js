@@ -550,3 +550,111 @@ test("Service Worker offline fetch handles bare URL without slash when index.htm
   );
   assert.equal(matched.body, "Snake Game Content");
 });
+
+test("Service Worker fetch handler serves fresh runtime copy offline, not the stale precached shell (#1335)", async () => {
+  const swPath = require.resolve("../sw.js");
+  const stores = new Map(); // insertion order = cache creation order
+  const normalize = req =>
+    new URL(typeof req === "string" ? req : req.url, "https://example.com/")
+      .href;
+
+  class FakeCache {
+    constructor(name) {
+      this.name = name;
+      if (!stores.has(name)) stores.set(name, new Map());
+    }
+    async put(req, res) {
+      stores.get(this.name).set(normalize(req), res);
+    }
+    async match(req) {
+      return stores.get(this.name).get(normalize(req)) || null;
+    }
+  }
+
+  const previousSelf = global.self;
+  const previousCaches = global.caches;
+  const previousFetch = global.fetch;
+  const listeners = {};
+  let online = true;
+
+  global.self = {
+    addEventListener: (type, handler) => {
+      listeners[type] = handler;
+    },
+    clients: { claim: async () => {} },
+    skipWaiting: async () => {},
+  };
+  global.caches = {
+    open: async name => new FakeCache(name),
+    // CacheStorage.match() without cacheName searches in creation order
+    // and returns the first hit, per spec.
+    match: async req => {
+      for (const cacheMap of stores.values()) {
+        if (cacheMap.has(normalize(req))) return cacheMap.get(normalize(req));
+      }
+      return null;
+    },
+    keys: async () => [...stores.keys()],
+    delete: async name => stores.delete(name),
+  };
+  global.fetch = async req => {
+    if (!online) throw new TypeError("Failed to fetch (offline)");
+    return {
+      body: `NEW:${normalize(req)}`,
+      status: 200,
+      headers: new Map([["content-type", "application/json"]]),
+      clone() {
+        return this;
+      },
+    };
+  };
+
+  try {
+    delete require.cache[swPath];
+    const sw = require("../sw.js");
+
+    assert.notEqual(
+      sw.CACHE_VERSION,
+      "cradle-v1",
+      "CACHE_VERSION must move past cradle-v1 so stuck v1 shell caches are evicted on activate"
+    );
+    assert.ok(listeners.fetch, "sw.js must register a fetch handler");
+
+    const targetUrl = "https://example.com/data/projects.json";
+    const shell = await global.caches.open(sw.SHELL_CACHE);
+    await shell.put(targetUrl, { body: "OLD:install-time", status: 200 });
+
+    const dispatch = async url => {
+      let promise;
+      listeners.fetch({
+        request: {
+          url,
+          method: "GET",
+          mode: "same-origin",
+          headers: new Map(),
+        },
+        respondWith: responsePromise => {
+          promise = responsePromise;
+        },
+      });
+      return (await promise).body;
+    };
+
+    online = true;
+    assert.match(await dispatch(targetUrl), /^NEW:/);
+    await new Promise(resolve => setTimeout(resolve, 10));
+
+    online = false;
+    assert.match(
+      await dispatch(targetUrl),
+      /^NEW:/,
+      "offline response must be the fresh runtime copy, not the install-time shell copy"
+    );
+  } finally {
+    delete require.cache[swPath];
+    if (previousSelf === undefined) delete global.self;
+    else global.self = previousSelf;
+    global.caches = previousCaches;
+    global.fetch = previousFetch;
+  }
+});
