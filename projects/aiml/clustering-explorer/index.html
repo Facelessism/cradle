@@ -20,7 +20,7 @@
 <body>
     <header class="mini-header">
         <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home" data-cradle-back-to-home data-variant="minimal" data-retain-category="true">
                 ← Back to Home
             </a>
         </nav>
@@ -103,11 +103,11 @@
 
                 <div class="control-group">
                     <label for="point-x-input">New Point X (-1 to 1)</label>
-                    <input type="number" id="point-x-input" min="-1" max="1" step="0.1" value="0" />
+                    <input type="number" id="point-x-input" min="-1" max="1" step="0.1" value="0" required />
                 </div>
                 <div class="control-group">
                     <label for="point-y-input">New Point Y (-1 to 1)</label>
-                    <input type="number" id="point-y-input" min="-1" max="1" step="0.1" value="0" />
+                    <input type="number" id="point-y-input" min="-1" max="1" step="0.1" value="0" required />
                 </div>
                 <div class="button-row">
                     <button type="button" id="add-point-btn" class="btn-secondary">Add Point</button>

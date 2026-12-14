@@ -136,6 +136,10 @@ body {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+:root.light-theme .badge {
+    color: #0369a1;
+}
+
 .canvas-wrap {
     width: 100%;
     border-radius: 10px;

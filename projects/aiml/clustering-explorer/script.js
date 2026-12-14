@@ -261,17 +261,18 @@ function init() {
         evaluate();
     });
 
-    function addPoint(x, y) {
+    function addPoint(x, y, inset = false) {
         if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-        points.push({
-            x: Math.max(-0.96, Math.min(0.96, x)),
-            y: Math.max(-0.96, Math.min(0.96, y)),
-        });
+        if (!inset && (Math.abs(x) > 1 || Math.abs(y) > 1)) return;
+        const clamp = (v) => (inset ? Math.max(-0.96, Math.min(0.96, v)) : v);
+        points.push({ x: clamp(x), y: clamp(y) });
         evaluate();
     }
 
     addPointBtn?.addEventListener("click", () => {
         if (pointXInput?.value.trim() === "" || pointYInput?.value.trim() === "") return;
+        if (typeof pointXInput?.reportValidity === "function" && !pointXInput.reportValidity()) return;
+        if (typeof pointYInput?.reportValidity === "function" && !pointYInput.reportValidity()) return;
         addPoint(Number(pointXInput.value), Number(pointYInput.value));
     });
 
@@ -279,7 +280,7 @@ function init() {
         const rect = canvas.getBoundingClientRect();
         const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         const ny = 1 - ((e.clientY - rect.top) / rect.height) * 2;
-        addPoint(nx, ny);
+        addPoint(nx, ny, true);
     });
 
     evaluate();
