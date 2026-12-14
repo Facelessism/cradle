@@ -587,10 +587,15 @@ test("Service Worker fetch handler serves fresh runtime copy offline, not the st
   global.caches = {
     open: async name => new FakeCache(name),
     // CacheStorage.match() without cacheName searches in creation order
-    // and returns the first hit, per spec.
-    match: async req => {
+    // and returns the first hit, per spec. With cacheName it only looks
+    // in that cache (and does not create it).
+    match: async (req, options) => {
+      const key = normalize(req);
+      if (options?.cacheName) {
+        return stores.get(options.cacheName)?.get(key) || null;
+      }
       for (const cacheMap of stores.values()) {
-        if (cacheMap.has(normalize(req))) return cacheMap.get(normalize(req));
+        if (cacheMap.has(key)) return cacheMap.get(key);
       }
       return null;
     },

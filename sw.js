@@ -310,9 +310,8 @@ if (typeof swScope.addEventListener === "function") {
           // Check the runtime cache first: caches.match() without a
           // cacheName searches in creation order, so the older shell
           // cache would otherwise shadow fresher runtime copies.
-          const runtimeCache = await caches.open(RUNTIME_CACHE);
           const cachedResponse =
-            (await runtimeCache.match(request)) ||
+            (await caches.match(request, { cacheName: RUNTIME_CACHE })) ||
             (await caches.match(request));
           if (cachedResponse) {
             return cachedResponse;
@@ -322,7 +321,7 @@ if (typeof swScope.addEventListener === "function") {
           const variants = getUrlVariants(request.url);
           for (const variant of variants) {
             const match =
-              (await runtimeCache.match(variant)) ||
+              (await caches.match(variant, { cacheName: RUNTIME_CACHE })) ||
               (await caches.match(variant));
             if (match) return match;
           }
