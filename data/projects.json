@@ -7,6 +7,13 @@
     "thumbnailHash": "e6aec8e6"
   },
   {
+    "title": "Adsr Synth Studio",
+    "category": "instruments",
+    "path": "projects/instruments/adsr-synth-studio/",
+    "dateAdded": "2026-12-07T15:52:49+05:30",
+    "thumbnailHash": "7916f7bc"
+  },
+  {
     "title": "Advanced QR Code Generator",
     "category": "productivity",
     "path": "projects/productivity/advanced-qr-code-generator/",
@@ -63,6 +70,13 @@
     "thumbnailHash": "ad86d2f6"
   },
   {
+    "title": "Binary Hex Inspector",
+    "category": "file-tools",
+    "path": "projects/file-tools/binary-hex-inspector/",
+    "dateAdded": "2026-12-07T15:49:47+05:30",
+    "thumbnailHash": "3de3a651"
+  },
+  {
     "title": "Brain Dump Collector",
     "category": "productivity",
     "path": "projects/productivity/brain-dump-collector/",
@@ -84,11 +98,25 @@
     "thumbnailHash": "7b574e33"
   },
   {
+    "title": "Cellular Automata Lab",
+    "category": "games",
+    "path": "projects/games/cellular-automata-lab/",
+    "dateAdded": "2026-12-07T15:55:52+05:30",
+    "thumbnailHash": "aa946f05"
+  },
+  {
     "title": "Chess",
     "category": "games",
     "path": "projects/games/chess/",
     "dateAdded": "2026-06-18T12:02:12+05:30",
     "thumbnailHash": "4f183793"
+  },
+  {
+    "title": "Clustering Explorer",
+    "category": "aiml",
+    "path": "projects/aiml/clustering-explorer/",
+    "dateAdded": "2026-12-07T15:43:29+05:30",
+    "thumbnailHash": "11a44082"
   },
   {
     "title": "Collaborative Whiteboard",
@@ -147,6 +175,13 @@
     "thumbnailHash": "49bc3202"
   },
   {
+    "title": "CSS Layout Sandbox",
+    "category": "editor",
+    "path": "projects/editor/css-layout-sandbox/",
+    "dateAdded": "2026-12-07T15:46:59+05:30",
+    "thumbnailHash": "02a55877"
+  },
+  {
     "title": "CSS Shape Designer",
     "category": "editor",
     "path": "projects/editor/css-shape-designer/",
@@ -166,6 +201,13 @@
     "path": "projects/misc/cyberpunk-pixel-art-generator/",
     "dateAdded": "2026-08-29T18:55:02+05:30",
     "thumbnailHash": "86b00fe0"
+  },
+  {
+    "title": "Deep Work Tracker",
+    "category": "productivity",
+    "path": "projects/productivity/deep-work-tracker/",
+    "dateAdded": "2026-12-07T16:01:41+05:30",
+    "thumbnailHash": "82e98e62"
   },
   {
     "title": "Dot Game",
@@ -201,6 +243,13 @@
     "path": "projects/file-tools/file-difference-visualizer/",
     "dateAdded": "2026-07-24T02:10:21+05:30",
     "thumbnailHash": "2376a0d1"
+  },
+  {
+    "title": "Finite Automaton Builder",
+    "category": "math",
+    "path": "projects/math/finite-automaton-builder/",
+    "dateAdded": "2026-12-07T05:42:11+05:30",
+    "thumbnailHash": "85bd67ad"
   },
   {
     "title": "Flashcard Study",
@@ -243,6 +292,13 @@
     "path": "projects/instruments/guzheng/",
     "dateAdded": "2026-08-22T10:19:11+05:30",
     "thumbnailHash": "164d1964"
+  },
+  {
+    "title": "Http Cors Simulator",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/http-cors-simulator/",
+    "dateAdded": "2026-12-06T23:10:58+05:30",
+    "thumbnailHash": "bba9125f"
   },
   {
     "title": "Image Classifier",
@@ -299,6 +355,13 @@
     "path": "projects/productivity/knowledge-graph/",
     "dateAdded": "2026-08-31T12:43:04Z",
     "thumbnailHash": "a7ec20d8"
+  },
+  {
+    "title": "Linear Transform Visualizer",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/linear-transform-visualizer/",
+    "dateAdded": "2026-12-06T23:14:46+05:30",
+    "thumbnailHash": "5d25247e"
   },
   {
     "title": "Ludo Game",
@@ -364,11 +427,25 @@
     "thumbnailHash": "b6ae7f67"
   },
   {
+    "title": "Nonogram Puzzle",
+    "category": "games",
+    "path": "projects/games/nonogram-puzzle/",
+    "dateAdded": "2026-12-07T15:58:34+05:30",
+    "thumbnailHash": "3648c258"
+  },
+  {
     "title": "Pathfinding Visualizer",
     "category": "math",
     "path": "projects/math/pathfinding-visualizer/",
     "dateAdded": "2026-08-31T12:17:09Z",
     "thumbnailHash": "eda855c2"
+  },
+  {
+    "title": "Perceptron Boundary Lab",
+    "category": "aiml",
+    "path": "projects/aiml/perceptron-boundary-lab/",
+    "dateAdded": "2026-12-07T15:40:12+05:30",
+    "thumbnailHash": "c4f7936a"
   },
   {
     "title": "Percussion",
@@ -406,6 +483,13 @@
     "thumbnailHash": "8410a63c"
   },
   {
+    "title": "Prime Sieve Visualizer",
+    "category": "math",
+    "path": "projects/math/prime-sieve-visualizer/",
+    "dateAdded": "2026-12-07T05:38:28+05:30",
+    "thumbnailHash": "b6078b97"
+  },
+  {
     "title": "Procedural Dungeon Generator",
     "category": "games",
     "path": "projects/games/procedural-dungeon-generator/",
@@ -418,6 +502,13 @@
     "path": "projects/productivity/reading-progress-tracker/",
     "dateAdded": "2026-07-21T22:55:08+05:30",
     "thumbnailHash": "8a6681c0"
+  },
+  {
+    "title": "Regex Railroad Debugger",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/regex-railroad-debugger/",
+    "dateAdded": "2026-12-06T22:40:40+05:30",
+    "thumbnailHash": "19eb7aba"
   },
   {
     "title": "Regex Visualizer",
@@ -446,6 +537,13 @@
     "path": "projects/misc/sound-wave-visualizer/",
     "dateAdded": "2026-07-21T22:59:49+05:30",
     "thumbnailHash": "f9b11014"
+  },
+  {
+    "title": "Sql Query Sandbox",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/sql-query-sandbox/",
+    "dateAdded": "2026-12-06T23:07:39+05:30",
+    "thumbnailHash": "fe2f4873"
   },
   {
     "title": "Stone Paper Scissors Game",

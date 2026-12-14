@@ -8,7 +8,7 @@
     --accent-color: #38bdf8;
 }
 
-:root[data-theme="light"] {
+:root.light-theme {
     --bg-surface: #f5f7fb;
     --bg-elevated: #ffffff;
     --bg-input: #f8fafc;
@@ -134,6 +134,10 @@ body {
     border: 1px solid var(--border-color);
     color: var(--accent-color);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root.light-theme .badge {
+    color: #0369a1;
 }
 
 .canvas-wrap {

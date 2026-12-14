@@ -8,12 +8,13 @@
         content="Simulate Fetch and CORS preflight rules, evaluate credentialed wildcard conflicts, inspect exposed response headers, and generate valid server CORS headers." />
     <title>HTTP Status, Header & CORS Simulator — Cradle</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
 </head>
 
 <body>
     <header class="mini-header">
         <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home" data-cradle-back-to-home data-variant="minimal" data-retain-category="true">
                 ← Back to Home
             </a>
         </nav>
@@ -152,6 +153,7 @@ X-RateLimit-Remaining: 42</textarea>
 
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
+    <script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
 </body>
 
 </html>
