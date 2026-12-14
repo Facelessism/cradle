@@ -120,9 +120,16 @@ function calculateReadingStreak(sessions = []) {
   }
 
   // Extract unique sorted dates (YYYY-MM-DD)
+
+  const todayDate = new Date();
+  todayDate.setHours(0, 0, 0, 0);
+
   const uniqueDates = Array.from(
     new Set(
-      sessions.map(s => (s.date ? s.date.split("T")[0] : null)).filter(Boolean)
+      sessions
+        .map(s => (s.date ? s.date.split("T")[0] : null))
+        .filter(Boolean)
+        .filter(date => new Date(`${date}T00:00:00`) <= todayDate)
     )
   ).sort();
 

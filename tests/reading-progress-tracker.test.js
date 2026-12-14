@@ -75,6 +75,15 @@ test("calculateReadingStreak calculates longest streak correctly", () => {
   ];
   const r = calculateReadingStreak(sessions);
   assert.equal(r.longestStreak, 3);
+});       test("calculateReadingStreak ignores future sessions", () => {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const futureDate = tomorrow.toISOString().split("T")[0];
+
+  const r = calculateReadingStreak([{ date: futureDate }]);
+
+  assert.equal(r.currentStreak, 0);
+  assert.equal(r.longestStreak, 0);
 });
 
 test("calculateReadingStreak deduplicates multiple sessions on the same day", () => {
