@@ -150,7 +150,7 @@ function renderPresetsUI() {
 });
 
 if (fileUpload) {
-  fileUpload.addEventListener("change", e => {
+  fileUpload.addEventListener("change", async e => {
     const file = e.target.files?.[0];
 
     if (!file) {

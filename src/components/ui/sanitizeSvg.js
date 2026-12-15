@@ -109,6 +109,11 @@
    * @param {boolean} [options.allowExternal=false] - Allow remote image/use references.
    * @returns {{ safe: boolean, violations: Array<string> }}
    */
+  function hasGlobalMatch(regex, text) {
+    regex.lastIndex = 0;
+    return regex.test(text);
+  }
+
   function validateSvgThumbnail(svgContent, options = {}) {
     if (typeof svgContent !== "string" || !svgContent.trim()) {
       return {
@@ -126,8 +131,10 @@
     }
 
     // Check DOCTYPE and XML entities
-    if (DOCTYPE_ENTITY_REGEX.test(trimmed)) {
-      violations.push("Contains <!DOCTYPE> or <!ENTITY> declarations (XXE risk).");
+    if (hasGlobalMatch(DOCTYPE_ENTITY_REGEX, trimmed)) {
+      violations.push(
+        "Contains <!DOCTYPE> or <!ENTITY> declarations (XXE risk)."
+      );
     }
 
     // Check blocked elements
@@ -141,35 +148,53 @@
     // Check event handlers
     const eventMatch = trimmed.match(/\s+(on[a-z0-9_-]+)\s*=/i);
     if (eventMatch) {
-      violations.push(`Contains inline event handler attribute "${eventMatch[1]}".`);
+      violations.push(
+        `Contains inline event handler attribute "${eventMatch[1]}".`
+      );
     }
 
     // Check dangerous protocols (javascript:, vbscript:, data:text/html)
-    if (/\b(?:href|xlink:href|src)\s*=\s*["']?\s*(javascript|vbscript|data:(?!image\/))/i.test(trimmed)) {
-      violations.push("Contains dangerous protocol (e.g. javascript: or data: URL).");
+    if (
+      /\b(?:href|xlink:href|src)\s*=\s*["']?\s*(javascript|vbscript|data:(?!image\/))/i.test(
+        trimmed
+      )
+    ) {
+      violations.push(
+        "Contains dangerous protocol (e.g. javascript: or data: URL)."
+      );
     }
 
     // Check external network references
     if (!options.allowExternal) {
-      if (/<(use|image|feImage)\b[^>]*?\s+(?:href|xlink:href)\s*=\s*["']\s*(?:https?:|\/\/)/i.test(trimmed)) {
-        violations.push("Contains external network reference in <use>, <image>, or <feImage>.");
+      if (
+        /<(use|image|feImage)\b[^>]*?\s+(?:href|xlink:href)\s*=\s*["']\s*(?:https?:|\/\/)/i.test(
+          trimmed
+        )
+      ) {
+        violations.push(
+          "Contains external network reference in <use>, <image>, or <feImage>."
+        );
       }
-      if (STYLE_IMPORT_REGEX.test(trimmed)) {
+      if (hasGlobalMatch(STYLE_IMPORT_REGEX, trimmed)) {
         violations.push("Contains @import external stylesheet in <style>.");
       }
-      if (DANGEROUS_STYLE_URL_REGEX.test(trimmed)) {
-        violations.push("Contains remote or dangerous url() in style declaration.");
+      if (hasGlobalMatch(DANGEROUS_STYLE_URL_REGEX, trimmed)) {
+        violations.push(
+          "Contains remote or dangerous url() in style declaration."
+        );
       }
     }
 
     // Check CSS expressions
-    if (CSS_EXPRESSION_REGEX.test(trimmed)) {
+    if (hasGlobalMatch(CSS_EXPRESSION_REGEX, trimmed)) {
       violations.push("Contains dangerous dynamic CSS expression/behavior.");
     }
 
     // Check SMIL animation hijacking
-    if (SMIL_DANGEROUS_ATTR_REGEX.test(trimmed)) {
-      violations.push("Contains SMIL animation modifying dangerous target attributes.");
+    if (hasGlobalMatch(SMIL_DANGEROUS_ATTR_REGEX, trimmed)) {
+      violations.push(
+        "Contains SMIL animation modifying dangerous target attributes."
+      );
     }
 
     return {

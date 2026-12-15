@@ -109,6 +109,8 @@ Handles all visual presentation. Tile colours are assigned through CSS classes n
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - 4×4 sliding tile grid with merge-on-collision logic
 - Score counter and persistent best score via `CradleStorage`
 - Keyboard (arrow keys) and WASD controls

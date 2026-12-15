@@ -143,6 +143,16 @@ function createBrowserSandbox() {
         children.push(child);
         return child;
       },
+      append: (...nodes) => {
+        children.push(...nodes);
+      },
+      prepend: (...nodes) => {
+        children.unshift(...nodes);
+      },
+      replaceChildren: (...nodes) => {
+        children.length = 0;
+        children.push(...nodes);
+      },
       add: (child, before) => {
         if (before && children.includes(before)) {
           children.splice(children.indexOf(before), 0, child);
@@ -272,6 +282,8 @@ function createBrowserSandbox() {
 
     createElement: tag => createDummyElement(tag),
     createElementNS: (ns, tag) => createDummyElement(tag),
+    createTextNode: text => ({ nodeType: 3, textContent: String(text || "") }),
+    createDocumentFragment: () => createDummyElement("fragment"),
     getElementById: () => createDummyElement("div"),
     querySelector: () => createDummyElement("div"),
     querySelectorAll: () => [createDummyElement("div")],
@@ -549,6 +561,20 @@ function createBrowserSandbox() {
     FormData: class {
       append() {}
     },
+    TextEncoder,
+    TextDecoder,
+    atob,
+    btoa,
+    crypto: require("crypto").webcrypto,
+    AbortController:
+      typeof AbortController !== "undefined"
+        ? AbortController
+        : class {
+            constructor() {
+              this.signal = {};
+            }
+            abort() {}
+          },
     // External CDN stub proxies
     Chart: dummyObj,
     marked: {
@@ -632,14 +658,14 @@ function resolveModulePath(specifier, baseDir) {
 }
 
 function transformModuleSource(code) {
-  let executableCode = code.replace(MODULE_IMPORT_RE, "");
-  if (
-    /\bexport\s+(default|const|let|var|function|class|\{)/.test(executableCode)
-  ) {
-    executableCode = executableCode
-      .replace(/\bexport\s+default\s+/g, "")
-      .replace(/\bexport\s+(?=(const|let|var|function|class|\{))/g, "");
-  }
+  let executableCode = code
+    .replace(MODULE_IMPORT_RE, "")
+    .replace(/^[ \t]*export\s*\{[^}]*\}[ \t]*;?[ \t]*$/gm, "")
+    .replace(/\bexport\s+default\s+/g, "")
+    .replace(
+      /\bexport\s+(?=(async\s+function\b|const\b|let\b|var\b|function\b|class\b))/g,
+      ""
+    );
   return executableCode.replace(/^(const|let)\s+/gm, "var ");
 }
 
@@ -706,7 +732,7 @@ function executeScriptSource({
   }
 }
 
-test("Smoke test: every mini project loads without JS errors", () => {
+test("Smoke test: every mini project loads without JS errors", async () => {
   assert.ok(fs.existsSync(PROJECTS_JSON), "data/projects.json must exist");
   const projects = JSON.parse(fs.readFileSync(PROJECTS_JSON, "utf-8"));
   assert.ok(
@@ -783,6 +809,9 @@ test("Smoke test: every mini project loads without JS errors", () => {
       });
     }
   }
+
+  // Allow any queued async initialization microtasks (e.g. Web Crypto / fetch fallbacks) to settle cleanly
+  await new Promise(resolve => setTimeout(resolve, 30));
 
   if (errors.length > 0) {
     assert.fail(

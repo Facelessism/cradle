@@ -29,7 +29,10 @@
     <div class="container">
       <header>
         <h1>📡 Morse Code Studio</h1>
-        <p>Encode, decode, synthesize CW sidetones, and decode live audio signals in real time.</p>
+        <p>
+          Encode, decode, synthesize CW sidetones, and decode live audio signals
+          in real time.
+        </p>
       </header>
 
       <main role="main">
@@ -57,32 +60,80 @@
         </div>
 
         <!-- Main Toolbar -->
-        <div class="toolbar" aria-label="Morse code translation and playback controls">
-          <button id="encodeBtn" type="button" aria-label="Encode plain text to Morse code">Encode →</button>
-          <button id="decodeBtn" type="button" aria-label="Decode Morse code to plain text">← Decode</button>
-          <button id="playBtn" type="button" aria-label="Play Morse code as synthesized audio">▶ Play</button>
-          <button id="copyBtn" type="button" aria-label="Copy output to clipboard">📋 Copy</button>
-          <button id="clearBtn" type="button" aria-label="Clear all input and output fields">🗑 Clear</button>
+        <div
+          class="toolbar"
+          aria-label="Morse code translation and playback controls"
+        >
+          <button
+            id="encodeBtn"
+            type="button"
+            aria-label="Encode plain text to Morse code"
+          >
+            Encode →
+          </button>
+          <button
+            id="decodeBtn"
+            type="button"
+            aria-label="Decode Morse code to plain text"
+          >
+            ← Decode
+          </button>
+          <button
+            id="playBtn"
+            type="button"
+            aria-label="Play Morse code as synthesized audio"
+          >
+            ▶ Play
+          </button>
+          <button
+            id="copyBtn"
+            type="button"
+            aria-label="Copy output to clipboard"
+          >
+            📋 Copy
+          </button>
+          <button
+            id="clearBtn"
+            type="button"
+            aria-label="Clear all input and output fields"
+          >
+            🗑 Clear
+          </button>
         </div>
 
         <!-- Audio Synthesis & CW Timing Controls Card -->
-        <section class="card synthesis-card" aria-labelledby="synth-settings-heading">
+        <section
+          class="card synthesis-card"
+          aria-labelledby="synth-settings-heading"
+        >
           <div class="card-header">
             <h2 id="synth-settings-heading">🎛 Audio Synthesis & CW Timing</h2>
-            <button id="testPitchBtn" type="button" class="btn-subtle" aria-label="Preview sidetone pitch audio">🔊 Test Sidetone</button>
+            <button
+              id="testPitchBtn"
+              type="button"
+              class="btn-subtle"
+              aria-label="Preview sidetone pitch audio"
+            >
+              🔊 Test Sidetone
+            </button>
           </div>
 
           <div class="controls-grid">
             <!-- Character Speed (Paris standard) -->
             <div class="control-group">
               <div class="speed-header">
-                <label id="speed-label" for="speedSlider">Character Speed (Paris WPM)</label>
-                <span id="speedValue" role="status" aria-live="polite">20 WPM</span>
+                <label id="speed-label" for="speedSlider"
+                  >Character Speed (Paris WPM)</label
+                >
+                <span id="speedValue" role="status" aria-live="polite"
+                  >20 WPM</span
+                >
               </div>
               <input
                 type="range"
                 id="speedSlider"
                 aria-label="Character Speed in Words Per Minute"
+                title="Character speed in words per minute (5 to 60 WPM)"
                 min="5"
                 max="60"
                 value="20"
@@ -92,19 +143,27 @@
                 aria-valuenow="20"
                 aria-valuetext="20 WPM"
               />
-              <span class="control-hint">Dit: 60 ms | Dah: 180 ms (standard 50 dot-units PARIS calibration)</span>
+              <span class="control-hint"
+                >Dit: 60 ms | Dah: 180 ms (standard 50 dot-units PARIS
+                calibration)</span
+              >
             </div>
 
             <!-- Sidetone Pitch -->
             <div class="control-group">
               <div class="speed-header">
-                <label id="pitch-label" for="pitchSlider">Sidetone Pitch (Frequency)</label>
-                <span id="pitchValue" role="status" aria-live="polite">650 Hz</span>
+                <label id="pitch-label" for="pitchSlider"
+                  >Sidetone Pitch (Frequency)</label
+                >
+                <span id="pitchValue" role="status" aria-live="polite"
+                  >650 Hz</span
+                >
               </div>
               <input
                 type="range"
                 id="pitchSlider"
                 aria-label="Sidetone Pitch in Hertz"
+                title="Sidetone pitch in Hertz (300 to 1000 Hz)"
                 min="300"
                 max="1000"
                 value="650"
@@ -114,7 +173,9 @@
                 aria-valuenow="650"
                 aria-valuetext="650 Hz"
               />
-              <span class="control-hint">Adjustable CW audio carrier frequency (300 Hz – 1000 Hz)</span>
+              <span class="control-hint"
+                >Adjustable CW audio carrier frequency (300 Hz – 1000 Hz)</span
+              >
             </div>
           </div>
 
@@ -122,21 +183,33 @@
           <div class="farnsworth-section">
             <div class="farnsworth-header">
               <label class="toggle-container" for="farnsworthToggle">
-                <input type="checkbox" id="farnsworthToggle" aria-label="Enable Farnsworth Timing" />
+                <input
+                  type="checkbox"
+                  id="farnsworthToggle"
+                  aria-label="Enable Farnsworth Timing"
+                />
                 <span class="toggle-text">Enable ARRL Farnsworth Spacing</span>
               </label>
               <span class="badge-hint">Amateur Radio CW Learning Mode</span>
             </div>
 
-            <div id="farnsworthControls" class="farnsworth-controls is-disabled">
+            <div
+              id="farnsworthControls"
+              class="farnsworth-controls is-disabled"
+            >
               <div class="speed-header">
-                <label id="farnsworth-label" for="farnsworthSlider">Overall Farnsworth Speed</label>
-                <span id="farnsworthValue" role="status" aria-live="polite">12 WPM</span>
+                <label id="farnsworth-label" for="farnsworthSlider"
+                  >Overall Farnsworth Speed</label
+                >
+                <span id="farnsworthValue" role="status" aria-live="polite"
+                  >12 WPM</span
+                >
               </div>
               <input
                 type="range"
                 id="farnsworthSlider"
                 aria-label="Farnsworth Overall Speed in Words Per Minute"
+                title="Farnsworth overall speed in words per minute (5 to 60 WPM)"
                 min="5"
                 max="60"
                 value="12"
@@ -147,7 +220,10 @@
                 aria-valuetext="12 WPM"
                 disabled
               />
-              <span class="control-hint">Maintains fast character sound while elongating pauses between letters and words.</span>
+              <span class="control-hint"
+                >Maintains fast character sound while elongating pauses between
+                letters and words.</span
+              >
             </div>
           </div>
         </section>
@@ -157,30 +233,57 @@
           <div class="card-header">
             <div>
               <h2 id="decoder-heading">🎙 Live Audio Decoder (CW Listener)</h2>
-              <p class="section-subtitle">Real-time CW audio demodulation via Web Audio AnalyserNode FFT peak detection & tone thresholding</p>
+              <p class="section-subtitle">
+                Real-time CW audio demodulation via Web Audio AnalyserNode FFT
+                peak detection & tone thresholding
+              </p>
             </div>
-            <span id="decoderStatus" class="status-badge status-idle">Idle</span>
+            <span id="decoderStatus" class="status-badge status-idle"
+              >Idle</span
+            >
           </div>
 
           <!-- Decoder Top Bar -->
           <div class="decoder-toolbar">
-            <button id="startDecoderBtn" type="button" class="btn-listen" aria-label="Start audio listening and decoding">🎤 Start Listening</button>
+            <button
+              id="startDecoderBtn"
+              type="button"
+              class="btn-listen"
+              aria-label="Start audio listening and decoding"
+            >
+              🎤 Start Listening
+            </button>
 
             <div class="indicators-group">
               <div class="indicator-item">
                 <span class="indicator-label">CW Carrier:</span>
-                <div id="cwSignalLed" class="signal-led" title="Carrier Tone Detected" aria-label="CW Tone Carrier Active Indicator"></div>
+                <div
+                  id="cwSignalLed"
+                  class="signal-led"
+                  title="Carrier Tone Detected"
+                  aria-label="CW Tone Carrier Active Indicator"
+                ></div>
               </div>
               <div class="indicator-item">
                 <span class="indicator-label">Buffer:</span>
-                <span id="liveMorseBuffer" class="morse-buffer-pill" aria-label="Current character Morse symbols in progress">—</span>
+                <span
+                  id="liveMorseBuffer"
+                  class="morse-buffer-pill"
+                  aria-label="Current character Morse symbols in progress"
+                  >—</span
+                >
               </div>
             </div>
           </div>
 
           <!-- Real-Time Spectrum Canvas Visualizer -->
           <div class="visualizer-container">
-            <canvas id="decoderVisualizer" width="700" height="90" aria-label="Audio frequency spectrum visualizer"></canvas>
+            <canvas
+              id="decoderVisualizer"
+              width="700"
+              height="90"
+              aria-label="Audio frequency spectrum visualizer"
+            ></canvas>
             <div class="visualizer-legend">
               <span id="detectedPeakFreq">Detected Peak: -- Hz</span>
               <span id="signalLevelText">Signal Level: -- / 100</span>
@@ -192,13 +295,18 @@
           <div class="decoder-tuning-grid">
             <div class="control-group">
               <div class="speed-header">
-                <label id="dec-freq-label" for="decoderFreqSlider">Target Tone Pitch</label>
-                <span id="decoderFreqValue" role="status" aria-live="polite">650 Hz</span>
+                <label id="dec-freq-label" for="decoderFreqSlider"
+                  >Target Tone Pitch</label
+                >
+                <span id="decoderFreqValue" role="status" aria-live="polite"
+                  >650 Hz</span
+                >
               </div>
               <input
                 type="range"
                 id="decoderFreqSlider"
                 aria-label="Decoder Target Pitch in Hertz"
+                title="Decoder target tone pitch in Hertz (300 to 1000 Hz)"
                 min="300"
                 max="1000"
                 value="650"
@@ -212,13 +320,21 @@
 
             <div class="control-group">
               <div class="speed-header">
-                <label id="dec-thresh-label" for="decoderThresholdSlider">Audio Threshold</label>
-                <span id="decoderThresholdValue" role="status" aria-live="polite">40</span>
+                <label id="dec-thresh-label" for="decoderThresholdSlider"
+                  >Audio Threshold</label
+                >
+                <span
+                  id="decoderThresholdValue"
+                  role="status"
+                  aria-live="polite"
+                  >40</span
+                >
               </div>
               <input
                 type="range"
                 id="decoderThresholdSlider"
                 aria-label="Decoder Audio Magnitude Threshold"
+                title="Decoder audio detection threshold (10 to 90)"
                 min="10"
                 max="90"
                 value="40"
@@ -232,13 +348,18 @@
 
             <div class="control-group">
               <div class="speed-header">
-                <label id="dec-wpm-label" for="decoderWpmSlider">Decoder WPM</label>
-                <span id="decoderWpmValue" role="status" aria-live="polite">20 WPM</span>
+                <label id="dec-wpm-label" for="decoderWpmSlider"
+                  >Decoder WPM</label
+                >
+                <span id="decoderWpmValue" role="status" aria-live="polite"
+                  >20 WPM</span
+                >
               </div>
               <input
                 type="range"
                 id="decoderWpmSlider"
                 aria-label="Decoder Speed in Words Per Minute"
+                title="Decoder speed in words per minute (5 to 60 WPM)"
                 min="5"
                 max="60"
                 value="20"
@@ -253,7 +374,9 @@
 
           <!-- Live Decoded Text Stream -->
           <div class="decoded-stream-section">
-            <label id="decoded-feed-label" for="decodedFeed">Live Decoded Plain Text</label>
+            <label id="decoded-feed-label" for="decodedFeed"
+              >Live Decoded Plain Text</label
+            >
             <textarea
               id="decodedFeed"
               readonly
@@ -262,9 +385,27 @@
             ></textarea>
 
             <div class="decoded-actions">
-              <button id="copyDecodedBtn" type="button" aria-label="Copy decoded text to clipboard">📋 Copy Decoded</button>
-              <button id="clearDecodedBtn" type="button" aria-label="Clear decoded text">🗑 Clear Decoded</button>
-              <button id="sendToInputBtn" type="button" aria-label="Send decoded text to input textarea">⬆ Send to Plain Text</button>
+              <button
+                id="copyDecodedBtn"
+                type="button"
+                aria-label="Copy decoded text to clipboard"
+              >
+                📋 Copy Decoded
+              </button>
+              <button
+                id="clearDecodedBtn"
+                type="button"
+                aria-label="Clear decoded text"
+              >
+                🗑 Clear Decoded
+              </button>
+              <button
+                id="sendToInputBtn"
+                type="button"
+                aria-label="Send decoded text to input textarea"
+              >
+                ⬆ Send to Plain Text
+              </button>
             </div>
           </div>
         </section>

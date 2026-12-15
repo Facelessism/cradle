@@ -27,7 +27,6 @@ function clearAudioBlocked() {
   }
 }
 
-
 if (typeof GuzhengEngine.onSampleError === "function") {
   GuzhengEngine.onSampleError(err => {
     showAudioBlocked();
@@ -136,23 +135,63 @@ document.addEventListener("pointercancel", () => {
   lastPluckedNote = null;
 });
 
-document.addEventListener("keydown", event => {
-  const note = GuzhengEngine.getNoteFromKey(event.key);
+if (typeof CradleKeybinds !== "undefined") {
+  const guzhengActions = GuzhengEngine.STRINGS.map(s => ({
+    id: `note_${s.note}`,
+    label: `String ${s.note}`,
+    group: "Strings (Low to High)",
+    defaultKey: s.key,
+  }));
 
-  if (!note || pressedKeyboardKeys.has(event.code)) {
-    return;
+  function syncGuzhengLabels(kb) {
+    GuzhengEngine.STRINGS.forEach(s => {
+      const btn = getStringElement(s.note);
+      if (!btn) return;
+      const label = kb.getLabel(`note_${s.note}`);
+      btn.dataset.key = kb.getKey(`note_${s.note}`);
+      const kbd = btn.querySelector("kbd");
+      if (kbd) kbd.textContent = label;
+    });
   }
 
-  event.preventDefault();
+  const guzhengKeybinds = CradleKeybinds.create({
+    gameId: "guzheng",
+    title: "Virtual Guzheng",
+    mountButton: ".guzheng-header",
+    ignoreRepeat: true,
+    actions: guzhengActions,
+    onChange: () => syncGuzhengLabels(guzhengKeybinds),
+    onAction: (actionId, event) => {
+      const note = actionId.replace(/^note_/, "");
+      if (pressedKeyboardKeys.has(event.code)) return;
+      event.preventDefault();
+      pressedKeyboardKeys.add(event.code);
+      pluck(getStringElement(note));
+    },
+    onActionRelease: (_actionId, event) => {
+      pressedKeyboardKeys.delete(event.code);
+    },
+  });
+  syncGuzhengLabels(guzhengKeybinds);
+} else {
+  document.addEventListener("keydown", event => {
+    const note = GuzhengEngine.getNoteFromKey(event.key);
 
-  pressedKeyboardKeys.add(event.code);
+    if (!note || pressedKeyboardKeys.has(event.code)) {
+      return;
+    }
 
-  pluck(getStringElement(note));
-});
+    event.preventDefault();
 
-document.addEventListener("keyup", event => {
-  pressedKeyboardKeys.delete(event.code);
-});
+    pressedKeyboardKeys.add(event.code);
+
+    pluck(getStringElement(note));
+  });
+
+  document.addEventListener("keyup", event => {
+    pressedKeyboardKeys.delete(event.code);
+  });
+}
 
 window.addEventListener("blur", () => {
   pressedKeyboardKeys.clear();

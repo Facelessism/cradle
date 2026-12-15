@@ -53,7 +53,6 @@ if (engine && typeof engine.onSampleError === "function") {
   });
 }
 
-
 let isAudioBlocked = false;
 
 function showAudioBlockedUI(message) {
@@ -508,9 +507,7 @@ function handleKeyup(event) {
 
   // Only release the note if no other physical key or pointer is holding it
   const isHeldByKeyboard = [...pressedKeyboardKeys].some(
-    c =>
-      KEY_CODES[c] === note ||
-      (engine && engine.getNoteFromKey(c) === note)
+    c => KEY_CODES[c] === note || (engine && engine.getNoteFromKey(c) === note)
   );
   const isHeldByPointer = [...activePointers.values()].some(
     k => k && k.dataset && k.dataset.note === note
@@ -553,7 +550,11 @@ function initMidiAccess() {
           input.onmidimessage = handleMidiMessage;
         }
         midiAccess.onstatechange = e => {
-          if (e.port && e.port.type === "input" && e.port.state === "connected") {
+          if (
+            e.port &&
+            e.port.type === "input" &&
+            e.port.state === "connected"
+          ) {
             e.port.onmidimessage = handleMidiMessage;
           }
         };
@@ -564,9 +565,118 @@ function initMidiAccess() {
   }
 }
 
+let pianoKeybinds = null;
+
+if (doc && typeof CradleKeybinds !== "undefined") {
+  const defaultPianoNotes = [
+    { note: "C3", key: "a" },
+    { note: "C#3", key: "1" },
+    { note: "D3", key: "s" },
+    { note: "D#3", key: "2" },
+    { note: "E3", key: "d" },
+    { note: "F3", key: "f" },
+    { note: "F#3", key: "3" },
+    { note: "G3", key: "g" },
+    { note: "G#3", key: "4" },
+    { note: "A3", key: "h" },
+    { note: "A#3", key: "5" },
+    { note: "B3", key: "j" },
+    { note: "C4", key: "k" },
+    { note: "C#4", key: "6" },
+    { note: "D4", key: "l" },
+    { note: "D#4", key: "7" },
+    { note: "E4", key: "z" },
+    { note: "F4", key: "x" },
+    { note: "F#4", key: "8" },
+    { note: "G4", key: "c" },
+    { note: "G#4", key: "9" },
+    { note: "A4", key: "v" },
+    { note: "A#4", key: "0" },
+    { note: "B4", key: "b" },
+    { note: "C5", key: "n" },
+    { note: "C#5", key: "!" },
+    { note: "D5", key: "m" },
+    { note: "D#5", key: "@" },
+    { note: "E5", key: "q" },
+    { note: "F5", key: "w" },
+    { note: "F#5", key: "#" },
+    { note: "G5", key: "e" },
+    { note: "G#5", key: "$" },
+    { note: "A5", key: "r" },
+    { note: "A#5", key: "%" },
+    { note: "B5", key: "t" },
+    { note: "C6", key: "y" },
+    { note: "C#6", key: "^" },
+    { note: "D6", key: "u" },
+    { note: "D#6", key: "&" },
+    { note: "E6", key: "i" },
+  ];
+
+  const pianoActions = defaultPianoNotes.map(item => {
+    const octave = item.note.slice(-1);
+    return {
+      id: `note_${item.note}`,
+      label: `Play ${item.note}`,
+      group: `Octave ${octave}`,
+      defaultKey: item.key,
+    };
+  });
+
+  function syncPianoKeycaps(kb) {
+    defaultPianoNotes.forEach(item => {
+      const el = getKeyElement(item.note);
+      if (!el) return;
+      const customKey = kb.getKey(`note_${item.note}`);
+      el.dataset.key = customKey;
+      const kbd = el.querySelector("kbd");
+      if (kbd) kbd.textContent = kb.getLabel(`note_${item.note}`);
+    });
+  }
+
+  pianoKeybinds = CradleKeybinds.create({
+    gameId: "piano",
+    title: "Virtual Piano",
+    mountButton: ".piano-header",
+    ignoreRepeat: true,
+    actions: pianoActions,
+    onChange: () => syncPianoKeycaps(pianoKeybinds),
+    onAction: (actionId, event) => {
+      const note = actionId.replace(/^note_/, "");
+      const code = event.code || event.key;
+      if (
+        pressedKeyboardKeys.has(code) ||
+        (event.code && pressedKeyboardKeys.has(event.code)) ||
+        activeNotes.has(note)
+      ) {
+        return;
+      }
+      if (typeof event.preventDefault === "function") event.preventDefault();
+      pressedKeyboardKeys.add(code);
+      if (event.code) pressedKeyboardKeys.add(event.code);
+      pressKey(getKeyElement(note));
+    },
+    onActionRelease: (actionId, event) => {
+      const note = actionId.replace(/^note_/, "");
+      const code = event.code || event.key;
+      if (typeof event.preventDefault === "function") event.preventDefault();
+      pressedKeyboardKeys.delete(code);
+      if (event.code) pressedKeyboardKeys.delete(event.code);
+      const isHeldByPointer = [...activePointers.values()].some(
+        k => k && k.dataset && k.dataset.note === note
+      );
+      if (!isHeldByPointer) {
+        releaseKey(getKeyElement(note));
+      }
+    },
+  });
+  syncPianoKeycaps(pianoKeybinds);
+}
+
 if (doc) {
-  doc.addEventListener("keydown", handleKeydown);
-  doc.addEventListener("keyup", handleKeyup);
+  if (!pianoKeybinds) {
+    doc.addEventListener("keydown", handleKeydown);
+    doc.addEventListener("keyup", handleKeyup);
+  }
 
   doc.addEventListener("visibilitychange", () => {
     if (!doc.hidden) {
@@ -630,7 +740,8 @@ if (win) {
     clearAudioBlockedUI,
     setKeyboardMapping: (m, opt) => engine?.setKeyboardMapping(m, opt),
     setMidiMapping: (m, opt) => engine?.setMidiMapping(m, opt),
-    validateKeyboardMapping: (m, opt) => engine?.validateKeyboardMapping(m, opt),
+    validateKeyboardMapping: (m, opt) =>
+      engine?.validateKeyboardMapping(m, opt),
     validateMidiMapping: (m, opt) => engine?.validateMidiMapping(m, opt),
     getActiveNotes: () => activeNotes,
     getPressedKeyboardKeys: () => pressedKeyboardKeys,
@@ -660,7 +771,8 @@ if (typeof module !== "undefined" && module.exports) {
     clearAudioBlockedUI,
     setKeyboardMapping: (m, opt) => engine?.setKeyboardMapping(m, opt),
     setMidiMapping: (m, opt) => engine?.setMidiMapping(m, opt),
-    validateKeyboardMapping: (m, opt) => engine?.validateKeyboardMapping(m, opt),
+    validateKeyboardMapping: (m, opt) =>
+      engine?.validateKeyboardMapping(m, opt),
     validateMidiMapping: (m, opt) => engine?.validateMidiMapping(m, opt),
     getActiveNotes: () => activeNotes,
     getPressedKeyboardKeys: () => pressedKeyboardKeys,

@@ -632,85 +632,263 @@
 
   const pressedKeys = new Set();
 
-  document.addEventListener("keydown", async event => {
-    if (event.repeat) {
-      return;
-    }
+  if (typeof CradleKeybinds !== "undefined") {
+    const violinActions = [
+      {
+        id: "open_0",
+        label: "G String (Open)",
+        group: "Open Strings",
+        defaultKey: "a",
+      },
+      {
+        id: "open_1",
+        label: "D String (Open)",
+        group: "Open Strings",
+        defaultKey: "s",
+      },
+      {
+        id: "open_2",
+        label: "A String (Open)",
+        group: "Open Strings",
+        defaultKey: "d",
+      },
+      {
+        id: "open_3",
+        label: "E String (Open)",
+        group: "Open Strings",
+        defaultKey: "f",
+      },
+      {
+        id: "pos1_0",
+        label: "G String (1st Finger)",
+        group: "1st Finger",
+        defaultKey: "q",
+      },
+      {
+        id: "pos1_1",
+        label: "D String (1st Finger)",
+        group: "1st Finger",
+        defaultKey: "w",
+      },
+      {
+        id: "pos1_2",
+        label: "A String (1st Finger)",
+        group: "1st Finger",
+        defaultKey: "e",
+      },
+      {
+        id: "pos1_3",
+        label: "E String (1st Finger)",
+        group: "1st Finger",
+        defaultKey: "r",
+      },
+      {
+        id: "pos2_0",
+        label: "G String (2nd Finger)",
+        group: "2nd Finger",
+        defaultKey: "1",
+      },
+      {
+        id: "pos2_1",
+        label: "D String (2nd Finger)",
+        group: "2nd Finger",
+        defaultKey: "2",
+      },
+      {
+        id: "pos2_2",
+        label: "A String (2nd Finger)",
+        group: "2nd Finger",
+        defaultKey: "3",
+      },
+      {
+        id: "pos2_3",
+        label: "E String (2nd Finger)",
+        group: "2nd Finger",
+        defaultKey: "4",
+      },
+      {
+        id: "pos3_0",
+        label: "G String (3rd Finger)",
+        group: "3rd Finger",
+        defaultKey: "z",
+      },
+      {
+        id: "pos3_1",
+        label: "D String (3rd Finger)",
+        group: "3rd Finger",
+        defaultKey: "x",
+      },
+      {
+        id: "pos3_2",
+        label: "A String (3rd Finger)",
+        group: "3rd Finger",
+        defaultKey: "c",
+      },
+      {
+        id: "pos3_3",
+        label: "E String (3rd Finger)",
+        group: "3rd Finger",
+        defaultKey: "v",
+      },
+      {
+        id: "pos4_0",
+        label: "G String (4th Finger)",
+        group: "4th Finger",
+        defaultKey: "5",
+      },
+      {
+        id: "pos4_1",
+        label: "D String (4th Finger)",
+        group: "4th Finger",
+        defaultKey: "6",
+      },
+      {
+        id: "pos4_2",
+        label: "A String (4th Finger)",
+        group: "4th Finger",
+        defaultKey: "7",
+      },
+      {
+        id: "pos4_3",
+        label: "E String (4th Finger)",
+        group: "4th Finger",
+        defaultKey: "8",
+      },
+      {
+        id: "toggleSustain",
+        label: "Toggle Sustain",
+        group: "Controls",
+        defaultKey: "Space",
+      },
+    ];
 
-    const key = event.key.toLowerCase();
+    const actionParams = {
+      open_0: [0, 0, "Open"],
+      open_1: [1, 0, "Open"],
+      open_2: [2, 0, "Open"],
+      open_3: [3, 0, "Open"],
+      pos1_0: [0, POSITION_SEMITONES[0], "1st finger"],
+      pos1_1: [1, POSITION_SEMITONES[0], "1st finger"],
+      pos1_2: [2, POSITION_SEMITONES[0], "1st finger"],
+      pos1_3: [3, POSITION_SEMITONES[0], "1st finger"],
+      pos2_0: [0, POSITION_SEMITONES[1], "2nd finger"],
+      pos2_1: [1, POSITION_SEMITONES[1], "2nd finger"],
+      pos2_2: [2, POSITION_SEMITONES[1], "2nd finger"],
+      pos2_3: [3, POSITION_SEMITONES[1], "2nd finger"],
+      pos3_0: [0, POSITION_SEMITONES[2], "3rd finger"],
+      pos3_1: [1, POSITION_SEMITONES[2], "3rd finger"],
+      pos3_2: [2, POSITION_SEMITONES[2], "3rd finger"],
+      pos3_3: [3, POSITION_SEMITONES[2], "3rd finger"],
+      pos4_0: [0, POSITION_SEMITONES[3], "4th finger"],
+      pos4_1: [1, POSITION_SEMITONES[3], "4th finger"],
+      pos4_2: [2, POSITION_SEMITONES[3], "4th finger"],
+      pos4_3: [3, POSITION_SEMITONES[3], "4th finger"],
+    };
 
-    if (OPEN_KEYS[key] !== undefined) {
-      event.preventDefault();
-
-      if (pressedKeys.has(key)) {
+    CradleKeybinds.create({
+      gameId: "violin",
+      title: "Virtual Violin",
+      mountButton: ".controls",
+      ignoreRepeat: true,
+      actions: violinActions,
+      onAction: async (actionId, event) => {
+        event.preventDefault();
+        if (actionId === "toggleSustain") {
+          sustainToggle?.click();
+          return;
+        }
+        const params = actionParams[actionId];
+        if (!params || pressedKeys.has(actionId)) return;
+        pressedKeys.add(actionId);
+        await playNote(params[0], params[1], params[2]);
+      },
+      onActionRelease: actionId => {
+        pressedKeys.delete(actionId);
+        const params = actionParams[actionId];
+        if (!params) return;
+        stopVoice(params[0]);
+        if (!sustain) {
+          releasePlayingStrings();
+        }
+      },
+    });
+  } else {
+    document.addEventListener("keydown", async event => {
+      if (event.repeat) {
         return;
       }
 
-      pressedKeys.add(key);
+      const key = event.key.toLowerCase();
 
-      const index = OPEN_KEYS[key];
+      if (OPEN_KEYS[key] !== undefined) {
+        event.preventDefault();
 
-      await playNote(index, 0, "Open");
+        if (pressedKeys.has(key)) {
+          return;
+        }
 
-      return;
-    }
+        pressedKeys.add(key);
 
-    if (POSITION_KEYS[key] !== undefined) {
-      event.preventDefault();
+        const index = OPEN_KEYS[key];
 
-      if (pressedKeys.has(key)) {
+        await playNote(index, 0, "Open");
+
         return;
       }
 
-      pressedKeys.add(key);
+      if (POSITION_KEYS[key] !== undefined) {
+        event.preventDefault();
 
-      const index = POSITION_KEYS[key];
+        if (pressedKeys.has(key)) {
+          return;
+        }
 
-      /*
-       * Determine position from key.
-       */
+        pressedKeys.add(key);
 
-      let semitones = 0;
+        const index = POSITION_KEYS[key];
 
-      let position = "1st finger";
+        let semitones = 0;
 
-      if ("1234".includes(key)) {
-        semitones = POSITION_SEMITONES[1];
+        let position = "1st finger";
 
-        position = "2nd finger";
-      } else if ("zxcv".includes(key)) {
-        semitones = POSITION_SEMITONES[2];
+        if ("1234".includes(key)) {
+          semitones = POSITION_SEMITONES[1];
 
-        position = "3rd finger";
-      } else if ("5678".includes(key)) {
-        semitones = POSITION_SEMITONES[3];
+          position = "2nd finger";
+        } else if ("zxcv".includes(key)) {
+          semitones = POSITION_SEMITONES[2];
 
-        position = "4th finger";
-      } else {
-        semitones = POSITION_SEMITONES[1];
+          position = "3rd finger";
+        } else if ("5678".includes(key)) {
+          semitones = POSITION_SEMITONES[3];
+
+          position = "4th finger";
+        } else {
+          semitones = POSITION_SEMITONES[1];
+        }
+
+        await playNote(index, semitones, position);
+      }
+    });
+
+    document.addEventListener("keyup", event => {
+      const key = event.key.toLowerCase();
+
+      pressedKeys.delete(key);
+
+      if (OPEN_KEYS[key] !== undefined) {
+        stopVoice(OPEN_KEYS[key]);
       }
 
-      await playNote(index, semitones, position);
-    }
-  });
+      if (POSITION_KEYS[key] !== undefined) {
+        stopVoice(POSITION_KEYS[key]);
+      }
 
-  document.addEventListener("keyup", event => {
-    const key = event.key.toLowerCase();
-
-    pressedKeys.delete(key);
-
-    if (OPEN_KEYS[key] !== undefined) {
-      stopVoice(OPEN_KEYS[key]);
-    }
-
-    if (POSITION_KEYS[key] !== undefined) {
-      stopVoice(POSITION_KEYS[key]);
-    }
-
-    if (!sustain) {
-      releasePlayingStrings();
-    }
-  });
+      if (!sustain) {
+        releasePlayingStrings();
+      }
+    });
+  }
 
   /* ==========================================================
      VOLUME

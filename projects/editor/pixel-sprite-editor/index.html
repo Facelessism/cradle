@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Create 8x8, 16x16, and 32x32 pixel-art sprites with scanline flood fill, horizontal/vertical symmetry mirrors, multi-frame animation preview, and PNG sprite-sheet + JSON atlas export." />
+    <title>Pixel-Art Sprite & Tilemap Sheet Editor — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="sprite-app">
+        <section class="sprite-hero">
+            <h1>Pixel-Art Sprite & Tilemap Sheet Editor</h1>
+            <p>
+                Paint <code>8×8</code>, <code>16×16</code>, and
+                <code>32×32</code> sprites with scanline flood fill, live X/Y symmetry
+                mirrors, multi-frame animation playback, and horizontal PNG sprite-sheet +
+                JSON atlas export.
+            </p>
+        </section>
+
+        <section class="editor-layout" aria-label="Sprite Canvas and Tools">
+            <aside class="sprite-card tools-col" aria-label="Drawing Tools and Palette">
+                <h2>Drawing Tools</h2>
+                <div class="tool-grid" role="group" aria-label="Active Brush Tool">
+                    <button type="button" class="tool-btn is-active" data-tool="pencil">
+                        Pencil
+                    </button>
+                    <button type="button" class="tool-btn" data-tool="fill">
+                        Flood Fill
+                    </button>
+                    <button type="button" class="tool-btn" data-tool="eraser">
+                        Eraser
+                    </button>
+                    <button type="button" class="tool-btn" data-tool="eyedropper">
+                        Eyedropper
+                    </button>
+                </div>
+
+                <div class="symmetry-box">
+                    <h2>Symmetry & Transforms</h2>
+                    <div class="toggle-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="mirror-x-toggle" />
+                            Mirror X
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="mirror-y-toggle" />
+                            Mirror Y
+                        </label>
+                    </div>
+
+                    <div class="transform-row">
+                        <button type="button" id="flip-h-btn" class="chip">Flip H</button>
+                        <button type="button" id="flip-v-btn" class="chip">Flip V</button>
+                        <button type="button" id="rotate-btn" class="chip">Rotate 90°</button>
+                    </div>
+                </div>
+
+                <div class="palette-box">
+                    <div class="palette-header">
+                        <h2>Color Palette</h2>
+                        <input type="color" id="custom-color-picker" value="#38bdf8" aria-label="Custom swatch color" />
+                    </div>
+                    <div id="palette-grid" class="palette-grid"></div>
+                </div>
+
+                <div class="canvas-settings">
+                    <label for="grid-size-select">Canvas Resolution</label>
+                    <select id="grid-size-select">
+                        <option value="8">8 × 8 px</option>
+                        <option value="16" selected>16 × 16 px</option>
+                        <option value="32">32 × 32 px</option>
+                    </select>
+                </div>
+            </aside>
+
+            <div class="stage-col">
+                <article class="sprite-card">
+                    <div class="card-header">
+                        <h2>Pixel Grid Editor</h2>
+                        <div class="history-btns">
+                            <button type="button" id="undo-btn" class="chip">Undo</button>
+                            <button type="button" id="redo-btn" class="chip">Redo</button>
+                            <button type="button" id="clear-frame-btn" class="chip">Clear Frame</button>
+                        </div>
+                    </div>
+
+                    <div class="canvas-stage">
+                        <canvas id="editor-canvas" width="448" height="448"
+                            aria-label="Interactive pixel-art drawing grid"></canvas>
+                    </div>
+                </article>
+
+                <article class="sprite-card">
+                    <div class="card-header">
+                        <h2>Animation Timeline & Sheet Export</h2>
+                        <div class="frame-actions">
+                            <button type="button" id="add-frame-btn" class="chip">+ Frame</button>
+                            <button type="button" id="dup-frame-btn" class="chip">Duplicate</button>
+                            <button type="button" id="del-frame-btn" class="chip">Delete</button>
+                        </div>
+                    </div>
+
+                    <div id="frames-strip" class="frames-strip"></div>
+
+                    <div class="export-bar">
+                        <button type="button" id="export-png-btn" class="btn-primary">
+                            Export PNG Sheet
+                        </button>
+                        <button type="button" id="export-json-btn" class="btn-secondary">
+                            Export JSON Atlas
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="sprite-card preview-col" aria-label="Live Animation Preview">
+                <h2>Animation Preview</h2>
+                <div class="preview-box">
+                    <canvas id="preview-canvas" width="192" height="192" aria-label="Animated sprite preview"></canvas>
+                </div>
+
+                <div class="fps-control">
+                    <label for="fps-range">
+                        Playback Speed: <strong id="fps-val">6 FPS</strong>
+                    </label>
+                    <input id="fps-range" type="range" min="1" max="24" value="6" />
+                </div>
+
+                <button type="button" id="anim-toggle-btn" class="btn-secondary full-btn">
+                    Pause Preview
+                </button>
+
+                <div class="atlas-preview-box">
+                    <h2>Sprite Sheet Atlas Metadata</h2>
+                    <pre id="atlas-readout" class="atlas-code"></pre>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

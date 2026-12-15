@@ -150,24 +150,45 @@ function executeSingleInstruction(cpuState, opcode, byte1, byte2) {
 
     case OPCODES.AND:
       if (destRegStr && srcRegStr) {
-        const res = cpuState.registers[destRegStr] & cpuState.registers[srcRegStr];
-        updateALUFlags(cpuState, res, cpuState.registers[destRegStr], cpuState.registers[srcRegStr], "AND");
+        const res =
+          cpuState.registers[destRegStr] & cpuState.registers[srcRegStr];
+        updateALUFlags(
+          cpuState,
+          res,
+          cpuState.registers[destRegStr],
+          cpuState.registers[srcRegStr],
+          "AND"
+        );
         cpuState.registers[destRegStr] = res & 0xff;
       }
       break;
 
     case OPCODES.OR:
       if (destRegStr && srcRegStr) {
-        const res = cpuState.registers[destRegStr] | cpuState.registers[srcRegStr];
-        updateALUFlags(cpuState, res, cpuState.registers[destRegStr], cpuState.registers[srcRegStr], "OR");
+        const res =
+          cpuState.registers[destRegStr] | cpuState.registers[srcRegStr];
+        updateALUFlags(
+          cpuState,
+          res,
+          cpuState.registers[destRegStr],
+          cpuState.registers[srcRegStr],
+          "OR"
+        );
         cpuState.registers[destRegStr] = res & 0xff;
       }
       break;
 
     case OPCODES.XOR:
       if (destRegStr && srcRegStr) {
-        const res = cpuState.registers[destRegStr] ^ cpuState.registers[srcRegStr];
-        updateALUFlags(cpuState, res, cpuState.registers[destRegStr], cpuState.registers[srcRegStr], "XOR");
+        const res =
+          cpuState.registers[destRegStr] ^ cpuState.registers[srcRegStr];
+        updateALUFlags(
+          cpuState,
+          res,
+          cpuState.registers[destRegStr],
+          cpuState.registers[srcRegStr],
+          "XOR"
+        );
         cpuState.registers[destRegStr] = res & 0xff;
       }
       break;
@@ -175,7 +196,13 @@ function executeSingleInstruction(cpuState, opcode, byte1, byte2) {
     case OPCODES.NOT:
       if (destRegStr && cpuState.registers.hasOwnProperty(destRegStr)) {
         const res = ~cpuState.registers[destRegStr] & 0xff;
-        updateALUFlags(cpuState, res, cpuState.registers[destRegStr], null, "NOT");
+        updateALUFlags(
+          cpuState,
+          res,
+          cpuState.registers[destRegStr],
+          null,
+          "NOT"
+        );
         cpuState.registers[destRegStr] = res;
       }
       break;
@@ -385,24 +412,29 @@ function disassembleInstruction(ram, pc) {
     }
   }
 
+  const displayMnemonic = mnemonic.startsWith("MOV_") ? "MOV" : mnemonic;
+
   return {
     address: pc,
     opcode: opcode,
     bytes: bytes,
     hexBytes: hexBytes,
-    mnemonic: mnemonic,
+    mnemonic: displayMnemonic,
     operands: operands,
-    instruction: operands ? `${mnemonic} ${operands}` : mnemonic,
+    instruction: operands ? `${displayMnemonic} ${operands}` : displayMnemonic,
     length: len,
     isCall: opcode === OPCODES.CALL,
     isRet: opcode === OPCODES.RET,
-    isBranch: [OPCODES.JMP, OPCODES.JNZ, OPCODES.JZ, OPCODES.CALL].includes(opcode),
+    isBranch: [OPCODES.JMP, OPCODES.JNZ, OPCODES.JZ, OPCODES.CALL].includes(
+      opcode
+    ),
   };
 }
 
 function disassembleMemory(ram, start = 0, length = null) {
   if (!ram) return [];
-  const maxLen = length !== null ? Math.min(ram.length, start + length) : ram.length;
+  const maxLen =
+    length !== null ? Math.min(ram.length, start + length) : ram.length;
   const result = [];
   let ptr = start;
 
@@ -416,14 +448,32 @@ function disassembleMemory(ram, start = 0, length = null) {
   return result;
 }
 
-function executeSingleInstructionDetailed(cpuState, opcodeArg, byte1Arg, byte2Arg) {
+function executeSingleInstructionDetailed(
+  cpuState,
+  opcodeArg,
+  byte1Arg,
+  byte2Arg
+) {
   if (!cpuState) throw new Error("cpuState is required");
   const ramSize = cpuState.RAM.length;
   const initialPC = cpuState.PC;
-  const opcode = opcodeArg !== undefined && opcodeArg !== null ? opcodeArg : cpuState.RAM[initialPC];
+  const opcode =
+    opcodeArg !== undefined && opcodeArg !== null
+      ? opcodeArg
+      : cpuState.RAM[initialPC];
   const len = getInstructionLength(opcode);
-  const byte1 = byte1Arg !== undefined && byte1Arg !== null ? byte1Arg : (len > 1 ? cpuState.RAM[(initialPC + 1) % ramSize] : null);
-  const byte2 = byte2Arg !== undefined && byte2Arg !== null ? byte2Arg : (len > 2 ? cpuState.RAM[(initialPC + 2) % ramSize] : null);
+  const byte1 =
+    byte1Arg !== undefined && byte1Arg !== null
+      ? byte1Arg
+      : len > 1
+        ? cpuState.RAM[(initialPC + 1) % ramSize]
+        : null;
+  const byte2 =
+    byte2Arg !== undefined && byte2Arg !== null
+      ? byte2Arg
+      : len > 2
+        ? cpuState.RAM[(initialPC + 2) % ramSize]
+        : null;
   const mnemonic = getOpcodeMnemonic(opcode);
   const disasm = disassembleInstruction(cpuState.RAM, initialPC);
 
@@ -435,7 +485,11 @@ function executeSingleInstructionDetailed(cpuState, opcodeArg, byte1Arg, byte2Ar
   const destRegStr = byte1 !== null ? String.fromCharCode(byte1) : null;
   const srcRegStr = byte2 !== null ? String.fromCharCode(byte2) : null;
 
-  if (opcode === OPCODES.PUSH && destRegStr && initialRegisters.hasOwnProperty(destRegStr)) {
+  if (
+    opcode === OPCODES.PUSH &&
+    destRegStr &&
+    initialRegisters.hasOwnProperty(destRegStr)
+  ) {
     const targetSP = (initialRegisters.SP - 1 + ramSize) % ramSize;
     memoryAccess.push({
       type: "write",
@@ -443,7 +497,11 @@ function executeSingleInstructionDetailed(cpuState, opcodeArg, byte1Arg, byte2Ar
       value: initialRegisters[destRegStr],
       purpose: "stack_push",
     });
-  } else if (opcode === OPCODES.POP && destRegStr && initialRegisters.hasOwnProperty(destRegStr)) {
+  } else if (
+    opcode === OPCODES.POP &&
+    destRegStr &&
+    initialRegisters.hasOwnProperty(destRegStr)
+  ) {
     memoryAccess.push({
       type: "read",
       address: initialRegisters.SP,
@@ -471,7 +529,10 @@ function executeSingleInstructionDetailed(cpuState, opcodeArg, byte1Arg, byte2Ar
     memoryAccess.push({
       type: "write",
       address: targetAddr,
-      value: srcRegStr && initialRegisters.hasOwnProperty(srcRegStr) ? initialRegisters[srcRegStr] : 0,
+      value:
+        srcRegStr && initialRegisters.hasOwnProperty(srcRegStr)
+          ? initialRegisters[srcRegStr]
+          : 0,
       purpose: "memory_store",
     });
   } else if (opcode === OPCODES.MOV_MEM_R) {

@@ -7,6 +7,13 @@
     "thumbnailHash": "e6aec8e6"
   },
   {
+    "title": "Adsr Synth Studio",
+    "category": "instruments",
+    "path": "projects/instruments/adsr-synth-studio/",
+    "dateAdded": "2026-12-07T15:52:49+05:30",
+    "thumbnailHash": "7916f7bc"
+  },
+  {
     "title": "Advanced QR Code Generator",
     "category": "productivity",
     "path": "projects/productivity/advanced-qr-code-generator/",
@@ -45,7 +52,7 @@
     "title": "Audio Spectrogram Analyzer",
     "category": "misc",
     "path": "projects/misc/audio-spectrogram-analyzer/",
-    "dateAdded": "2026-08-31T12:46:36+00:00",
+    "dateAdded": "2026-08-31T12:46:36Z",
     "thumbnailHash": "552f0120"
   },
   {
@@ -61,6 +68,13 @@
     "path": "projects/misc/avatar-creator/",
     "dateAdded": "2026-07-27T19:18:19+05:30",
     "thumbnailHash": "ad86d2f6"
+  },
+  {
+    "title": "Binary Hex Inspector",
+    "category": "file-tools",
+    "path": "projects/file-tools/binary-hex-inspector/",
+    "dateAdded": "2026-12-07T15:49:47+05:30",
+    "thumbnailHash": "3de3a651"
   },
   {
     "title": "Brain Dump Collector",
@@ -84,6 +98,13 @@
     "thumbnailHash": "7b574e33"
   },
   {
+    "title": "Cellular Automata Lab",
+    "category": "games",
+    "path": "projects/games/cellular-automata-lab/",
+    "dateAdded": "2026-12-07T15:55:52+05:30",
+    "thumbnailHash": "aa946f05"
+  },
+  {
     "title": "Chess",
     "category": "games",
     "path": "projects/games/chess/",
@@ -91,10 +112,17 @@
     "thumbnailHash": "4f183793"
   },
   {
+    "title": "Clustering Explorer",
+    "category": "aiml",
+    "path": "projects/aiml/clustering-explorer/",
+    "dateAdded": "2026-12-07T15:43:29+05:30",
+    "thumbnailHash": "11a44082"
+  },
+  {
     "title": "Collaborative Whiteboard",
     "category": "misc",
     "path": "projects/misc/collaborative-whiteboard/",
-    "dateAdded": "2026-08-31T12:21:19+00:00",
+    "dateAdded": "2026-08-31T12:21:19Z",
     "thumbnailHash": "1bf26a9d"
   },
   {
@@ -119,6 +147,13 @@
     "thumbnailHash": "2d562d77"
   },
   {
+    "title": "Cron Expression Visualizer",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/cron-expression-visualizer/",
+    "dateAdded": "2026-12-03T18:47:33+05:30",
+    "thumbnailHash": "bce165f9"
+  },
+  {
     "title": "CSS Clamp Calculator",
     "category": "dev-tools",
     "path": "projects/dev-tools/css-clamp-calculator/",
@@ -138,6 +173,13 @@
     "path": "projects/dev-tools/css-grid-generator/",
     "dateAdded": "2026-08-29T16:33:09+05:30",
     "thumbnailHash": "49bc3202"
+  },
+  {
+    "title": "CSS Layout Sandbox",
+    "category": "editor",
+    "path": "projects/editor/css-layout-sandbox/",
+    "dateAdded": "2026-12-07T15:46:59+05:30",
+    "thumbnailHash": "02a55877"
   },
   {
     "title": "CSS Shape Designer",
@@ -161,6 +203,13 @@
     "thumbnailHash": "86b00fe0"
   },
   {
+    "title": "Deep Work Tracker",
+    "category": "productivity",
+    "path": "projects/productivity/deep-work-tracker/",
+    "dateAdded": "2026-12-07T16:01:41+05:30",
+    "thumbnailHash": "82e98e62"
+  },
+  {
     "title": "Dot Game",
     "category": "games",
     "path": "projects/games/dot-game/",
@@ -173,6 +222,13 @@
     "path": "projects/dev-tools/encoding-toolkit/",
     "dateAdded": "2026-07-24T13:52:36+05:30",
     "thumbnailHash": "adbf298c"
+  },
+  {
+    "title": "Exif Metadata Stripper",
+    "category": "file-tools",
+    "path": "projects/file-tools/exif-metadata-stripper/",
+    "dateAdded": "2026-12-03T19:14:39+05:30",
+    "thumbnailHash": "dc683008"
   },
   {
     "title": "Feature Flag Playground",
@@ -189,6 +245,13 @@
     "thumbnailHash": "2376a0d1"
   },
   {
+    "title": "Finite Automaton Builder",
+    "category": "math",
+    "path": "projects/math/finite-automaton-builder/",
+    "dateAdded": "2026-12-07T05:42:11+05:30",
+    "thumbnailHash": "85bd67ad"
+  },
+  {
     "title": "Flashcard Study",
     "category": "productivity",
     "path": "projects/productivity/flashcard-study/",
@@ -201,6 +264,13 @@
     "path": "projects/math/fourier-series-visualizer/",
     "dateAdded": "2026-07-27T16:51:39+05:30",
     "thumbnailHash": "1381d133"
+  },
+  {
+    "title": "Fractal Mandelbrot Explorer",
+    "category": "math",
+    "path": "projects/math/fractal-mandelbrot-explorer/",
+    "dateAdded": "2026-12-03T19:05:06+05:30",
+    "thumbnailHash": "c650d976"
   },
   {
     "title": "Graph Theory Explorer",
@@ -222,6 +292,13 @@
     "path": "projects/instruments/guzheng/",
     "dateAdded": "2026-08-22T10:19:11+05:30",
     "thumbnailHash": "164d1964"
+  },
+  {
+    "title": "Http Cors Simulator",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/http-cors-simulator/",
+    "dateAdded": "2026-12-06T23:10:58+05:30",
+    "thumbnailHash": "bba9125f"
   },
   {
     "title": "Image Classifier",
@@ -259,11 +336,32 @@
     "thumbnailHash": "26a91627"
   },
   {
+    "title": "Jwt Token Inspector",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/jwt-token-inspector/",
+    "dateAdded": "2026-12-03T18:56:26+05:30",
+    "thumbnailHash": "93f6d54c"
+  },
+  {
+    "title": "Kanban Sprint Board",
+    "category": "productivity",
+    "path": "projects/productivity/kanban-sprint-board/",
+    "dateAdded": "2026-12-03T19:18:55+05:30",
+    "thumbnailHash": "0fe3d8a7"
+  },
+  {
     "title": "Knowledge Graph",
     "category": "productivity",
     "path": "projects/productivity/knowledge-graph/",
-    "dateAdded": "2026-08-31T12:43:04+00:00",
+    "dateAdded": "2026-08-31T12:43:04Z",
     "thumbnailHash": "a7ec20d8"
+  },
+  {
+    "title": "Linear Transform Visualizer",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/linear-transform-visualizer/",
+    "dateAdded": "2026-12-06T23:14:46+05:30",
+    "thumbnailHash": "5d25247e"
   },
   {
     "title": "Ludo Game",
@@ -329,11 +427,25 @@
     "thumbnailHash": "b6ae7f67"
   },
   {
+    "title": "Nonogram Puzzle",
+    "category": "games",
+    "path": "projects/games/nonogram-puzzle/",
+    "dateAdded": "2026-12-07T15:58:34+05:30",
+    "thumbnailHash": "3648c258"
+  },
+  {
     "title": "Pathfinding Visualizer",
     "category": "math",
     "path": "projects/math/pathfinding-visualizer/",
-    "dateAdded": "2026-08-31T12:17:09+00:00",
+    "dateAdded": "2026-08-31T12:17:09Z",
     "thumbnailHash": "eda855c2"
+  },
+  {
+    "title": "Perceptron Boundary Lab",
+    "category": "aiml",
+    "path": "projects/aiml/perceptron-boundary-lab/",
+    "dateAdded": "2026-12-07T15:40:12+05:30",
+    "thumbnailHash": "c4f7936a"
   },
   {
     "title": "Percussion",
@@ -371,10 +483,17 @@
     "thumbnailHash": "8410a63c"
   },
   {
+    "title": "Prime Sieve Visualizer",
+    "category": "math",
+    "path": "projects/math/prime-sieve-visualizer/",
+    "dateAdded": "2026-12-07T05:38:28+05:30",
+    "thumbnailHash": "b6078b97"
+  },
+  {
     "title": "Procedural Dungeon Generator",
     "category": "games",
     "path": "projects/games/procedural-dungeon-generator/",
-    "dateAdded": "2026-08-31T12:29:25+00:00",
+    "dateAdded": "2026-08-31T12:29:25Z",
     "thumbnailHash": "71a6420b"
   },
   {
@@ -383,6 +502,13 @@
     "path": "projects/productivity/reading-progress-tracker/",
     "dateAdded": "2026-07-21T22:55:08+05:30",
     "thumbnailHash": "8a6681c0"
+  },
+  {
+    "title": "Regex Railroad Debugger",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/regex-railroad-debugger/",
+    "dateAdded": "2026-12-06T22:40:40+05:30",
+    "thumbnailHash": "19eb7aba"
   },
   {
     "title": "Regex Visualizer",
@@ -399,11 +525,25 @@
     "thumbnailHash": "cf368c27"
   },
   {
+    "title": "Sorting Algorithm Visualizer",
+    "category": "math",
+    "path": "projects/math/sorting-algorithm-visualizer/",
+    "dateAdded": "2026-12-03T18:59:59+05:30",
+    "thumbnailHash": "d5f07e71"
+  },
+  {
     "title": "Sound Wave Visualizer",
     "category": "misc",
     "path": "projects/misc/sound-wave-visualizer/",
     "dateAdded": "2026-07-21T22:59:49+05:30",
     "thumbnailHash": "f9b11014"
+  },
+  {
+    "title": "Sql Query Sandbox",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/sql-query-sandbox/",
+    "dateAdded": "2026-12-06T23:07:39+05:30",
+    "thumbnailHash": "fe2f4873"
   },
   {
     "title": "Stone Paper Scissors Game",
@@ -413,11 +553,25 @@
     "thumbnailHash": "563ebea2"
   },
   {
+    "title": "Subnet Cidr Calculator",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/subnet-cidr-calculator/",
+    "dateAdded": "2026-12-03T18:51:45+05:30",
+    "thumbnailHash": "99cc5290"
+  },
+  {
     "title": "Sudoku Solver",
     "category": "games",
     "path": "projects/games/sudoku-solver/",
     "dateAdded": "2026-08-11T22:56:11+05:30",
     "thumbnailHash": "d36dd870"
+  },
+  {
+    "title": "Svg Bezier Playground",
+    "category": "editor",
+    "path": "projects/editor/svg-bezier-playground/",
+    "dateAdded": "2026-12-03T19:10:30+05:30",
+    "thumbnailHash": "04702122"
   },
   {
     "title": "Terminal Portfolio Generator",

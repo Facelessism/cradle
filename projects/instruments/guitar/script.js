@@ -8,7 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
   const strings = [...document.querySelectorAll("[data-string]")];
 
   const fretButtons = [...document.querySelectorAll("[data-fret]")];
@@ -216,43 +215,193 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.addEventListener("keydown", event => {
-    if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) {
-      return;
+  if (typeof CradleKeybinds !== "undefined") {
+    const guitarActions = [
+      {
+        id: "open0",
+        label: "String 1 (Low E) Open",
+        group: "Open Strings",
+        defaultKey: "a",
+      },
+      {
+        id: "open1",
+        label: "String 2 (A) Open",
+        group: "Open Strings",
+        defaultKey: "s",
+      },
+      {
+        id: "open2",
+        label: "String 3 (D) Open",
+        group: "Open Strings",
+        defaultKey: "d",
+      },
+      {
+        id: "open3",
+        label: "String 4 (G) Open",
+        group: "Open Strings",
+        defaultKey: "f",
+      },
+      {
+        id: "open4",
+        label: "String 5 (B) Open",
+        group: "Open Strings",
+        defaultKey: "g",
+      },
+      {
+        id: "open5",
+        label: "String 6 (High E) Open",
+        group: "Open Strings",
+        defaultKey: "h",
+      },
+      {
+        id: "fret0",
+        label: "String 1 Fret 3",
+        group: "Fret 3 Strings",
+        defaultKey: "q",
+      },
+      {
+        id: "fret1",
+        label: "String 2 Fret 3",
+        group: "Fret 3 Strings",
+        defaultKey: "w",
+      },
+      {
+        id: "fret2",
+        label: "String 3 Fret 3",
+        group: "Fret 3 Strings",
+        defaultKey: "e",
+      },
+      {
+        id: "fret3",
+        label: "String 4 Fret 3",
+        group: "Fret 3 Strings",
+        defaultKey: "r",
+      },
+      {
+        id: "fret4",
+        label: "String 5 Fret 3",
+        group: "Fret 3 Strings",
+        defaultKey: "t",
+      },
+      {
+        id: "fret5",
+        label: "String 6 Fret 3",
+        group: "Fret 3 Strings",
+        defaultKey: "y",
+      },
+      {
+        id: "strumDown",
+        label: "Strum Down",
+        group: "Strumming",
+        defaultKey: "ArrowDown",
+      },
+      {
+        id: "strumUp",
+        label: "Strum Up",
+        group: "Strumming",
+        defaultKey: "ArrowUp",
+      },
+    ];
+    const actionTarget = {
+      open0: { string: 0, fret: 0 },
+      open1: { string: 1, fret: 0 },
+      open2: { string: 2, fret: 0 },
+      open3: { string: 3, fret: 0 },
+      open4: { string: 4, fret: 0 },
+      open5: { string: 5, fret: 0 },
+      fret0: { string: 0, fret: 3 },
+      fret1: { string: 1, fret: 3 },
+      fret2: { string: 2, fret: 3 },
+      fret3: { string: 3, fret: 3 },
+      fret4: { string: 4, fret: 3 },
+      fret5: { string: 5, fret: 3 },
+    };
+
+    function syncGuitarHint(kb) {
+      const hint = document.querySelector(".keyboard-hint");
+      if (!hint) return;
+      hint.textContent = "";
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = "Strings:";
+      hint.appendChild(titleSpan);
+      ["open0", "open1", "open2", "open3", "open4", "open5"].forEach(id => {
+        const kbd = document.createElement("kbd");
+        kbd.textContent = kb.getLabel(id);
+        hint.appendChild(kbd);
+      });
     }
 
-    const key = event.key.toLowerCase();
+    const guitarKeybinds = CradleKeybinds.create({
+      gameId: "guitar",
+      title: "Virtual Guitar",
+      mountButton: ".controls",
+      ignoreRepeat: true,
+      actions: guitarActions,
+      onChange: () => syncGuitarHint(guitarKeybinds),
+      onAction: (actionId, event) => {
+        event.preventDefault();
+        if (actionId === "strumDown") {
+          document.querySelector('[data-strum="down"]')?.click();
+          return;
+        }
+        if (actionId === "strumUp") {
+          document.querySelector('[data-strum="up"]')?.click();
+          return;
+        }
+        const mapping = actionTarget[actionId];
+        if (!mapping) return;
+        const element = getStringElement(mapping.string);
+        playString(mapping.string, mapping.fret, element);
+      },
+      onActionRelease: actionId => {
+        const mapping = actionTarget[actionId];
+        if (!mapping) return;
+        const element = getStringElement(mapping.string);
+        if (element) {
+          element.classList.remove("active");
+        }
+      },
+    });
+    syncGuitarHint(guitarKeybinds);
+  } else {
+    document.addEventListener("keydown", event => {
+      if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) {
+        return;
+      }
 
-    const mapping = keyboardMap[key];
+      const key = event.key.toLowerCase();
 
-    if (!mapping) {
-      return;
-    }
+      const mapping = keyboardMap[key];
 
-    event.preventDefault();
+      if (!mapping) {
+        return;
+      }
 
-    const { string: stringIndex, fret } = mapping;
+      event.preventDefault();
 
-    const element = getStringElement(stringIndex);
+      const { string: stringIndex, fret } = mapping;
 
-    playString(stringIndex, fret, element);
-  });
+      const element = getStringElement(stringIndex);
 
-  document.addEventListener("keyup", event => {
-    const key = event.key.toLowerCase();
+      playString(stringIndex, fret, element);
+    });
 
-    if (!keyboardMap[key]) {
-      return;
-    }
+    document.addEventListener("keyup", event => {
+      const key = event.key.toLowerCase();
 
-    const mapping = keyboardMap[key];
+      if (!keyboardMap[key]) {
+        return;
+      }
 
-    const element = getStringElement(mapping.string);
+      const mapping = keyboardMap[key];
 
-    if (element) {
-      element.classList.remove("active");
-    }
-  });
+      const element = getStringElement(mapping.string);
+
+      if (element) {
+        element.classList.remove("active");
+      }
+    });
+  }
 
   const strumDownButton = document.querySelector('[data-strum="down"]');
 

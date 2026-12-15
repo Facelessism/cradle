@@ -97,10 +97,7 @@ export class SpectrogramVisualizer {
     ) {
       try {
         const offscreen = this.canvas.transferControlToOffscreen();
-        this.worker = new Worker(
-          new URL("./visualizer-worker.js", import.meta.url),
-          { type: "module" }
-        );
+        this.worker = new Worker("./visualizer-worker.js", { type: "module" });
         this.isWorkerMode = true;
         this.worker.postMessage(
           {
@@ -176,7 +173,8 @@ export class SpectrogramVisualizer {
   }
 
   setupHoverListeners() {
-    if (!this.canvas || typeof this.canvas.addEventListener !== "function") return;
+    if (!this.canvas || typeof this.canvas.addEventListener !== "function")
+      return;
 
     this.boundPointerMove = this.onPointerMove.bind(this);
     this.boundPointerLeave = this.onPointerLeave.bind(this);
@@ -522,8 +520,7 @@ export class SpectrogramVisualizer {
     const ticks = getFrequencyTicks(nyquist, this.scaleMode);
     for (const tick of ticks) {
       const y =
-        plotY +
-        frequencyToY(tick.freq, nyquist, plotHeight, this.scaleMode);
+        plotY + frequencyToY(tick.freq, nyquist, plotHeight, this.scaleMode);
 
       ctx.strokeStyle = "#6b7280";
       ctx.beginPath();
@@ -704,8 +701,7 @@ export class SpectrogramVisualizer {
     // 1. Draw Fundamental Frequency (F0) & Harmonics tracking line
     if (this.latestPitch && this.latestPitch.freq > 0) {
       const f0 = this.latestPitch.freq;
-      const yF0 =
-        plotY + frequencyToY(f0, nyquist, plotHeight, this.scaleMode);
+      const yF0 = plotY + frequencyToY(f0, nyquist, plotHeight, this.scaleMode);
 
       if (yF0 >= plotY && yF0 <= plotY + plotHeight) {
         ctx.save();

@@ -131,6 +131,133 @@ button:hover {
   background: #334155;
 }
 
+.secondary-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+}
+
+.secondary-btn:hover {
+  background: #334155;
+}
+
+.strip-status {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #38bdf8;
+  min-height: 18px;
+}
+
+.builder-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+}
+
+.builder-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.builder-header h3 {
+  margin: 0;
+  color: #38bdf8;
+  font-size: 17px;
+}
+
+.builder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.builder-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.builder-field label {
+  font-size: 12px;
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.builder-field input,
+.builder-field select {
+  background: #020617;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+}
+
+.builder-preview {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  align-items: center;
+}
+
+.builder-preview input {
+  flex: 1;
+}
+
+.builder-error {
+  margin-top: 8px;
+  color: #f87171;
+  font-size: 13px;
+}
+
+.query-editor {
+  margin-top: 18px;
+}
+
+.query-editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.query-editor-header h4 {
+  margin: 0;
+  color: #93c5fd;
+  font-size: 14px;
+}
+
+.query-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.query-row.is-tracking {
+  border-left: 3px solid #f59e0b;
+  padding-left: 8px;
+}
+
+.remove-param-btn {
+  background: #7f1d1d;
+  padding: 8px 12px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.add-param-btn {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
 .query {
   margin-top: 20px;
 }
@@ -142,5 +269,14 @@ button:hover {
 
   .item {
     grid-template-columns: 1fr;
+  }
+
+  .query-row {
+    grid-template-columns: 28px 1fr;
+  }
+
+  .builder-preview {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

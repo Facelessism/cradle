@@ -53,11 +53,13 @@
             <label for="formatSelect">Format</label>
             <select id="formatSelect">
               <option value="base64">Base64</option>
+              <option value="base64url">Base64URL</option>
               <option value="url">URL</option>
               <option value="html">HTML Entities</option>
               <option value="unicode">Unicode Escapes</option>
               <option value="hex">Hex</option>
               <option value="binary">Binary</option>
+              <option value="jwt">JWT Inspector (Decode)</option>
             </select>
           </div>
 
@@ -135,6 +137,33 @@
           <button type="button" id="exportBtn">Export as .txt</button>
           <button type="button" id="clearBtn">Clear</button>
         </div>
+
+        <section
+          class="pipeline-section"
+          aria-label="Chained Transform Pipeline"
+        >
+          <div class="pipeline-header">
+            <h2>Chained Transform Pipeline</h2>
+            <button type="button" id="addPipelineStepBtn" class="icon-btn">
+              + Add Step
+            </button>
+          </div>
+          <div id="pipelineSteps" class="pipeline-steps"></div>
+          <p id="pipelineError" class="error-message" role="status" hidden></p>
+          <div class="pipeline-output-wrap">
+            <div class="editor-header">
+              <label for="pipelineOutput">Pipeline Final Output</label>
+              <button type="button" id="copyPipelineBtn" class="icon-btn">
+                Copy Pipeline
+              </button>
+            </div>
+            <textarea
+              id="pipelineOutput"
+              readonly
+              placeholder="Add pipeline steps to chain multiple transforms on your input..."
+            ></textarea>
+          </div>
+        </section>
       </main>
     </div>
 

@@ -66,6 +66,8 @@ checkCompletion() detects a finished, correct board and stops the timer
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - Difficulty-based puzzle generation (cells removed per selected difficulty)
 - Backtracking solver used both for generation and for the Solve button
 - Single-cell Hint that reveals the correct value for the selected/next cell

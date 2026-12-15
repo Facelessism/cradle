@@ -120,6 +120,8 @@ Visual styling for the grid, player colour classes (`red`, `blue`, `green`, `yel
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - 2–4 player games on a configurable grid
 - Player vs Player and Player vs AI modes
 - Three AI difficulty levels plus a hint system

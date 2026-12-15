@@ -75,6 +75,8 @@ The sound is played through the browser's audio output
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - **Additive Synthesis**: Combines fundamental and harmonic oscillators for a richer guitar-like timbre.
 - **Pluck Noise**: Uses a generated noise buffer to simulate the initial attack of a string being plucked.
 - **Fret Selection**: Allows users to change the pitch of strings by selecting different frets.

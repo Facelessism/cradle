@@ -8,6 +8,7 @@ const {
   toXml,
   formatJSON,
   minifyJSON,
+  highlightJSON,
 } = require("../projects/dev-tools/json-converter/logic");
 
 /* ------------------------------------------------------------------ */
@@ -347,7 +348,7 @@ test("fuzz testing: parseJSON handles malformed, randomized, and adversarial syn
     '{"a": NaN}',
     '{"a": Infinity}',
     '{"a": "unclosed string}',
-    '{"a": "\\uD800"}',
+    '{"a": "\\u123"}',
     '{"a": "\\c"}',
     "null 123",
     "",

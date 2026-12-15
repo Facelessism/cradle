@@ -224,7 +224,9 @@ function toggleBreakpoint(lineNum) {
     lineBreakpoints.add(lineNum);
     const mappedAddr = sourceMap.lineToAddress.get(lineNum);
     if (mappedAddr !== undefined) addrBreakpoints.add(mappedAddr);
-    printConsole(`Breakpoint set on line ${lineNum} (Address 0x${(mappedAddr || 0).toString(16).toUpperCase().padStart(2, "0")}).`);
+    printConsole(
+      `Breakpoint set on line ${lineNum} (Address 0x${(mappedAddr || 0).toString(16).toUpperCase().padStart(2, "0")}).`
+    );
   }
   renderGutter();
   renderDisassembler();
@@ -235,12 +237,16 @@ function toggleAddrBreakpoint(addr) {
     addrBreakpoints.delete(addr);
     const mappedLine = sourceMap.addressToLine.get(addr);
     if (mappedLine !== undefined) lineBreakpoints.delete(mappedLine);
-    printConsole(`Breakpoint removed from Address 0x${addr.toString(16).toUpperCase().padStart(2, "0")}.`);
+    printConsole(
+      `Breakpoint removed from Address 0x${addr.toString(16).toUpperCase().padStart(2, "0")}.`
+    );
   } else {
     addrBreakpoints.add(addr);
     const mappedLine = sourceMap.addressToLine.get(addr);
     if (mappedLine !== undefined) lineBreakpoints.add(mappedLine);
-    printConsole(`Breakpoint set on Address 0x${addr.toString(16).toUpperCase().padStart(2, "0")}.`);
+    printConsole(
+      `Breakpoint set on Address 0x${addr.toString(16).toUpperCase().padStart(2, "0")}.`
+    );
   }
   renderGutter();
   renderDisassembler();
@@ -282,13 +288,34 @@ function updateHardwareDashboard() {
     if (el) el.textContent = txt;
   };
 
-  setRegText("reg-a", cpu.registers.A.toString(16).toUpperCase().padStart(2, "0"));
-  setRegText("reg-b", cpu.registers.B.toString(16).toUpperCase().padStart(2, "0"));
-  setRegText("reg-c", cpu.registers.C.toString(16).toUpperCase().padStart(2, "0"));
-  setRegText("reg-d", cpu.registers.D.toString(16).toUpperCase().padStart(2, "0"));
-  setRegText("reg-pc", "0x" + cpu.PC.toString(16).toUpperCase().padStart(2, "0"));
-  setRegText("reg-sp", "0x" + cpu.registers.SP.toString(16).toUpperCase().padStart(2, "0"));
-  setRegText("reg-depth", (cpu.callFrames ? cpu.callFrames.length : 0).toString());
+  setRegText(
+    "reg-a",
+    cpu.registers.A.toString(16).toUpperCase().padStart(2, "0")
+  );
+  setRegText(
+    "reg-b",
+    cpu.registers.B.toString(16).toUpperCase().padStart(2, "0")
+  );
+  setRegText(
+    "reg-c",
+    cpu.registers.C.toString(16).toUpperCase().padStart(2, "0")
+  );
+  setRegText(
+    "reg-d",
+    cpu.registers.D.toString(16).toUpperCase().padStart(2, "0")
+  );
+  setRegText(
+    "reg-pc",
+    "0x" + (cpu.PC ?? 0).toString(16).toUpperCase().padStart(2, "0")
+  );
+  setRegText(
+    "reg-sp",
+    "0x" + (cpu.registers.SP ?? 0).toString(16).toUpperCase().padStart(2, "0")
+  );
+  setRegText(
+    "reg-depth",
+    (cpu.callFrames ? cpu.callFrames.length : 0).toString()
+  );
 
   setRegText(
     "reg-flags",
@@ -316,7 +343,10 @@ function updateHardwareDashboard() {
     const cell = document.getElementById(`ram-cell-${i}`);
     const dataElement = document.getElementById(`ram-data-${i}`);
     if (dataElement) {
-      dataElement.textContent = cpu.RAM[i].toString(16).toUpperCase().padStart(2, "0");
+      dataElement.textContent = cpu.RAM[i]
+        .toString(16)
+        .toUpperCase()
+        .padStart(2, "0");
     }
     if (cell) {
       cell.classList.remove("active-pc", "active-sp");
@@ -330,11 +360,31 @@ function updateHardwareDashboard() {
   }
 
   // Pipeline UI
-  updatePipelineUI("if", pipeline.IF_ID.valid ? pipeline.IF_ID.instrStr : "NOP", stallPipeline);
-  updatePipelineUI("id", pipeline.ID_EX.valid ? pipeline.ID_EX.instrStr : "NOP", stallPipeline && pipeline.ID_EX.valid);
-  updatePipelineUI("ex", pipeline.EX_MEM.valid ? pipeline.EX_MEM.instrStr : "NOP", false);
-  updatePipelineUI("mem", pipeline.MEM_WB.valid ? pipeline.MEM_WB.instrStr : "NOP", false);
-  updatePipelineUI("wb", pipeline.MEM_WB.valid ? pipeline.MEM_WB.instrStr : "NOP", false);
+  updatePipelineUI(
+    "if",
+    pipeline.IF_ID.valid ? pipeline.IF_ID.instrStr : "NOP",
+    stallPipeline
+  );
+  updatePipelineUI(
+    "id",
+    pipeline.ID_EX.valid ? pipeline.ID_EX.instrStr : "NOP",
+    stallPipeline && pipeline.ID_EX.valid
+  );
+  updatePipelineUI(
+    "ex",
+    pipeline.EX_MEM.valid ? pipeline.EX_MEM.instrStr : "NOP",
+    false
+  );
+  updatePipelineUI(
+    "mem",
+    pipeline.MEM_WB.valid ? pipeline.MEM_WB.instrStr : "NOP",
+    false
+  );
+  updatePipelineUI(
+    "wb",
+    pipeline.MEM_WB.valid ? pipeline.MEM_WB.instrStr : "NOP",
+    false
+  );
 
   renderHexViewer();
   renderDisassembler();
@@ -400,10 +450,16 @@ function renderTraceView() {
       let badgeClass = "trace-flow-seq";
       if (entry.flowType === "CALL") badgeClass = "trace-flow-call";
       else if (entry.flowType === "RET") badgeClass = "trace-flow-ret";
-      else if (entry.flowType === "BRANCH_TAKEN" || entry.flowType === "BRANCH_NOT_TAKEN") badgeClass = "trace-flow-branch";
+      else if (
+        entry.flowType === "BRANCH_TAKEN" ||
+        entry.flowType === "BRANCH_NOT_TAKEN"
+      )
+        badgeClass = "trace-flow-branch";
       else if (entry.flowType === "HALT") badgeClass = "trace-flow-halt";
 
-      const changesStr = entry.changes ? `<span class="trace-changes">${entry.changes}</span>` : "";
+      const changesStr = entry.changes
+        ? `<span class="trace-changes">${entry.changes}</span>`
+        : "";
 
       return `
         <div class="trace-entry">
@@ -459,7 +515,8 @@ function renderHexViewer() {
     // Offset column
     const tdOffset = document.createElement("td");
     tdOffset.className = "col-offset";
-    tdOffset.textContent = "0x" + rowAddr.toString(16).toUpperCase().padStart(2, "0") + ":";
+    tdOffset.textContent =
+      "0x" + rowAddr.toString(16).toUpperCase().padStart(2, "0") + ":";
     tr.appendChild(tdOffset);
 
     // 8 Byte Columns
@@ -590,7 +647,8 @@ function renderDisassembler() {
 
     const addrSpan = document.createElement("span");
     addrSpan.className = "disasm-addr";
-    addrSpan.textContent = "0x" + instr.address.toString(16).toUpperCase().padStart(2, "0");
+    addrSpan.textContent =
+      "0x" + instr.address.toString(16).toUpperCase().padStart(2, "0");
 
     const hexSpan = document.createElement("span");
     hexSpan.className = "disasm-hex";
@@ -618,7 +676,9 @@ if (btnDisasmCopy) {
       assemblyInput.value = code;
       renderGutter();
       handleAssemble();
-      printConsole("Disassembled machine code synchronized to Assembly Editor.");
+      printConsole(
+        "Disassembled machine code synchronized to Assembly Editor."
+      );
     } else {
       printConsole("Memory is zeroed/empty. Nothing to copy.");
     }
@@ -699,7 +759,10 @@ function animateDataFlow(sourceElId, destElId) {
     path.setAttribute("y2", end.y);
     path.setAttribute("class", "data-path");
 
-    const packet = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    const packet = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "circle"
+    );
     packet.setAttribute("r", "6");
     packet.setAttribute("cx", start.x);
     packet.setAttribute("cy", start.y);
@@ -779,7 +842,9 @@ async function executeClockCycleStep() {
     !pipeline.MEM_WB.valid
   ) {
     runLoopActive = false;
-    printConsole("Processor execution finished (System HALT or pipeline empty).");
+    printConsole(
+      "Processor execution finished (System HALT or pipeline empty)."
+    );
     return;
   }
 
@@ -829,7 +894,10 @@ function wbStage(animations) {
         reg.opcode === OPCODES.MOV_MEM_R ? reg.memData : reg.aluResult;
       cpu.registers[reg.destReg] = writeData;
       animations.push(
-        animateDataFlow(getRegElementId(reg.destReg), getRegElementId(reg.destReg))
+        animateDataFlow(
+          getRegElementId(reg.destReg),
+          getRegElementId(reg.destReg)
+        )
       );
     }
     if (reg.opcode === OPCODES.HALT) {
@@ -847,7 +915,10 @@ function memStage(animations) {
     if (exReg.memRead) {
       memReg.memData = cpu.RAM[exReg.aluResult];
       animations.push(
-        animateDataFlow(getRamElementId(exReg.aluResult), getRamElementId(exReg.aluResult))
+        animateDataFlow(
+          getRamElementId(exReg.aluResult),
+          getRamElementId(exReg.aluResult)
+        )
       );
     }
     if (exReg.memWrite) {
@@ -918,7 +989,10 @@ function exStage(animations) {
         updateALUFlags(cpu, sum, fwdVal1, fwdVal2, "ADD");
         exReg.aluResult = sum & 0xff;
         animations.push(
-          animateDataFlow(getRegElementId(idReg.srcReg1), getRegElementId(idReg.destReg))
+          animateDataFlow(
+            getRegElementId(idReg.srcReg1),
+            getRegElementId(idReg.destReg)
+          )
         );
         break;
       }
@@ -927,7 +1001,10 @@ function exStage(animations) {
         updateALUFlags(cpu, diff, fwdVal1, fwdVal2, "SUB");
         exReg.aluResult = (diff < 0 ? diff + 256 : diff) & 0xff;
         animations.push(
-          animateDataFlow(getRegElementId(idReg.srcReg1), getRegElementId(idReg.destReg))
+          animateDataFlow(
+            getRegElementId(idReg.srcReg1),
+            getRegElementId(idReg.destReg)
+          )
         );
         break;
       }
@@ -1080,11 +1157,14 @@ function exStage(animations) {
       regDiffs.push(`${exReg.destReg}: ${exReg.aluResult}`);
     }
     if (preRegs.SP !== cpu.registers.SP) {
-      regDiffs.push(`SP: 0x${preRegs.SP.toString(16).toUpperCase().padStart(2, "0")}->0x${cpu.registers.SP.toString(16).toUpperCase().padStart(2, "0")}`);
+      regDiffs.push(
+        `SP: 0x${preRegs.SP.toString(16).toUpperCase().padStart(2, "0")}->0x${cpu.registers.SP.toString(16).toUpperCase().padStart(2, "0")}`
+      );
     }
     const flagDiffs = [];
     for (const flg of ["Z", "C", "N", "V"]) {
-      if (preFlags[flg] !== cpu.flags[flg]) flagDiffs.push(`${flg}=${cpu.flags[flg]}`);
+      if (preFlags[flg] !== cpu.flags[flg])
+        flagDiffs.push(`${flg}=${cpu.flags[flg]}`);
     }
     if (flagDiffs.length > 0) {
       regDiffs.push(`[${flagDiffs.join(" ")}]`);
@@ -1315,17 +1395,15 @@ async function executeStepInto() {
   do {
     await executeClockCycleStep();
     cycleGuard++;
-  } while (
-    !cpu.halted &&
-    cpu.PC === startPC &&
-    cycleGuard < 10
-  );
+  } while (!cpu.halted && cpu.PC === startPC && cycleGuard < 10);
 
   const bp = checkBreakpoint(cpu.PC);
   if (bp.hit) {
     printConsole(`Step Into paused at breakpoint (${bp.reason}).`);
   } else {
-    printConsole(`Stepped into Address 0x${cpu.PC.toString(16).toUpperCase().padStart(2, "0")}.`);
+    printConsole(
+      `Stepped into Address 0x${cpu.PC.toString(16).toUpperCase().padStart(2, "0")}.`
+    );
   }
   updateHardwareDashboard();
 }

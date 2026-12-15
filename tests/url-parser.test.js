@@ -282,3 +282,67 @@ test("escapeHTML protects both URL component labels and values", () => {
 
   assert.ok(!URLEngine.escapeHTML(value).includes("<"));
 });
+
+test("buildURLFromComponents reconstructs URL with edited components and active query params", () => {
+  const res = URLEngine.buildURLFromComponents({
+    protocol: "https",
+    hostname: "api.example.com",
+    port: "8443",
+    pathname: "v2/items",
+    hash: "top",
+    queryParams: [
+      { key: "tag", value: "a", enabled: true },
+      { key: "tag", value: "b", enabled: true },
+      { key: "debug", value: "1", enabled: false },
+    ],
+  });
+
+  assert.equal(res.error, null);
+  assert.equal(
+    res.url,
+    "https://api.example.com:8443/v2/items?tag=a&tag=b#top"
+  );
+});
+
+test("buildURLFromComponents rejects invalid port or unsupported protocol", () => {
+  const badPort = URLEngine.buildURLFromComponents({
+    protocol: "https",
+    hostname: "example.com",
+    port: "70000",
+  });
+  assert.equal(badPort.url, null);
+  assert.ok(badPort.error);
+
+  const badProto = URLEngine.buildURLFromComponents({
+    protocol: "javascript",
+    hostname: "example.com",
+  });
+  assert.equal(badProto.url, null);
+  assert.ok(badProto.error);
+});
+
+test("isTrackingParam identifies common analytics and ad tracking keys", () => {
+  assert.equal(URLEngine.isTrackingParam("utm_source"), true);
+  assert.equal(URLEngine.isTrackingParam("UTM_CAMPAIGN"), true);
+  assert.equal(URLEngine.isTrackingParam("fbclid"), true);
+  assert.equal(URLEngine.isTrackingParam("gclid"), true);
+  assert.equal(URLEngine.isTrackingParam("tab"), false);
+  assert.equal(URLEngine.isTrackingParam(""), false);
+});
+
+test("stripTrackingParams removes tracking params while preserving functional ones", () => {
+  const res = URLEngine.stripTrackingParams(
+    "https://example.com/blog?id=42&utm_source=twitter&fbclid=123&ref=nav#intro"
+  );
+
+  assert.equal(res.error, null);
+  assert.deepEqual(res.removed, ["utm_source", "fbclid"]);
+  assert.equal(res.keptCount, 2);
+  assert.equal(res.url, "https://example.com/blog?id=42&ref=nav#intro");
+});
+
+test("stripTrackingParams rejects invalid URLs", () => {
+  const res = URLEngine.stripTrackingParams("");
+  assert.equal(res.url, null);
+  assert.ok(res.error);
+});

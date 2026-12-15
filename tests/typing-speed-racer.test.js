@@ -126,26 +126,26 @@ test("Typing Speed Racer - backspacing across word boundary prevents WPM inflati
   const startTime = Date.now() - 30000; // 30 seconds ago (0.5 minute)
   const gameState = {
     running: true,
-    words: ["cat", "dog", "bird"],
+    words: ["apple", "grape", "mango"],
     currentIndex: 1,
-    typedWords: ["cat"],
+    typedWords: ["apple"],
     correctWords: 1,
     wrongWords: 0,
     streak: 1,
     startTime,
   };
 
-  // Initially: 1 word in 0.5 min = 2 WPM
+  // Initially: 5 chars (1 word) in 0.5 min = 2 WPM
   assert.equal(racer.calculateWpm(gameState), 2);
 
   // User presses backspace on empty input at word boundary
   const restored = racer.stepBackWord(gameState);
-  assert.equal(restored, "cat");
+  assert.equal(restored, "apple");
   assert.equal(gameState.correctWords, 0);
   assert.equal(racer.calculateWpm(gameState), 0);
 
   // User retypes the first word and submits space again
-  gameState.typedWords.push("cat");
+  gameState.typedWords.push("apple");
   gameState.correctWords++;
   gameState.currentIndex++;
 

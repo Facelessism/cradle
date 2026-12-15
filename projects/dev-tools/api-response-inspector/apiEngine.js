@@ -441,11 +441,8 @@
     headers = {},
     body = "",
   } = {}) {
-    const parts = ["curl"];
     const m = (method || "GET").toUpperCase();
-    if (m !== "GET") {
-      parts.push(`-X ${m}`);
-    }
+    const parts = [m !== "GET" ? `curl -X ${m}` : "curl"];
 
     parts.push(`"${url || "https://api.example.com"}"`);
 

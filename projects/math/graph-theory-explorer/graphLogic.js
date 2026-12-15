@@ -137,7 +137,13 @@ const MAX_DFS_DEPTH = 1000;
 /**
  * Depth-First Search (DFS)
  */
-function dfs(nodes, edges, startId, maxDepth = MAX_DFS_DEPTH, directed = false) {
+function dfs(
+  nodes,
+  edges,
+  startId,
+  maxDepth = MAX_DFS_DEPTH,
+  directed = false
+) {
   if (!Array.isArray(nodes) || !Array.isArray(edges) || !startId) {
     return [];
   }
@@ -297,27 +303,28 @@ function kruskalMST(nodes, edges) {
       steps.push({
         type: "tree-edge",
         edge,
-        openSet: sortedEdges.slice(mstEdges.length).map(e => `${e.from}-${e.to}`),
+        openSet: sortedEdges
+          .slice(mstEdges.length)
+          .map(e => `${e.from}-${e.to}`),
         closedSet: mstEdges.map(e => `${e.from}-${e.to}(${e.weight})`),
         description: `Edge ${edge.from} — ${edge.to} (wt ${edge.weight}) connects distinct components [${rootU}] and [${rootV}]. Accepted into MST.`,
       });
-
-      if (mstEdges.length === nodeIds.length - 1) {
-        break;
-      }
     } else {
       rejectedEdgesCount++;
       steps.push({
         type: "reject-edge",
         edge,
-        openSet: sortedEdges.slice(mstEdges.length).map(e => `${e.from}-${e.to}`),
+        openSet: sortedEdges
+          .slice(mstEdges.length)
+          .map(e => `${e.from}-${e.to}`),
         closedSet: mstEdges.map(e => `${e.from}-${e.to}(${e.weight})`),
         description: `Edge ${edge.from} — ${edge.to} rejected: both endpoints are already in component [${rootU}] (cycle avoided).`,
       });
     }
   }
 
-  const isSpanning = nodeIds.length === 0 || mstEdges.length === nodeIds.length - 1;
+  const isSpanning =
+    nodeIds.length === 0 || mstEdges.length === nodeIds.length - 1;
   return {
     steps,
     totalWeight,

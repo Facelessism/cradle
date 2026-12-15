@@ -19,6 +19,7 @@ Zero dependencies. No build step. Works in any HTML page with standard `<script>
   - [ThemeToggle](#themetoggle)
   - [Navbar](#navbar)
   - [BackToHome](#backtohome)
+  - [Keybindings](#keybindings)
 - [Design Tokens](#design-tokens-tokenscss)
 - [Ownership Boundaries](#ownership-boundaries)
 - [Versioning Strategy](#versioning-strategy)
@@ -122,7 +123,10 @@ Shared components communicate state changes through custom DOM events:
   const settings = CradleStorage.get("cradle_settings", { theme: "dark" });
 
   // Safe bounded numeric validation (prevents NaN / overflow)
-  const highScore = CradleStorage.getNumber("high_score", 0, { min: 0, max: 10000 });
+  const highScore = CradleStorage.getNumber("high_score", 0, {
+    min: 0,
+    max: 10000,
+  });
 
   // Time-To-Live (TTL) retention for sensitive or temporary drafts (e.g. 14 days)
   const FOURTEEN_DAYS_MS = 14 * 24 * 60 * 60 * 1000;
@@ -161,6 +165,7 @@ Shared components communicate state changes through custom DOM events:
 | **ThemeToggle** | `ThemeToggle/ThemeToggle.js` | `CradleThemeToggle` | Light/dark mode toggle connected to `CradleStorage` and OS color preferences.      |
 | **Navbar**      | `Navbar/Navbar.js`           | `CradleNavbar`      | Sticky navigation bar with responsive mobile drawer and route highlighting.        |
 | **BackToHome**  | `BackToHome/BackToHome.js`   | `CradleBackToHome`  | Floating or inline navigation pill returning users to the Cradle home page.        |
+| **Keybindings** | `Keybindings/Keybindings.js` | `CradleKeybinds`    | Customizable keyboard controls modal, live key HUD bar, presets, and storage sync. |
 
 ---
 
@@ -365,6 +370,102 @@ document.body.insertBefore(breadcrumb, document.body.firstChild);
 
 ---
 
+## Keybindings
+
+Customizable keyboard controls controller, modal settings UI, and live key-hint HUD for games and interactive minis.
+
+### Features
+
+- Normalizes lowercase, uppercase (`Caps Lock` / `Shift`), `Space` (`" "`, `"Space"`, `"Spacebar"`), Numpad digits, and physical key codes (`event.code` fallback).
+- Persists user-customized keybindings per mini via `CradleStorage` (`cradle:<gameId>:keybindings`).
+- Detects and auto-swaps conflicting keys within overlapping scopes while keeping separate scopes independent (e.g., 1-Player vs 2-Player Duel).
+- Accessible modal (`role="dialog"`, `aria-modal="true"`, `Tab`/`Shift+Tab` focus trap, `Esc` cancel/close), optional presets, action search filter, per-action `↺` reset, dynamic `buttonTitles`, and bottom-left `⌨️ Keys` quick-HUD bar.
+- Supports `keyup` releases (`onActionRelease`) and `ignoreRepeat` for musical instruments.
+
+### Programmatic
+
+```javascript
+const controls = CradleKeybinds.create({
+  gameId: "my-game",
+  title: "My Game",
+  mountButton: ".controls",
+  buttonTitles: {
+    restart: { element: "#restartBtn", label: "Restart Game" },
+  },
+  presets: [
+    {
+      label: "Arrow Keys",
+      bindings: {
+        up: "ArrowUp",
+        down: "ArrowDown",
+        left: "ArrowLeft",
+        right: "ArrowRight",
+      },
+    },
+    {
+      label: "WASD",
+      bindings: { up: "w", down: "s", left: "a", right: "d" },
+    },
+  ],
+  actions: [
+    {
+      id: "up",
+      label: "Move Up",
+      group: "Movement",
+      defaultKey: "ArrowUp",
+      defaultAliases: ["w"],
+    },
+    {
+      id: "down",
+      label: "Move Down",
+      group: "Movement",
+      defaultKey: "ArrowDown",
+      defaultAliases: ["s"],
+    },
+    {
+      id: "left",
+      label: "Move Left",
+      group: "Movement",
+      defaultKey: "ArrowLeft",
+      defaultAliases: ["a"],
+    },
+    {
+      id: "right",
+      label: "Move Right",
+      group: "Movement",
+      defaultKey: "ArrowRight",
+      defaultAliases: ["d"],
+    },
+    { id: "restart", label: "Restart Game", group: "Actions", defaultKey: "r" },
+  ],
+  onAction: (actionId, event) => {
+    event.preventDefault();
+    // Handle bound action
+  },
+});
+```
+
+### Options
+
+| Option              | Type                    | Default  | Description                                                                           |
+| :------------------ | :---------------------- | :------- | :------------------------------------------------------------------------------------ |
+| `gameId`            | `string`                | `"game"` | Unique mini slug used for storage key `cradle:<gameId>:keybindings`.                  |
+| `title`             | `string`                | `"Game"` | Display title shown in the settings modal subtitle.                                   |
+| `actions`           | `Array<Object>`         | `[]`     | Action descriptors (`id`, `label`, `group`, `scope`, `defaultKey`, `defaultAliases`). |
+| `presets`           | `Array<Object>`         | `[]`     | Optional one-click preset buttons (`{ label, bindings }`).                            |
+| `mountButton`       | `string \| HTMLElement` | `null`   | Selector or element where the `⚙️ Key Settings` button is mounted.                    |
+| `buttonTitles`      | `Object`                | `null`   | Maps `actionId` to `{ element, label }` to auto-sync button `title` tooltips.         |
+| `showQuickBar`      | `boolean`               | `true`   | Shows the bottom-left `⌨️ Keys` live quick-reference HUD pill.                        |
+| `allowInInputs`     | `boolean`               | `false`  | Allows triggering actions while an editable input has focus.                          |
+| `ignoreRepeat`      | `boolean`               | `false`  | Ignores held-key `event.repeat` events (useful for audio instruments).                |
+| `getActiveScope`    | `Function`              | `null`   | Optional `() => string \| null` returning the active conflict/match scope.            |
+| `shouldIgnoreEvent` | `Function`              | `null`   | Optional `(event) => boolean` guard to skip handling specific events.                 |
+| `onAction`          | `Function`              | `null`   | Callback `(actionId, event)` invoked on matching `keydown`.                           |
+| `onActionRelease`   | `Function`              | `null`   | Callback `(actionId, event)` invoked on matching `keyup`.                             |
+| `onChange`          | `Function`              | `null`   | Callback `(bindings, meta)` invoked whenever bindings change or reset.                |
+
+---
+
 ## Design Tokens (`tokens.css`)
 
 All tokens are CSS custom properties declared on `:root` (dark theme default) and overridden on `html.light-theme`.
@@ -536,6 +637,8 @@ src/
         │   └── Navbar.js             ← Responsive header navbar with mobile drawer
         ├── BackToHome/
         │   └── BackToHome.js         ← Standardized back-to-home navigation pill
+        ├── Keybindings/
+        │   └── Keybindings.js        ← Customizable keyboard controls modal & quick HUD
         └── utils/
             └── categoryFilter.js     ← Category mapping and search filtering utility
 ```

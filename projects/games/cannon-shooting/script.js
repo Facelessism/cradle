@@ -221,3 +221,90 @@ document
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("mouseup", onMouseUp);
   });
+
+function applyUserCannonTransform(nextX, nextY) {
+  userCanX = Math.max(36, Math.min(374, nextX));
+  userCanY = Math.max(-4, Math.min(64, nextY));
+
+  const userCannon = document.querySelector(".user-col .cannon");
+  if (userCannon) {
+    userCannon.style.transform = "translateX(" + userCanX + "px)";
+  }
+  const userWheel = document.querySelector(".user-col .wheel");
+  if (userWheel) {
+    userWheel.style.transform = "rotate(" + userCanX + "deg)";
+  }
+  const lvlHandle = document.querySelector(".level-handle");
+  if (lvlHandle) {
+    lvlHandle.textContent = userCanY;
+  }
+  const userPipe = document.querySelector(".user-col .pipe");
+  if (userPipe) {
+    userPipe.style.transform = "rotate(" + userCanY + "deg)";
+  }
+}
+
+if (typeof CradleKeybinds !== "undefined") {
+  CradleKeybinds.create({
+    gameId: "cannon-shooting",
+    title: "Cannon Shooting",
+    autoMountFloating: true,
+    presets: [
+      {
+        label: "Arrow Keys",
+        bindings: {
+          moveLeft: "ArrowLeft",
+          moveRight: "ArrowRight",
+          aimUp: "ArrowUp",
+          aimDown: "ArrowDown",
+        },
+      },
+      {
+        label: "WASD",
+        bindings: { moveLeft: "a", moveRight: "d", aimUp: "w", aimDown: "s" },
+      },
+    ],
+    actions: [
+      {
+        id: "moveLeft",
+        label: "Move Cannon Left",
+        group: "Cannon Controls",
+        defaultKey: "ArrowLeft",
+        defaultAliases: ["a"],
+      },
+      {
+        id: "moveRight",
+        label: "Move Cannon Right",
+        group: "Cannon Controls",
+        defaultKey: "ArrowRight",
+        defaultAliases: ["d"],
+      },
+      {
+        id: "aimUp",
+        label: "Raise Barrel Angle",
+        group: "Cannon Controls",
+        defaultKey: "ArrowUp",
+        defaultAliases: ["w"],
+      },
+      {
+        id: "aimDown",
+        label: "Lower Barrel Angle",
+        group: "Cannon Controls",
+        defaultKey: "ArrowDown",
+        defaultAliases: ["s"],
+      },
+    ],
+    onAction: (actionId, event) => {
+      event.preventDefault();
+      if (actionId === "moveLeft") {
+        applyUserCannonTransform(userCanX - 10, userCanY);
+      } else if (actionId === "moveRight") {
+        applyUserCannonTransform(userCanX + 10, userCanY);
+      } else if (actionId === "aimUp") {
+        applyUserCannonTransform(userCanX, userCanY + 2);
+      } else if (actionId === "aimDown") {
+        applyUserCannonTransform(userCanX, userCanY - 2);
+      }
+    },
+  });
+}

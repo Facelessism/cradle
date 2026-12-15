@@ -144,6 +144,27 @@ function restoreGridControls() {
   updateGridValue(boardSize);
 }
 
+let dotKbCursor = { row: 0, col: 0 };
+
+function updateDotCursorHighlight() {
+  if (!boardElement || !boardElement.children) return;
+  const cells = Array.from(boardElement.children);
+  cells.forEach(c => {
+    if (c.style) {
+      c.style.outline = "";
+      c.style.outlineOffset = "";
+    }
+  });
+  const r = Math.max(0, Math.min(boardSize - 1, dotKbCursor.row));
+  const c = Math.max(0, Math.min(boardSize - 1, dotKbCursor.col));
+  dotKbCursor = { row: r, col: c };
+  const target = cells[r * boardSize + c];
+  if (target && target.style) {
+    target.style.outline = "3px solid var(--cradle-accent, #38bdf8)";
+    target.style.outlineOffset = "-3px";
+  }
+}
+
 function renderBoard() {
   boardElement.innerHTML = "";
   boardElement.style.gridTemplateColumns = `repeat(${boardSize}, minmax(0, 1fr))`;
@@ -170,6 +191,7 @@ function renderBoard() {
       boardElement.appendChild(cell);
     }
   }
+  updateDotCursorHighlight();
 }
 
 function initTheme() {
@@ -790,6 +812,104 @@ if (hintBtnElement) {
     if (cell) {
       cell.classList.add("hint");
     }
+  });
+}
+
+if (typeof CradleKeybinds !== "undefined") {
+  CradleKeybinds.create({
+    gameId: "dot-game",
+    title: "Dot Game",
+    mountButton: ".controls",
+    buttonTitles: {
+      hint: { element: hintBtnElement, label: "Show Hint" },
+      newGame: { element: newGameButton, label: "New Game" },
+    },
+    presets: [
+      {
+        label: "Arrow Keys",
+        bindings: {
+          navUp: "ArrowUp",
+          navDown: "ArrowDown",
+          navLeft: "ArrowLeft",
+          navRight: "ArrowRight",
+        },
+      },
+      {
+        label: "WASD",
+        bindings: { navUp: "w", navDown: "s", navLeft: "a", navRight: "d" },
+      },
+    ],
+    actions: [
+      {
+        id: "navUp",
+        label: "Move Cursor Up",
+        group: "Board Navigation",
+        defaultKey: "ArrowUp",
+        defaultAliases: ["w"],
+      },
+      {
+        id: "navDown",
+        label: "Move Cursor Down",
+        group: "Board Navigation",
+        defaultKey: "ArrowDown",
+        defaultAliases: ["s"],
+      },
+      {
+        id: "navLeft",
+        label: "Move Cursor Left",
+        group: "Board Navigation",
+        defaultKey: "ArrowLeft",
+        defaultAliases: ["a"],
+      },
+      {
+        id: "navRight",
+        label: "Move Cursor Right",
+        group: "Board Navigation",
+        defaultKey: "ArrowRight",
+        defaultAliases: ["d"],
+      },
+      {
+        id: "placeDot",
+        label: "Place Dot",
+        group: "Board Navigation",
+        defaultKey: "Enter",
+        defaultAliases: ["Space"],
+      },
+      {
+        id: "hint",
+        label: "Show Hint",
+        group: "Game Actions",
+        defaultKey: "h",
+      },
+      {
+        id: "newGame",
+        label: "New Game",
+        group: "Game Actions",
+        defaultKey: "n",
+      },
+    ],
+    onAction: (actionId, event) => {
+      event.preventDefault();
+      if (actionId === "navUp") {
+        dotKbCursor.row = (dotKbCursor.row - 1 + boardSize) % boardSize;
+        updateDotCursorHighlight();
+      } else if (actionId === "navDown") {
+        dotKbCursor.row = (dotKbCursor.row + 1) % boardSize;
+        updateDotCursorHighlight();
+      } else if (actionId === "navLeft") {
+        dotKbCursor.col = (dotKbCursor.col - 1 + boardSize) % boardSize;
+        updateDotCursorHighlight();
+      } else if (actionId === "navRight") {
+        dotKbCursor.col = (dotKbCursor.col + 1) % boardSize;
+        updateDotCursorHighlight();
+      } else if (actionId === "placeDot") {
+        addDot(dotKbCursor.row, dotKbCursor.col);
+      } else if (actionId === "hint") {
+        hintBtnElement?.click();
+      } else if (actionId === "newGame") {
+        newGameButton?.click();
+      }
+    },
   });
 }
 

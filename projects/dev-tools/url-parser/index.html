@@ -43,9 +43,15 @@
             id="urlInput"
             value="https://github.com/user/repo?tab=readme#install"
             placeholder="Paste URL here..."
+            aria-label="URL input"
           />
-          <button id="parseBtn">Parse</button>
+          <button id="parseBtn" type="button">Parse</button>
+          <button id="stripTrackingBtn" class="secondary-btn" type="button">
+            Strip Tracking
+          </button>
         </div>
+        <div id="stripStatus" class="strip-status" aria-live="polite"></div>
+        <div id="builderSection" class="builder-section" hidden></div>
         <div id="result" role="status" aria-live="polite"></div>
       </main>
     </div>

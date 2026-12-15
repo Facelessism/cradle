@@ -450,6 +450,96 @@ function launchConfetti() {
   }
 }
 
+if (typeof CradleKeybinds !== "undefined") {
+  CradleKeybinds.create({
+    gameId: "stone-paper-scissors-game",
+    title: "Rock Paper Scissors",
+    mountButton: ".rules-mode-selector",
+    buttonTitles: {
+      rock: { element: '.choice-btn[data-choice="rock"]', label: "Play Rock" },
+      paper: {
+        element: '.choice-btn[data-choice="paper"]',
+        label: "Play Paper",
+      },
+      scissors: {
+        element: '.choice-btn[data-choice="scissors"]',
+        label: "Play Scissors",
+      },
+      lizard: { element: "#lizardBtn", label: "Play Lizard" },
+      spock: { element: "#spockBtn", label: "Play Spock" },
+      reset: { element: resetBtn, label: "Reset Score" },
+    },
+    actions: [
+      {
+        id: "rock",
+        label: "Play Rock",
+        group: "Weapon Moves",
+        defaultKey: "1",
+        defaultAliases: ["r"],
+      },
+      {
+        id: "paper",
+        label: "Play Paper",
+        group: "Weapon Moves",
+        defaultKey: "2",
+        defaultAliases: ["p"],
+      },
+      {
+        id: "scissors",
+        label: "Play Scissors",
+        group: "Weapon Moves",
+        defaultKey: "3",
+        defaultAliases: ["s"],
+      },
+      {
+        id: "lizard",
+        label: "Play Lizard (Extended Mode)",
+        group: "Weapon Moves",
+        defaultKey: "4",
+        defaultAliases: ["l"],
+      },
+      {
+        id: "spock",
+        label: "Play Spock (Extended Mode)",
+        group: "Weapon Moves",
+        defaultKey: "5",
+        defaultAliases: ["k"],
+      },
+      {
+        id: "reset",
+        label: "Reset / Play Again",
+        group: "Game Actions",
+        defaultKey: "x",
+      },
+    ],
+    onAction: (actionId, event) => {
+      event.preventDefault();
+      if (actionId === "reset") {
+        if (victoryModal && !victoryModal.classList.contains("hidden")) {
+          playAgainBtn?.click();
+        } else {
+          resetBtn?.click();
+        }
+        return;
+      }
+
+      if (victoryModal && !victoryModal.classList.contains("hidden")) return;
+      if (
+        (actionId === "lizard" || actionId === "spock") &&
+        currentRulesMode !== "lizard-spock"
+      ) {
+        return;
+      }
+      const btn = document.querySelector(
+        `.choice-btn[data-choice="${actionId}"]`
+      );
+      if (btn && !btn.disabled) {
+        btn.click();
+      }
+    },
+  });
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     emojis,

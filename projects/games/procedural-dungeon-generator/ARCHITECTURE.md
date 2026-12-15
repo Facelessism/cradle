@@ -68,6 +68,8 @@ graph TD
 
 ## Key Features
 
+- **Customizable Keyboard Controls (`CradleKeybinds`)**: Interactive Key Settings modal (`⚙️ Key Settings`) and bottom-left `⌨️ Keys` quick-HUD for remapping keys (supporting lowercase, uppercase, and Space) with conflict swapping and `CradleStorage` persistence.
+
 - **Seeded output** - A small linear congruential generator drives every random decision, so the same seed and parameters produce the same map.
 - **BSP room layout** - Recursive splitting produces rooms of varied size without overlapping.
 - **Guaranteed connectivity** - Corridors are carved between sibling regions while the recursion unwinds.

@@ -29,7 +29,7 @@ jobs:
           cache: npm
 
       - name: Install Application Dependencies
-        run: npm ci --prefer-offline || npm install
+        run: npm ci --prefer-offline
 
       - name: Run Production Dependency Vulnerability Scan
         run: npm run audit:deps

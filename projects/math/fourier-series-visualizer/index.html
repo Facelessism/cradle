@@ -181,7 +181,9 @@
 
           <!-- Animation -->
           <section class="card">
-            <h2 class="card-title"><i class="fa-solid fa-play"></i> Animation</h2>
+            <h2 class="card-title">
+              <i class="fa-solid fa-play"></i> Animation
+            </h2>
             <div class="harmonic-control">
               <label for="speedSlider">Speed</label>
               <input
@@ -227,13 +229,21 @@
         </div>
 
         <!-- EPICYCLES VIEW CONTROLS -->
-        <div id="controlsEpicycles" class="view-panel view-epicycles" style="display: none">
+        <div
+          id="controlsEpicycles"
+          class="view-panel view-epicycles"
+          style="display: none"
+        >
           <!-- Shape Source Card -->
           <section class="card">
             <h2 class="card-title">
               <i class="fa-solid fa-bezier-curve"></i> Shape Source
             </h2>
-            <div class="source-grid" role="tablist" aria-label="Shape input source">
+            <div
+              class="source-grid"
+              role="tablist"
+              aria-label="Shape input source"
+            >
               <button
                 type="button"
                 class="source-tab-btn active"
@@ -263,7 +273,11 @@
             <!-- Presets Subpanel -->
             <div id="presetsSubpanel" class="subpanel">
               <div class="preset-grid">
-                <button type="button" class="preset-btn active" data-preset="heart">
+                <button
+                  type="button"
+                  class="preset-btn active"
+                  data-preset="heart"
+                >
                   <i class="fa-solid fa-heart"></i> Heart
                 </button>
                 <button type="button" class="preset-btn" data-preset="star">
@@ -272,7 +286,11 @@
                 <button type="button" class="preset-btn" data-preset="infinity">
                   <i class="fa-solid fa-infinity"></i> Infinity
                 </button>
-                <button type="button" class="preset-btn" data-preset="butterfly">
+                <button
+                  type="button"
+                  class="preset-btn"
+                  data-preset="butterfly"
+                >
                   <i class="fa-solid fa-gem"></i> Butterfly
                 </button>
                 <button type="button" class="preset-btn" data-preset="pi">
@@ -287,13 +305,24 @@
             <!-- Draw Subpanel -->
             <div id="drawSubpanel" class="subpanel" style="display: none">
               <p class="subpanel-tip">
-                <i class="fa-solid fa-hand-pointer"></i> Drag across the stage canvas to draw an arbitrary closed curve.
+                <i class="fa-solid fa-hand-pointer"></i> Drag across the stage
+                canvas to draw an arbitrary closed curve.
               </p>
               <div class="form-row">
-                <button type="button" class="btn btn-secondary" id="clearDrawBtn" style="flex: 1">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  id="clearDrawBtn"
+                  style="flex: 1"
+                >
                   <i class="fa-solid fa-trash-can"></i> Clear
                 </button>
-                <button type="button" class="btn btn-primary" id="traceDrawBtn" style="flex: 1">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  id="traceDrawBtn"
+                  style="flex: 1"
+                >
                   <i class="fa-solid fa-play"></i> Re-trace
                 </button>
               </div>
@@ -316,14 +345,20 @@
                 <i class="fa-solid fa-file-arrow-up"></i> Select SVG File
               </button>
               <div class="svg-path-row">
-                <label for="svgPathInput" class="sr-only">Or paste SVG Path data</label>
+                <label for="svgPathInput" class="sr-only"
+                  >Or paste SVG Path data</label
+                >
                 <textarea
                   id="svgPathInput"
                   class="svg-path-input"
-                  placeholder="Or paste SVG path data (d=&quot;M...&quot;)"
+                  placeholder='Or paste SVG path data (d="M...")'
                   rows="2"
                 ></textarea>
-                <button type="button" class="btn btn-primary" id="loadSvgPathBtn">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  id="loadSvgPathBtn"
+                >
                   <i class="fa-solid fa-code"></i> Trace Path
                 </button>
               </div>
@@ -346,6 +381,7 @@
                 value="50"
                 aria-label="Number of Fourier epicycles"
                 title="Number of epicycles: 50"
+                aria-valuetext="50 epicycles"
               />
               <span class="range-value" id="epicycleCountDisplay">50</span>
             </div>
@@ -376,6 +412,7 @@
                 value="8000"
                 aria-label="Animation loop duration"
                 title="Loop duration: 8.0s"
+                aria-valuetext="8.0 seconds"
               />
               <span class="range-value" id="epicycleSpeedDisplay">8.0s</span>
             </div>
@@ -389,11 +426,19 @@
                 step="1"
                 value="0"
                 aria-label="Time phase scrubber"
+                title="Time phase scrubber"
+                aria-valuetext="0.0π"
               />
-              <span class="range-value" id="epicycleScrubberDisplay">0.0&pi;</span>
+              <span class="range-value" id="epicycleScrubberDisplay"
+                >0.0&pi;</span
+              >
             </div>
             <div class="form-row" style="margin-top: var(--cradle-space-2)">
-              <button type="button" class="btn btn-primary" id="epicyclePlayBtn">
+              <button
+                type="button"
+                class="btn btn-primary"
+                id="epicyclePlayBtn"
+              >
                 <i class="fa-solid fa-pause" id="epicyclePlayIcon"></i> Pause
               </button>
               <button
@@ -430,7 +475,10 @@
                 <span>Reference Shape</span>
               </label>
             </div>
-            <div class="harmonic-control" style="margin-top: var(--cradle-space-3); margin-bottom: 0;">
+            <div
+              class="harmonic-control"
+              style="margin-top: var(--cradle-space-3); margin-bottom: 0"
+            >
               <label for="epicycleThemeSelect">Theme</label>
               <select id="epicycleThemeSelect" class="select-input">
                 <option value="indigo">Neon Indigo</option>
@@ -521,7 +569,10 @@
             </div>
             <div class="status-bar" role="status" aria-live="polite">
               <span id="statusLeft">Drag sliders to adjust parameters</span>
-              <span id="statusRight">Fourier Series: f(t) = &Sigma; a<sub>n</sub>&middot;sin(n&omega;t)</span>
+              <span id="statusRight"
+                >Fourier Series: f(t) = &Sigma;
+                a<sub>n</sub>&middot;sin(n&omega;t)</span
+              >
             </div>
           </div>
 
@@ -537,12 +588,21 @@
               <strong>Triangle</strong> uses odd harmonics that decay more
               rapidly.
             </p>
-            <span class="formula">f(t) = &Sigma; b<sub>n</sub> &middot; sin(n &middot; &omega;<sub>0</sub> &middot; t)</span>
+            <span class="formula"
+              >f(t) = &Sigma; b<sub>n</sub> &middot; sin(n &middot; &omega;<sub
+                >0</sub
+              >
+              &middot; t)</span
+            >
           </div>
         </div>
 
         <!-- EPICYCLES VIEW WORKSPACE -->
-        <div id="workspaceEpicycles" class="view-panel view-epicycles" style="display: none">
+        <div
+          id="workspaceEpicycles"
+          class="view-panel view-epicycles"
+          style="display: none"
+        >
           <!-- Epicycles Stage -->
           <div class="canvas-card">
             <div class="canvas-header">
@@ -560,25 +620,40 @@
                 id="epicyclesCanvas"
                 aria-label="Fourier series epicycles orbiting stage"
               ></canvas>
-              <div class="draw-canvas-hint" id="drawCanvasHint" style="display: none">
-                <i class="fa-solid fa-pencil"></i> Click &amp; drag on canvas to sketch a custom shape
+              <div
+                class="draw-canvas-hint"
+                id="drawCanvasHint"
+                style="display: none"
+              >
+                <i class="fa-solid fa-pencil"></i> Click &amp; drag on canvas to
+                sketch a custom shape
               </div>
             </div>
             <div class="legend" id="epicyclesLegend">
               <span class="legend-item">
-                <span class="legend-swatch" style="background: var(--theme-accent)"></span>
+                <span
+                  class="legend-swatch"
+                  style="background: var(--theme-accent)"
+                ></span>
                 Traced Curve
               </span>
               <span class="legend-item">
-                <span class="legend-swatch" style="background: rgba(255, 255, 255, 0.25)"></span>
+                <span
+                  class="legend-swatch"
+                  style="background: rgba(255, 255, 255, 0.25)"
+                ></span>
                 Orbiting Epicycles
               </span>
               <span class="legend-item">
-                <span class="legend-swatch" style="background: rgba(255, 255, 255, 0.45)"></span>
+                <span
+                  class="legend-swatch"
+                  style="background: rgba(255, 255, 255, 0.45)"
+                ></span>
                 Reference Shape
               </span>
               <span class="legend-item tip-coord-item">
-                <i class="fa-solid fa-crosshairs"></i> <span id="tipCoordDisplay">x: 0, y: 0</span>
+                <i class="fa-solid fa-crosshairs"></i>
+                <span id="tipCoordDisplay">x: 0, y: 0</span>
               </span>
             </div>
           </div>
@@ -595,25 +670,48 @@
               </h3>
               <span class="canvas-meta" id="spectrumMeta">—</span>
             </div>
-            <div class="canvas-wrap" style="height: 140px;">
+            <div class="canvas-wrap" style="height: 140px">
               <canvas
                 id="spectrumCanvas"
                 aria-label="DFT harmonic amplitude spectrum bar chart"
               ></canvas>
             </div>
             <div class="status-bar" role="status" aria-live="polite">
-              <span id="epicyclesStatusLeft">Ready — select a preset or sketch a custom curve</span>
-              <span id="epicyclesStatusRight">Complex DFT: z(t) = &Sigma; X<sub>k</sub> &middot; e<sup>i&middot;k&middot;t</sup></span>
+              <span id="epicyclesStatusLeft"
+                >Ready — select a preset or sketch a custom curve</span
+              >
+              <span id="epicyclesStatusRight"
+                >Complex DFT: z(t) = &Sigma; X<sub>k</sub> &middot; e<sup
+                  >i&middot;k&middot;t</sup
+                ></span
+              >
             </div>
           </div>
 
           <!-- Epicycles Theory Info Card -->
           <div class="info-card">
-            <h3><i class="fa-solid fa-lightbulb"></i> How Complex DFT &amp; Epicycles Work</h3>
+            <h3>
+              <i class="fa-solid fa-lightbulb"></i> How Complex DFT &amp;
+              Epicycles Work
+            </h3>
             <p>
-              By treating 2D path coordinates as complex numbers <code>z<sub>n</sub> = x<sub>n</sub> + i&middot;y<sub>n</sub></code>, the 1D Complex Discrete Fourier Transform (DFT) decomposes any closed contour into rotating circular vectors (epicycles). Each epicycle orbits with angular frequency <code>k</code>, radius <code>|X<sub>k</sub>|</code>, and phase <code>&phi;<sub>k</sub></code>. Stacking them tip-to-tail yields a mechanical chain whose drawing head reproduces the original drawing in real time!
+              By treating 2D path coordinates as complex numbers
+              <code>z<sub>n</sub> = x<sub>n</sub> + i&middot;y<sub>n</sub></code
+              >, the 1D Complex Discrete Fourier Transform (DFT) decomposes any
+              closed contour into rotating circular vectors (epicycles). Each
+              epicycle orbits with angular frequency <code>k</code>, radius
+              <code>|X<sub>k</sub>|</code>, and phase
+              <code>&phi;<sub>k</sub></code
+              >. Stacking them tip-to-tail yields a mechanical chain whose
+              drawing head reproduces the original drawing in real time!
             </p>
-            <span class="formula">X<sub>k</sub> = (1/N) &Sigma; z<sub>n</sub> &middot; e<sup>-i 2&pi; k n / N</sup> &emsp;&Longleftrightarrow&emsp; z(t) = &Sigma; X<sub>k</sub> &middot; e<sup>i k t</sup></span>
+            <span class="formula"
+              >X<sub>k</sub> = (1/N) &Sigma; z<sub>n</sub> &middot; e<sup
+                >-i 2&pi; k n / N</sup
+              >
+              &emsp;&Longleftrightarrow&emsp; z(t) = &Sigma; X<sub>k</sub>
+              &middot; e<sup>i k t</sup></span
+            >
           </div>
         </div>
       </section>

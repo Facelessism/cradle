@@ -60,7 +60,9 @@ test("html tagged template preserves raw safe content", () => {
 
 test("html tagged template handles arrays of items", () => {
   const items = ["Apple & Pear", "<script>bad()</script>"];
-  const markup = html`<ul>${items.map(item => html`<li>${item}</li>`)}</ul>`;
+  const listItems = items.map(item => raw(html`<li>${item}</li>`));
+  // prettier-ignore
+  const markup = html`<ul>${listItems}</ul>`;
 
   assert.equal(
     markup,

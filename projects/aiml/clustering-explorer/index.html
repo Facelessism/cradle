@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Interactive K-Means++ and DBSCAN clustering lab: compare centroid-based and density-based clustering across datasets, distance metrics, inertia, and silhouette scores." />
+    <title>K-Means &amp; DBSCAN Clustering Explorer — Cradle</title>
+    <link rel="canonical" href="https://facelessism.github.io/cradle/projects/aiml/clustering-explorer/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="K-Means & DBSCAN Clustering Explorer" />
+    <meta property="og:description"
+        content="Compare K-Means++ and DBSCAN clustering across non-convex datasets, distance metrics, inertia, and silhouette scores." />
+    <meta property="og:url" content="https://facelessism.github.io/cradle/projects/aiml/clustering-explorer/" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home" data-cradle-back-to-home data-variant="minimal" data-retain-category="true">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="cluster-app">
+        <section class="cluster-hero">
+            <h1>K-Means &amp; DBSCAN Clustering Explorer</h1>
+            <p>
+                Compare centroid-based K-Means++ against density-based DBSCAN across
+                non-convex distributions and distance metrics, watching cluster inertia
+                and silhouette scores update live.
+            </p>
+        </section>
+
+        <section class="cluster-layout" aria-label="Clustering controls and visualization">
+            <article class="controls-card">
+                <h2>Controls</h2>
+
+                <div class="control-group">
+                    <label for="algorithm-select">Algorithm</label>
+                    <select id="algorithm-select">
+                        <option value="kmeans" selected>K-Means++</option>
+                        <option value="dbscan">DBSCAN</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="dataset-select">Dataset</label>
+                    <select id="dataset-select">
+                        <option value="blobs" selected>Blobs</option>
+                        <option value="moons">Moons</option>
+                        <option value="rings">Rings</option>
+                        <option value="blobs-outliers">Blobs + Outliers</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="metric-select">Distance Metric</label>
+                    <select id="metric-select">
+                        <option value="euclidean" selected>Euclidean</option>
+                        <option value="manhattan">Manhattan</option>
+                    </select>
+                </div>
+
+                <div id="kmeans-controls" class="param-box">
+                    <div class="control-group">
+                        <label for="k-range">Clusters (K): <output id="k-val" for="k-range">3</output></label>
+                        <input type="range" id="k-range" min="2" max="8" step="1" value="3" />
+                    </div>
+                    <div class="control-group">
+                        <label for="seed-input">Seed</label>
+                        <input type="number" id="seed-input" min="1" step="1" value="42" />
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="voronoi-toggle" checked />
+                        <label for="voronoi-toggle">Show Voronoi regions</label>
+                    </div>
+                </div>
+
+                <div id="dbscan-controls" class="param-box" hidden>
+                    <div class="control-group">
+                        <label for="eps-range">Epsilon (eps): <output id="eps-val" for="eps-range">0.18</output></label>
+                        <input type="range" id="eps-range" min="0.05" max="0.5" step="0.01" value="0.18" />
+                    </div>
+                    <div class="control-group">
+                        <label for="minpts-range">Min Points: <output id="minpts-val" for="minpts-range">4</output></label>
+                        <input type="range" id="minpts-range" min="2" max="10" step="1" value="4" />
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button type="button" id="regenerate-btn" class="btn-primary">Regenerate Dataset</button>
+                    <button type="button" id="clear-points-btn" class="btn-secondary">Clear Points</button>
+                </div>
+
+                <div class="control-group">
+                    <label for="point-x-input">New Point X (-1 to 1)</label>
+                    <input type="number" id="point-x-input" min="-1" max="1" step="0.1" value="0" required />
+                </div>
+                <div class="control-group">
+                    <label for="point-y-input">New Point Y (-1 to 1)</label>
+                    <input type="number" id="point-y-input" min="-1" max="1" step="0.1" value="0" required />
+                </div>
+                <div class="button-row">
+                    <button type="button" id="add-point-btn" class="btn-secondary">Add Point</button>
+                </div>
+
+                <dl id="metrics-list" class="metrics-list" aria-label="Clustering metrics"></dl>
+            </article>
+
+            <article class="canvas-card">
+                <div class="card-header">
+                    <h2>Cluster Visualization</h2>
+                    <span id="summary-badge" class="badge">—</span>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="cluster-canvas" width="460" height="460"
+                        aria-label="Scatter plot of clustered points. Click to add a point."></canvas>
+                </div>
+                <div class="legend-strip">
+                    <span>Click canvas to add points, or use the X/Y controls</span>
+                    <span>× markers are K-Means centroids</span>
+                    <span>○ hollow points are DBSCAN noise</span>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

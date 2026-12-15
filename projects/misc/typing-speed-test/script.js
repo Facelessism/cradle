@@ -399,12 +399,47 @@ document
   .getElementById("btnClearHistory")
   .addEventListener("click", clearHistory);
 
-// Keyboard shortcut: Escape to restart
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    restart();
-  }
-});
+if (typeof CradleKeybinds !== "undefined") {
+  CradleKeybinds.create({
+    gameId: "typing-speed-test",
+    title: "Typing Speed Test",
+    mountButton: ".typing-actions",
+    buttonTitles: {
+      restart: { element: "#btnRestart", label: "Restart Test" },
+    },
+    allowInInputs: true,
+    actions: [
+      {
+        id: "restart",
+        label: "Restart Test",
+        group: "Test Controls",
+        defaultKey: "Escape",
+      },
+    ],
+    shouldIgnoreEvent: e => {
+      if (e.target === $typingInput) {
+        const key = CradleKeybinds.normalizeKey(e);
+        if (key.length === 1 || key === "Space" || key === "Backspace") {
+          return true;
+        }
+      }
+      return false;
+    },
+    onAction: (actionId, e) => {
+      if (actionId === "restart") {
+        e.preventDefault();
+        restart();
+      }
+    },
+  });
+} else {
+  // Keyboard shortcut: Escape to restart
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      restart();
+    }
+  });
+}
 
 /* ── Init ───────────────────────────────────────────────────────── */
 

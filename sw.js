@@ -11,7 +11,7 @@
  *  - Supports skipWaiting to enable instant refresh upon new deploy
  */
 
-const CACHE_VERSION = "cradle-v1";
+const CACHE_VERSION = "cradle-v2";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -33,6 +33,7 @@ const SHELL_ASSETS = [
   "./src/components/ui/Button/Button.js",
   "./src/components/ui/Card/Card.js",
   "./src/components/ui/ThemeToggle/ThemeToggle.js",
+  "./src/components/ui/Keybindings/Keybindings.js",
   "./src/components/ui/utils/categoryFilter.js",
   "./src/utils/projectSearch.js",
   "./src/utils/assetUrl.js",
@@ -149,9 +150,18 @@ function isCacheableRequest(request) {
 function isCacheableResponse(response) {
   if (!response) return false;
 
-  // Never cache responses with no-store or private cache-control directives
+  // Never cache responses with no-store or private cache-control directives.
+  // HTTP cache directives are case-insensitive.
   const cacheControl = getHeader(response.headers, "cache-control");
-  if (cacheControl.includes("no-store") || cacheControl.includes("private")) {
+
+  const cacheDirectives = cacheControl
+    .split(",")
+    .map(directive => directive.trim().split("=")[0].trim().toLowerCase());
+
+  if (
+    cacheDirectives.includes("no-store") ||
+    cacheDirectives.includes("private")
+  ) {
     return false;
   }
 
@@ -164,7 +174,8 @@ function isCacheableResponse(response) {
     return false;
   }
 
-  // Accept standard 200 OK responses or opaque cross-origin assets (e.g. CDN fonts/scripts)
+  // Accept standard 200 OK responses or opaque cross-origin assets
+  // (e.g. CDN fonts/scripts)
   if (response.status === 200 || response.type === "opaque") {
     return true;
   }
@@ -200,6 +211,18 @@ function getUrlVariants(urlString) {
     return variants;
   } catch {
     return [];
+  }
+}
+
+function isShellAsset(url) {
+  try {
+    const path = new URL(url).pathname.replace(/^\//, "");
+    return SHELL_ASSETS.some(asset => {
+      const clean = asset.replace(/^\.\//, "");
+      return clean === path || (clean !== "" && path.endsWith("/" + clean));
+    });
+  } catch {
+    return false;
   }
 }
 
@@ -273,12 +296,23 @@ if (typeof swScope.addEventListener === "function") {
           if (isCacheableResponse(networkResponse)) {
             const cache = await caches.open(RUNTIME_CACHE);
             cache.put(request, networkResponse.clone());
+            // Refresh precached shell entries in place; otherwise the
+            // install-time copy shadows this fresher response offline.
+            if (isShellAsset(request.url)) {
+              const shellCache = await caches.open(SHELL_CACHE);
+              shellCache.put(request, networkResponse.clone());
+            }
           }
 
           return networkResponse;
         } catch (networkError) {
-          // 2. Network unavailable (offline) -> Serve from cache
-          const cachedResponse = await caches.match(request);
+          // 2. Network unavailable (offline) -> Serve from cache.
+          // Check the runtime cache first: caches.match() without a
+          // cacheName searches in creation order, so the older shell
+          // cache would otherwise shadow fresher runtime copies.
+          const cachedResponse =
+            (await caches.match(request, { cacheName: RUNTIME_CACHE })) ||
+            (await caches.match(request));
           if (cachedResponse) {
             return cachedResponse;
           }
@@ -286,7 +320,9 @@ if (typeof swScope.addEventListener === "function") {
           // Handle directory vs index.html URL variants
           const variants = getUrlVariants(request.url);
           for (const variant of variants) {
-            const match = await caches.match(variant);
+            const match =
+              (await caches.match(variant, { cacheName: RUNTIME_CACHE })) ||
+              (await caches.match(variant));
             if (match) return match;
           }
 

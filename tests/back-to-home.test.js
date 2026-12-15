@@ -219,7 +219,10 @@ function loadBackToHome(options = {}) {
     },
     removeEventListener(type, handler) {
       if (!listeners.has(type)) return;
-      listeners.set(type, listeners.get(type).filter(h => h !== handler));
+      listeners.set(
+        type,
+        listeners.get(type).filter(h => h !== handler)
+      );
     },
     dispatchEvent(event) {
       for (const handler of listeners.get(event.type) || []) {
@@ -669,4 +672,35 @@ test("unregisterGlobalShortcut() cleanly removes keyboard listener", () => {
   window.dispatchEvent(event);
 
   assert.equal(count, 0);
+});
+
+test("autoInject() skips injecting a duplicate pill when one already exists", () => {
+  const { api, document } = loadBackToHome({
+    pathname: "/cradle/projects/games/chess/index.html",
+  });
+
+  const existing = api.create({ label: "Existing" });
+  document.body.appendChild(existing);
+  api.autoInject();
+
+  assert.equal(document.body.children.length, 1);
+  assert.equal(document.body.children[0], existing);
+});
+
+test("create() prefetches home URL once on pointerenter/focus", () => {
+  const { api, document } = loadBackToHome({
+    pathname: "/cradle/projects/games/chess/index.html",
+    scriptSrc:
+      "https://example.com/cradle/src/components/ui/BackToHome/BackToHome.js",
+  });
+
+  const link = api.create();
+  link.dispatchEvent({ type: "pointerenter" });
+  link.dispatchEvent({ type: "focus" });
+
+  const prefetchLinks = document.head.children.filter(
+    node => node.tagName === "LINK" && node.rel === "prefetch"
+  );
+  assert.equal(prefetchLinks.length, 1);
+  assert.equal(prefetchLinks[0].href, "https://example.com/cradle/index.html");
 });

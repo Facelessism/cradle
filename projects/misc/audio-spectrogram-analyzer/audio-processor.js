@@ -1,8 +1,4 @@
-import {
-  detectPitchYIN,
-  frequencyToNote,
-  byteToDecibels,
-} from "./scale.js";
+import { detectPitchYIN, frequencyToNote, byteToDecibels } from "./scale.js";
 
 /**
  * Audio Processor
@@ -247,7 +243,7 @@ export class AudioProcessor {
   }
 
   getFrequencyData() {
-    if (!this.analyser) return new Uint8Array(0);
+    if (!this.analyser) return this.cachedFrequencyData || new Uint8Array(0);
     const binCount = this.analyser.frequencyBinCount;
     if (
       !this.cachedFrequencyData ||

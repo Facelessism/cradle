@@ -30,13 +30,18 @@
       <header class="app-header">
         <h1>Text Difference Checker</h1>
         <p>
-          Compare two blocks of text with synchronized side-by-side review, Myers character-level diffs, and Git unified patch export.
+          Compare two blocks of text with synchronized side-by-side review,
+          Myers character-level diffs, and Git unified patch export.
         </p>
       </header>
 
       <section class="controls">
         <div class="controls-left">
-          <div class="mode-toggle" role="tablist" aria-label="Diff granularity mode">
+          <div
+            class="mode-toggle"
+            role="tablist"
+            aria-label="Diff granularity mode"
+          >
             <button
               id="lineModeBtn"
               class="mode-btn"
@@ -69,7 +74,11 @@
             </button>
           </div>
 
-          <div class="mode-toggle view-toggle" role="tablist" aria-label="Diff view layout">
+          <div
+            class="mode-toggle view-toggle"
+            role="tablist"
+            aria-label="Diff view layout"
+          >
             <button
               id="splitViewBtn"
               class="mode-btn active"
@@ -94,7 +103,13 @@
         </div>
 
         <div class="action-buttons">
-          <button id="compareBtn" class="btn btn-primary" aria-label="Compare text inputs">Compare</button>
+          <button
+            id="compareBtn"
+            class="btn btn-primary"
+            aria-label="Compare text inputs"
+          >
+            Compare
+          </button>
           <button
             id="swapBtn"
             class="btn btn-secondary"
@@ -103,7 +118,13 @@
           >
             ⇄ Swap
           </button>
-          <button id="clearBtn" class="btn btn-secondary" aria-label="Clear both input areas">Clear</button>
+          <button
+            id="clearBtn"
+            class="btn btn-secondary"
+            aria-label="Clear both input areas"
+          >
+            Clear
+          </button>
           <button
             id="copyPatchBtn"
             class="btn btn-tool"
@@ -126,22 +147,55 @@
       </section>
 
       <!-- Configurable Ignore Rules Toolbar -->
-      <section class="options-toolbar" aria-label="Comparison ignore rules and options">
+      <section
+        class="options-toolbar"
+        aria-label="Comparison ignore rules and options"
+      >
         <span class="options-label">Rules:</span>
-        <label class="option-check" title="Ignore leading, trailing, and repeated whitespace differences">
-          <input type="checkbox" id="chkIgnoreWhitespace" aria-label="Ignore whitespace differences" />
+        <label
+          class="option-check"
+          title="Ignore leading, trailing, and repeated whitespace differences"
+        >
+          <input
+            type="checkbox"
+            id="chkIgnoreWhitespace"
+            aria-label="Ignore whitespace differences"
+          />
           <span>Ignore Whitespace</span>
         </label>
-        <label class="option-check" title="Perform case-insensitive text comparison">
-          <input type="checkbox" id="chkIgnoreCase" aria-label="Ignore text case differences" />
+        <label
+          class="option-check"
+          title="Perform case-insensitive text comparison"
+        >
+          <input
+            type="checkbox"
+            id="chkIgnoreCase"
+            aria-label="Ignore text case differences"
+          />
           <span>Ignore Case</span>
         </label>
-        <label class="option-check" title="Strip carriage returns (\r\n vs \n) and trailing line-end spaces">
-          <input type="checkbox" id="chkTrimEndings" checked aria-label="Trim line endings and carriage returns" />
+        <label
+          class="option-check"
+          title="Strip carriage returns (\r\n vs \n) and trailing line-end spaces"
+        >
+          <input
+            type="checkbox"
+            id="chkTrimEndings"
+            checked
+            aria-label="Trim line endings and carriage returns"
+          />
           <span>Trim Line Endings</span>
         </label>
-        <label class="option-check" title="Collapse long sections of unchanged lines into expandable blocks">
-          <input type="checkbox" id="chkCollapseContext" checked aria-label="Collapse unchanged context lines" />
+        <label
+          class="option-check"
+          title="Collapse long sections of unchanged lines into expandable blocks"
+        >
+          <input
+            type="checkbox"
+            id="chkCollapseContext"
+            checked
+            aria-label="Collapse unchanged context lines"
+          />
           <span>Collapse Context</span>
         </label>
       </section>
@@ -167,7 +221,13 @@
         </div>
       </section>
 
-      <section id="statsBar" class="stats-bar" hidden>
+      <section
+        id="statsBar"
+        class="stats-bar"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
         <span class="stat stat-add"
           >+<span id="statAdd">0</span> additions</span
         >
@@ -175,27 +235,40 @@
         <span class="stat stat-mod"
           ><span id="statMod">0</span> modified lines</span
         >
-        <span class="stat stat-hunks"
-          ><span id="statHunks">0</span> hunks</span
-        >
+        <span class="stat stat-hunks"><span id="statHunks">0</span> hunks</span>
       </section>
 
       <!-- Synchronized Side-by-Side Split View Output -->
       <section id="diffOutput" class="diff-output" hidden>
         <div class="diff-column">
           <div class="diff-column-header">Original</div>
-          <div id="leftPane" class="diff-pane" tabindex="0" aria-label="Original text diff pane"></div>
+          <div
+            id="leftPane"
+            class="diff-pane"
+            tabindex="0"
+            aria-label="Original text diff pane"
+          ></div>
         </div>
         <div class="diff-column">
           <div class="diff-column-header">Modified</div>
-          <div id="rightPane" class="diff-pane" tabindex="0" aria-label="Modified text diff pane"></div>
+          <div
+            id="rightPane"
+            class="diff-pane"
+            tabindex="0"
+            aria-label="Modified text diff pane"
+          ></div>
         </div>
       </section>
 
       <!-- Unified Inline Diff Output -->
       <section id="unifiedDiffOutput" class="unified-diff-output" hidden>
         <div class="unified-column-header">Unified Git Diff View</div>
-        <div id="unifiedPane" class="unified-pane" tabindex="0" aria-label="Unified Git diff view pane"></div>
+        <div
+          id="unifiedPane"
+          class="unified-pane"
+          tabindex="0"
+          aria-label="Unified Git diff view pane"
+        ></div>
       </section>
 
       <p id="emptyState" class="empty-state">
