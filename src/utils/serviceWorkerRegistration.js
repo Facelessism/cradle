@@ -1,6 +1,6 @@
 /**
- * Cradle — Service Worker Registration & Lifecycle Management
- * ───────────────────────────────────────────────────────────
+ * Cradle â€” Service Worker Registration & Lifecycle Management
+ * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Manages service worker lifecycle, installation detection,
  * and user prompt for new deploys.
  */
@@ -27,7 +27,7 @@ export function showUpdatePrompt(waitingWorker) {
 
   toast.innerHTML = `
     <div class="cradle-update-content">
-      <span class="cradle-update-icon" aria-hidden="true">🚀</span>
+      <span class="cradle-update-icon" aria-hidden="true">ðŸš€</span>
       <span class="cradle-update-message">A new update is available!</span>
     </div>
     <div class="cradle-update-actions">
@@ -35,7 +35,7 @@ export function showUpdatePrompt(waitingWorker) {
         Refresh
       </button>
       <button id="cradle-update-dismiss-btn" class="cradle-update-btn cradle-update-btn--dismiss" aria-label="Dismiss update notification">
-        ✕
+        âœ•
       </button>
     </div>
   `;
@@ -69,7 +69,68 @@ export function showUpdatePrompt(waitingWorker) {
  * @param {string} [swUrl="./sw.js"]
  * @returns {Promise<ServiceWorkerRegistration|undefined>}
  */
+/**
+ * Shows accessible feedback when connectivity changes.
+ */
+export function initializeConnectionStatus() {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return;
+  }
+
+  const status = document.getElementById("connection-status");
+  if (!status) return;
+
+  let wasOffline = window.navigator.onLine === false;
+  let recoveryTimer;
+
+  const hideStatus = () => {
+    clearTimeout(recoveryTimer);
+    status.hidden = true;
+    status.textContent = "";
+    status.removeAttribute("data-state");
+  };
+
+  const showStatus = (message, state) => {
+    clearTimeout(recoveryTimer);
+    status.textContent = message;
+    status.dataset.state = state;
+    status.hidden = false;
+  };
+
+  const handleOffline = () => {
+    wasOffline = true;
+    showStatus(
+      "You're offline. Previously opened projects may still be available.",
+      "offline"
+    );
+  };
+
+  const handleOnline = () => {
+    if (!wasOffline) return;
+
+    wasOffline = false;
+    showStatus("Connection restored. You're back online.", "online");
+
+    recoveryTimer = window.setTimeout(hideStatus, 5000);
+  };
+
+  if (wasOffline) {
+    handleOffline();
+  } else {
+    hideStatus();
+  }
+
+  window.addEventListener("offline", handleOffline);
+  window.addEventListener("online", handleOnline);
+
+  return () => {
+    clearTimeout(recoveryTimer);
+    window.removeEventListener("offline", handleOffline);
+    window.removeEventListener("online", handleOnline);
+  };
+}
 export async function registerServiceWorker(swUrl = "./sw.js") {
+  initializeConnectionStatus();
   if (
     typeof window === "undefined" ||
     !("serviceWorker" in navigator) ||
