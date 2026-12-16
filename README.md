@@ -132,6 +132,7 @@ Note: `.git/` is intentionally omitted because it contains Git's internal reposi
 | Cannon Shooting               | games        | [projects/games/cannon-shooting/](projects/games/cannon-shooting/)                                         |
 | Cellular Automata Lab         | games        | [projects/games/cellular-automata-lab/](projects/games/cellular-automata-lab/)                             |
 | Chess                         | games        | [projects/games/chess/](projects/games/chess/)                                                             |
+| Cidr Subnet Calculator        | dev-tools    | [projects/dev-tools/cidr-subnet-calculator/](projects/dev-tools/cidr-subnet-calculator/)                   |
 | Clustering Explorer           | aiml         | [projects/aiml/clustering-explorer/](projects/aiml/clustering-explorer/)                                   |
 | Collaborative Whiteboard      | misc         | [projects/misc/collaborative-whiteboard/](projects/misc/collaborative-whiteboard/)                         |
 | Color Contrast Checker        | dev-tools    | [projects/dev-tools/color-contrast-checker/](projects/dev-tools/color-contrast-checker/)                   |
@@ -176,23 +177,30 @@ Note: `.git/` is intentionally omitted because it contains Git's internal reposi
 | Memory Flip Game              | games        | [projects/games/memory-flip-game/](projects/games/memory-flip-game/)                                       |
 | Monopoly                      | games        | [projects/games/monopoly/](projects/games/monopoly/)                                                       |
 | Morse Code Studio             | misc         | [projects/misc/morse-code-studio/](projects/misc/morse-code-studio/)                                       |
+| Naive Bayes Text Lab          | aiml         | [projects/aiml/naive-bayes-text-lab/](projects/aiml/naive-bayes-text-lab/)                                 |
 | Neural Network Playground     | aiml         | [projects/aiml/neural-network-playground/](projects/aiml/neural-network-playground/)                       |
+| Newton Basin Explorer         | math         | [projects/math/newton-basin-explorer/](projects/math/newton-basin-explorer/)                               |
 | Nonogram Puzzle               | games        | [projects/games/nonogram-puzzle/](projects/games/nonogram-puzzle/)                                         |
 | Pathfinding Visualizer        | math         | [projects/math/pathfinding-visualizer/](projects/math/pathfinding-visualizer/)                             |
 | Perceptron Boundary Lab       | aiml         | [projects/aiml/perceptron-boundary-lab/](projects/aiml/perceptron-boundary-lab/)                           |
 | Percussion                    | instruments  | [projects/instruments/percussion/](projects/instruments/percussion/)                                       |
 | Periodic Table                | misc         | [projects/misc/periodic-table/](projects/misc/periodic-table/)                                             |
 | Piano                         | instruments  | [projects/instruments/piano/](projects/instruments/piano/)                                                 |
+| Pitch Spectrogram Studio      | instruments  | [projects/instruments/pitch-spectrogram-studio/](projects/instruments/pitch-spectrogram-studio/)           |
+| Pixel Sprite Editor           | editor       | [projects/editor/pixel-sprite-editor/](projects/editor/pixel-sprite-editor/)                               |
 | Pomodoro Infinity Timer       | productivity | [projects/productivity/pomodoro-infinity-timer/](projects/productivity/pomodoro-infinity-timer/)           |
 | Pomodoro Timer                | productivity | [projects/productivity/pomodoro-timer/](projects/productivity/pomodoro-timer/)                             |
 | Prime Sieve Visualizer        | math         | [projects/math/prime-sieve-visualizer/](projects/math/prime-sieve-visualizer/)                             |
 | Procedural Dungeon Generator  | games        | [projects/games/procedural-dungeon-generator/](projects/games/procedural-dungeon-generator/)               |
+| QR Matrix Encoder             | file-tools   | [projects/file-tools/qr-matrix-encoder/](projects/file-tools/qr-matrix-encoder/)                           |
 | Reading Progress Tracker      | productivity | [projects/productivity/reading-progress-tracker/](projects/productivity/reading-progress-tracker/)         |
 | Regex Railroad Debugger       | dev-tools    | [projects/dev-tools/regex-railroad-debugger/](projects/dev-tools/regex-railroad-debugger/)                 |
 | Regex Visualizer              | dev-tools    | [projects/dev-tools/regex-visualizer/](projects/dev-tools/regex-visualizer/)                               |
 | Snake Game                    | games        | [projects/games/snake-game/](projects/games/snake-game/)                                                   |
+| Sokoban Warehouse             | games        | [projects/games/sokoban-warehouse/](projects/games/sokoban-warehouse/)                                     |
 | Sorting Algorithm Visualizer  | math         | [projects/math/sorting-algorithm-visualizer/](projects/math/sorting-algorithm-visualizer/)                 |
 | Sound Wave Visualizer         | misc         | [projects/misc/sound-wave-visualizer/](projects/misc/sound-wave-visualizer/)                               |
+| Spaced Repetition Cards       | productivity | [projects/productivity/spaced-repetition-cards/](projects/productivity/spaced-repetition-cards/)           |
 | Sql Query Sandbox             | dev-tools    | [projects/dev-tools/sql-query-sandbox/](projects/dev-tools/sql-query-sandbox/)                             |
 | Stone Paper Scissors Game     | games        | [projects/games/stone-paper-scissors-game/](projects/games/stone-paper-scissors-game/)                     |
 | Subnet Cidr Calculator        | dev-tools    | [projects/dev-tools/subnet-cidr-calculator/](projects/dev-tools/subnet-cidr-calculator/)                   |

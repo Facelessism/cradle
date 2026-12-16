@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive Laplace-smoothed Multinomial Naive Bayes text classifier for spam and sentiment analysis with per-token log-likelihood ratios and discriminative n-grams."
+    />
+    <link
+      rel="canonical"
+      href="https://facelessism.github.io/cradle/projects/aiml/naive-bayes-text-lab/"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Naive Bayes Spam &amp; Sentiment Text Classifier — Cradle"
+    />
+    <meta
+      property="og:description"
+      content="Interactive Laplace-smoothed Multinomial Naive Bayes text classifier for spam and sentiment analysis with per-token log-likelihood ratios and discriminative n-grams."
+    />
+    <meta
+      property="og:url"
+      content="https://facelessism.github.io/cradle/projects/aiml/naive-bayes-text-lab/"
+    />
+    <title>Naive Bayes Spam &amp; Sentiment Text Classifier — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
+  </head>
+
+  <body>
+    <header class="mini-header">
+      <nav aria-label="Breadcrumb">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+          data-cradle-back-to-home
+          data-variant="minimal"
+          data-retain-category="true"
+        >
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
+    </header>
+
+    <main class="nb-app">
+      <section class="nb-hero">
+        <h1>Naive Bayes Spam &amp; Sentiment Text Classifier</h1>
+        <p>
+          Train a pure JavaScript Laplace-smoothed Multinomial Naive Bayes
+          classifier on spam or sentiment corpora, inspect per-token
+          log-likelihood ratios in real time, and explore the top discriminative
+          unigrams and bigrams for each class.
+        </p>
+      </section>
+
+      <section class="nb-layout" aria-label="Classifier Workspace and Controls">
+        <div class="stage-col">
+          <article class="nb-card">
+            <div class="card-header">
+              <h2>Live Sentence Classification</h2>
+              <span id="prediction-badge" class="badge" aria-live="polite"
+                >Prediction: —</span
+              >
+            </div>
+
+            <div class="control-group">
+              <label for="query-input"
+                >Enter a custom sentence to classify</label
+              >
+              <textarea
+                id="query-input"
+                rows="3"
+                placeholder="Type any message or review to inspect posterior probabilities and token weights..."
+              ></textarea>
+            </div>
+
+            <div class="prob-section">
+              <h3>Posterior Class Probabilities</h3>
+              <div id="prob-bars" class="prob-bars" aria-live="polite"></div>
+            </div>
+
+            <div class="token-section">
+              <h3>Per-Token Log-Likelihood Ratios</h3>
+              <p class="section-hint">
+                Positive log-likelihood ratio favors the predicted class;
+                negative values pull toward competing classes.
+              </p>
+              <div id="token-breakdown" class="token-breakdown"></div>
+            </div>
+          </article>
+
+          <article class="nb-card">
+            <div class="card-header">
+              <h2>Top Discriminative N-Grams by Class</h2>
+              <span id="vocab-badge" class="badge">Vocab: 0 tokens</span>
+            </div>
+            <div id="discriminative-grid" class="discriminative-grid"></div>
+          </article>
+        </div>
+
+        <aside
+          class="nb-card controls-panel"
+          aria-label="Model Configuration and Corpus"
+        >
+          <h2>Model &amp; Corpus Controls</h2>
+
+          <div class="control-group">
+            <label for="dataset-select">Starter Dataset</label>
+            <select id="dataset-select">
+              <option value="spam" selected>Email &amp; SMS Spam Filter</option>
+              <option value="sentiment">Product &amp; Movie Sentiment</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="alpha-range">
+              Laplace Smoothing (α): <strong id="alpha-val">1.0</strong>
+            </label>
+            <input
+              id="alpha-range"
+              type="range"
+              min="0.1"
+              max="5.0"
+              step="0.1"
+              value="1.0"
+            />
+          </div>
+
+          <div class="control-group">
+            <label for="ngram-select">N-Gram Feature Range</label>
+            <select id="ngram-select">
+              <option value="1">Unigrams Only (1-gram)</option>
+              <option value="2" selected>Unigrams + Bigrams (1-2 gram)</option>
+            </select>
+          </div>
+
+          <div class="checkbox-row">
+            <input id="stopwords-toggle" type="checkbox" checked />
+            <label for="stopwords-toggle">Filter English Stop Words</label>
+          </div>
+
+          <hr class="divider" />
+
+          <h3>Add Custom Training Sample</h3>
+          <form id="add-sample-form" class="sample-form">
+            <div class="control-group">
+              <label for="sample-label-select">Class Label</label>
+              <select id="sample-label-select"></select>
+            </div>
+            <div class="control-group">
+              <label for="sample-text-input">Training Sentence</label>
+              <input
+                id="sample-text-input"
+                type="text"
+                placeholder="e.g. Claim your free voucher today"
+                required
+              />
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn-primary">
+                Add &amp; Retrain
+              </button>
+              <button type="button" id="reset-corpus-btn" class="btn-secondary">
+                Reset Corpus
+              </button>
+            </div>
+          </form>
+
+          <dl class="metrics-list">
+            <div class="metric-row">
+              <dt>Documents</dt>
+              <dd id="doc-count-readout">0</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Vocabulary Size</dt>
+              <dd id="vocab-size-readout">0</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Classes</dt>
+              <dd id="classes-readout">—</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+    <script
+      src="../../../src/components/ui/BackToHome/BackToHome.js"
+      defer
+    ></script>
+  </body>
+</html>

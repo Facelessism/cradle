@@ -52,6 +52,9 @@
     <loc>https://cradle-zeta.vercel.app/projects/games/chess/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/dev-tools/cidr-subnet-calculator/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/aiml/clustering-explorer/</loc>
   </url>
   <url>
@@ -184,7 +187,13 @@
     <loc>https://cradle-zeta.vercel.app/projects/misc/morse-code-studio/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/aiml/naive-bayes-text-lab/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/aiml/neural-network-playground/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/math/newton-basin-explorer/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/games/nonogram-puzzle/</loc>
@@ -205,6 +214,12 @@
     <loc>https://cradle-zeta.vercel.app/projects/instruments/piano/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/instruments/pitch-spectrogram-studio/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/editor/pixel-sprite-editor/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/productivity/pomodoro-infinity-timer/</loc>
   </url>
   <url>
@@ -215,6 +230,9 @@
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/games/procedural-dungeon-generator/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/file-tools/qr-matrix-encoder/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/productivity/reading-progress-tracker/</loc>
@@ -229,10 +247,16 @@
     <loc>https://cradle-zeta.vercel.app/projects/games/snake-game/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/games/sokoban-warehouse/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/math/sorting-algorithm-visualizer/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/misc/sound-wave-visualizer/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/productivity/spaced-repetition-cards/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/sql-query-sandbox/</loc>
