@@ -683,6 +683,12 @@ document.addEventListener("DOMContentLoaded", () => {
   startBtn.addEventListener("click", startGame);
   pauseBtn.addEventListener("click", pauseGame);
   resetBtn.addEventListener("click", resetGame);
+
+  // Remove focus from the speed selector so keyboard controls remain available
+  speedSelect?.addEventListener("change", () => {
+    speedSelect.blur();
+  });
+
   // Switching mode starts a fresh board in the chosen layout
   modeSelect?.addEventListener("change", () => {
     resetGame();

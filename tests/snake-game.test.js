@@ -21,6 +21,18 @@ test("Issue #1196 - canvas text resolves CSS colors instead of using var() strin
     /document\.documentElement\.addEventListener\("cradle:themechange", render\)/
   );
 });
+test("Issue #1162 - changing speed releases focus for keyboard controls", () => {
+  const scriptPath = path.resolve(
+    __dirname,
+    "../projects/games/snake-game/script.js"
+  );
+  const source = fs.readFileSync(scriptPath, "utf8");
+
+  assert.match(
+    source,
+    /speedSelect\?\.addEventListener\("change",\s*\(\)\s*=>\s*\{\s*speedSelect\.blur\(\);\s*\}\s*\)/
+  );
+});
 
 test("createInitialState initializes standard snake game state", () => {
   const state = SnakeEngine.createInitialState();
