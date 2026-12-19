@@ -112,6 +112,13 @@
     "thumbnailHash": "4f183793"
   },
   {
+    "title": "Cidr Subnet Calculator",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/cidr-subnet-calculator/",
+    "dateAdded": "2026-12-13T16:07:55+05:30",
+    "thumbnailHash": "cee8af0a"
+  },
+  {
     "title": "Clustering Explorer",
     "category": "aiml",
     "path": "projects/aiml/clustering-explorer/",
@@ -427,6 +434,13 @@
     "thumbnailHash": "b6ae7f67"
   },
   {
+    "title": "Newton Basin Explorer",
+    "category": "math",
+    "path": "projects/math/newton-basin-explorer/",
+    "dateAdded": "2026-12-13T16:03:31+05:30",
+    "thumbnailHash": "45c38030"
+  },
+  {
     "title": "Nonogram Puzzle",
     "category": "games",
     "path": "projects/games/nonogram-puzzle/",
@@ -469,6 +483,20 @@
     "thumbnailHash": "77becb0c"
   },
   {
+    "title": "Pitch Spectrogram Studio",
+    "category": "instruments",
+    "path": "projects/instruments/pitch-spectrogram-studio/",
+    "dateAdded": "2026-12-13T16:00:14+05:30",
+    "thumbnailHash": "71f41b7b"
+  },
+  {
+    "title": "Pixel Sprite Editor",
+    "category": "editor",
+    "path": "projects/editor/pixel-sprite-editor/",
+    "dateAdded": "2026-12-13T16:15:02+05:30",
+    "thumbnailHash": "073f2316"
+  },
+  {
     "title": "Pomodoro Infinity Timer",
     "category": "productivity",
     "path": "projects/productivity/pomodoro-infinity-timer/",
@@ -495,6 +523,13 @@
     "path": "projects/games/procedural-dungeon-generator/",
     "dateAdded": "2026-08-31T12:29:25Z",
     "thumbnailHash": "71a6420b"
+  },
+  {
+    "title": "QR Matrix Encoder",
+    "category": "file-tools",
+    "path": "projects/file-tools/qr-matrix-encoder/",
+    "dateAdded": "2026-12-13T16:11:40+05:30",
+    "thumbnailHash": "f9276a64"
   },
   {
     "title": "Reading Progress Tracker",
@@ -525,6 +560,13 @@
     "thumbnailHash": "cf368c27"
   },
   {
+    "title": "Sokoban Warehouse",
+    "category": "games",
+    "path": "projects/games/sokoban-warehouse/",
+    "dateAdded": "2026-12-13T16:18:47+05:30",
+    "thumbnailHash": "fa50d07f"
+  },
+  {
     "title": "Sorting Algorithm Visualizer",
     "category": "math",
     "path": "projects/math/sorting-algorithm-visualizer/",
@@ -537,6 +579,13 @@
     "path": "projects/misc/sound-wave-visualizer/",
     "dateAdded": "2026-07-21T22:59:49+05:30",
     "thumbnailHash": "f9b11014"
+  },
+  {
+    "title": "Spaced Repetition Cards",
+    "category": "productivity",
+    "path": "projects/productivity/spaced-repetition-cards/",
+    "dateAdded": "2026-12-13T16:28:52+05:30",
+    "thumbnailHash": "e44db741"
   },
   {
     "title": "Sql Query Sandbox",
@@ -621,6 +670,13 @@
     "path": "projects/productivity/unit-converter/",
     "dateAdded": "2026-08-31T06:27:15+05:30",
     "thumbnailHash": "21ef5e02"
+  },
+  {
+    "title": "Urban Microclimate Sim",
+    "category": "misc",
+    "path": "projects/misc/urban-microclimate-sim/",
+    "dateAdded": "2026-12-18T10:14:31.776Z",
+    "thumbnailHash": "0f7de7a4"
   },
   {
     "title": "URL Parser",
