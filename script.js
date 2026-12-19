@@ -911,7 +911,10 @@ function updateClearButtonVisibility(query) {
 }
 
 function clearFilters() {
-  searchInput.value = "";
+  window.clearTimeout(filterDebounceTimer);
+  if (searchInput) {
+    searchInput.value = "";
+  }
   selectedCategory = "all";
 
   clearActiveCard();
@@ -919,7 +922,9 @@ function clearFilters() {
   renderCategories();
   hideSearchSuggestions();
   updateClearSearchButton();
-  searchInput.focus();
+  if (searchInput) {
+    searchInput.focus();
+  }
 }
 
 searchInput.addEventListener("input", () => {
