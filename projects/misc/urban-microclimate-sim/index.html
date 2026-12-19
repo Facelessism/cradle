@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Urban Micro-Climate &amp; AQI Simulator — Cradle</title>
+    <meta
+      name="description"
+      content="Interactive 2D urban sustainability sandbox to model heat islands, air quality (AQI), and annual carbon offset using real-time neighbor diffusion."
+    />
+    <link
+      rel="canonical"
+      href="https://facelessism.github.io/cradle/projects/misc/urban-microclimate-sim/"
+    />
+    <meta
+      property="og:title"
+      content="Urban Micro-Climate &amp; AQI Simulator — Cradle"
+    />
+    <meta
+      property="og:description"
+      content="Interactive 2D urban sustainability sandbox to model heat islands, air quality (AQI), and annual carbon offset using real-time neighbor diffusion."
+    />
+    <meta
+      property="og:url"
+      content="https://facelessism.github.io/cradle/projects/misc/urban-microclimate-sim/"
+    />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
+    <link rel="stylesheet" href="../../../src/components/ui/tokens.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script
+      src="../../../src/components/ui/BackToHome/BackToHome.js"
+      defer
+    ></script>
+    <script
+      src="../../../src/components/ui/ThemeToggle/ThemeToggle.js"
+      defer
+    ></script>
+    <script src="../../../src/components/ui/storage.js"></script>
+    <script src="../../../src/components/ui/escapeHtml.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Urban Micro-Climate &amp; AQI Simulator</h1>
+          <p class="subtitle">
+            Educational spatial sandbox estimating localized heat island
+            effects, AQI, and annual carbon offset from urban land-use choices.
+          </p>
+        </div>
+        <div class="header-actions" id="theme-toggle-slot"></div>
+      </header>
+
+      <section class="metrics-bar" aria-label="Simulation metrics">
+        <article class="metric-card">
+          <span class="metric-label">Est. Surface Temp</span>
+          <strong class="metric-value" id="metric-temp">32.0 °C</strong>
+          <span class="metric-sub" id="metric-temp-delta">+0.00 °C delta</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Est. Air Quality (AQI)</span>
+          <strong class="metric-value" id="metric-aqi">72</strong>
+          <span class="metric-sub" id="metric-aqi-cat">Moderate</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Annual Carbon Offset</span>
+          <strong class="metric-value" id="metric-carbon">0 kg</strong>
+          <span class="metric-sub">CO₂ / year (model est.)</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Budget Used</span>
+          <strong class="metric-value" id="metric-cost">0</strong>
+          <span class="metric-sub" id="metric-budget-status"
+            >Unlimited mode</span
+          >
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls-panel" aria-label="Simulation controls">
+          <div class="panel-group">
+            <h2>Tile Palette</h2>
+            <p class="hint">Click or drag on the grid to paint tiles.</p>
+            <div class="palette-list" id="tile-palette"></div>
+          </div>
+
+          <div class="panel-group">
+            <h2>View Overlay</h2>
+            <div class="button-row" role="group" aria-label="Overlay mode">
+              <button
+                type="button"
+                class="btn view-btn active"
+                data-view="tiles"
+                aria-pressed="true"
+              >
+                Tiles
+              </button>
+              <button
+                type="button"
+                class="btn view-btn"
+                data-view="thermal"
+                aria-pressed="false"
+              >
+                Thermal
+              </button>
+              <button
+                type="button"
+                class="btn view-btn"
+                data-view="aqi"
+                aria-pressed="false"
+              >
+                AQI
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-group">
+            <h2>Scenario Presets</h2>
+            <div class="preset-stack">
+              <button
+                type="button"
+                class="btn preset-btn"
+                data-preset="heat-island"
+              >
+                Concrete Heat Island
+              </button>
+              <button
+                type="button"
+                class="btn preset-btn"
+                data-preset="eco-district"
+              >
+                Balanced Eco-District
+              </button>
+              <button
+                type="button"
+                class="btn preset-btn"
+                data-preset="solar-first"
+              >
+                Solar-First Grid
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-group">
+            <h2>Budget Constraint</h2>
+            <label class="toggle-row" for="budget-toggle">
+              <input type="checkbox" id="budget-toggle" />
+              <span>Enable budget mode</span>
+            </label>
+            <label class="budget-input-row" for="budget-limit">
+              <span>Limit:</span>
+              <input
+                type="number"
+                id="budget-limit"
+                min="0"
+                max="20000"
+                step="50"
+                value="1200"
+              />
+            </label>
+          </div>
+
+          <div class="panel-group">
+            <h2>Layout Storage</h2>
+            <div class="button-row">
+              <button type="button" class="btn btn-primary" id="btn-save">
+                Save
+              </button>
+              <button type="button" class="btn" id="btn-load">Load</button>
+              <button type="button" class="btn" id="btn-reset">Reset</button>
+              <button
+                type="button"
+                class="btn btn-danger"
+                id="btn-clear-storage"
+              >
+                Clear Saved
+              </button>
+            </div>
+            <p
+              class="status-note"
+              id="status-message"
+              role="status"
+              aria-live="polite"
+            >
+              Ready. Estimates are from a simplified educational model.
+            </p>
+          </div>
+        </aside>
+
+        <section class="panel canvas-panel" aria-label="City grid canvas">
+          <div class="canvas-wrapper">
+            <canvas
+              id="sim-canvas"
+              width="600"
+              height="600"
+              aria-label="Interactive 12 by 12 urban micro-climate simulation grid"
+            ></canvas>
+          </div>
+          <div class="legend" id="overlay-legend">
+            <span><strong>Hover info:</strong></span>
+            <span id="cell-inspector"
+              >Move over any grid cell to inspect local values.</span
+            >
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./engine.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
