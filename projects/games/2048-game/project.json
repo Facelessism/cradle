@@ -1,0 +1,8 @@
+{
+  "description": "Slide numbered tiles to merge matching pairs and reach 2048.",
+  "tags": [
+    "puzzle",
+    "strategy",
+    "numbers"
+  ]
+}

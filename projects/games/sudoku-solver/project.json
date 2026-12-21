@@ -1,0 +1,8 @@
+{
+  "description": "Solve a grid using row, column and box constraints.",
+  "tags": [
+    "puzzle",
+    "logic",
+    "numbers"
+  ]
+}

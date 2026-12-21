@@ -4,7 +4,13 @@
     "category": "games",
     "path": "projects/games/2048-game/",
     "dateAdded": "2026-07-17T19:22:24+05:30",
-    "thumbnailHash": "e6aec8e6"
+    "thumbnailHash": "e6aec8e6",
+    "description": "Slide numbered tiles to merge matching pairs and reach 2048.",
+    "tags": [
+      "puzzle",
+      "strategy",
+      "numbers"
+    ]
   },
   {
     "title": "Adsr Synth Studio",
@@ -109,14 +115,30 @@
     "category": "games",
     "path": "projects/games/chess/",
     "dateAdded": "2026-06-18T12:02:12+05:30",
-    "thumbnailHash": "4f183793"
+    "thumbnailHash": "4f183793",
+    "description": "Plan moves and capture pieces on a chessboard.",
+    "tags": [
+      "strategy",
+      "board-game"
+    ]
+  },
+  {
+    "title": "Cidr Subnet Calculator",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/cidr-subnet-calculator/",
+    "dateAdded": "2026-12-13T16:07:55+05:30"
   },
   {
     "title": "Clustering Explorer",
     "category": "aiml",
     "path": "projects/aiml/clustering-explorer/",
     "dateAdded": "2026-12-07T15:43:29+05:30",
-    "thumbnailHash": "11a44082"
+    "thumbnailHash": "11a44082",
+    "description": "Explore how clustering groups similar data points.",
+    "tags": [
+      "visualization",
+      "machine-learning"
+    ]
   },
   {
     "title": "Collaborative Whiteboard",
@@ -361,7 +383,12 @@
     "category": "dev-tools",
     "path": "projects/dev-tools/linear-transform-visualizer/",
     "dateAdded": "2026-12-06T23:14:46+05:30",
-    "thumbnailHash": "5d25247e"
+    "thumbnailHash": "5d25247e",
+    "description": "See how a matrix transforms points and vectors.",
+    "tags": [
+      "visualization",
+      "linear-algebra"
+    ]
   },
   {
     "title": "Ludo Game",
@@ -424,21 +451,42 @@
     "category": "aiml",
     "path": "projects/aiml/neural-network-playground/",
     "dateAdded": "2026-06-18T16:52:15+05:30",
-    "thumbnailHash": "b6ae7f67"
+    "thumbnailHash": "b6ae7f67",
+    "description": "Explore layers and connections in a neural network.",
+    "tags": [
+      "visualization",
+      "machine-learning"
+    ]
+  },
+  {
+    "title": "Newton Basin Explorer",
+    "category": "math",
+    "path": "projects/math/newton-basin-explorer/",
+    "dateAdded": "2026-12-13T16:03:31+05:30"
   },
   {
     "title": "Nonogram Puzzle",
     "category": "games",
     "path": "projects/games/nonogram-puzzle/",
     "dateAdded": "2026-12-07T15:58:34+05:30",
-    "thumbnailHash": "3648c258"
+    "thumbnailHash": "3648c258",
+    "description": "Use row and column clues to uncover a hidden picture.",
+    "tags": [
+      "puzzle",
+      "logic"
+    ]
   },
   {
     "title": "Pathfinding Visualizer",
     "category": "math",
     "path": "projects/math/pathfinding-visualizer/",
     "dateAdded": "2026-08-31T12:17:09Z",
-    "thumbnailHash": "eda855c2"
+    "thumbnailHash": "eda855c2",
+    "description": "Explore routes through a grid with pathfinding algorithms.",
+    "tags": [
+      "algorithms",
+      "visualization"
+    ]
   },
   {
     "title": "Perceptron Boundary Lab",
@@ -469,6 +517,18 @@
     "thumbnailHash": "77becb0c"
   },
   {
+    "title": "Pitch Spectrogram Studio",
+    "category": "instruments",
+    "path": "projects/instruments/pitch-spectrogram-studio/",
+    "dateAdded": "2026-12-13T16:00:14+05:30"
+  },
+  {
+    "title": "Pixel Sprite Editor",
+    "category": "editor",
+    "path": "projects/editor/pixel-sprite-editor/",
+    "dateAdded": "2026-12-13T16:15:02+05:30"
+  },
+  {
     "title": "Pomodoro Infinity Timer",
     "category": "productivity",
     "path": "projects/productivity/pomodoro-infinity-timer/",
@@ -495,6 +555,12 @@
     "path": "projects/games/procedural-dungeon-generator/",
     "dateAdded": "2026-08-31T12:29:25Z",
     "thumbnailHash": "71a6420b"
+  },
+  {
+    "title": "QR Matrix Encoder",
+    "category": "file-tools",
+    "path": "projects/file-tools/qr-matrix-encoder/",
+    "dateAdded": "2026-12-13T16:11:40+05:30"
   },
   {
     "title": "Reading Progress Tracker",
@@ -525,11 +591,22 @@
     "thumbnailHash": "cf368c27"
   },
   {
+    "title": "Sokoban Warehouse",
+    "category": "games",
+    "path": "projects/games/sokoban-warehouse/",
+    "dateAdded": "2026-12-13T16:18:47+05:30"
+  },
+  {
     "title": "Sorting Algorithm Visualizer",
     "category": "math",
     "path": "projects/math/sorting-algorithm-visualizer/",
     "dateAdded": "2026-12-03T18:59:59+05:30",
-    "thumbnailHash": "d5f07e71"
+    "thumbnailHash": "d5f07e71",
+    "description": "Compare how sorting algorithms reorder values.",
+    "tags": [
+      "algorithms",
+      "visualization"
+    ]
   },
   {
     "title": "Sound Wave Visualizer",
@@ -537,6 +614,12 @@
     "path": "projects/misc/sound-wave-visualizer/",
     "dateAdded": "2026-07-21T22:59:49+05:30",
     "thumbnailHash": "f9b11014"
+  },
+  {
+    "title": "Spaced Repetition Cards",
+    "category": "productivity",
+    "path": "projects/productivity/spaced-repetition-cards/",
+    "dateAdded": "2026-12-13T16:28:52+05:30"
   },
   {
     "title": "Sql Query Sandbox",
@@ -564,7 +647,13 @@
     "category": "games",
     "path": "projects/games/sudoku-solver/",
     "dateAdded": "2026-08-11T22:56:11+05:30",
-    "thumbnailHash": "d36dd870"
+    "thumbnailHash": "d36dd870",
+    "description": "Solve a grid using row, column and box constraints.",
+    "tags": [
+      "puzzle",
+      "logic",
+      "numbers"
+    ]
   },
   {
     "title": "Svg Bezier Playground",

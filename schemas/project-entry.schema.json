@@ -30,6 +30,23 @@
       "pattern": "^projects/[a-z0-9-]+/[a-z0-9-]+/$",
       "description": "Relative project folder path starting with 'projects/' and ending with a trailing slash."
     },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^[^<>]+$"
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 32,
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    },
     "dateAdded": {
       "type": ["string", "null"],
       "description": "ISO 8601 date string when project was first introduced, or null."
