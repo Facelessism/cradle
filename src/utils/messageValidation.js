@@ -157,7 +157,12 @@ export function isFilterRequest(payload) {
   return (
     Array.isArray(payload.allProjects) &&
     !payload.allProjects.some(hasDangerousKeys) &&
-    typeof payload.selectedCategory === "string" &&
+    (typeof payload.selectedCategory === "string" ||
+      (Array.isArray(payload.selectedCategory) &&
+        payload.selectedCategory.every(item => typeof item === "string"))) &&
+    (payload.tags === undefined ||
+      (Array.isArray(payload.tags) &&
+        payload.tags.every(item => typeof item === "string"))) &&
     typeof payload.query === "string"
   );
 }

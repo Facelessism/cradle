@@ -286,19 +286,22 @@ export function computeRelevanceScore(project, query) {
  * Keeping this pure makes the main-thread fallback and worker behaviour identical.
  *
  * @param {Array<Object>} allProjects
- * @param {string} selectedCategory
+ * @param {string|string[]} selectedCategory
  * @param {string} query
+ * @param {string[]} tags - All selected tags must match.
  * @returns {Array<Object>}
  */
-export function filterProjects(allProjects, selectedCategory, query) {
+export function filterProjects(allProjects, selectedCategory, query, tags = []) {
   if (!Array.isArray(allProjects)) return [];
   const q = typeof query === "string" ? query.toLowerCase().trim() : "";
-  const cat =
-    typeof selectedCategory === "string"
-      ? selectedCategory.toLowerCase().trim()
-      : "all";
+  const categories = new Set(
+    [selectedCategory].flat()
+      .filter(value => typeof value === "string")
+      .map(value => value.toLowerCase().trim())
+      .filter(value => value && value !== "all")
+  );
+  const requiredTags = tags.map(tag => tag.trim().toLowerCase());
 
-  // Filter by category first
   const categoryMatched = [];
   for (let i = 0; i < allProjects.length; i++) {
     const project = allProjects[i];
@@ -307,10 +310,12 @@ export function filterProjects(allProjects, selectedCategory, query) {
       typeof project.category === "string"
         ? project.category.toLowerCase().trim()
         : "";
-    const matchesCategory = cat === "all" || projectCategory === cat;
-    if (matchesCategory) {
-      categoryMatched.push({ project, originalIndex: i });
+    if (categories.size && !categories.has(projectCategory)) continue;
+    if (requiredTags.length) {
+      const available = getProjectTags(project).map(tag => tag.toLowerCase().trim());
+      if (!requiredTags.every(tag => available.includes(tag))) continue;
     }
+    categoryMatched.push({ project, originalIndex: i });
   }
 
   // If no query, return projects in original order

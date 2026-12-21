@@ -10,6 +10,6 @@ self.onmessage = function (e) {
     return;
   }
 
-  const { allProjects, selectedCategory, query } = data;
-  self.postMessage(filterProjects(allProjects, selectedCategory, query));
+  const { allProjects, selectedCategory, query, tags } = data;
+  self.postMessage(filterProjects(allProjects, selectedCategory, query, tags));
 };
