@@ -122,6 +122,7 @@ function updateActiveCard(index) {
 
   const activeCard = cards[activeCardIndex];
   if (activeCard && searchInput) {
+    searchInput.setAttribute("aria-expanded", "true");
     searchInput.setAttribute("aria-activedescendant", activeCard.id);
     if (typeof activeCard.scrollIntoView === "function") {
       activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -628,10 +629,6 @@ function renderProjects(projects) {
 
   if (!projects.length) {
     projectsGrid.innerHTML = "<p>No projects found.</p>";
-    if (searchInput) {
-      searchInput.setAttribute("aria-expanded", "false");
-      searchInput.removeAttribute("aria-activedescendant");
-    }
     clearActiveCard();
     return;
   }
@@ -651,11 +648,6 @@ function renderProjects(projects) {
     }
     projectsGrid.appendChild(card);
   });
-
-  if (searchInput) {
-    searchInput.setAttribute("aria-expanded", "true");
-    searchInput.setAttribute("aria-controls", "projects-grid");
-  }
 }
 
 function getSearchSuggestions(query) {
@@ -707,6 +699,7 @@ function hideSearchSuggestions() {
   }
 
   if (searchInput) {
+    searchInput.setAttribute("aria-controls", "projects-grid");
     searchInput.setAttribute("aria-expanded", "false");
     searchInput.removeAttribute("aria-activedescendant");
   }
