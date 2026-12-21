@@ -266,6 +266,18 @@ export function sanitizeProjectList(rawProjects) {
     .filter(Boolean);
 }
 
+/** Reject unusable registry snapshots instead of overwriting a working cache. */
+export function normalizeProjectRegistry(data) {
+  if (!Array.isArray(data)) {
+    throw new TypeError("Invalid projects payload: expected JSON array.");
+  }
+  const projects = sanitizeProjectList(data);
+  if (!projects.length) {
+    throw new TypeError("Invalid projects payload: no usable projects.");
+  }
+  return projects;
+}
+
 // Global attachment for non-module contexts or browser UI utilities
 if (typeof globalThis !== "undefined") {
   globalThis.CradleProjectSanitizer = {
@@ -287,4 +299,3 @@ if (typeof globalThis !== "undefined") {
     globalThis.CradleSanitize.sanitizeProjectPath = sanitizeProjectPath;
   }
 }
-
