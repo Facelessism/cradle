@@ -92,7 +92,8 @@ function clearActiveCard() {
       card.setAttribute("aria-selected", "false");
     });
   }
-  if (searchInput) {
+  if (searchInput && !currentSuggestions.length) {
+    searchInput.setAttribute("aria-expanded", "false");
     searchInput.removeAttribute("aria-activedescendant");
   }
 }
@@ -680,18 +681,11 @@ function getSearchSuggestions(query) {
       category,
     }));
 
-  const availableProjects =
-    selectedCategory === "all"
-      ? allProjects
-      : allProjects.filter(project => project.category === selectedCategory);
-
-  const projectSuggestions = availableProjects
-    .filter(
-      project =>
-        project.title.toLowerCase().includes(normalizedQuery) ||
-        (project.description &&
-          project.description.toLowerCase().includes(normalizedQuery))
-    )
+  const projectSuggestions = filterProjects(
+    allProjects,
+    selectedCategory,
+    normalizedQuery
+  )
     .slice(0, 6)
     .map(project => ({
       type: "project",
@@ -736,6 +730,7 @@ function updateSuggestionActiveState() {
       "aria-activedescendant",
       options[activeSuggestionIndex].id
     );
+    options[activeSuggestionIndex].scrollIntoView?.({ block: "nearest" });
   } else {
     searchInput.removeAttribute("aria-activedescendant");
   }
@@ -779,12 +774,15 @@ function renderSearchSuggestions() {
   });
 
   searchSuggestions.hidden = false;
+  searchInput.setAttribute("aria-controls", "search-suggestions");
+  searchInput.removeAttribute("aria-activedescendant");
   searchInput.setAttribute("aria-expanded", "true");
 }
 
 function selectSearchSuggestion(index) {
   const suggestion = currentSuggestions[index];
   if (!suggestion) return;
+  window.clearTimeout(filterDebounceTimer);
 
   if (suggestion.type === "category") {
     selectedCategory = suggestion.category;
@@ -911,52 +909,60 @@ searchInput.addEventListener("input", () => {
   renderSearchSuggestions();
 });
 
-searchInput.addEventListener("focus", renderSearchSuggestions);
+let suggestionBlurTimer;
+searchInput.addEventListener("focus", () => {
+  window.clearTimeout(suggestionBlurTimer);
+  renderSearchSuggestions();
+});
 
 searchInput.addEventListener("blur", () => {
-  window.setTimeout(() => {
+  suggestionBlurTimer = window.setTimeout(() => {
     hideSearchSuggestions();
     clearActiveCard();
   }, 150);
 });
 
 searchInput.addEventListener("keydown", event => {
-  const cards = Array.from(
-    projectsGrid ? projectsGrid.querySelectorAll(".cradle-card") : []
-  );
+  if (event.isComposing) return;
 
-  if (event.key === "ArrowDown") {
-    if (cards.length > 0) {
+  const direction =
+    event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
+  if (currentSuggestions.length) {
+    if (direction) {
       event.preventDefault();
+      const count = currentSuggestions.length;
+      const start =
+        activeSuggestionIndex < 0 && direction < 0 ? 0 : activeSuggestionIndex;
+      activeSuggestionIndex = (start + direction + count) % count;
+      updateSuggestionActiveState();
+      return;
+    }
+
+    if (event.key === "Enter" && activeSuggestionIndex >= 0) {
+      event.preventDefault();
+      selectSearchSuggestion(activeSuggestionIndex);
+      return;
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
       hideSearchSuggestions();
-      const nextIndex =
-        activeCardIndex + 1 >= cards.length ? 0 : activeCardIndex + 1;
-      updateActiveCard(nextIndex);
       return;
     }
   }
 
-  if (event.key === "ArrowUp") {
-    if (cards.length > 0) {
-      event.preventDefault();
-      hideSearchSuggestions();
-      const prevIndex =
-        activeCardIndex <= 0 ? cards.length - 1 : activeCardIndex - 1;
-      updateActiveCard(prevIndex);
-      return;
-    }
+  if (direction && projectsGrid?.querySelectorAll(".cradle-card").length) {
+    event.preventDefault();
+    updateActiveCard(activeCardIndex + direction);
+    return;
   }
 
   if (event.key === "Enter") {
-    if (activeCardIndex >= 0 && cards[activeCardIndex]) {
+    const card = projectsGrid?.querySelectorAll(".cradle-card")[activeCardIndex];
+    if (card) {
       event.preventDefault();
-      openHighlightedProject(cards[activeCardIndex]);
-      return;
-    }
-
-    if (!searchSuggestions?.hidden && activeSuggestionIndex >= 0) {
-      event.preventDefault();
-      selectSearchSuggestion(activeSuggestionIndex);
+      openHighlightedProject(card);
       return;
     }
 
