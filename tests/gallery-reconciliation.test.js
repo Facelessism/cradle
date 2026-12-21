@@ -1,4 +1,6 @@
 import test from "node:test";
+import { loadProjects } from "../src/utils/cradleDb.js";
+import { IDBFactory } from "fake-indexeddb";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
@@ -44,6 +46,10 @@ async function gallery(cached, search = "?category=games&q=Chess") {
     addEventListener() {},
   };
   let finish;
+  let started;
+  const fetching = new Promise(resolve => {
+    started = resolve;
+  });
   let popstate;
   const window = {
     location: new URL("https://example.org/" + search),
@@ -59,6 +65,15 @@ async function gallery(cached, search = "?category=games&q=Chess") {
     setTimeout: callback => callback(),
   };
   // Run the gallery controller with a deferred fetch and synchronous URL timers.
+  const indexedDBInstance = new IDBFactory();
+  if (cached.length) {
+    const seed = await loadProjects({
+      indexedDBInstance,
+      keepOpen: false,
+      fetchFn: async () => ({ ok: true, json: async () => cached }),
+    });
+    assert.equal(seed.fromCache, false);
+  }
   const context = {
     ...urlState,
     ...categories,
@@ -69,19 +84,27 @@ async function gallery(cached, search = "?category=games&q=Chess") {
     CradleButton: { create: props => Object.assign(element(), props) },
     CradleCard: { create: props => Object.assign(element(), props) },
     getThumbnailUrl: () => "",
-    openDB: async () => ({}),
-    getCachedProjects: async () => cached,
-    fetchAndCacheProjectsDB: () =>
-      new Promise(resolve => {
-        finish = resolve;
+    loadProjects: options =>
+      loadProjects({
+        ...options,
+        indexedDBInstance,
+        fetchFn: async () => ({
+          ok: true,
+          json: () =>
+            new Promise(resolve => {
+              finish = resolve;
+              started();
+            }),
+        }),
       }),
   };
   const controller = source.replace(/^import [^;]+;/gm, "");
   const loaded = runInNewContext(
-    controller + "\nrestoreFiltersFromUrl(); loadProjects();",
+    controller + "\nrestoreFiltersFromUrl(); refreshGallery();",
     context
   );
-  await new Promise(resolve => setImmediate(resolve));
+  await Promise.race([fetching, loaded]);
+  assert.equal(typeof finish, "function");
   return {
     nodes,
     document,

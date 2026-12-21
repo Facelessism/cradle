@@ -4,12 +4,7 @@ import {
 } from "./src/components/ui/utils/categoryFilter.js";
 import { filterProjects } from "./src/utils/projectSearch.js";
 import { getThumbnailUrl } from "./src/utils/assetUrl.js";
-import {
-  openDB,
-  getCachedProjects,
-  fetchAndCacheProjects as fetchAndCacheProjectsDB,
-  subscribeToSync,
-} from "./src/utils/cradleDb.js";
+import { loadProjects, subscribeToSync } from "./src/utils/cradleDb.js";
 import {
   createFilterWorker,
   DEFAULT_WORKER_RETRY_CONFIG,
@@ -233,7 +228,7 @@ function projectCountLabel(count) {
 }
 
 function displayProjects(projects) {
-  allProjects = sanitizeProjectList(projects);
+  allProjects = projects;
   renderGallery();
   if (loadStatus) {
     loadStatus.textContent = `${projectCountLabel(allProjects.length)} loaded.`;
@@ -388,27 +383,25 @@ function sortProjectList(projects) {
   }
 }
 
-async function loadProjects() {
-  if (loadStatus) loadStatus.textContent = "Loading projects\u2026";
-  let db;
+async function refreshGallery(syncEvent = null) {
+  if (!syncEvent && loadStatus) loadStatus.textContent = "Loading projects\u2026";
+  let result;
   try {
-    db = await openDB();
-    const cached = await getCachedProjects(db);
-    if (cached?.length) displayProjects(cached);
-  } catch (error) {
-    console.warn("IndexedDB error:", error);
-  }
-
-  let fresh;
-  try {
-    fresh = await fetchAndCacheProjectsDB(db);
+    result = await loadProjects({
+      syncEvent,
+      onCached: syncEvent ? null : displayProjects,
+      keepOpen: false,
+    });
   } catch (error) {
     console.warn("Project refresh failed:", error);
   }
 
-  initialLoadPending = false;
-  if (fresh) {
-    displayProjects(fresh);
+  if (!syncEvent) initialLoadPending = false;
+  if (result && !result.refreshError) {
+    displayProjects(result.projects);
+  } else if (syncEvent) {
+    // An unrelated or invalid message must not replace the current gallery.
+    return;
   } else if (allProjects.length) {
     renderGallery();
     if (loadStatus) {
@@ -1377,33 +1370,9 @@ document.addEventListener("DOMContentLoaded", () => {
   restoreFiltersFromUrl();
   updatePageTitle();
   renderRecentProjects();
-  loadProjects();
+  refreshGallery();
   registerServiceWorker();
-
-  // Cross-tab synchronization via BroadcastChannel
-  subscribeToSync(async syncEvent => {
-    try {
-      if (!syncEvent || !syncEvent.type) return;
-      if (syncEvent.type === "update" && Array.isArray(syncEvent.data)) {
-        displayProjects(syncEvent.data);
-        return;
-      }
-
-      let db;
-      let cached;
-      try {
-        db = await openDB();
-        cached = await getCachedProjects(db);
-      } catch (error) {
-        console.warn("IndexedDB error during cross-tab sync:", error);
-      }
-      displayProjects(
-        cached?.length ? cached : await fetchAndCacheProjectsDB(db)
-      );
-    } catch (err) {
-      console.warn("Failed to synchronize state from cross-tab event:", err);
-    }
-  });
+  subscribeToSync(refreshGallery);
 
   if (document.documentElement?.addEventListener) {
     document.documentElement.addEventListener("cradle:themechange", e => {
