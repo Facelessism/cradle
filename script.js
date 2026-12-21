@@ -741,11 +741,13 @@ function renderSearchSuggestions() {
     return;
   }
 
+  clearActiveCard();
   searchSuggestions.innerHTML = "";
 
   currentSuggestions.forEach((suggestion, index) => {
     const option = document.createElement("button");
     option.type = "button";
+    option.tabIndex = -1;
     option.id = `search-suggestion-${index}`;
     option.className = "search-suggestion";
     option.setAttribute("role", "option");
@@ -965,19 +967,10 @@ searchInput.addEventListener("keydown", event => {
     hideSearchSuggestions();
   }
 
-  if (event.key === "Escape") {
-    if (activeCardIndex >= 0) {
-      event.preventDefault();
-      event.stopPropagation();
-      clearActiveCard();
-      return;
-    }
-
-    if (!searchSuggestions?.hidden) {
-      event.stopPropagation();
-      hideSearchSuggestions();
-      return;
-    }
+  if (event.key === "Escape" && activeCardIndex >= 0) {
+    event.preventDefault();
+    event.stopPropagation();
+    clearActiveCard();
   }
 });
 
