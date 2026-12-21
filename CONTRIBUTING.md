@@ -56,6 +56,33 @@ Before working on an issue:
 
 ## Adding a New Project
 
+### Optional discovery metadata
+
+Add a `project.json` beside the mini's `index.html` to help people find the
+project by what it does. Both fields are optional. Existing minis work without
+this file.
+
+```json
+{
+  "description": "Slide numbered tiles to merge matching pairs and reach 2048.",
+  "tags": ["puzzle", "strategy", "numbers"]
+}
+```
+
+- Use a plain-text description of 1–240 characters, without angle brackets.
+- Choose up to 12 tags, each up to 32 characters. Use letters a–z, digits and
+  single hyphens between words. The generator trims and lowercases tags,
+  converts spaces to hyphens, drops blanks and removes duplicates.
+- Only these two keys are accepted. The folder determines the title, category
+  and path. Run `npm run generate` and `npm run validate:projects-sync` and
+  include the regenerated registry with your changes.
+
+The gallery matches any selected category and requires every selected tag.
+Search ranks the remaining projects by title, tags, category and description.
+For example, `?category=math&category=aiml&tag=visualization` shows visualization
+projects in either category. Repeat `tag` to narrow the results. Use the
+removable chips to change one filter or Clear Filters to reset everything.
+
 If you're contributing a new project, follow the repository's existing structure and keep the addition focused and self-contained.
 
 ### Where to place it

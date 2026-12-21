@@ -164,3 +164,20 @@ test("a failed cold start reports an error instead of a cached result", async ()
   await refresh(Promise.reject(new Error("offline")));
   assert.equal(nodes["load-status"].textContent, "Failed to load projects.");
 });
+
+test("combined filters survive navigation and category removal", async () => {
+  const { nodes, window, popstate, refresh } = await gallery([], "?ref=share");
+  await refresh([{ ...chess, tags: ["logic"] }, math]);
+  const select = label =>
+    nodes.categories.children.find(button => button.children === label).onClick();
+  select("GAMES");
+  select("MATH");
+  assert.deepEqual(window.location.searchParams.getAll("category"), ["games", "math"]);
+  window.location.search = "?ref=share&category=math&category=games&tag=logic";
+  popstate();
+  assert.equal(nodes["project-count"].textContent, "1 project");
+  assert.equal(nodes["projects-grid"].children[0].title, "Chess");
+  select("GAMES");
+  assert.equal(nodes["project-count"].textContent, "0 projects");
+  assert.equal(window.location.searchParams.get("tag"), "logic");
+});

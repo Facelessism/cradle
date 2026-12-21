@@ -1,3 +1,4 @@
+import { filterProjects } from "../src/utils/projectSearch.js";
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 
@@ -236,4 +237,26 @@ test("handles hyphens in category names correctly for multi-word categories", ()
   });
   assert.equal(resultByPart.length, 1);
   assert.equal(resultByPart[0].id, "p2");
+});
+
+test("worker and fallback apply any category, every tag and ranked search", () => {
+  const allProjects = [
+    { title: "Dots", description: "Study patterns", category: "games", tags: ["logic", "puzzle"] },
+    { title: "Grid", category: "math", tags: ["logic", "puzzle", "patterns"] },
+    { title: "Patterns", category: "editor", tags: ["logic", "puzzle"] },
+    { title: "Patterns", category: "math", tags: ["logic"] },
+    { title: "Patterns", category: "math" },
+  ];
+  const selectedCategory = ["games", "math"];
+  const tags = ["logic", "puzzle"];
+  for (const query of ["patterns", "puzle", "", "unmatched"]) {
+    const expected = filterProjects(allProjects, selectedCategory, query, tags);
+    self.onmessage({ data: { allProjects, selectedCategory, query, tags } });
+    assert.deepEqual(lastPostedMessage, expected);
+    if (query === "patterns") assert.deepEqual(expected.map(p => p.title), ["Grid", "Dots"]);
+    if (query === "puzle") assert.equal(expected.length, 2);
+    if (query === "unmatched") assert.equal(expected.length, 0);
+  }
+  self.onmessage({ data: { allProjects, selectedCategory, tags: [null], query: "" } });
+  assert.deepEqual(lastPostedMessage, []);
 });

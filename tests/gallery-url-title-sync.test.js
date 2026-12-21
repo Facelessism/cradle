@@ -264,3 +264,16 @@ test("buildFilterUrl preserves unrelated query parameters when modifying filters
   );
   assert.equal(clearedResult, "/index.html?theme=dark");
 });
+
+test("discovery URLs round-trip repeated filters and preserve unrelated state", () => {
+  const state = parseFilterStateFromUrl(
+    "?category=Math&category=games&category=math&tag=logic&tag=puzzle&tag=&tag=logic&q=grid"
+  );
+  assert.deepEqual(state.categories, ["math", "games"]);
+  assert.deepEqual(state.tags, ["logic", "puzzle"]);
+  assert.equal(computePageTitle(state), 'Search: "grid" in Math, Games, #logic, #puzzle | Cradle');
+  const url = buildFilterUrl("/gallery", "?ref=share&tag=old", "#cards", state);
+  const parsed = new URL(url, "https://example.org");
+  assert.deepEqual(parseFilterStateFromUrl(parsed.search), state);
+  assert.equal(buildFilterUrl("/gallery", parsed.search, parsed.hash, {}), "/gallery?ref=share#cards");
+});

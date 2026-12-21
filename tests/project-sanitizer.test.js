@@ -336,3 +336,14 @@ test("registry normalization drops malformed siblings without mutating input", (
   ]);
   assert.deepEqual(normalizeProjectRegistry(clean), clean);
 });
+
+test("discovery tags survive sanitization without duplicates or invalid entries", () => {
+  const project = sanitizeProject({
+    title: "Tiles",
+    category: "games",
+    path: "projects/games/tiles/",
+    tags: [" Board Game ", "board-game", null, "  ", "<b>", "logic"],
+  });
+  assert.deepEqual(project.tags, ["board-game", "logic"]);
+  assert.deepEqual(sanitizeProject(project), project);
+});

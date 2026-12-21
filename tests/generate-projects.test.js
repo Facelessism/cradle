@@ -613,3 +613,46 @@ test("generateProjects rejects output generation on schema or validation errors"
   // Ensure output file was NOT created or updated
   assert.equal(fs.existsSync(outputFile), false);
 });
+
+test("optional project.json survives generation and drift is reported", t => {
+  const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), "cradle-discovery-"));
+  t.after(() => fs.rmSync(repoRoot, { recursive: true, force: true }));
+  const projectsDir = path.join(repoRoot, "projects");
+  const directory = path.join(projectsDir, "games", "tiles");
+  const outputFile = path.join(repoRoot, "projects.json");
+  const options = { projectsDir, repoRoot, outputFile };
+  fs.mkdirSync(directory, { recursive: true });
+  fs.writeFileSync(path.join(directory, "index.html"), "<!doctype html><title>Tiles</title>");
+  const file = path.join(directory, "project.json");
+  fs.writeFileSync(file, JSON.stringify({
+    description: "  Match tiles. ",
+    tags: [" Logic ", "", "logic", "Board Game"],
+  }));
+  const { projects, errors } = buildProjectsRegistry(options);
+  assert.deepEqual(errors, []);
+  assert.equal(projects[0].description, "Match tiles.");
+  assert.deepEqual(projects[0].tags, ["logic", "board-game"]);
+  fs.writeFileSync(outputFile, JSON.stringify(projects, null, 2));
+  assert.deepEqual(validateProjectsSync(options).issues, []);
+  fs.writeFileSync(file, JSON.stringify({ tags: ["puzzle"] }));
+  const { issues } = validateProjectsSync(options);
+  assert.ok(issues.some(issue => issue.includes("tags mismatch")));
+  assert.ok(issues.some(issue => issue.includes("description mismatch")));
+  fs.writeFileSync(file, JSON.stringify({ path: "override" }));
+  assert.ok(buildProjectsRegistry(options).errors.some(e => e.includes("project.json")));
+});
+
+test("registry rejects invalid descriptions and noncanonical tags", () => {
+  const base = { title: "Tiles", category: "games", path: "projects/games/tiles/" };
+  for (const fields of [
+    { tags: ["logic", "logic"] },
+    { tags: [""] },
+    { tags: [42] },
+    { tags: "logic" },
+    { tags: ["bad tag"] },
+    { description: "<p>Tiles</p>" },
+    { description: "a".repeat(241) },
+  ]) {
+    assert.equal(validateProjectEntry({ ...base, ...fields }, { checkDisk: false }).valid, false);
+  }
+});
