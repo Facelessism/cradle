@@ -489,7 +489,7 @@ function renderFilterChips() {
     });
     activeFilters.appendChild(button);
   }
-  if (searchInput.value.trim()) {
+  if (searchInput?.value.trim()) {
     chip("Search: " + searchInput.value.trim(), () => {
       searchInput.value = "";
       updateClearSearchButton();
@@ -917,7 +917,7 @@ async function copyProjectUrl(rawProject, button) {
 }
 
 function applyFilters(push = false) {
-  const query = searchInput.value.toLowerCase().trim();
+  const query = searchInput?.value.toLowerCase().trim() ?? "";
   const request = {
     allProjects,
     selectedCategory: selectedCategories,
@@ -949,14 +949,18 @@ function updateClearButtonVisibility(query) {
 }
 
 function clearFilters() {
-  searchInput.value = "";
+  if (searchInput) {
+    searchInput.value = "";
+  }
   selectedCategories = [];
   selectedTags = [];
 
   clearActiveCard();
   commitFilters();
   updateClearSearchButton();
-  searchInput.focus();
+  if (searchInput) {
+    searchInput.focus();
+  }
 }
 
 searchInput.addEventListener("input", () => {
