@@ -8,6 +8,12 @@
  * schema version upgrades, and environments without BroadcastChannel support.
  */
 
+import {
+  normalizeProjectRegistry,
+  sanitizeProject,
+  sanitizeProjectList,
+} from "./projectSanitizer.js";
+
 export const DB_NAME = "CradleDB";
 export const DB_VERSION = 1;
 export const STORE_NAME = "projectsStore";
@@ -365,6 +371,7 @@ export function getCachedProjects(
       const store = transaction.objectStore(storeName);
       const request = store.get(key);
 
+      transaction.onabort = transaction.onerror = () => resolve(null);
       request.onerror = () => {
         resolve(null);
       };
@@ -393,7 +400,7 @@ export function getCachedProjects(
             return resolve(null);
           }
 
-          resolve(data);
+          transaction.oncomplete = () => resolve(data);
         } catch {
           resolve(null);
         }
@@ -402,6 +409,30 @@ export function getCachedProjects(
       resolve(null);
     }
   });
+}
+
+// Local metadata records may be keyed by ID before a gallery path exists.
+// Only complete, sanitized entries can pass through loadProjects to the UI.
+function normalizeStoredProjects(projects) {
+  const records = [];
+  for (const entry of projects) {
+    if (
+      typeof entry?.id === "string" &&
+      entry.id.trim() &&
+      !("path" in entry)
+    ) {
+      records.push(entry);
+      continue;
+    }
+    const project = sanitizeProject(entry);
+    if (!project) continue;
+    for (const key of ["id", "stars", "userNotes"]) {
+      if (Object.hasOwn(entry, key)) project[key] = entry[key];
+    }
+    records.push(project);
+  }
+  if (!records.length) throw new TypeError("No usable project records.");
+  return records;
 }
 
 /**
@@ -416,7 +447,14 @@ export function getCachedProjects(
  * @param {CradleSyncChannel} [options.syncChannel=null]
  * @returns {Promise<boolean>} Resolves to true when stored successfully
  */
-export function setCachedProjects(
+export async function setCachedProjects(db, projects, options = {}) {
+  if (!Array.isArray(projects)) {
+    throw new TypeError("Projects data must be an array.");
+  }
+  return writeProjects(db, normalizeStoredProjects(projects), options);
+}
+
+function writeProjects(
   db,
   projects,
   {
@@ -427,9 +465,6 @@ export function setCachedProjects(
   } = {}
 ) {
   return new Promise((resolve, reject) => {
-    if (!Array.isArray(projects)) {
-      return reject(new TypeError("Projects data must be an array."));
-    }
     if (!db || typeof db.transaction !== "function") {
       return resolve(false);
     }
@@ -470,7 +505,7 @@ export function setCachedProjects(
         resolve(true);
       };
 
-      transaction.onerror = () => {
+      transaction.onabort = transaction.onerror = () => {
         reject(
           transaction.error ||
             new Error("Transaction error while saving projects.")
@@ -557,7 +592,7 @@ export function invalidateCache(
         resolve(true);
       };
 
-      transaction.onerror = () => {
+      transaction.onabort = transaction.onerror = () => {
         reject(
           transaction.error ||
             new Error("Transaction error while invalidating cache.")
@@ -632,7 +667,7 @@ export function clearStore(
         resolve(true);
       };
 
-      transaction.onerror = () => {
+      transaction.onabort = transaction.onerror = () => {
         reject(
           transaction.error ||
             new Error("Transaction error while clearing store.")
@@ -673,39 +708,25 @@ export async function updateProjectMetadata(
     throw new Error("projectId is required to update project metadata.");
   }
 
-  const existingProjects = (await getCachedProjects(db, storeName, key)) || [];
-  const projectIndex = existingProjects.findIndex(
-    p => p && (p.id === projectId || p.path?.includes(projectId))
+  const records = (await getCachedProjects(db, storeName, key)) || [];
+  const existing = records.length ? normalizeStoredProjects(records) : [];
+  const index = existing.findIndex(
+    p => p.id === projectId || p.path?.split("/").includes(projectId)
   );
+  const previous = index < 0 ? { id: projectId } : existing[index];
+  const [updatedProject] = normalizeStoredProjects([
+    { ...previous, ...metadata },
+  ]);
+  const updatedProjects = [...existing];
+  updatedProjects[index < 0 ? existing.length : index] = updatedProject;
 
-  let updatedProject;
-  let updatedProjects;
-
-  if (projectIndex >= 0) {
-    updatedProject = {
-      ...existingProjects[projectIndex],
-      ...metadata,
-    };
-    updatedProjects = [
-      ...existingProjects.slice(0, projectIndex),
-      updatedProject,
-      ...existingProjects.slice(projectIndex + 1),
-    ];
-  } else {
-    updatedProject = {
-      id: projectId,
-      ...metadata,
-    };
-    updatedProjects = [...existingProjects, updatedProject];
-  }
-
-  await setCachedProjects(db, updatedProjects, {
+  const saved = await writeProjects(db, updatedProjects, {
     storeName,
     key,
     broadcast: false,
   });
 
-  if (broadcast) {
+  if (saved && broadcast) {
     broadcastSync(
       {
         type: SYNC_MESSAGE_TYPES.UPDATE,
@@ -769,56 +790,25 @@ export async function fetchAndCacheProjects(
     );
   }
 
-  const data = await response.json();
-  if (!Array.isArray(data)) {
-    throw new Error("Invalid projects payload: expected JSON array.");
+  const projects = normalizeProjectRegistry(await response.json());
+  try {
+    await writeProjects(db, projects, {
+      storeName,
+      key,
+      broadcast,
+      syncChannel,
+    });
+  } catch (error) {
+    // A failed transaction must not hide a valid network response.
+    console.warn("Failed to cache projects in IndexedDB:", error);
   }
-
-  if (db && typeof db.transaction === "function") {
-    try {
-      if (db.objectStoreNames.contains(storeName)) {
-        const transaction = db.transaction([storeName], "readwrite");
-        const store = transaction.objectStore(storeName);
-        store.put({
-          id: key,
-          data: data,
-          cachedAt: Date.now(),
-        });
-      }
-    } catch (cacheErr) {
-      console.warn("Failed to cache projects in IndexedDB:", cacheErr);
-    }
-  }
-
-  if (broadcast) {
-    broadcastSync(
-      {
-        type: SYNC_MESSAGE_TYPES.UPDATE,
-        storeName,
-        key,
-        data,
-      },
-      syncChannel
-    );
-  }
-
-  return data;
+  return projects;
 }
 
 /**
- * High-level project loading orchestrator:
- * 1. Attempts to open IndexedDB (gracefully catching SecurityErrors in private browsing).
- * 2. Attempts to read cached projects.
- * 3. Returns cached projects on hit.
- * 4. Falls back to network fetch on cache miss, corruption, or database error.
- *
- * @param {Object} [options={}]
- * @param {string} [options.dbName=DB_NAME]
- * @param {number} [options.version=DB_VERSION]
- * @param {IDBFactory} [options.indexedDBInstance=null]
- * @param {Function} [options.fetchFn=null]
- * @param {string} [options.url="./data/projects.json"]
- * @returns {Promise<{projects: Array, fromCache: boolean, db: IDBDatabase|null}>}
+ * Cache-only on a hit by default. Supplying onCached opts into an immediate
+ * preview followed by a refresh. The caller owns the returned DB connection
+ * unless keepOpen is false. Unrelated sync events return null.
  */
 export async function loadProjects({
   dbName = DB_NAME,
@@ -826,35 +816,56 @@ export async function loadProjects({
   indexedDBInstance = null,
   fetchFn = null,
   url = "./data/projects.json",
+  onCached = null,
+  syncEvent = null,
+  keepOpen = true,
 } = {}) {
-  let db = null;
-
-  try {
-    db = await openDB({ dbName, version, indexedDBInstance });
-    const cachedProjects = await getCachedProjects(db);
-
-    if (cachedProjects && cachedProjects.length > 0) {
+  if (syncEvent) {
+    const { type, key, storeName, data } = syncEvent;
+    if (
+      !Object.values(SYNC_MESSAGE_TYPES).includes(type) ||
+      (key != null && key !== PROJECTS_KEY) ||
+      (storeName != null && storeName !== STORE_NAME)
+    ) {
+      return null;
+    }
+    if (type === SYNC_MESSAGE_TYPES.UPDATE && data != null) {
       return {
-        projects: cachedProjects,
-        fromCache: true,
-        db,
+        projects: normalizeProjectRegistry(data),
+        fromCache: false,
+        db: null,
       };
     }
-  } catch (dbErr) {
-    // Catches SecurityError, private browsing denial, or initialization failures
-    console.warn(
-      "IndexedDB unavailable or access denied, falling back to direct fetch:",
-      dbErr
-    );
   }
 
-  // Cache miss, corrupted data, or IndexedDB unavailable -> fetch from network
-  const freshProjects = await fetchAndCacheProjects(db, { url, fetchFn });
-  return {
-    projects: freshProjects,
-    fromCache: false,
-    db,
-  };
+  let db = null;
+  try {
+    db = await openDB({ dbName, version, indexedDBInstance });
+  } catch (error) {
+    console.warn("IndexedDB unavailable, fetching projects directly:", error);
+  }
+
+  try {
+    const cached = sanitizeProjectList(await getCachedProjects(db));
+    const connection = keepOpen ? db : null;
+    if (cached.length) {
+      if (!onCached) return { projects: cached, fromCache: true, db: connection };
+      onCached(cached);
+    }
+
+    try {
+      const projects = await fetchAndCacheProjects(db, { url, fetchFn });
+      return { projects, fromCache: false, db: connection };
+    } catch (refreshError) {
+      if (!cached.length) throw refreshError;
+      return { projects: cached, fromCache: true, db: connection, refreshError };
+    }
+  } catch (error) {
+    if (keepOpen) db?.close();
+    throw error;
+  } finally {
+    if (!keepOpen) db?.close();
+  }
 }
 
 export const CradleDB = {

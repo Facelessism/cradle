@@ -135,8 +135,12 @@ test("CradleDB exports expected constants and methods", () => {
 test("Scenario 1 — First load: fetches from network, populates IndexedDB store", async () => {
   const dbName = getUniqueDbName();
   const mockProjects = [
-    { id: "snake-game", title: "Snake Game", category: "games" },
-    { id: "chess", title: "Chess", category: "games" },
+    {
+      title: "Snake Game",
+      category: "games",
+      path: "projects/games/snake-game/",
+    },
+    { title: "Chess", category: "games", path: "projects/games/chess/" },
   ];
   const fetchMock = createMockFetch(mockProjects);
 
@@ -180,8 +184,12 @@ test("Scenario 1 — First load: fetches from network, populates IndexedDB store
 test("Scenario 2 — Second load: reads from cache without making a network request", async () => {
   const dbName = getUniqueDbName();
   const initialProjects = [
-    { id: "2048", title: "2048", category: "games" },
-    { id: "weather", title: "Weather", category: "productivity" },
+    { title: "2048", category: "games", path: "projects/games/2048/" },
+    {
+      title: "Weather",
+      category: "productivity",
+      path: "projects/productivity/weather/",
+    },
   ];
 
   // Pre-populate store
@@ -226,7 +234,7 @@ test("Scenario 3 — Cache miss (empty store): falls back to fetch correctly", a
   );
 
   const freshProjects = [
-    { id: "dot-game", title: "Dot Game", category: "games" },
+    { title: "Dot Game", category: "games", path: "projects/games/dot-game/" },
   ];
   const fetchMock = createMockFetch(freshProjects);
 
@@ -311,7 +319,13 @@ test("Scenario 4 — Corrupted store (invalid JSON): falls back gracefully witho
   );
 
   // 4d. loadProjects gracefully recovers from corrupted store by fetching fresh data
-  const fallbackProjects = [{ id: "recovered", title: "Recovered Project" }];
+  const fallbackProjects = [
+    {
+      title: "Recovered Project",
+      category: "misc",
+      path: "projects/misc/recovered/",
+    },
+  ];
   const fetchMock = createMockFetch(fallbackProjects);
 
   const loadResult = await loadProjects({
@@ -365,7 +379,11 @@ test("Scenario 5 — Private browsing / IndexedDB blocked: catches SecurityError
 
   // loadProjects must catch the SecurityError, not throw, and fall back to direct network fetch
   const directProjects = [
-    { id: "private-project", title: "Private Browsing Project" },
+    {
+      title: "Private Browsing Project",
+      category: "misc",
+      path: "projects/misc/private-project/",
+    },
   ];
   const fetchMock = createMockFetch(directProjects);
 
@@ -397,7 +415,13 @@ test("Scenario 6 — Store version upgrade: old cache is cleared and repopulated
     version: 1,
     indexedDBInstance: indexedDB,
   });
-  const legacyProjects = [{ id: "legacy-v1", title: "Legacy V1 Project" }];
+  const legacyProjects = [
+    {
+      title: "Legacy V1 Project",
+      category: "misc",
+      path: "projects/misc/legacy-v1/",
+    },
+  ];
   await fetchAndCacheProjects(v1Db, {
     fetchFn: createMockFetch(legacyProjects),
   });
@@ -425,7 +449,11 @@ test("Scenario 6 — Store version upgrade: old cache is cleared and repopulated
 
   // Step 3: Repopulate with updated v2 projects
   const modernProjects = [
-    { id: "modern-v2", title: "Modern V2 Project", category: "games" },
+    {
+      title: "Modern V2 Project",
+      category: "games",
+      path: "projects/games/modern-v2/",
+    },
   ];
   await fetchAndCacheProjects(v2Db, {
     fetchFn: createMockFetch(modernProjects),
@@ -794,7 +822,13 @@ test("Scenario 15 — fetchAndCacheProjects with broadcast=true sends update mes
   const receivedEvents = [];
   receiverChannel.subscribe(evt => receivedEvents.push(evt));
 
-  const fetchedProjects = [{ id: "fetch-p", title: "Fetched" }];
+  const fetchedProjects = [
+    {
+      title: "Fetched",
+      category: "misc",
+      path: "projects/misc/fetch-p/",
+    },
+  ];
   const fetchMock = createMockFetch(fetchedProjects);
 
   await fetchAndCacheProjects(db, {
