@@ -149,7 +149,7 @@ data/projects.json (generated file, not hand-edited)
         ↓
 Browser opens index.html → loads script.js (ES module)
         ↓
-script.js opens an IndexedDB database ("CradleDB")
+script.js requests a validated registry from cradleDb.loadProjects()
         ↓
    Cache hit  → render immediately from cached data, then re-fetch
                 data/projects.json in the background and re-render
@@ -204,9 +204,8 @@ renderProjects() re-renders the grid with the filtered list
 
 ### `script.js` (root)
 
-- `openDB()` / `getCachedProjects()` - open/read the `CradleDB` IndexedDB store
-- `fetchAndCacheProjects()` - fetch `data/projects.json`, populate the cache
-- `loadProjects()` - orchestrates cache-first loading with background refresh
+- `refreshGallery()` - requests the initial registry and handles cross-tab notifications
+- `displayProjects()` - renders validated snapshots and announces the loaded count
 - `renderCategories()` - builds category filter buttons from the loaded projects
 - `renderProjects()` - builds the project card grid
 - `applyFilters()` - dispatches filtering to the Web Worker or falls back to synchronous filtering
@@ -231,7 +230,23 @@ renderProjects() re-renders the grid with the filtered list
 
 ### `src/utils/cradleDb.js`
 
-- `openDB()` / `getCachedProjects()` / `loadProjects()` - manages the IndexedDB storage layer for project registry caching
+The gallery calls `loadProjects()` with an `onCached` callback. A usable cache
+renders immediately while the loader refreshes the registry. Without that
+callback a cache hit returns directly. The gallery uses `keepOpen: false` so
+the loader closes its connection after the transaction settles.
+
+The loader applies the project sanitizer to cached, fetched and synchronized
+records. Local ID-only metadata is excluded from gallery results. A mixed
+snapshot retains valid entries. An empty or entirely invalid network snapshot
+cannot replace a usable cache. If refresh fails, the loader returns the cached
+projects and a refresh error. If storage fails, fresh data remains usable.
+
+Update messages carry a snapshot directly. Invalidation, deletion and clear
+messages trigger a cache read and a fetch on a miss. Unrelated keys and stores
+are ignored. Writes broadcast only after transaction completion, and ordinary
+gallery refreshes do not rebroadcast received events.
+
+- `openDB()` / `getCachedProjects()` - open and read the registry cache
 - `setCachedProjects()` / `invalidateCache()` / `clearStore()` / `updateProjectMetadata()` - mutates cache state and dispatches broadcast notices
 - `CradleSyncChannel` / `subscribeToSync()` / `broadcastSync()` - manages multi-tab real-time synchronization over the native `BroadcastChannel` API with self-echo suppression and fallback handling
 
