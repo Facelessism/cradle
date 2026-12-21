@@ -4,6 +4,15 @@
 
 export const SEARCH_QUERY_PARAM = "q";
 export const CATEGORY_QUERY_PARAM = "category";
+export const TAG_QUERY_PARAM = "tag";
+
+function filterValues(values) {
+  return [...new Set(values
+    .filter(value => typeof value === "string")
+    .map(value => value.trim().toLowerCase())
+    .filter(value => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value)))];
+}
+
 export const DEFAULT_PAGE_TITLE = "Cradle";
 
 const KNOWN_CATEGORY_TITLES = {
@@ -48,21 +57,19 @@ export function computePageTitle({
   query = "",
   selectedCategory = "all",
   category = "",
+  categories,
+  tags = [],
   baseTitle = DEFAULT_PAGE_TITLE,
 } = {}) {
   const trimmedQuery = typeof query === "string" ? query.trim() : "";
   const hasQuery = trimmedQuery.length > 0;
   const rawCat = (category && category !== "all" ? category : selectedCategory) || "all";
-  const isAllCategory =
-    !rawCat ||
-    typeof rawCat !== "string" ||
-    rawCat.toLowerCase().trim() === "all" ||
-    rawCat.trim() === "";
-  const hasCategory = !isAllCategory;
-
-  const categoryLabel = hasCategory
-    ? formatCategoryTitle(rawCat)
-    : "";
+  const labels = filterValues(categories ?? [rawCat])
+    .filter(value => value !== "all")
+    .map(formatCategoryTitle);
+  labels.push(...filterValues(tags).map(tag => "#" + tag));
+  const categoryLabel = labels.join(", ");
+  const hasCategory = labels.length > 0;
 
   if (hasQuery && hasCategory) {
     return `Search: "${trimmedQuery}" in ${categoryLabel} | ${baseTitle}`;
@@ -79,23 +86,23 @@ export function computePageTitle({
 /**
  * Parses filter state (search query and category) from a URL search string.
  * @param {string} searchString - e.g. "?q=chess&category=games"
- * @returns {{ query: string, category: string }}
+ * @returns {{ query: string, category: string, categories?: string[], tags?: string[] }}
  */
 export function parseFilterStateFromUrl(searchString = "") {
   try {
     const params = new URLSearchParams(searchString);
     const rawQuery = params.get(SEARCH_QUERY_PARAM);
-    const rawCategory = params.get(CATEGORY_QUERY_PARAM);
-
-    const query = rawQuery && typeof rawQuery === "string" ? rawQuery.trim() : "";
-    const category =
-      rawCategory &&
-      typeof rawCategory === "string" &&
-      rawCategory.trim().length > 0
-        ? rawCategory.toLowerCase().trim()
-        : "all";
-
-    return { query, category };
+    const categories = filterValues(params.getAll(CATEGORY_QUERY_PARAM)).filter(
+      value => value !== "all"
+    );
+    const tags = filterValues(params.getAll(TAG_QUERY_PARAM));
+    const state = {
+      query: rawQuery?.trim() || "",
+      category: categories[0] || "all",
+    };
+    if (categories.length > 1) state.categories = categories;
+    if (tags.length) state.tags = tags;
+    return state;
   } catch {
     return { query: "", category: "all" };
   }
@@ -113,7 +120,13 @@ export function buildFilterUrl(
   pathname = "/",
   searchString = "",
   hash = "",
-  { query = "", selectedCategory = "all", category = "" } = {}
+  {
+    query = "",
+    selectedCategory = "all",
+    category = "",
+    categories,
+    tags = [],
+  } = {}
 ) {
   try {
     const params = new URLSearchParams(searchString);
@@ -125,17 +138,17 @@ export function buildFilterUrl(
       params.delete(SEARCH_QUERY_PARAM);
     }
 
-    const rawCategory = (category && category !== "all" ? category : selectedCategory) || "all";
-    const cleanCategory =
-      typeof rawCategory === "string"
-        ? rawCategory.toLowerCase().trim()
-        : "all";
-
-    if (cleanCategory && cleanCategory !== "all") {
-      params.set(CATEGORY_QUERY_PARAM, cleanCategory);
-    } else {
-      params.delete(CATEGORY_QUERY_PARAM);
+    const legacy = category && category !== "all" ? category : selectedCategory;
+    function setValues(key, values) {
+      if (!values.length) return params.delete(key);
+      params.set(key, values[0]);
+      for (const value of values.slice(1)) params.append(key, value);
     }
+    setValues(
+      CATEGORY_QUERY_PARAM,
+      filterValues(categories ?? [legacy]).filter(value => value !== "all")
+    );
+    setValues(TAG_QUERY_PARAM, filterValues(tags));
 
     const qs = params.toString();
     return `${pathname}${qs ? `?${qs}` : ""}${hash || ""}`;

@@ -411,6 +411,40 @@ main {
   margin-bottom: 2rem;
 }
 
+.discovery-controls,
+#active-filters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.discovery-controls {
+  margin: -1rem auto 1.5rem;
+  padding: 0 1rem;
+}
+
+#tag-picker,
+#active-filters button {
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.discovery-controls :is(button, select):is(:hover, :focus-visible) {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 2px;
+}
+
 .section-header {
   display: flex;
   justify-content: space-between;
@@ -631,6 +665,21 @@ html.light-theme .footer-link:hover {
     align-items: stretch;
     gap: 1rem;
     margin-bottom: 1.25rem;
+  }
+
+  .search-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search-icon,
+  .search-kbd-hint {
+    grid-area: 1 / 1;
+  }
+
+  .search-suggestions {
+    position: static;
+    margin-top: 0.55rem;
   }
 
   #clear-filters {
