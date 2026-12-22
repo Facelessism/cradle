@@ -271,6 +271,8 @@ html.light-theme .hero h1 {
 }
 
 .search-suggestions {
+  max-height: 45vh;
+  overflow-y: auto;
   position: absolute;
   top: calc(100% + 0.55rem);
   left: 0;
@@ -377,6 +379,7 @@ html.light-theme .hero h1 {
   border-color: var(--accent-hover);
 }
 
+.search-suggestion.is-active,
 .search-suggestion:focus-visible {
   outline: 2px solid var(--accent-hover);
   outline-offset: 2px;

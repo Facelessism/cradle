@@ -4,12 +4,7 @@ import {
 } from "./src/components/ui/utils/categoryFilter.js";
 import { filterProjects } from "./src/utils/projectSearch.js";
 import { getThumbnailUrl } from "./src/utils/assetUrl.js";
-import {
-  openDB,
-  getCachedProjects,
-  fetchAndCacheProjects as fetchAndCacheProjectsDB,
-  subscribeToSync,
-} from "./src/utils/cradleDb.js";
+import { loadProjects, subscribeToSync } from "./src/utils/cradleDb.js";
 import {
   createFilterWorker,
   DEFAULT_WORKER_RETRY_CONFIG,
@@ -92,7 +87,8 @@ function clearActiveCard() {
       card.setAttribute("aria-selected", "false");
     });
   }
-  if (searchInput) {
+  if (searchInput && !currentSuggestions.length) {
+    searchInput.setAttribute("aria-expanded", "false");
     searchInput.removeAttribute("aria-activedescendant");
   }
 }
@@ -121,6 +117,7 @@ function updateActiveCard(index) {
 
   const activeCard = cards[activeCardIndex];
   if (activeCard && searchInput) {
+    searchInput.setAttribute("aria-expanded", "true");
     searchInput.setAttribute("aria-activedescendant", activeCard.id);
     if (typeof activeCard.scrollIntoView === "function") {
       activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -231,7 +228,7 @@ function projectCountLabel(count) {
 }
 
 function displayProjects(projects) {
-  allProjects = sanitizeProjectList(projects);
+  allProjects = projects;
   renderGallery();
   if (loadStatus) {
     loadStatus.textContent = `${projectCountLabel(allProjects.length)} loaded.`;
@@ -386,27 +383,25 @@ function sortProjectList(projects) {
   }
 }
 
-async function loadProjects() {
-  if (loadStatus) loadStatus.textContent = "Loading projects\u2026";
-  let db;
+async function refreshGallery(syncEvent = null) {
+  if (!syncEvent && loadStatus) loadStatus.textContent = "Loading projects\u2026";
+  let result;
   try {
-    db = await openDB();
-    const cached = await getCachedProjects(db);
-    if (cached?.length) displayProjects(cached);
-  } catch (error) {
-    console.warn("IndexedDB error:", error);
-  }
-
-  let fresh;
-  try {
-    fresh = await fetchAndCacheProjectsDB(db);
+    result = await loadProjects({
+      syncEvent,
+      onCached: syncEvent ? null : displayProjects,
+      keepOpen: false,
+    });
   } catch (error) {
     console.warn("Project refresh failed:", error);
   }
 
-  initialLoadPending = false;
-  if (fresh) {
-    displayProjects(fresh);
+  if (!syncEvent) initialLoadPending = false;
+  if (result && !result.refreshError) {
+    displayProjects(result.projects);
+  } else if (syncEvent) {
+    // An unrelated or invalid message must not replace the current gallery.
+    return;
   } else if (allProjects.length) {
     renderGallery();
     if (loadStatus) {
@@ -627,10 +622,6 @@ function renderProjects(projects) {
 
   if (!projects.length) {
     projectsGrid.innerHTML = "<p>No projects found.</p>";
-    if (searchInput) {
-      searchInput.setAttribute("aria-expanded", "false");
-      searchInput.removeAttribute("aria-activedescendant");
-    }
     clearActiveCard();
     return;
   }
@@ -650,11 +641,6 @@ function renderProjects(projects) {
     }
     projectsGrid.appendChild(card);
   });
-
-  if (searchInput) {
-    searchInput.setAttribute("aria-expanded", "true");
-    searchInput.setAttribute("aria-controls", "projects-grid");
-  }
 }
 
 function getSearchSuggestions(query) {
@@ -680,18 +666,11 @@ function getSearchSuggestions(query) {
       category,
     }));
 
-  const availableProjects =
-    selectedCategory === "all"
-      ? allProjects
-      : allProjects.filter(project => project.category === selectedCategory);
-
-  const projectSuggestions = availableProjects
-    .filter(
-      project =>
-        project.title.toLowerCase().includes(normalizedQuery) ||
-        (project.description &&
-          project.description.toLowerCase().includes(normalizedQuery))
-    )
+  const projectSuggestions = filterProjects(
+    allProjects,
+    selectedCategory,
+    normalizedQuery
+  )
     .slice(0, 6)
     .map(project => ({
       type: "project",
@@ -713,6 +692,7 @@ function hideSearchSuggestions() {
   }
 
   if (searchInput) {
+    searchInput.setAttribute("aria-controls", "projects-grid");
     searchInput.setAttribute("aria-expanded", "false");
     searchInput.removeAttribute("aria-activedescendant");
   }
@@ -736,6 +716,7 @@ function updateSuggestionActiveState() {
       "aria-activedescendant",
       options[activeSuggestionIndex].id
     );
+    options[activeSuggestionIndex].scrollIntoView?.({ block: "nearest" });
   } else {
     searchInput.removeAttribute("aria-activedescendant");
   }
@@ -753,11 +734,13 @@ function renderSearchSuggestions() {
     return;
   }
 
+  clearActiveCard();
   searchSuggestions.innerHTML = "";
 
   currentSuggestions.forEach((suggestion, index) => {
     const option = document.createElement("button");
     option.type = "button";
+    option.tabIndex = -1;
     option.id = `search-suggestion-${index}`;
     option.className = "search-suggestion";
     option.setAttribute("role", "option");
@@ -779,12 +762,15 @@ function renderSearchSuggestions() {
   });
 
   searchSuggestions.hidden = false;
+  searchInput.setAttribute("aria-controls", "search-suggestions");
+  searchInput.removeAttribute("aria-activedescendant");
   searchInput.setAttribute("aria-expanded", "true");
 }
 
 function selectSearchSuggestion(index) {
   const suggestion = currentSuggestions[index];
   if (!suggestion) return;
+  window.clearTimeout(filterDebounceTimer);
 
   if (suggestion.type === "category") {
     selectedCategory = suggestion.category;
@@ -916,52 +902,60 @@ searchInput.addEventListener("input", () => {
   renderSearchSuggestions();
 });
 
-searchInput.addEventListener("focus", renderSearchSuggestions);
+let suggestionBlurTimer;
+searchInput.addEventListener("focus", () => {
+  window.clearTimeout(suggestionBlurTimer);
+  renderSearchSuggestions();
+});
 
 searchInput.addEventListener("blur", () => {
-  window.setTimeout(() => {
+  suggestionBlurTimer = window.setTimeout(() => {
     hideSearchSuggestions();
     clearActiveCard();
   }, 150);
 });
 
 searchInput.addEventListener("keydown", event => {
-  const cards = Array.from(
-    projectsGrid ? projectsGrid.querySelectorAll(".cradle-card") : []
-  );
+  if (event.isComposing) return;
 
-  if (event.key === "ArrowDown") {
-    if (cards.length > 0) {
+  const direction =
+    event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
+  if (currentSuggestions.length) {
+    if (direction) {
       event.preventDefault();
+      const count = currentSuggestions.length;
+      const start =
+        activeSuggestionIndex < 0 && direction < 0 ? 0 : activeSuggestionIndex;
+      activeSuggestionIndex = (start + direction + count) % count;
+      updateSuggestionActiveState();
+      return;
+    }
+
+    if (event.key === "Enter" && activeSuggestionIndex >= 0) {
+      event.preventDefault();
+      selectSearchSuggestion(activeSuggestionIndex);
+      return;
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
       hideSearchSuggestions();
-      const nextIndex =
-        activeCardIndex + 1 >= cards.length ? 0 : activeCardIndex + 1;
-      updateActiveCard(nextIndex);
       return;
     }
   }
 
-  if (event.key === "ArrowUp") {
-    if (cards.length > 0) {
-      event.preventDefault();
-      hideSearchSuggestions();
-      const prevIndex =
-        activeCardIndex <= 0 ? cards.length - 1 : activeCardIndex - 1;
-      updateActiveCard(prevIndex);
-      return;
-    }
+  if (direction && projectsGrid?.querySelectorAll(".cradle-card").length) {
+    event.preventDefault();
+    updateActiveCard(activeCardIndex + direction);
+    return;
   }
 
   if (event.key === "Enter") {
-    if (activeCardIndex >= 0 && cards[activeCardIndex]) {
+    const card = projectsGrid?.querySelectorAll(".cradle-card")[activeCardIndex];
+    if (card) {
       event.preventDefault();
-      openHighlightedProject(cards[activeCardIndex]);
-      return;
-    }
-
-    if (!searchSuggestions?.hidden && activeSuggestionIndex >= 0) {
-      event.preventDefault();
-      selectSearchSuggestion(activeSuggestionIndex);
+      openHighlightedProject(card);
       return;
     }
 
@@ -971,19 +965,10 @@ searchInput.addEventListener("keydown", event => {
     hideSearchSuggestions();
   }
 
-  if (event.key === "Escape") {
-    if (activeCardIndex >= 0) {
-      event.preventDefault();
-      event.stopPropagation();
-      clearActiveCard();
-      return;
-    }
-
-    if (!searchSuggestions?.hidden) {
-      event.stopPropagation();
-      hideSearchSuggestions();
-      return;
-    }
+  if (event.key === "Escape" && activeCardIndex >= 0) {
+    event.preventDefault();
+    event.stopPropagation();
+    clearActiveCard();
   }
 });
 
@@ -1390,33 +1375,9 @@ document.addEventListener("DOMContentLoaded", () => {
   restoreFiltersFromUrl();
   updatePageTitle();
   renderRecentProjects();
-  loadProjects();
+  refreshGallery();
   registerServiceWorker();
-
-  // Cross-tab synchronization via BroadcastChannel
-  subscribeToSync(async syncEvent => {
-    try {
-      if (!syncEvent || !syncEvent.type) return;
-      if (syncEvent.type === "update" && Array.isArray(syncEvent.data)) {
-        displayProjects(syncEvent.data);
-        return;
-      }
-
-      let db;
-      let cached;
-      try {
-        db = await openDB();
-        cached = await getCachedProjects(db);
-      } catch (error) {
-        console.warn("IndexedDB error during cross-tab sync:", error);
-      }
-      displayProjects(
-        cached?.length ? cached : await fetchAndCacheProjectsDB(db)
-      );
-    } catch (err) {
-      console.warn("Failed to synchronize state from cross-tab event:", err);
-    }
-  });
+  subscribeToSync(refreshGallery);
 
   if (document.documentElement?.addEventListener) {
     document.documentElement.addEventListener("cradle:themechange", e => {

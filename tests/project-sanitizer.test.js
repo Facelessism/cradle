@@ -11,6 +11,7 @@ import {
   isValidProject,
   sanitizeProject,
   sanitizeProjectList,
+  normalizeProjectRegistry,
 } from "../src/utils/projectSanitizer.js";
 import { getThumbnailUrl } from "../src/utils/assetUrl.js";
 
@@ -314,3 +315,24 @@ test("getThumbnailUrl sanitizes malformed thumbnailHash parameters", () => {
   assert.equal(getThumbnailUrl(project), "projects/games/2048/thumbnail.svg");
 });
 
+
+test("registry snapshots require usable entries while optional lists allow empty data", () => {
+  for (const data of [null, {}, [], [null, { title: "Missing path" }]]) {
+    assert.throws(() => normalizeProjectRegistry(data), /Invalid projects payload/);
+    assert.deepEqual(sanitizeProjectList(data), []);
+  }
+});
+
+test("registry normalization drops malformed siblings without mutating input", () => {
+  const raw = Object.freeze({
+    path: "./projects/games/chess",
+    category: "GAMES",
+    title: "Chess",
+    extra: "unused",
+  });
+  const clean = normalizeProjectRegistry([null, raw, {}]);
+  assert.deepEqual(clean, [
+    { title: "Chess", category: "games", path: "projects/games/chess/" },
+  ]);
+  assert.deepEqual(normalizeProjectRegistry(clean), clean);
+});

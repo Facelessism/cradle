@@ -4,13 +4,7 @@ import assert from "node:assert/strict";
 import { filterProjects } from "../src/utils/projectSearch.js";
 import { createFilterWorker } from "../src/utils/filterWorker.js";
 import { isFilterRequest } from "../src/utils/messageValidation.js";
-import {
-  openDB,
-  getCachedProjects,
-  fetchAndCacheProjects,
-  loadProjects,
-  CradleDB,
-} from "../src/utils/cradleDb.js";
+import { loadProjects } from "../src/utils/cradleDb.js";
 
 /**
  * Realistic project registry for asserting search filter parity across both paths.
@@ -308,8 +302,12 @@ test("Registry cache fallback: when IndexedDB open() throws SecurityError, proje
 
   try {
     const mockProjects = [
-      { id: "snake-game", title: "Snake Game", category: "games" },
-      { id: "chess", title: "Chess", category: "games" },
+      {
+        title: "Snake Game",
+        category: "games",
+        path: "projects/games/snake-game/",
+      },
+      { title: "Chess", category: "games", path: "projects/games/chess/" },
     ];
     const fetchMock = createMockFetch(mockProjects);
 
@@ -342,7 +340,13 @@ test("Registry cache fallback: when IndexedDB open() throws InvalidStateError or
   console.warn = () => {};
 
   try {
-    const mockProjects = [{ id: "proj-fallback", title: "Fallback Project" }];
+    const mockProjects = [
+      {
+        title: "Fallback Project",
+        category: "misc",
+        path: "projects/misc/proj-fallback/",
+      },
+    ];
     const fetchMock = createMockFetch(mockProjects);
 
     const throwingIndexedDB = {
@@ -370,7 +374,13 @@ test("Registry cache fallback: repeated visits with IndexedDB blocked consistent
   console.warn = () => {};
 
   try {
-    const mockProjects = [{ id: "proj-multi", title: "Multi Visit Project" }];
+    const mockProjects = [
+      {
+        title: "Multi Visit Project",
+        category: "misc",
+        path: "projects/misc/proj-multi/",
+      },
+    ];
     const fetchMock = createMockFetch(mockProjects);
 
     const blockedIndexedDB = {
@@ -411,38 +421,31 @@ test("Registry cache fallback: repeated visits with IndexedDB blocked consistent
 
 test("Registry cache fallback: script.js landing page load flow recovers from throwing IndexedDB", async () => {
   const mockProjects = [
-    { id: "weather", title: "Weather App", category: "productivity" },
-    { id: "monopoly", title: "Monopoly Game", category: "games" },
+    {
+      title: "Weather App",
+      category: "productivity",
+      path: "projects/productivity/weather/",
+    },
+    {
+      title: "Monopoly Game",
+      category: "games",
+      path: "projects/games/monopoly/",
+    },
   ];
   const fetchMock = createMockFetch(mockProjects);
 
-  // Simulate script.js loadProjects flow:
-  // try { db = await openDB(); ... } catch (e) { ... }
-  // await fetchAndCacheProjects(db);
-  let loadedProjects = [];
-  let loadStatusText = "";
-
-  async function simulatedLandingPageLoad() {
-    let db;
-    try {
-      // Simulate openDB rejecting / throwing SecurityError
-      throw new Error("SecurityError: Access to IndexedDB is denied in this document");
-    } catch (e) {
-      // Expected catch in script.js line 316
-    }
-
-    // Falls back to direct fetchAndCacheProjects with undefined db
-    const data = await fetchAndCacheProjects(db, {
-      fetchFn: fetchMock,
-      url: "./data/projects.json",
-    });
-    loadedProjects = data;
-    loadStatusText = `${data.length} projects loaded.`;
-  }
-
-  await simulatedLandingPageLoad();
+  const { projects: loadedProjects } = await loadProjects({
+    indexedDBInstance: {
+      open() {
+        throw new Error("IndexedDB disabled");
+      },
+    },
+    fetchFn: fetchMock,
+    keepOpen: false,
+    onCached: () => assert.fail("Unexpected cached result"),
+  });
 
   assert.equal(fetchMock.getCallCount(), 1, "fetch must be called when openDB throws");
   assert.deepEqual(loadedProjects, mockProjects, "Projects must be loaded via fetch");
-  assert.equal(loadStatusText, "2 projects loaded.");
+  assert.equal(loadedProjects.length, 2);
 });
