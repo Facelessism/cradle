@@ -77,6 +77,7 @@ if (clearSearch) {
 updateClearSearchButton();
 
 let allProjects = [];
+let initialLoadPending = true;
 let selectedCategory = "all";
 let activeSuggestionIndex = -1;
 let currentSuggestions = [];
@@ -205,35 +206,38 @@ if (
 ) {
   window.addEventListener("popstate", () => {
     restoreFiltersFromUrl();
-    validateSelectedCategory();
-    renderCategories();
-    applyFilters();
+    renderGallery();
     hideSearchSuggestions();
     clearActiveCard();
-    updatePageTitle();
   });
 }
 
-function validateSelectedCategory() {
-  if (!Array.isArray(allProjects) || allProjects.length === 0) return;
-
-  const categories = new Set(
-    allProjects
-      .map(project =>
-        project && typeof project.category === "string"
-          ? project.category.toLowerCase().trim()
-          : ""
-      )
-      .filter(Boolean)
-  );
-
+function renderGallery() {
+  // A shared link can reference a category newer than the cached catalog.
   if (
+    !initialLoadPending &&
     selectedCategory !== "all" &&
-    !categories.has(selectedCategory.toLowerCase().trim())
+    !allProjects.some(project => project.category === selectedCategory)
   ) {
     selectedCategory = "all";
   }
+
+  renderCategories();
+  applyFilters();
 }
+
+function projectCountLabel(count) {
+  return count === 1 ? "1 project" : `${count} projects`;
+}
+
+function displayProjects(projects) {
+  allProjects = sanitizeProjectList(projects);
+  renderGallery();
+  if (loadStatus) {
+    loadStatus.textContent = `${projectCountLabel(allProjects.length)} loaded.`;
+  }
+}
+
 const copyStatus = document.getElementById("copy-status");
 const RECENT_PROJECTS_KEY = "cradle:recent-projects";
 const RECENT_PROJECTS_COLLAPSED_KEY = "cradle:recent-projects-collapsed";
@@ -382,54 +386,33 @@ function sortProjectList(projects) {
   }
 }
 
-async function fetchAndCacheProjects(db) {
-  const data = await fetchAndCacheProjectsDB(db);
-  allProjects = data;
-  return data;
-}
-
 async function loadProjects() {
+  if (loadStatus) loadStatus.textContent = "Loading projects\u2026";
+  let db;
   try {
-    if (loadStatus) loadStatus.textContent = "Loading projects\u2026";
-    let db;
-
-    try {
-      db = await openDB();
-
-      const cachedProjects = await getCachedProjects(db);
-
-      if (cachedProjects && cachedProjects.length > 0) {
-        allProjects = sanitizeProjectList(cachedProjects);
-
-        validateSelectedCategory();
-        renderCategories();
-        applyFilters();
-        if (loadStatus)
-          loadStatus.textContent = `${allProjects.length} projects loaded.`;
-
-        fetchAndCacheProjects(db)
-          .then(() => {
-            validateSelectedCategory();
-            renderCategories();
-            applyFilters();
-          })
-          .catch(console.error);
-
-        return;
-      }
-    } catch (e) {
-      console.warn("IndexedDB error:", e);
-    }
-
-    await fetchAndCacheProjects(db);
-
-    validateSelectedCategory();
-    renderCategories();
-    applyFilters();
-    if (loadStatus)
-      loadStatus.textContent = `${allProjects.length} projects loaded.`;
+    db = await openDB();
+    const cached = await getCachedProjects(db);
+    if (cached?.length) displayProjects(cached);
   } catch (error) {
-    console.error(error);
+    console.warn("IndexedDB error:", error);
+  }
+
+  let fresh;
+  try {
+    fresh = await fetchAndCacheProjectsDB(db);
+  } catch (error) {
+    console.warn("Project refresh failed:", error);
+  }
+
+  initialLoadPending = false;
+  if (fresh) {
+    displayProjects(fresh);
+  } else if (allProjects.length) {
+    renderGallery();
+    if (loadStatus) {
+      loadStatus.textContent = `Refresh failed. Showing cached results (${projectCountLabel(allProjects.length)}).`;
+    }
+  } else {
     projectsGrid.innerHTML = "<p>Failed to load projects.</p>";
     if (loadStatus) loadStatus.textContent = "Failed to load projects.";
   }
@@ -640,7 +623,7 @@ function toggleRecentProjects() {
 }
 
 function renderProjects(projects) {
-  projectCount.textContent = `${projects.length} projects`;
+  projectCount.textContent = projectCountLabel(projects.length);
 
   if (!projects.length) {
     projectsGrid.innerHTML = "<p>No projects found.</p>";
@@ -1414,30 +1397,22 @@ document.addEventListener("DOMContentLoaded", () => {
   subscribeToSync(async syncEvent => {
     try {
       if (!syncEvent || !syncEvent.type) return;
-      let db = null;
+      if (syncEvent.type === "update" && Array.isArray(syncEvent.data)) {
+        displayProjects(syncEvent.data);
+        return;
+      }
+
+      let db;
+      let cached;
       try {
         db = await openDB();
-      } catch (e) {
-        console.warn("IndexedDB error during cross-tab sync:", e);
+        cached = await getCachedProjects(db);
+      } catch (error) {
+        console.warn("IndexedDB error during cross-tab sync:", error);
       }
-
-      if (syncEvent.type === "update" && Array.isArray(syncEvent.data)) {
-        allProjects = sanitizeProjectList(syncEvent.data);
-      } else {
-        const cached = await getCachedProjects(db);
-        if (cached && cached.length > 0) {
-          allProjects = sanitizeProjectList(cached);
-        } else {
-          allProjects = await fetchAndCacheProjects(db);
-        }
-      }
-
-      validateSelectedCategory();
-      renderCategories();
-      applyFilters();
-      if (loadStatus) {
-        loadStatus.textContent = `${allProjects.length} projects loaded.`;
-      }
+      displayProjects(
+        cached?.length ? cached : await fetchAndCacheProjectsDB(db)
+      );
     } catch (err) {
       console.warn("Failed to synchronize state from cross-tab event:", err);
     }
