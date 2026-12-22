@@ -27,13 +27,7 @@ jobs:
         run: npm ci
 
       - name: Execute Duplicate JavaScript Detection Script
-        run: |
-          if [ -f "scripts/detect-duplicates.js" ]; then
-            node scripts/detect-duplicates.js
-          else
-            echo "::warning file=scripts/detect-duplicates.js::Duplicate detection script file not found. Running fallback jscpd check."
-            npx jscpd client/src backend/src
-          fi
+        run: npm run detect:duplicates -- --fail-on-dup
 
   pettylint:
     name: PettyLint

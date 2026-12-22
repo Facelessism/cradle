@@ -648,18 +648,28 @@ function validateProjectEntry(entry, options = {}) {
   }
 
   const { description, tags } = entry;
-  if (description !== undefined && (
-    typeof description !== "string" || !description.trim() ||
-    description.length > 240 || /[<>]/.test(description)
-  )) {
+  if (
+    description !== undefined &&
+    (typeof description !== "string" ||
+      !description.trim() ||
+      description.length > 240 ||
+      /[<>]/.test(description))
+  ) {
     errors.push(`Invalid description for ${entry.path}`);
   }
-  if (tags !== undefined && (
-    !Array.isArray(tags) || !tags.length || tags.length > 12 ||
-    new Set(tags).size !== tags.length ||
-    tags.some(tag => typeof tag !== "string" || tag.length > 32 ||
-      !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(tag))
-  )) {
+  if (
+    tags !== undefined &&
+    (!Array.isArray(tags) ||
+      !tags.length ||
+      tags.length > 12 ||
+      new Set(tags).size !== tags.length ||
+      tags.some(
+        tag =>
+          typeof tag !== "string" ||
+          tag.length > 32 ||
+          !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(tag)
+      ))
+  ) {
     errors.push(`Invalid tags for ${entry.path}`);
   }
 

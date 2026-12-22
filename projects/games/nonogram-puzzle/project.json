@@ -1,7 +1,4 @@
 {
   "description": "Use row and column clues to uncover a hidden picture.",
-  "tags": [
-    "puzzle",
-    "logic"
-  ]
+  "tags": ["puzzle", "logic"]
 }

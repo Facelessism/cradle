@@ -20,9 +20,7 @@ import { getThumbnailUrl } from "../src/utils/assetUrl.js";
 ----------------------------- */
 
 test("stripMarkup removes script tags and contents", () => {
-  const result = stripMarkup(
-    "<script>alert('xss')</script>Hello World"
-  );
+  const result = stripMarkup("<script>alert('xss')</script>Hello World");
   assert.equal(result, "Hello World");
 });
 
@@ -89,10 +87,7 @@ test("sanitizeProjectCategory normalizes case and trims whitespace", () => {
 });
 
 test("sanitizeProjectCategory falls back to 'misc' for malicious or invalid input", () => {
-  assert.equal(
-    sanitizeProjectCategory("<script>alert(1)</script>"),
-    "misc"
-  );
+  assert.equal(sanitizeProjectCategory("<script>alert(1)</script>"), "misc");
   assert.equal(sanitizeProjectCategory("evil/category"), "misc");
   assert.equal(sanitizeProjectCategory(""), "misc");
   assert.equal(sanitizeProjectCategory(null), "misc");
@@ -108,10 +103,7 @@ test("isSafeProjectPath accepts valid relative project paths", () => {
     isSafeProjectPath("./projects/productivity/markdown-resume/"),
     true
   );
-  assert.equal(
-    isSafeProjectPath("projects/instruments/percussion/"),
-    true
-  );
+  assert.equal(isSafeProjectPath("projects/instruments/percussion/"), true);
 });
 
 test("isSafeProjectPath rejects dangerous pseudo-protocols", () => {
@@ -134,7 +126,7 @@ test("isSafeProjectPath rejects directory traversal and absolute schemes", () =>
 
 test("isSafeProjectPath rejects markup and quotes in path", () => {
   assert.equal(isSafeProjectPath("projects/<script>/test/"), false);
-  assert.equal(isSafeProjectPath("projects/games/\"quote/"), false);
+  assert.equal(isSafeProjectPath('projects/games/"quote/'), false);
   assert.equal(isSafeProjectPath("projects/games/'quote/"), false);
 });
 
@@ -152,7 +144,9 @@ test("sanitizeProjectPath normalizes safe paths with trailing slashes", () => {
 test("sanitizeProjectPath returns null for unsafe paths", () => {
   assert.equal(sanitizeProjectPath("javascript:alert(1)"), null);
   assert.equal(
-    sanitizeProjectPath("data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg=="),
+    sanitizeProjectPath(
+      "data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg=="
+    ),
     null
   );
   assert.equal(sanitizeProjectPath("/etc/passwd"), null);
@@ -189,10 +183,7 @@ test("sanitizeProjectDate accepts valid ISO date strings", () => {
 });
 
 test("sanitizeProjectDate rejects invalid date strings", () => {
-  assert.equal(
-    sanitizeProjectDate("<script>alert(1)</script>"),
-    null
-  );
+  assert.equal(sanitizeProjectDate("<script>alert(1)</script>"), null);
   assert.equal(sanitizeProjectDate("not-a-date"), null);
   assert.equal(sanitizeProjectDate(null), null);
 });
@@ -315,10 +306,12 @@ test("getThumbnailUrl sanitizes malformed thumbnailHash parameters", () => {
   assert.equal(getThumbnailUrl(project), "projects/games/2048/thumbnail.svg");
 });
 
-
 test("registry snapshots require usable entries while optional lists allow empty data", () => {
   for (const data of [null, {}, [], [null, { title: "Missing path" }]]) {
-    assert.throws(() => normalizeProjectRegistry(data), /Invalid projects payload/);
+    assert.throws(
+      () => normalizeProjectRegistry(data),
+      /Invalid projects payload/
+    );
     assert.deepEqual(sanitizeProjectList(data), []);
   }
 });

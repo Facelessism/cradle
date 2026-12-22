@@ -383,7 +383,8 @@ function sortProjectList(projects) {
 }
 
 async function refreshGallery(syncEvent = null) {
-  if (!syncEvent && loadStatus) loadStatus.textContent = "Loading projects\u2026";
+  if (!syncEvent && loadStatus)
+    loadStatus.textContent = "Loading projects\u2026";
   let result;
   try {
     result = await loadProjects({
@@ -421,9 +422,10 @@ function renderCategories() {
   categoriesContainer.innerHTML = "";
 
   categories.forEach(category => {
-    const isActive = category === "all"
-      ? !selectedCategories.length
-      : selectedCategories.includes(category);
+    const isActive =
+      category === "all"
+        ? !selectedCategories.length
+        : selectedCategories.includes(category);
     const label = formatCategoryLabel(category);
     const btn = CradleButton.create({
       variant: isActive ? "primary" : "ghost",
@@ -1019,7 +1021,8 @@ searchInput.addEventListener("keydown", event => {
   }
 
   if (event.key === "Enter") {
-    const card = projectsGrid?.querySelectorAll(".cradle-card")[activeCardIndex];
+    const card =
+      projectsGrid?.querySelectorAll(".cradle-card")[activeCardIndex];
     if (card) {
       event.preventDefault();
       openHighlightedProject(card);

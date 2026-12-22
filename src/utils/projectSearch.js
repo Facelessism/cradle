@@ -156,9 +156,7 @@ export function computeRelevanceScore(project, query) {
       titleScore = 800;
     } else if (
       queryTerms.length > 1 &&
-      queryTerms.every(term =>
-        titleWords.some(word => word === term)
-      )
+      queryTerms.every(term => titleWords.some(word => word === term))
     ) {
       // All query terms appear as complete words in the title,
       // even when they are not adjacent.
@@ -193,7 +191,10 @@ export function computeRelevanceScore(project, query) {
   if (category) {
     if (category === q || searchableCat === q) {
       catScore = 120;
-    } else if (q.length > 3 && (category.includes(q) || searchableCat.includes(q))) {
+    } else if (
+      q.length > 3 &&
+      (category.includes(q) || searchableCat.includes(q))
+    ) {
       catScore = 100;
     }
   }
@@ -214,10 +215,7 @@ export function computeRelevanceScore(project, query) {
 
   // If multi-term query and no direct overall match, check each term
   const terms = q.split(/\s+/).filter(Boolean);
-  if (
-    terms.length > 1 &&
-    titleScore + tagScore + catScore + descScore === 0
-  ) {
+  if (terms.length > 1 && titleScore + tagScore + catScore + descScore === 0) {
     let allTermsMatch = true;
     let combinedScore = 0;
     const titleWords = extractWords(title);
@@ -291,11 +289,17 @@ export function computeRelevanceScore(project, query) {
  * @param {string[]} tags - All selected tags must match.
  * @returns {Array<Object>}
  */
-export function filterProjects(allProjects, selectedCategory, query, tags = []) {
+export function filterProjects(
+  allProjects,
+  selectedCategory,
+  query,
+  tags = []
+) {
   if (!Array.isArray(allProjects)) return [];
   const q = typeof query === "string" ? query.toLowerCase().trim() : "";
   const categories = new Set(
-    [selectedCategory].flat()
+    [selectedCategory]
+      .flat()
       .filter(value => typeof value === "string")
       .map(value => value.toLowerCase().trim())
       .filter(value => value && value !== "all")
@@ -312,7 +316,9 @@ export function filterProjects(allProjects, selectedCategory, query, tags = []) 
         : "";
     if (categories.size && !categories.has(projectCategory)) continue;
     if (requiredTags.length) {
-      const available = getProjectTags(project).map(tag => tag.toLowerCase().trim());
+      const available = getProjectTags(project).map(tag =>
+        tag.toLowerCase().trim()
+      );
       if (!requiredTags.every(tag => available.includes(tag))) continue;
     }
     categoryMatched.push({ project, originalIndex: i });

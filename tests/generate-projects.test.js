@@ -337,7 +337,6 @@ test("buildProjectsRegistry is independent of filesystem traversal order", () =>
   }
 });
 
-
 const {
   SUPPORTED_CATEGORIES,
   PROJECT_ENTRY_SCHEMA,
@@ -348,8 +347,15 @@ const {
 
 test("PROJECT_ENTRY_SCHEMA and PROJECTS_REGISTRY_SCHEMA define standard JSON Schema properties", () => {
   assert.equal(PROJECT_ENTRY_SCHEMA.type, "object");
-  assert.deepEqual(PROJECT_ENTRY_SCHEMA.required, ["title", "category", "path"]);
-  assert.deepEqual(PROJECT_ENTRY_SCHEMA.properties.category.enum, SUPPORTED_CATEGORIES);
+  assert.deepEqual(PROJECT_ENTRY_SCHEMA.required, [
+    "title",
+    "category",
+    "path",
+  ]);
+  assert.deepEqual(
+    PROJECT_ENTRY_SCHEMA.properties.category.enum,
+    SUPPORTED_CATEGORIES
+  );
   assert.equal(PROJECT_ENTRY_SCHEMA.additionalProperties, false);
 
   assert.equal(PROJECTS_REGISTRY_SCHEMA.type, "array");
@@ -377,7 +383,9 @@ test("validateProjectEntry rejects non-object inputs gracefully without throwing
     const result = validateProjectEntry(input, { checkDisk: false });
     assert.equal(result.valid, false);
     assert.ok(result.errors.length > 0);
-    assert.ok(result.errors[0].includes("Project entry must be a valid non-null object"));
+    assert.ok(
+      result.errors[0].includes("Project entry must be a valid non-null object")
+    );
   }
 });
 
@@ -389,7 +397,9 @@ test("validateProjectEntry rejects missing required fields with actionable error
   };
   const resTitle = validateProjectEntry(missingTitle, { checkDisk: false });
   assert.equal(resTitle.valid, false);
-  assert.ok(resTitle.errors.some(e => e.includes('Missing required field "title"')));
+  assert.ok(
+    resTitle.errors.some(e => e.includes('Missing required field "title"'))
+  );
 
   // Missing category
   const missingCategory = {
@@ -398,7 +408,9 @@ test("validateProjectEntry rejects missing required fields with actionable error
   };
   const resCat = validateProjectEntry(missingCategory, { checkDisk: false });
   assert.equal(resCat.valid, false);
-  assert.ok(resCat.errors.some(e => e.includes('Missing required field "category"')));
+  assert.ok(
+    resCat.errors.some(e => e.includes('Missing required field "category"'))
+  );
 
   // Missing path
   const missingPath = {
@@ -407,7 +419,9 @@ test("validateProjectEntry rejects missing required fields with actionable error
   };
   const resPath = validateProjectEntry(missingPath, { checkDisk: false });
   assert.equal(resPath.valid, false);
-  assert.ok(resPath.errors.some(e => e.includes('Missing required field "path"')));
+  assert.ok(
+    resPath.errors.some(e => e.includes('Missing required field "path"'))
+  );
 });
 
 test("validateProjectEntry rejects empty or whitespace-only required fields", () => {
@@ -418,9 +432,15 @@ test("validateProjectEntry rejects empty or whitespace-only required fields", ()
   };
   const result = validateProjectEntry(emptyFields, { checkDisk: false });
   assert.equal(result.valid, false);
-  assert.ok(result.errors.some(e => e.includes('field "title" cannot be empty')));
-  assert.ok(result.errors.some(e => e.includes('field "category" cannot be empty')));
-  assert.ok(result.errors.some(e => e.includes('field "path" cannot be empty')));
+  assert.ok(
+    result.errors.some(e => e.includes('field "title" cannot be empty'))
+  );
+  assert.ok(
+    result.errors.some(e => e.includes('field "category" cannot be empty'))
+  );
+  assert.ok(
+    result.errors.some(e => e.includes('field "path" cannot be empty'))
+  );
 });
 
 test("validateProjectEntry rejects unsupported categories with actionable list of allowed categories", () => {
@@ -432,7 +452,11 @@ test("validateProjectEntry rejects unsupported categories with actionable list o
 
   const result = validateProjectEntry(entry, { checkDisk: false });
   assert.equal(result.valid, false);
-  assert.ok(result.errors.some(e => e.includes('Unsupported category "unsupported-category"')));
+  assert.ok(
+    result.errors.some(e =>
+      e.includes('Unsupported category "unsupported-category"')
+    )
+  );
   assert.ok(result.errors.some(e => e.includes("Supported categories are:")));
 });
 
@@ -511,7 +535,9 @@ test("validateProjectEntry rejects non-existent paths on disk when checkDisk is 
     checkDisk: true,
   });
   assert.equal(result.valid, false);
-  assert.ok(result.errors.some(e => e.includes("Project path does not exist on disk")));
+  assert.ok(
+    result.errors.some(e => e.includes("Project path does not exist on disk"))
+  );
 });
 
 test("validateProjectEntry rejects unexpected additional properties (strict schema)", () => {
@@ -524,7 +550,11 @@ test("validateProjectEntry rejects unexpected additional properties (strict sche
 
   const result = validateProjectEntry(entry, { checkDisk: false });
   assert.equal(result.valid, false);
-  assert.ok(result.errors.some(e => e.includes('Unexpected additional property "extraProp"')));
+  assert.ok(
+    result.errors.some(e =>
+      e.includes('Unexpected additional property "extraProp"')
+    )
+  );
 });
 
 test("validateProjectEntry validates dateAdded and thumbnailHash formats", () => {
@@ -576,9 +606,15 @@ test("validateProjectsRegistry detects duplicate project paths and titles", () =
 
   const result = validateProjectsRegistry(registry, { checkDisk: false });
   assert.equal(result.valid, false);
-  assert.ok(result.errors.some(e => e.includes('Duplicate project title detected: "Same Title"')));
   assert.ok(
-    result.errors.some(e => e.includes('Duplicate project path detected: "projects/games/game-1/"'))
+    result.errors.some(e =>
+      e.includes('Duplicate project title detected: "Same Title"')
+    )
+  );
+  assert.ok(
+    result.errors.some(e =>
+      e.includes('Duplicate project path detected: "projects/games/game-1/"')
+    )
   );
 });
 
@@ -622,12 +658,18 @@ test("optional project.json survives generation and drift is reported", t => {
   const outputFile = path.join(repoRoot, "projects.json");
   const options = { projectsDir, repoRoot, outputFile };
   fs.mkdirSync(directory, { recursive: true });
-  fs.writeFileSync(path.join(directory, "index.html"), "<!doctype html><title>Tiles</title>");
+  fs.writeFileSync(
+    path.join(directory, "index.html"),
+    "<!doctype html><title>Tiles</title>"
+  );
   const file = path.join(directory, "project.json");
-  fs.writeFileSync(file, JSON.stringify({
-    description: "  Match tiles. ",
-    tags: [" Logic ", "", "logic", "Board Game"],
-  }));
+  fs.writeFileSync(
+    file,
+    JSON.stringify({
+      description: "  Match tiles. ",
+      tags: [" Logic ", "", "logic", "Board Game"],
+    })
+  );
   const { projects, errors } = buildProjectsRegistry(options);
   assert.deepEqual(errors, []);
   assert.equal(projects[0].description, "Match tiles.");
@@ -639,11 +681,17 @@ test("optional project.json survives generation and drift is reported", t => {
   assert.ok(issues.some(issue => issue.includes("tags mismatch")));
   assert.ok(issues.some(issue => issue.includes("description mismatch")));
   fs.writeFileSync(file, JSON.stringify({ path: "override" }));
-  assert.ok(buildProjectsRegistry(options).errors.some(e => e.includes("project.json")));
+  assert.ok(
+    buildProjectsRegistry(options).errors.some(e => e.includes("project.json"))
+  );
 });
 
 test("registry rejects invalid descriptions and noncanonical tags", () => {
-  const base = { title: "Tiles", category: "games", path: "projects/games/tiles/" };
+  const base = {
+    title: "Tiles",
+    category: "games",
+    path: "projects/games/tiles/",
+  };
   for (const fields of [
     { tags: ["logic", "logic"] },
     { tags: [""] },
@@ -653,6 +701,9 @@ test("registry rejects invalid descriptions and noncanonical tags", () => {
     { description: "<p>Tiles</p>" },
     { description: "a".repeat(241) },
   ]) {
-    assert.equal(validateProjectEntry({ ...base, ...fields }, { checkDisk: false }).valid, false);
+    assert.equal(
+      validateProjectEntry({ ...base, ...fields }, { checkDisk: false }).valid,
+      false
+    );
   }
 });

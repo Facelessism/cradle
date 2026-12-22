@@ -274,9 +274,7 @@ export function sanitizeProjectList(rawProjects) {
     return [];
   }
 
-  return rawProjects
-    .map(entry => sanitizeProject(entry))
-    .filter(Boolean);
+  return rawProjects.map(entry => sanitizeProject(entry)).filter(Boolean);
 }
 
 /** Reject unusable registry snapshots instead of overwriting a working cache. */

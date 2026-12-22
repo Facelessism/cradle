@@ -7,10 +7,14 @@ export const CATEGORY_QUERY_PARAM = "category";
 export const TAG_QUERY_PARAM = "tag";
 
 function filterValues(values) {
-  return [...new Set(values
-    .filter(value => typeof value === "string")
-    .map(value => value.trim().toLowerCase())
-    .filter(value => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value)))];
+  return [
+    ...new Set(
+      values
+        .filter(value => typeof value === "string")
+        .map(value => value.trim().toLowerCase())
+        .filter(value => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value))
+    ),
+  ];
 }
 
 export const DEFAULT_PAGE_TITLE = "Cradle";
@@ -63,7 +67,8 @@ export function computePageTitle({
 } = {}) {
   const trimmedQuery = typeof query === "string" ? query.trim() : "";
   const hasQuery = trimmedQuery.length > 0;
-  const rawCat = (category && category !== "all" ? category : selectedCategory) || "all";
+  const rawCat =
+    (category && category !== "all" ? category : selectedCategory) || "all";
   const labels = filterValues(categories ?? [rawCat])
     .filter(value => value !== "all")
     .map(formatCategoryTitle);

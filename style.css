@@ -562,7 +562,6 @@ html.light-theme .recent-project-card::before {
 }
 
 @media (max-width: 480px) {
-
   .projects-grid,
   #projects-grid {
     grid-template-columns: 1fr;
@@ -1316,8 +1315,6 @@ html.high-contrast {
 html.high-contrast.light-theme {
   --border: #0f172a;
 }
-
-
 
 /* ==========================================
    ACCESSIBLE KEYBOARD FOCUS INDICATORS

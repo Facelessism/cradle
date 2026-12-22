@@ -83,7 +83,8 @@ function setup(category = "all") {
   // Keep browser events and gallery logic, substituting only the host APIs.
   const controller = source.replace(/^import [^;]+;/gm, "");
   const refresh = runInNewContext(
-    controller + "\nallProjects = projects; selectedCategories = category === 'all' ? [] : [category]; applyFilters;",
+    controller +
+      "\nallProjects = projects; selectedCategories = category === 'all' ? [] : [category]; applyFilters;",
     context
   );
   return {

@@ -10,7 +10,11 @@ import * as sanitizer from "../src/utils/projectSanitizer.js";
 import { filterProjects } from "../src/utils/projectSearch.js";
 
 const source = readFileSync(new URL("../script.js", import.meta.url), "utf8");
-const chess = { title: "Chess", category: "games", path: "projects/games/chess/" };
+const chess = {
+  title: "Chess",
+  category: "games",
+  path: "projects/games/chess/",
+};
 const math = { title: "Sum", category: "math", path: "projects/math/sum/" };
 
 function element() {
@@ -36,9 +40,13 @@ function element() {
 
 async function gallery(cached, search = "?category=games&q=Chess") {
   const nodes = Object.fromEntries(
-    ["search", "projects-grid", "categories", "project-count", "load-status"].map(
-      id => [id, element()]
-    )
+    [
+      "search",
+      "projects-grid",
+      "categories",
+      "project-count",
+      "load-status",
+    ].map(id => [id, element()])
   );
   const document = {
     getElementById: id => nodes[id],
@@ -145,7 +153,9 @@ test("navigation and subsequent user edits take precedence over startup filters"
   popstate();
   assert.equal(window.location.search, "?category=games");
   nodes.search.value = "Sum";
-  nodes.categories.children.find(button => button.children === "MATH").onClick();
+  nodes.categories.children
+    .find(button => button.children === "MATH")
+    .onClick();
   await refresh([math, chess]);
   assert.equal(window.location.searchParams.get("category"), "math");
   assert.equal(window.location.searchParams.get("q"), "Sum");
@@ -169,10 +179,15 @@ test("combined filters survive navigation and category removal", async () => {
   const { nodes, window, popstate, refresh } = await gallery([], "?ref=share");
   await refresh([{ ...chess, tags: ["logic"] }, math]);
   const select = label =>
-    nodes.categories.children.find(button => button.children === label).onClick();
+    nodes.categories.children
+      .find(button => button.children === label)
+      .onClick();
   select("GAMES");
   select("MATH");
-  assert.deepEqual(window.location.searchParams.getAll("category"), ["games", "math"]);
+  assert.deepEqual(window.location.searchParams.getAll("category"), [
+    "games",
+    "math",
+  ]);
   window.location.search = "?ref=share&category=math&category=games&tag=logic";
   popstate();
   assert.equal(nodes["project-count"].textContent, "1 project");

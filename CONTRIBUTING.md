@@ -184,20 +184,20 @@ Cradle provides a lightweight, zero-dependency shared UI component library under
 
 ### Supported Components and Utilities
 
-| Component / Utility | Location | Type | Global Object | Description |
-| :------------------ | :------- | :--- | :------------ | :---------- |
-| **`BackToHome`** | `src/components/ui/BackToHome/BackToHome.js` | Component | `window.CradleBackToHome` | Standardized back-to-home navigation pill. Mandatory for all minis. |
-| **`Button`** | `src/components/ui/Button/Button.js` | Component | `window.CradleButton` | Accessible button with variants (`primary`, `secondary`, `outline`, `ghost`, `danger`), sizes (`sm`, `md`, `lg`), icons, and loading states. |
-| **`Card`** | `src/components/ui/Card/Card.js` | Component | `window.CradleCard` | Modular container with `Card`, `CardHeader`, `CardContent`, and `CardFooter`. |
-| **`Navbar`** | `src/components/ui/Navbar/Navbar.js` | Component | `window.CradleNavbar` | Responsive header with brand logo, nav links, and mobile drawer. |
-| **`ThemeToggle`** | `src/components/ui/ThemeToggle/ThemeToggle.js` | Component | `window.CradleThemeToggle` | Dark/light theme switch with OS sync and localStorage persistence. |
-| **`tokens.css`** | `src/components/ui/tokens.css` | Styling | CSS Custom Properties | Standardized colors, borders, shadows, spacing, and typography variables. |
-| **`escapeHtml`** | `src/components/ui/escapeHtml.js` | Utility | `CradleEscape.escapeHtml` | Safe HTML escaping for user strings interpolated into `innerHTML`. |
-| **`storage`** | `src/components/ui/storage.js` | Utility | `window.CradleStorage` | Robust `localStorage` wrapper with JSON serialization, prefixes, and memory fallback. |
-| **`sanitizeHtml`** | `src/components/ui/sanitizeHtml.js` | Utility | `CradleSanitize.sanitizeHtml` | DOM-based HTML sanitizer stripping unsafe tags and scripts. |
-| **`sanitizeSvg`** | `src/components/ui/sanitizeSvg.js` | Utility | `CradleSanitize.sanitizeSvg` | SVG sanitizer and validator neutralizing embedded script vectors. |
-| **`sanitizeCss`** | `src/components/ui/sanitizeCss.js` | Utility | `window.CradleSanitizeCss` | Dynamic CSS property, value, declaration, and URL sanitizer. |
-| **`loadModelScripts`**| `src/components/ui/loadModelScripts.js` | Utility | `window.loadModelScripts` | Third-party script loader with SRI verification, timeouts, and fallbacks. |
+| Component / Utility    | Location                                       | Type      | Global Object                 | Description                                                                                                                                  |
+| :--------------------- | :--------------------------------------------- | :-------- | :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`BackToHome`**       | `src/components/ui/BackToHome/BackToHome.js`   | Component | `window.CradleBackToHome`     | Standardized back-to-home navigation pill. Mandatory for all minis.                                                                          |
+| **`Button`**           | `src/components/ui/Button/Button.js`           | Component | `window.CradleButton`         | Accessible button with variants (`primary`, `secondary`, `outline`, `ghost`, `danger`), sizes (`sm`, `md`, `lg`), icons, and loading states. |
+| **`Card`**             | `src/components/ui/Card/Card.js`               | Component | `window.CradleCard`           | Modular container with `Card`, `CardHeader`, `CardContent`, and `CardFooter`.                                                                |
+| **`Navbar`**           | `src/components/ui/Navbar/Navbar.js`           | Component | `window.CradleNavbar`         | Responsive header with brand logo, nav links, and mobile drawer.                                                                             |
+| **`ThemeToggle`**      | `src/components/ui/ThemeToggle/ThemeToggle.js` | Component | `window.CradleThemeToggle`    | Dark/light theme switch with OS sync and localStorage persistence.                                                                           |
+| **`tokens.css`**       | `src/components/ui/tokens.css`                 | Styling   | CSS Custom Properties         | Standardized colors, borders, shadows, spacing, and typography variables.                                                                    |
+| **`escapeHtml`**       | `src/components/ui/escapeHtml.js`              | Utility   | `CradleEscape.escapeHtml`     | Safe HTML escaping for user strings interpolated into `innerHTML`.                                                                           |
+| **`storage`**          | `src/components/ui/storage.js`                 | Utility   | `window.CradleStorage`        | Robust `localStorage` wrapper with JSON serialization, prefixes, and memory fallback.                                                        |
+| **`sanitizeHtml`**     | `src/components/ui/sanitizeHtml.js`            | Utility   | `CradleSanitize.sanitizeHtml` | DOM-based HTML sanitizer stripping unsafe tags and scripts.                                                                                  |
+| **`sanitizeSvg`**      | `src/components/ui/sanitizeSvg.js`             | Utility   | `CradleSanitize.sanitizeSvg`  | SVG sanitizer and validator neutralizing embedded script vectors.                                                                            |
+| **`sanitizeCss`**      | `src/components/ui/sanitizeCss.js`             | Utility   | `window.CradleSanitizeCss`    | Dynamic CSS property, value, declaration, and URL sanitizer.                                                                                 |
+| **`loadModelScripts`** | `src/components/ui/loadModelScripts.js`        | Utility   | `window.loadModelScripts`     | Third-party script loader with SRI verification, timeouts, and fallbacks.                                                                    |
 
 ### When Minis Should Use Shared UI vs Custom UI
 
@@ -227,7 +227,10 @@ Minis reside at `projects/<category>/<slug>/`. Always link shared UI components 
 <link rel="stylesheet" href="../../../src/components/ui/tokens.css" />
 
 <!-- Required back-to-home navigation -->
-<script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
+<script
+  src="../../../src/components/ui/BackToHome/BackToHome.js"
+  defer
+></script>
 
 <!-- Granular components and utilities as needed -->
 <script src="../../../src/components/ui/Button/Button.js" defer></script>
@@ -425,7 +428,6 @@ If your Pull Request includes UI changes, please attach screenshots.
 
 > [!IMPORTANT]
 > **Security Vulnerabilities**: If you discover a security vulnerability, **do not file a public issue**. Follow our [Vulnerability Disclosure & Incident Response Policy](SECURITY.md) and submit your report privately via [GitHub Security Advisories](https://github.com/Facelessism/cradle/security/advisories/new) or email `security@cradle.dev`.
-
 
 When reporting a bug, please include:
 

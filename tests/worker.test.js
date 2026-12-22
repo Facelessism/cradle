@@ -241,7 +241,12 @@ test("handles hyphens in category names correctly for multi-word categories", ()
 
 test("worker and fallback apply any category, every tag and ranked search", () => {
   const allProjects = [
-    { title: "Dots", description: "Study patterns", category: "games", tags: ["logic", "puzzle"] },
+    {
+      title: "Dots",
+      description: "Study patterns",
+      category: "games",
+      tags: ["logic", "puzzle"],
+    },
     { title: "Grid", category: "math", tags: ["logic", "puzzle", "patterns"] },
     { title: "Patterns", category: "editor", tags: ["logic", "puzzle"] },
     { title: "Patterns", category: "math", tags: ["logic"] },
@@ -253,10 +258,16 @@ test("worker and fallback apply any category, every tag and ranked search", () =
     const expected = filterProjects(allProjects, selectedCategory, query, tags);
     self.onmessage({ data: { allProjects, selectedCategory, query, tags } });
     assert.deepEqual(lastPostedMessage, expected);
-    if (query === "patterns") assert.deepEqual(expected.map(p => p.title), ["Grid", "Dots"]);
+    if (query === "patterns")
+      assert.deepEqual(
+        expected.map(p => p.title),
+        ["Grid", "Dots"]
+      );
     if (query === "puzle") assert.equal(expected.length, 2);
     if (query === "unmatched") assert.equal(expected.length, 0);
   }
-  self.onmessage({ data: { allProjects, selectedCategory, tags: [null], query: "" } });
+  self.onmessage({
+    data: { allProjects, selectedCategory, tags: [null], query: "" },
+  });
   assert.deepEqual(lastPostedMessage, []);
 });

@@ -82,7 +82,9 @@ function createClearFiltersHarness({ withSearchInput = true } = {}) {
   };
 
   vm.createContext(context);
-  const commitBlock = scriptContent.match(/function commitFilters\(\)[\s\S]*?\n\}/);
+  const commitBlock = scriptContent.match(
+    /function commitFilters\(\)[\s\S]*?\n\}/
+  );
   assert.ok(commitBlock);
   vm.runInContext(commitBlock[0] + "\n" + filterBlockMatch[0], context);
 
