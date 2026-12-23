@@ -289,7 +289,14 @@
     ></div>
 
     <main>
-      <section id="categories"></section>
+      <section
+        id="categories"
+        aria-label="Filter by any selected category"
+      ></section>
+      <div class="discovery-controls">
+        <select id="tag-picker" aria-label="Add a required tag" hidden></select>
+        <div id="active-filters" role="group" aria-label="Active filters"></div>
+      </div>
 
       <section
         id="recent-projects-section"

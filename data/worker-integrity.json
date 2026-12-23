@@ -16,19 +16,19 @@
     },
     {
       "url": "projects/games/chess/chessLogic.js",
-      "sha256": "b57acc1442ea4c9e529244aeb9ffa41c2f8b087b42df6b9297ddcc0b329eb510"
+      "sha256": "286adeff0606fdca0b0734280d4833dce04a3c24d54a343637da812893a02ea6"
     },
     {
       "url": "projects/math/fractal-mandelbrot-explorer/fractalWorker.js",
-      "sha256": "86deb69362c5ad15f74d4662ef3fb1aff8170b0208c530105cb6da43d02a0565"
+      "sha256": "faafa8ebe3d2bc6e36bce6da65a2a6d22c186ccf3ba586bed0cf35a4157d1f4d"
     },
     {
       "url": "projects/misc/audio-spectrogram-analyzer/visualizer-worker.js",
-      "sha256": "482040c79f1b64b236b89ddfc2302185f0efd1d51dc7b84d7d988ec43e385805"
+      "sha256": "10453c39d2081210f3afea5cd3f978d661ca3a4c0042dae5ff9c0d300161470a"
     },
     {
       "url": "scripts/worker.js",
-      "sha256": "7217487cef7ebfdae28cc89a2afd65df8a009219ceed06edb5205d32f555b28f"
+      "sha256": "2db4502340bfc7accd3e83686587f525191d2b77d8e933874a2fa6739a14f2b8"
     }
   ]
 }

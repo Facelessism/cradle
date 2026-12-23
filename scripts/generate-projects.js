@@ -26,42 +26,9 @@ const SUPPORTED_CATEGORIES = Object.freeze([
 /**
  * JSON Schema for an individual project entry.
  */
-const PROJECT_ENTRY_SCHEMA = Object.freeze({
-  $schema: "http://json-schema.org/draft-07/schema#",
-  title: "ProjectEntry",
-  description: "JSON Schema for an individual Cradle project metadata entry.",
-  type: "object",
-  required: ["title", "category", "path"],
-  properties: {
-    title: {
-      type: "string",
-      minLength: 1,
-      description: "Human-readable display title of the project.",
-    },
-    category: {
-      type: "string",
-      enum: SUPPORTED_CATEGORIES,
-      description: "Supported project category.",
-    },
-    path: {
-      type: "string",
-      pattern: "^projects/[a-z0-9-]+/[a-z0-9-]+/$",
-      description:
-        "Relative project folder path starting with 'projects/' and ending with a trailing slash.",
-    },
-    dateAdded: {
-      type: ["string", "null"],
-      description:
-        "ISO 8601 date string when project was first introduced, or null.",
-    },
-    thumbnailHash: {
-      type: "string",
-      pattern: "^[0-9a-f]{8}$",
-      description: "First 8 hex characters of the SHA-256 hash of thumbnail.svg.",
-    },
-  },
-  additionalProperties: false,
-});
+const PROJECT_ENTRY_SCHEMA = Object.freeze(
+  require("../schemas/project-entry.schema.json")
+);
 
 /**
  * JSON Schema for the complete Cradle projects registry array.
@@ -75,8 +42,33 @@ const PROJECTS_REGISTRY_SCHEMA = Object.freeze({
   items: PROJECT_ENTRY_SCHEMA,
 });
 
+function readDiscoveryMetadata(directory) {
+  const file = path.join(directory, "project.json");
+  if (!fs.existsSync(file)) return {};
+  const data = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (
+    !data ||
+    typeof data !== "object" ||
+    Array.isArray(data) ||
+    Object.keys(data).some(key => !["description", "tags"].includes(key))
+  ) {
+    throw new Error("Only description and tags are supported in project.json");
+  }
+  if (typeof data.description === "string")
+    data.description = data.description.trim();
+  if (Array.isArray(data.tags)) {
+    const tags = data.tags.map(tag => {
+      if (typeof tag !== "string") throw new Error("Tags must be strings");
+      return tag.trim().toLowerCase().replace(/\s+/g, "-");
+    });
+    data.tags = [...new Set(tags.filter(Boolean))];
+    if (!data.tags.length) delete data.tags;
+  }
+  return data;
+}
+
 const ALLOWED_PROJECT_FIELDS = Object.freeze(
-  new Set(["title", "category", "path", "dateAdded", "thumbnailHash"])
+  new Set(Object.keys(PROJECT_ENTRY_SCHEMA.properties))
 );
 
 const PROJECT_PATH_REGEX = /^projects\/([a-z0-9-]+)\/([a-z0-9-]+)\/$/;
@@ -655,6 +647,32 @@ function validateProjectEntry(entry, options = {}) {
     }
   }
 
+  const { description, tags } = entry;
+  if (
+    description !== undefined &&
+    (typeof description !== "string" ||
+      !description.trim() ||
+      description.length > 240 ||
+      /[<>]/.test(description))
+  ) {
+    errors.push(`Invalid description for ${entry.path}`);
+  }
+  if (
+    tags !== undefined &&
+    (!Array.isArray(tags) ||
+      !tags.length ||
+      tags.length > 12 ||
+      new Set(tags).size !== tags.length ||
+      tags.some(
+        tag =>
+          typeof tag !== "string" ||
+          tag.length > 32 ||
+          !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(tag)
+      ))
+  ) {
+    errors.push(`Invalid tags for ${entry.path}`);
+  }
+
   // Optional Field: thumbnailHash
   if (entry.thumbnailHash !== undefined && entry.thumbnailHash !== null) {
     if (
@@ -835,6 +853,12 @@ function buildProjectsRegistry({
       entry.thumbnailHash = thumbnailHash;
     }
 
+    try {
+      Object.assign(entry, readDiscoveryMetadata(fullProjectPath));
+    } catch (error) {
+      errors.push(`${projectPathStr}project.json: ${error.message}`);
+    }
+
     // JSON schema and path/category validation
     const entryValidation = validateProjectEntry(entry, {
       repoRoot,
@@ -1007,6 +1031,14 @@ function validateProjectsSync({
       issues.push(
         `Category mismatch for "${expected.path}": expected "${expected.category}", found "${actual.category}".`
       );
+    }
+
+    for (const field of ["description", "tags"]) {
+      if (JSON.stringify(actual[field]) !== JSON.stringify(expected[field])) {
+        issues.push(
+          `${field} mismatch for "${expected.path}". Run "npm run generate".`
+        );
+      }
     }
 
     if (actual.thumbnailHash !== expected.thumbnailHash) {

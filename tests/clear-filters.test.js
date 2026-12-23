@@ -2,11 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
+import { filterProjects } from "../src/utils/projectSearch.js";
 
 const scriptContent = fs.readFileSync("script.js", "utf8");
 
 const filterBlockMatch = scriptContent.match(
-  /function applyFilters\(\)[\s\S]*?function clearFilters\(\)[\s\S]*?\n\}/
+  /function applyFilters\([^)]*\)[\s\S]*?function clearFilters\(\)[\s\S]*?\n\}/
 );
 
 assert.ok(
@@ -42,6 +43,7 @@ function createClearFiltersHarness({ withSearchInput = true } = {}) {
   const clearFiltersBtn = { hidden: false };
 
   const context = {
+    renderFilterChips() {},
     window: {
       clearTimeout(id) {
         clearedTimeoutId = id;
@@ -51,21 +53,15 @@ function createClearFiltersHarness({ withSearchInput = true } = {}) {
     clearFiltersBtn,
     filterDebounceTimer: 42,
     allProjects,
-    selectedCategory: "games",
+    selectedCategories: ["games", "math"],
+    selectedTags: ["logic"],
     filterWorker: null,
-    filterProjects(projects, category, query) {
-      return projects.filter(p => {
-        const matchesCat = category === "all" || p.category === category;
-        const matchesQuery =
-          !query || p.title.toLowerCase().includes(query.toLowerCase());
-        return matchesCat && matchesQuery;
-      });
-    },
+    filterProjects,
     sortProjectList: projects => projects,
     renderProjects(projects) {
       renderedProjects = projects;
     },
-    debouncedUpdateUrlFilterState() {
+    updateUrlFilterState() {
       urlSyncCalls += 1;
     },
     updatePageTitle() {
@@ -86,7 +82,11 @@ function createClearFiltersHarness({ withSearchInput = true } = {}) {
   };
 
   vm.createContext(context);
-  vm.runInContext(filterBlockMatch[0], context);
+  const commitBlock = scriptContent.match(
+    /function commitFilters\(\)[\s\S]*?\n\}/
+  );
+  assert.ok(commitBlock);
+  vm.runInContext(commitBlock[0] + "\n" + filterBlockMatch[0], context);
 
   return {
     context,
@@ -104,14 +104,15 @@ function createClearFiltersHarness({ withSearchInput = true } = {}) {
   };
 }
 
-test("clearFilters resets search input, selected category, and gallery controls", () => {
+test("clearFilters resets search input, categories, tags, and gallery controls", () => {
   const { context, getState } = createClearFiltersHarness();
 
   context.clearFilters();
 
   const state = getState();
   assert.equal(context.searchInput.value, "");
-  assert.equal(context.selectedCategory, "all");
+  assert.equal(context.selectedCategories.length, 0);
+  assert.equal(context.selectedTags.length, 0);
   assert.equal(context.clearFiltersBtn.hidden, true);
   assert.equal(state.clearedTimeoutId, 42);
   assert.equal(state.activeCardCleared, 1);
@@ -132,7 +133,8 @@ test("clearFilters handles missing searchInput gracefully", () => {
   assert.doesNotThrow(() => context.clearFilters());
 
   const state = getState();
-  assert.equal(context.selectedCategory, "all");
+  assert.equal(context.selectedCategories.length, 0);
+  assert.equal(context.selectedTags.length, 0);
   assert.equal(context.clearFiltersBtn.hidden, true);
   assert.equal(state.renderedProjects.length, 2);
 });

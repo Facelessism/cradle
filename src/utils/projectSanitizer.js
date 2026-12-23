@@ -242,8 +242,21 @@ export function sanitizeProject(rawProject) {
   if (typeof rawProject.description === "string") {
     const cleanDesc = stripMarkup(rawProject.description);
     if (cleanDesc) {
-      clean.description = cleanDesc;
+      clean.description = cleanDesc.slice(0, 240);
     }
+  }
+
+  if (Array.isArray(rawProject.tags)) {
+    const tags = new Set();
+    for (const value of rawProject.tags) {
+      if (typeof value !== "string") continue;
+      const tag = value.trim().toLowerCase().replace(/\s+/g, "-");
+      if (tag.length <= 32 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(tag)) {
+        tags.add(tag);
+      }
+      if (tags.size === 12) break;
+    }
+    if (tags.size) clean.tags = [...tags];
   }
 
   return clean;
@@ -261,9 +274,7 @@ export function sanitizeProjectList(rawProjects) {
     return [];
   }
 
-  return rawProjects
-    .map(entry => sanitizeProject(entry))
-    .filter(Boolean);
+  return rawProjects.map(entry => sanitizeProject(entry)).filter(Boolean);
 }
 
 /** Reject unusable registry snapshots instead of overwriting a working cache. */

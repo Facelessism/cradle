@@ -38,9 +38,18 @@ test("formatCategoryTitle safely handles empty or non-string inputs", () => {
 
 test("computePageTitle returns DEFAULT_PAGE_TITLE when no filters are active", () => {
   assert.equal(computePageTitle(), DEFAULT_PAGE_TITLE);
-  assert.equal(computePageTitle({ query: "", selectedCategory: "all" }), DEFAULT_PAGE_TITLE);
-  assert.equal(computePageTitle({ query: "   ", selectedCategory: "ALL" }), DEFAULT_PAGE_TITLE);
-  assert.equal(computePageTitle({ query: "", selectedCategory: "" }), DEFAULT_PAGE_TITLE);
+  assert.equal(
+    computePageTitle({ query: "", selectedCategory: "all" }),
+    DEFAULT_PAGE_TITLE
+  );
+  assert.equal(
+    computePageTitle({ query: "   ", selectedCategory: "ALL" }),
+    DEFAULT_PAGE_TITLE
+  );
+  assert.equal(
+    computePageTitle({ query: "", selectedCategory: "" }),
+    DEFAULT_PAGE_TITLE
+  );
 });
 
 test("computePageTitle formats category-only title correctly", () => {
@@ -82,11 +91,19 @@ test("computePageTitle formats combined search and category title correctly", ()
 
 test("computePageTitle supports custom baseTitle", () => {
   assert.equal(
-    computePageTitle({ query: "clock", selectedCategory: "productivity", baseTitle: "Custom App" }),
+    computePageTitle({
+      query: "clock",
+      selectedCategory: "productivity",
+      baseTitle: "Custom App",
+    }),
     'Search: "clock" in Productivity | Custom App'
   );
   assert.equal(
-    computePageTitle({ query: "", selectedCategory: "all", baseTitle: "Custom App" }),
+    computePageTitle({
+      query: "",
+      selectedCategory: "all",
+      baseTitle: "Custom App",
+    }),
     "Custom App"
   );
 });
@@ -112,14 +129,20 @@ test("parseFilterStateFromUrl extracts query and category correctly", () => {
 });
 
 test("buildFilterUrl constructs query parameters and preserves path and hash", () => {
-  const url1 = buildFilterUrl("/", "", "", { query: "chess", selectedCategory: "games" });
+  const url1 = buildFilterUrl("/", "", "", {
+    query: "chess",
+    selectedCategory: "games",
+  });
   assert.equal(url1, "/?q=chess&category=games");
 
   const url2 = buildFilterUrl("/index.html", "?lang=en", "#gallery", {
     query: "timer",
     selectedCategory: "productivity",
   });
-  assert.equal(url2, "/index.html?lang=en&q=timer&category=productivity#gallery");
+  assert.equal(
+    url2,
+    "/index.html?lang=en&q=timer&category=productivity#gallery"
+  );
 
   // Category "all" and empty query should omit those parameters
   const url3 = buildFilterUrl("/", "?q=temp&category=games", "", {
@@ -129,15 +152,24 @@ test("buildFilterUrl constructs query parameters and preserves path and hash", (
   assert.equal(url3, "/");
 
   // Only category active
-  const url4 = buildFilterUrl("/", "", "", { query: "", selectedCategory: "math" });
+  const url4 = buildFilterUrl("/", "", "", {
+    query: "",
+    selectedCategory: "math",
+  });
   assert.equal(url4, "/?category=math");
 
   // Only query active
-  const url5 = buildFilterUrl("/", "", "", { query: "snake", selectedCategory: "all" });
+  const url5 = buildFilterUrl("/", "", "", {
+    query: "snake",
+    selectedCategory: "all",
+  });
   assert.equal(url5, "/?q=snake");
 
   // Accepts category alias as well as selectedCategory
-  const url6 = buildFilterUrl("/", "", "", { query: "calc", category: "productivity" });
+  const url6 = buildFilterUrl("/", "", "", {
+    query: "calc",
+    category: "productivity",
+  });
   assert.equal(url6, "/?q=calc&category=productivity");
 });
 
@@ -247,10 +279,15 @@ test("Browser navigation and filter synchronization simulation", () => {
 });
 
 test("buildFilterUrl preserves unrelated query parameters when modifying filters", () => {
-  const result = buildFilterUrl("/index.html", "?theme=dark&utm_source=test", "", {
-    query: "timer",
-    selectedCategory: "productivity",
-  });
+  const result = buildFilterUrl(
+    "/index.html",
+    "?theme=dark&utm_source=test",
+    "",
+    {
+      query: "timer",
+      selectedCategory: "productivity",
+    }
+  );
   assert.equal(
     result,
     "/index.html?theme=dark&utm_source=test&q=timer&category=productivity"
@@ -263,4 +300,23 @@ test("buildFilterUrl preserves unrelated query parameters when modifying filters
     { query: "", selectedCategory: "all" }
   );
   assert.equal(clearedResult, "/index.html?theme=dark");
+});
+
+test("discovery URLs round-trip repeated filters and preserve unrelated state", () => {
+  const state = parseFilterStateFromUrl(
+    "?category=Math&category=games&category=math&tag=logic&tag=puzzle&tag=&tag=logic&q=grid"
+  );
+  assert.deepEqual(state.categories, ["math", "games"]);
+  assert.deepEqual(state.tags, ["logic", "puzzle"]);
+  assert.equal(
+    computePageTitle(state),
+    'Search: "grid" in Math, Games, #logic, #puzzle | Cradle'
+  );
+  const url = buildFilterUrl("/gallery", "?ref=share&tag=old", "#cards", state);
+  const parsed = new URL(url, "https://example.org");
+  assert.deepEqual(parseFilterStateFromUrl(parsed.search), state);
+  assert.equal(
+    buildFilterUrl("/gallery", parsed.search, parsed.hash, {}),
+    "/gallery?ref=share#cards"
+  );
 });
