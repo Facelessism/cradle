@@ -126,7 +126,8 @@
     "title": "Cidr Subnet Calculator",
     "category": "dev-tools",
     "path": "projects/dev-tools/cidr-subnet-calculator/",
-    "dateAdded": "2026-12-13T16:07:55+05:30"
+    "dateAdded": "2026-12-13T16:07:55+05:30",
+    "thumbnailHash": "c99fbf30"
   },
   {
     "title": "Clustering Explorer",
@@ -462,7 +463,8 @@
     "title": "Newton Basin Explorer",
     "category": "math",
     "path": "projects/math/newton-basin-explorer/",
-    "dateAdded": "2026-12-13T16:03:31+05:30"
+    "dateAdded": "2026-12-13T16:03:31+05:30",
+    "thumbnailHash": "d92e893e"
   },
   {
     "title": "Nonogram Puzzle",
@@ -520,13 +522,15 @@
     "title": "Pitch Spectrogram Studio",
     "category": "instruments",
     "path": "projects/instruments/pitch-spectrogram-studio/",
-    "dateAdded": "2026-12-13T16:00:14+05:30"
+    "dateAdded": "2026-12-13T16:00:14+05:30",
+    "thumbnailHash": "850eba9b"
   },
   {
     "title": "Pixel Sprite Editor",
     "category": "editor",
     "path": "projects/editor/pixel-sprite-editor/",
-    "dateAdded": "2026-12-13T16:15:02+05:30"
+    "dateAdded": "2026-12-13T16:15:02+05:30",
+    "thumbnailHash": "6d025c00"
   },
   {
     "title": "Pomodoro Infinity Timer",
@@ -560,7 +564,8 @@
     "title": "QR Matrix Encoder",
     "category": "file-tools",
     "path": "projects/file-tools/qr-matrix-encoder/",
-    "dateAdded": "2026-12-13T16:11:40+05:30"
+    "dateAdded": "2026-12-13T16:11:40+05:30",
+    "thumbnailHash": "3295fe97"
   },
   {
     "title": "Reading Progress Tracker",
@@ -594,7 +599,8 @@
     "title": "Sokoban Warehouse",
     "category": "games",
     "path": "projects/games/sokoban-warehouse/",
-    "dateAdded": "2026-12-13T16:18:47+05:30"
+    "dateAdded": "2026-12-13T16:18:47+05:30",
+    "thumbnailHash": "0bd1faa3"
   },
   {
     "title": "Sorting Algorithm Visualizer",
@@ -619,7 +625,8 @@
     "title": "Spaced Repetition Cards",
     "category": "productivity",
     "path": "projects/productivity/spaced-repetition-cards/",
-    "dateAdded": "2026-12-13T16:28:52+05:30"
+    "dateAdded": "2026-12-13T16:28:52+05:30",
+    "thumbnailHash": "c1d4bd4d"
   },
   {
     "title": "Sql Query Sandbox",
