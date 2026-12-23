@@ -38,9 +38,7 @@
 
     if (
       /^data:image\/[a-z]+;base64,/.test(val) ||
-      (val.length % 4 === 0 &&
-        /^[A-Za-z0-9+/=]+$/.test(val) &&
-        val.length > 30)
+      (val.length % 4 === 0 && /^[A-Za-z0-9+/=]+$/.test(val) && val.length > 30)
     ) {
       return "base64";
     }

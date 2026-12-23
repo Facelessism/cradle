@@ -268,7 +268,10 @@ export function detectCommunities(nodes, edges) {
       let bestComm = c;
       let maxGain = 0;
 
-      for (const [targetComm, weightInTarget] of neighborCommWeights.entries()) {
+      for (const [
+        targetComm,
+        weightInTarget,
+      ] of neighborCommWeights.entries()) {
         const gain =
           weightInTarget - (communityTot[targetComm] * deg_i) / (2 * m);
         if (gain > maxGain) {

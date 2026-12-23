@@ -73,7 +73,6 @@ function rulesFor(root, name) {
   return entry.issues.map(i => i.rule);
 }
 
-
 test("missing, empty, or generic <title> is reported", () => {
   const root = makeRoot({
     "games/no-title": goodMini({
@@ -175,7 +174,6 @@ test("SVG thumbnails with scripts or external references are reported as errors"
   assert.ok(rulesFor(root, "event-thumb").includes("unsafe-svg-thumbnail"));
   assert.ok(rulesFor(root, "external-thumb").includes("unsafe-svg-thumbnail"));
 });
-
 
 test("lifecycle and storage heuristics are warnings", () => {
   const root = makeRoot({

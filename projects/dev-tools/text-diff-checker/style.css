@@ -474,7 +474,9 @@ textarea:focus {
   display: flex;
   align-items: center;
   gap: 8px;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .diff-collapse-row:hover {

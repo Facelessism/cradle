@@ -651,7 +651,9 @@
   background: #141726;
   border: 1px solid #334155;
   border-radius: 8px;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 12px rgba(16, 185, 129, 0.15);
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.6),
+    0 0 12px rgba(16, 185, 129, 0.15);
   padding: 0.5rem 0.75rem;
   z-index: 1000;
   pointer-events: auto;

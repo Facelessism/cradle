@@ -116,7 +116,6 @@ test("periodicStorage toggles bookmarks and preserves preferences", () => {
   assert.strictEqual(periodicStorage.isBookmarked(1), false);
 });
 
-
 test("traverseRelationships traverses standard linear and DAG relationships cleanly", () => {
   const decayChain = {
     U: ["Th"],

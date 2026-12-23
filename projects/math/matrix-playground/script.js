@@ -563,7 +563,9 @@ function buildEigenTimeline() {
 
   // Stage 3: Eigenvector basis
   const evecRows = evecs.map((ev, idx) => {
-    const vecStr = ev.normalized ? `[${ev.normalized.join(", ")}]ᵀ` : "(complex)";
+    const vecStr = ev.normalized
+      ? `[${ev.normalized.join(", ")}]ᵀ`
+      : "(complex)";
     return [`v${idx + 1}`, vecStr];
   });
   state.steps.push({

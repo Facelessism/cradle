@@ -13,3 +13,4 @@ projects/editor/pixel-sprite-editor/
 ├── script.js         # Pointer drawing controller, undo/redo history, animation preview, and exporters
 ├── spriteBuffer.js   # Pure immutable pixel buffer, scanline flood-fill, sprite packer, and scoped store
 └── style.css         # Responsive light/dark theme styling using Cradle tokens
+```

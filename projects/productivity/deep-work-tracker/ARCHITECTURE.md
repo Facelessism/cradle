@@ -13,3 +13,4 @@ projects/productivity/deep-work-tracker/
 ├── index.html        # Semantic HTML UI with theme toggle, Back to Home link, and session log
 ├── script.js         # UI controller, visibilitychange resync, and CSV/JSON export bindings
 └── style.css         # Responsive light/dark theme styling using Cradle tokens
+```

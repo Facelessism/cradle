@@ -248,15 +248,16 @@
     });
   }
 
-
   function getAudioContext() {
     if (typeof window === "undefined" && typeof globalThis === "undefined") {
       return null;
     }
 
     const AudioContext =
-      (typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext)) ||
-      (typeof globalThis !== "undefined" && (globalThis.AudioContext || globalThis.webkitAudioContext));
+      (typeof window !== "undefined" &&
+        (window.AudioContext || window.webkitAudioContext)) ||
+      (typeof globalThis !== "undefined" &&
+        (globalThis.AudioContext || globalThis.webkitAudioContext));
 
     if (!AudioContext) {
       return null;
@@ -455,7 +456,10 @@
         activeVoices.set(note, voice);
         return true;
       } catch (err) {
-        console.warn(`Failed to play sample for note "${note}", falling back to synthesis:`, err);
+        console.warn(
+          `Failed to play sample for note "${note}", falling back to synthesis:`,
+          err
+        );
       }
     }
 
@@ -721,7 +725,11 @@
         result.isValid = false;
         const msg = `Empty or blank key identifier: "${rawKey}". Key must be a non-empty string.`;
         result.errors.push(msg);
-        result.invalidMappings.push({ key: rawKey, note: rawNote, reason: msg });
+        result.invalidMappings.push({
+          key: rawKey,
+          note: rawNote,
+          reason: msg,
+        });
         continue;
       }
 
@@ -937,7 +945,11 @@
         result.isValid = false;
         const msg = `Invalid MIDI mapping entry: [${rawKey}, ${rawVal}]. Expected integer MIDI number (${minMidi}–${maxMidi}) and valid note string.`;
         result.errors.push(msg);
-        result.invalidMappings.push({ key: rawKey, value: rawVal, reason: msg });
+        result.invalidMappings.push({
+          key: rawKey,
+          value: rawVal,
+          reason: msg,
+        });
         continue;
       }
 
@@ -946,7 +958,11 @@
         result.isValid = false;
         const msg = `MIDI note number ${midiNum} is out of bounds (${minMidi}–${maxMidi}).`;
         result.errors.push(msg);
-        result.invalidMappings.push({ midi: midiNum, note: noteName, reason: msg });
+        result.invalidMappings.push({
+          midi: midiNum,
+          note: noteName,
+          reason: msg,
+        });
         continue;
       }
 
@@ -955,7 +971,11 @@
         result.isValid = false;
         const msg = `Invalid piano note "${noteName}" for MIDI note ${midiNum}.`;
         result.errors.push(msg);
-        result.invalidMappings.push({ midi: midiNum, note: noteName, reason: msg });
+        result.invalidMappings.push({
+          midi: midiNum,
+          note: noteName,
+          reason: msg,
+        });
         continue;
       }
 
@@ -972,7 +992,11 @@
         if (!result.duplicateMidiNumbers.includes(midiNum)) {
           result.duplicateMidiNumbers.push(midiNum);
         }
-        result.invalidMappings.push({ midi: midiNum, note: noteName, reason: msg });
+        result.invalidMappings.push({
+          midi: midiNum,
+          note: noteName,
+          reason: msg,
+        });
       }
 
       // Track duplicate Note assignments
@@ -988,7 +1012,11 @@
         if (!result.duplicateNotes.includes(noteName)) {
           result.duplicateNotes.push(noteName);
         }
-        result.invalidMappings.push({ midi: midiNum, note: noteName, reason: msg });
+        result.invalidMappings.push({
+          midi: midiNum,
+          note: noteName,
+          reason: msg,
+        });
       }
 
       midiToNote[midiNum] = noteName;
@@ -1123,7 +1151,6 @@
     return Math.round(69 + 12 * Math.log2(freq / 440));
   }
 
-
   async function loadSample(note, url, options = {}) {
     if (!isValidNote(note)) {
       const err = new SampleLoadError(
@@ -1133,7 +1160,14 @@
       sampleLoadErrors.set(note, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        note,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     const context = options.audioContext || getAudioContext();
@@ -1145,13 +1179,21 @@
       sampleLoadErrors.set(note, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        note,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     const fetchFn =
       options.fetchFn ||
       (typeof fetch === "function" ? fetch : null) ||
-      (typeof globalThis !== "undefined" && typeof globalThis.fetch === "function"
+      (typeof globalThis !== "undefined" &&
+      typeof globalThis.fetch === "function"
         ? globalThis.fetch
         : null);
 
@@ -1163,7 +1205,14 @@
       sampleLoadErrors.set(note, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        note,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     if (!url || typeof url !== "string" || !url.trim()) {
@@ -1174,7 +1223,14 @@
       sampleLoadErrors.set(note, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        note,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     const trimmedUrl = url.trim();
@@ -1189,7 +1245,8 @@
     } catch (fetchErr) {
       const isAborted = fetchErr.name === "AbortError";
       const msg = fetchErr.message || "";
-      const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+      const isOffline =
+        typeof navigator !== "undefined" && navigator.onLine === false;
       const isCors =
         !isOffline &&
         (fetchErr.name === "SecurityError" ||
@@ -1216,7 +1273,14 @@
       if (typeof options.onError === "function") options.onError(err);
       if (!options.silent) console.error(`[PianoEngine] ${errMsg}`);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: errMsg, errorDetails: err, type: errType, url: trimmedUrl };
+      return {
+        success: false,
+        note,
+        error: errMsg,
+        errorDetails: err,
+        type: errType,
+        url: trimmedUrl,
+      };
     }
 
     if (!response.ok) {
@@ -1250,7 +1314,15 @@
       if (typeof options.onError === "function") options.onError(err);
       if (!options.silent) console.error(`[PianoEngine] ${errMsg}`);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: errMsg, errorDetails: err, type: errType, url: trimmedUrl, status };
+      return {
+        success: false,
+        note,
+        error: errMsg,
+        errorDetails: err,
+        type: errType,
+        url: trimmedUrl,
+        status,
+      };
     }
 
     let arrayBuffer;
@@ -1264,7 +1336,14 @@
         sampleLoadErrors.set(note, err);
         emitSampleError(err);
         if (options.throwOnError) throw err;
-        return { success: false, note, error: err.message, errorDetails: err, type: "DECODE", url: trimmedUrl };
+        return {
+          success: false,
+          note,
+          error: err.message,
+          errorDetails: err,
+          type: "DECODE",
+          url: trimmedUrl,
+        };
       }
     } catch (readErr) {
       const err = new SampleLoadError(
@@ -1274,7 +1353,14 @@
       sampleLoadErrors.set(note, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: err.message, errorDetails: err, type: "NETWORK", url: trimmedUrl };
+      return {
+        success: false,
+        note,
+        error: err.message,
+        errorDetails: err,
+        type: "NETWORK",
+        url: trimmedUrl,
+      };
     }
 
     return new Promise((resolve, reject) => {

@@ -189,7 +189,9 @@ body {
 .bp-dot.has-breakpoint {
   opacity: 1;
   background-color: #ef4444;
-  box-shadow: 0 0 8px #ef4444, 0 0 12px rgba(239, 68, 68, 0.6);
+  box-shadow:
+    0 0 8px #ef4444,
+    0 0 12px rgba(239, 68, 68, 0.6);
 }
 
 .line-num {
@@ -607,9 +609,15 @@ body {
 }
 
 .hex-cell.cell-both {
-  background: linear-gradient(135deg, rgba(0, 242, 254, 0.3), rgba(217, 70, 239, 0.3));
+  background: linear-gradient(
+    135deg,
+    rgba(0, 242, 254, 0.3),
+    rgba(217, 70, 239, 0.3)
+  );
   border: 1px solid #ffffff;
-  box-shadow: 0 0 8px rgba(0, 242, 254, 0.5), 0 0 8px rgba(217, 70, 239, 0.5);
+  box-shadow:
+    0 0 8px rgba(0, 242, 254, 0.5),
+    0 0 8px rgba(217, 70, 239, 0.5);
   color: #ffffff;
   font-weight: bold;
 }

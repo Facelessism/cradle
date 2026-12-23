@@ -127,7 +127,6 @@ npm run validate:mini-contract
 
 Any script tag missing an `integrity` attribute will fail the build with an `external-script-no-sri` violation.
 
-
 ---
 
 ## 5. Core HTTP Security Headers
@@ -224,7 +223,6 @@ Proper caching policies ensure users immediately receive security updates while 
 - [ ] **Release Asset Checksums & Integrity:**
   - Every downloadable release artifact (`.tar.gz`, `.zip`, bundles) must be published with accompanying `SHA256SUMS`, `SHA512SUMS`, and `release-integrity.json` manifests generated via `npm run release:checksums`.
   - Consumers must be provided verification instructions (`npm run verify:release-integrity`, `sha256sum -c SHA256SUMS`, or PowerShell `Get-FileHash`) per [RELEASE_INTEGRITY.md](RELEASE_INTEGRITY.md).
-
 
 ---
 

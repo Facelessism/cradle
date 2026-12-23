@@ -276,7 +276,6 @@ test("validateProjectFavicons reports missing or broken favicon references in mi
   );
 });
 
-
 test("validateProjectTitles reports missing, empty, and generic titles", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "cradle-mini-titles-"));
   const miniMissing = path.join(root, "missing-title");

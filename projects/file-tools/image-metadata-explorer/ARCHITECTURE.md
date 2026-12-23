@@ -61,6 +61,7 @@ graph TD
 ```
 
 The system strictly decouples binary parsing and serialization from DOM manipulation:
+
 1. `metadataEngine.js` owns all raw byte processing:
    - Evaluates file headers and magic bytes (`JPEG`, `PNG`, `WebP`).
    - Scans JPEG APP markers (`APP1` EXIF/XMP, `APP2` ICC, `APP13` IPTC, `COM`).
@@ -79,8 +80,8 @@ The system strictly decouples binary parsing and serialization from DOM manipula
 
 ## Component Breakdown
 
-| File                | Responsibility                                                                                                                                           |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| File                | Responsibility                                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `index.html`        | Structure: hero, upload card, preview pane, GPS map card, deep inspector panels, copy buttons, and action toolbar.                                     |
 | `metadataEngine.js` | Core binary parsing: EXIF/TIFF, IPTC-NAA, XMP, ICC profiles, GPS conversion, error classification, and binary metadata scrubbing.                      |
 | `script.js`         | UI controller: file validation, drag-and-drop, image preview, radar map drawing, one-click scrubber trigger, and JSON export.                          |
@@ -91,6 +92,7 @@ The system strictly decouples binary parsing and serialization from DOM manipula
 ## Data Flow / Execution Flow
 
 ### 1. Metadata Inspection Flow
+
 ```text
 User uploads/drops an image (JPEG, PNG, WebP)
 ↓
@@ -108,6 +110,7 @@ script.js populates deep inspector panels and renders the GPS Geolocation Map ca
 ```
 
 ### 2. Privacy Scrubber Flow
+
 ```text
 User clicks "🧹 Scrub Metadata"
 ↓
@@ -149,15 +152,15 @@ Browser downloads sanitized image (${fileName}-sanitized.${ext}) with zero metad
 
 ## Technologies Used
 
-| Technology                              | Purpose                                                                |
-| --------------------------------------- | ---------------------------------------------------------------------- |
-| HTML5                                   | Page structure, semantic markup, and file inputs.                      |
-| CSS3 (Grid, Flexbox, Custom Properties) | Responsive layout, dark theme design tokens, and map styling.          |
-| Vanilla JavaScript (ES6+)               | File API, ArrayBuffer, and DataView binary manipulation.               |
-| ArrayBuffer & DataView                  | Binary TIFF, IPTC, and XMP marker parsing and chunk serialization.     |
-| Canvas API (2D)                         | Rendering vector radar compass fallback and coordinate crosshairs.     |
-| Blob & URL APIs                         | Client-side file preview, JSON export, and sanitized image downloads.  |
-| Node.js `node:test`                     | Headless unit testing for binary parsing, GPS math, and scrubbing.     |
+| Technology                              | Purpose                                                               |
+| --------------------------------------- | --------------------------------------------------------------------- |
+| HTML5                                   | Page structure, semantic markup, and file inputs.                     |
+| CSS3 (Grid, Flexbox, Custom Properties) | Responsive layout, dark theme design tokens, and map styling.         |
+| Vanilla JavaScript (ES6+)               | File API, ArrayBuffer, and DataView binary manipulation.              |
+| ArrayBuffer & DataView                  | Binary TIFF, IPTC, and XMP marker parsing and chunk serialization.    |
+| Canvas API (2D)                         | Rendering vector radar compass fallback and coordinate crosshairs.    |
+| Blob & URL APIs                         | Client-side file preview, JSON export, and sanitized image downloads. |
+| Node.js `node:test`                     | Headless unit testing for binary parsing, GPS math, and scrubbing.    |
 
 ---
 

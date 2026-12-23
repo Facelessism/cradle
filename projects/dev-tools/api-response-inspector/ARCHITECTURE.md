@@ -40,12 +40,12 @@ index.html --> apiEngine.js (pure logic) --> script.js (DOM + fetch) --> rendere
 
 ## Component Breakdown
 
-| File           | Responsibility                                                                                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| File           | Responsibility                                                                                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `apiEngine.js` | Pure helpers: cURL command tokenizer & parser, code snippet generators (cURL, fetch, Python), timing breakdown computer, header parsing, byte/duration formatting, JSON pretty-printing |
-| `script.js`    | Reads form inputs, handles cURL import drawer, executes fetch, computes waterfall metrics, renders response & snippets, handles request replay & copy-to-clipboard                            |
-| `index.html`   | Request form with cURL import modal/drawer, quick sample templates, response summary, latency waterfall, code snippet export, and output panels                                           |
-| `style.css`    | Layout and responsive styling using `--cradle-*` tokens, timing waterfall bar styling, code snippet tabs, and cURL modal styles                                                            |
+| `script.js`    | Reads form inputs, handles cURL import drawer, executes fetch, computes waterfall metrics, renders response & snippets, handles request replay & copy-to-clipboard                      |
+| `index.html`   | Request form with cURL import modal/drawer, quick sample templates, response summary, latency waterfall, code snippet export, and output panels                                         |
+| `style.css`    | Layout and responsive styling using `--cradle-*` tokens, timing waterfall bar styling, code snippet tabs, and cURL modal styles                                                         |
 
 ## Data Flow / Execution Flow
 

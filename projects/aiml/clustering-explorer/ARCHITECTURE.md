@@ -13,3 +13,4 @@ projects/aiml/clustering-explorer/
 ├── index.html          # Accessible UI with theme toggle, Back to Home link, and hyperparameter controls
 ├── script.js           # Interactive scatter plot, Voronoi region overlay, and metric renderer
 └── style.css           # Responsive light/dark theme styling using Cradle tokens
+```

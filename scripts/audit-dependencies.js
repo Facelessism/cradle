@@ -33,7 +33,14 @@ function parseAuditReport(rawData) {
   let data = typeof rawData === "string" ? JSON.parse(rawData) : rawData;
 
   const metadata = data.metadata || {
-    vulnerabilities: { info: 0, low: 0, moderate: 0, high: 0, critical: 0, total: 0 },
+    vulnerabilities: {
+      info: 0,
+      low: 0,
+      moderate: 0,
+      high: 0,
+      critical: 0,
+      total: 0,
+    },
     dependencies: { prod: 0, dev: 0, optional: 0, peer: 0, total: 0 },
   };
 
@@ -64,7 +71,8 @@ function parseAuditReport(rawData) {
     }
 
     // If no object items were in 'via' (e.g. all string dependencies)
-    const hasViaObjects = Array.isArray(vuln.via) && vuln.via.some(i => typeof i === "object");
+    const hasViaObjects =
+      Array.isArray(vuln.via) && vuln.via.some(i => typeof i === "object");
     if (!hasViaObjects) {
       findings.push({
         package: pkgName,
@@ -120,7 +128,8 @@ function evaluatePolicy(findings, options = {}) {
  * @returns {string} Markdown content
  */
 function generateStepSummary(report, evaluation, options = {}) {
-  const scope = options.omitDev !== false ? "Production Dependencies" : "All Dependencies";
+  const scope =
+    options.omitDev !== false ? "Production Dependencies" : "All Dependencies";
   const statusEmoji = evaluation.passed ? "✅" : "❌";
   const statusText = evaluation.passed ? "PASSED" : "FAILED";
 
@@ -166,7 +175,9 @@ function runAudit(options = {}) {
   const omitDev = options.omitDev !== false;
 
   console.log(`🔍 Running dependency vulnerability audit...`);
-  console.log(`   Scope: ${omitDev ? "Production dependencies (--omit=dev)" : "All dependencies"}`);
+  console.log(
+    `   Scope: ${omitDev ? "Production dependencies (--omit=dev)" : "All dependencies"}`
+  );
   console.log(`   Policy Threshold: >= ${auditLevel.toUpperCase()}`);
 
   const args = ["audit", "--json"];
@@ -199,12 +210,19 @@ function runAudit(options = {}) {
   }
 
   const evaluation = evaluatePolicy(report.findings, { auditLevel });
-  const summaryMarkdown = generateStepSummary(report, evaluation, { omitDev, auditLevel });
+  const summaryMarkdown = generateStepSummary(report, evaluation, {
+    omitDev,
+    auditLevel,
+  });
 
   // Write to GitHub Step Summary if running in GitHub Actions
   if (process.env.GITHUB_STEP_SUMMARY) {
     try {
-      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryMarkdown + "\n", "utf8");
+      fs.appendFileSync(
+        process.env.GITHUB_STEP_SUMMARY,
+        summaryMarkdown + "\n",
+        "utf8"
+      );
     } catch (e) {
       console.warn(`Could not write to GITHUB_STEP_SUMMARY: ${e.message}`);
     }
@@ -212,24 +230,34 @@ function runAudit(options = {}) {
 
   // Terminal output
   if (!evaluation.passed) {
-    console.error(`\n❌ Dependency Policy Violation: Found ${evaluation.violations.length} finding(s) with severity >= ${auditLevel.toUpperCase()}.\n`);
+    console.error(
+      `\n❌ Dependency Policy Violation: Found ${evaluation.violations.length} finding(s) with severity >= ${auditLevel.toUpperCase()}.\n`
+    );
 
     for (const v of evaluation.violations) {
-      console.error(`  - [${v.severity.toUpperCase()}] ${v.package}: ${v.title}`);
+      console.error(
+        `  - [${v.severity.toUpperCase()}] ${v.package}: ${v.title}`
+      );
       if (v.url) console.error(`    Advisory: ${v.url}`);
       console.error(`    Vulnerable Range: ${v.range}`);
 
       // GitHub Actions inline error annotation
       if (process.env.GITHUB_ACTIONS) {
-        console.error(`::error title=Production Dependency Vulnerability (${v.severity.toUpperCase()})::Package "${v.package}" has a ${v.severity.toUpperCase()} vulnerability: ${v.title} (${v.url || "no URL"})`);
+        console.error(
+          `::error title=Production Dependency Vulnerability (${v.severity.toUpperCase()})::Package "${v.package}" has a ${v.severity.toUpperCase()} vulnerability: ${v.title} (${v.url || "no URL"})`
+        );
       }
     }
 
-    console.error(`\nRemediation required before merging. Run 'npm audit fix' or update dependencies.`);
+    console.error(
+      `\nRemediation required before merging. Run 'npm audit fix' or update dependencies.`
+    );
     return 1;
   }
 
-  console.log(`\n✅ Dependency vulnerability audit passed! No high-severity vulnerabilities found in production dependencies.`);
+  console.log(
+    `\n✅ Dependency vulnerability audit passed! No high-severity vulnerabilities found in production dependencies.`
+  );
   return 0;
 }
 

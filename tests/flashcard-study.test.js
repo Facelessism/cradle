@@ -19,34 +19,66 @@ function makeBackup(decks = [], sessions = 0) {
 
 test("validateBackup accepts a valid exported backup, including empty backups", () => {
   assert.deepEqual(validateBackup(makeBackup()), { valid: true, error: null });
-  assert.equal(validateBackup(makeBackup([makeDeck("d1", "Deck", [makeCard("c1")])], 3)).valid, true);
+  assert.equal(
+    validateBackup(makeBackup([makeDeck("d1", "Deck", [makeCard("c1")])], 3))
+      .valid,
+    true
+  );
 });
 
 test("validateBackup rejects missing or incorrectly typed top-level fields", () => {
-  for (const input of [null, [], {}, { decks: {} }, { decks: [], sessions: "2" }, { decks: [], sessions: -1 }, { decks: [], sessions: 1.5 }]) {
+  for (const input of [
+    null,
+    [],
+    {},
+    { decks: {} },
+    { decks: [], sessions: "2" },
+    { decks: [], sessions: -1 },
+    { decks: [], sessions: 1.5 },
+  ]) {
     assert.equal(validateBackup(input).valid, false);
   }
 });
 
 test("validateBackup rejects invalid deck and card records", () => {
   assert.equal(validateBackup(makeBackup([{}])).valid, false);
-  assert.equal(validateBackup(makeBackup([makeDeck("d1", "Deck", [{}])])).valid, false);
-  assert.equal(validateBackup(makeBackup([makeDeck("d1"), makeDeck("d1")])).valid, false);
-  assert.equal(validateBackup(makeBackup([makeDeck("d1", "Deck", [makeCard("c1"), makeCard("c1")])])).valid, false);
+  assert.equal(
+    validateBackup(makeBackup([makeDeck("d1", "Deck", [{}])])).valid,
+    false
+  );
+  assert.equal(
+    validateBackup(makeBackup([makeDeck("d1"), makeDeck("d1")])).valid,
+    false
+  );
+  assert.equal(
+    validateBackup(
+      makeBackup([makeDeck("d1", "Deck", [makeCard("c1"), makeCard("c1")])])
+    ).valid,
+    false
+  );
 });
 
 test("mergeImportedBackup appends new decks and preserves current decks", () => {
   const current = makeBackup([makeDeck("existing")], 2);
-  const imported = makeBackup([makeDeck("existing", "Imported copy"), makeDeck("new")], 4);
+  const imported = makeBackup(
+    [makeDeck("existing", "Imported copy"), makeDeck("new")],
+    4
+  );
   const result = mergeImportedBackup(current, imported);
 
   assert.equal(result.success, true);
-  assert.deepEqual(result.data.decks.map(deck => deck.id), ["existing", "new"]);
+  assert.deepEqual(
+    result.data.decks.map(deck => deck.id),
+    ["existing", "new"]
+  );
   assert.equal(result.data.decks[0].name, "Deck existing");
   assert.equal(result.data.sessions, 4);
   assert.equal(result.importedDecks, 1);
   assert.equal(result.skippedDecks, 1);
-  assert.deepEqual(current.decks.map(deck => deck.id), ["existing"]);
+  assert.deepEqual(
+    current.decks.map(deck => deck.id),
+    ["existing"]
+  );
 });
 
 test("re-importing the same backup is idempotent for deck IDs and session count", () => {
@@ -56,13 +88,19 @@ test("re-importing the same backup is idempotent for deck IDs and session count"
   const first = mergeImportedBackup(current, imported);
   const second = mergeImportedBackup(first.data, imported);
 
-  assert.deepEqual(second.data.decks.map(deck => deck.id), ["d1", "d2"]);
+  assert.deepEqual(
+    second.data.decks.map(deck => deck.id),
+    ["d1", "d2"]
+  );
   assert.equal(second.data.sessions, 7);
   assert.equal(second.importedDecks, 0);
 });
 
 test("session count never decreases when importing an older backup", () => {
-  const result = mergeImportedBackup(makeBackup([makeDeck("local")], 12), makeBackup([makeDeck("backup")], 4));
+  const result = mergeImportedBackup(
+    makeBackup([makeDeck("local")], 12),
+    makeBackup([makeDeck("backup")], 4)
+  );
   assert.equal(result.data.sessions, 12);
 });
 
@@ -72,7 +110,10 @@ test("invalid imports leave current data unchanged", () => {
 
   assert.equal(result.success, false);
   assert.deepEqual(result.data, current);
-  assert.deepEqual(current.decks.map(deck => deck.id), ["keep"]);
+  assert.deepEqual(
+    current.decks.map(deck => deck.id),
+    ["keep"]
+  );
   assert.equal(current.sessions, 9);
 });
 
@@ -90,7 +131,10 @@ test("re-importing the same backup multiple times never creates duplicate cards"
     5
   );
 
-  const firstImport = mergeImportedBackup({ decks: [], sessions: 0 }, initialBackup);
+  const firstImport = mergeImportedBackup(
+    { decks: [], sessions: 0 },
+    initialBackup
+  );
   assert.equal(firstImport.success, true);
   assert.equal(firstImport.importedDecks, 2);
   assert.equal(firstImport.importedCards, 3);
@@ -131,7 +175,11 @@ test("detects and prevents duplicate cards with different IDs but identical cont
     [
       makeDeck("d1", "Capitals", [
         // Same card content, different ID and extra spaces/casing
-        makeCard("imported-1", "  what is the CAPITAL of France?  ", "  paris  "),
+        makeCard(
+          "imported-1",
+          "  what is the CAPITAL of France?  ",
+          "  paris  "
+        ),
       ]),
     ],
     1
@@ -212,11 +260,7 @@ test("applies valid study progress updates from imported backup to existing card
 
 test("applies valid card text edits when matching card by ID", () => {
   const current = makeBackup(
-    [
-      makeDeck("d1", "Deck", [
-        makeCard("c1", "Old question", "Old answer"),
-      ]),
-    ],
+    [makeDeck("d1", "Deck", [makeCard("c1", "Old question", "Old answer")])],
     1
   );
 

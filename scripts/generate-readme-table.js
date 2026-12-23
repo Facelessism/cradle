@@ -93,7 +93,10 @@ function updateReadmeContent(readmeContent, tableMarkdown) {
     if (startMatch.index >= endMatch.index) {
       throw new Error("Start marker appears after end marker in README.md");
     }
-    const before = readmeContent.slice(0, startMatch.index + startMatch[0].length);
+    const before = readmeContent.slice(
+      0,
+      startMatch.index + startMatch[0].length
+    );
     const after = readmeContent.slice(endMatch.index);
     return `${before}\n\n${tableMarkdown}\n\n${after}`;
   }

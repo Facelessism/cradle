@@ -92,7 +92,12 @@ function worker() {
 test("first offline load uses the shell without a runtime cache", async () => {
   const { dispatch, stores } = worker();
   await dispatch("install").done;
-  const paths = ["./index.html", "./script.js", gallery, "./data/projects.json"];
+  const paths = [
+    "./index.html",
+    "./script.js",
+    gallery,
+    "./data/projects.json",
+  ];
   for (const path of paths) {
     const { response, done } = dispatch("fetch", path);
     assert.equal(await (await response).text(), path);
@@ -143,23 +148,26 @@ test("a slow mini write outlives the response and supports offline reopening", a
 });
 
 for (const failure of ["open", "put"]) {
-  test("runtime " + failure + " failure preserves network and shell responses", async () => {
-    const { dispatch, scope, stores } = worker();
-    const open = scope.caches.open;
-    scope.fetch = async () => new Response("fresh");
-    scope.caches.open = async name => {
-      if (name === SHELL_CACHE) return open(name);
-      if (failure === "open") throw new Error("storage unavailable");
-      return {
-        async put() {
-          throw new Error("quota exceeded");
-        },
+  test(
+    "runtime " + failure + " failure preserves network and shell responses",
+    async () => {
+      const { dispatch, scope, stores } = worker();
+      const open = scope.caches.open;
+      scope.fetch = async () => new Response("fresh");
+      scope.caches.open = async name => {
+        if (name === SHELL_CACHE) return open(name);
+        if (failure === "open") throw new Error("storage unavailable");
+        return {
+          async put() {
+            throw new Error("quota exceeded");
+          },
+        };
       };
-    };
-    const { response, done } = dispatch("fetch", gallery);
-    assert.equal(await (await response).text(), "fresh");
-    await done;
-    const saved = stores.get(SHELL_CACHE).get(absolute(gallery));
-    assert.equal(await saved.text(), "fresh");
-  });
+      const { response, done } = dispatch("fetch", gallery);
+      assert.equal(await (await response).text(), "fresh");
+      await done;
+      const saved = stores.get(SHELL_CACHE).get(absolute(gallery));
+      assert.equal(await saved.text(), "fresh");
+    }
+  );
 }

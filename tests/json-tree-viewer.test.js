@@ -113,7 +113,10 @@ test("evaluateJsonPath supports numeric comparison filter [?(@.price < 10)]", ()
 });
 
 test("evaluateJsonPath supports array index access and negative index", () => {
-  const first = JsonPathEngine.evaluateJsonPath(SAMPLE_PAYLOAD, "$.features[0]");
+  const first = JsonPathEngine.evaluateJsonPath(
+    SAMPLE_PAYLOAD,
+    "$.features[0]"
+  );
   assert.equal(first.count, 1);
   assert.equal(first.matches[0].value.name, "JSON Tree Viewer");
 
@@ -184,7 +187,10 @@ test("getValueByPath retrieves exact values and subtrees", () => {
     JsonPathEngine.getValueByPath(SAMPLE_PAYLOAD, "$.store.bicycle"),
     { color: "red", price: 19.95 }
   );
-  assert.deepEqual(JsonPathEngine.getValueByPath(SAMPLE_PAYLOAD, "$"), SAMPLE_PAYLOAD);
+  assert.deepEqual(
+    JsonPathEngine.getValueByPath(SAMPLE_PAYLOAD, "$"),
+    SAMPLE_PAYLOAD
+  );
   assert.equal(
     JsonPathEngine.getValueByPath(SAMPLE_PAYLOAD, "$.non.existent.path"),
     undefined
@@ -243,11 +249,20 @@ test("validateJsonPath catches malformed expressions with descriptive errors", (
     { query: "$.store.book[", pattern: /Unclosed bracket/i },
     { query: "$.store.book[*.author", pattern: /Unclosed bracket/i },
     { query: "$.store.book.", pattern: /trailing '\.'/i },
-    { query: "$.store.book..", pattern: /Unexpected end of expression after '\.\.'/i },
+    {
+      query: "$.store.book..",
+      pattern: /Unexpected end of expression after '\.\.'/i,
+    },
     { query: "$.store.book[]", pattern: /Empty bracket/i },
     { query: "$.store.book[?()]", pattern: /Empty filter expression/i },
-    { query: "$.features[?(@.price <)]", pattern: /Incomplete filter expression/i },
-    { query: "$.features[?(@.status ==)]", pattern: /Incomplete filter expression/i },
+    {
+      query: "$.features[?(@.price <)]",
+      pattern: /Incomplete filter expression/i,
+    },
+    {
+      query: "$.features[?(@.status ==)]",
+      pattern: /Incomplete filter expression/i,
+    },
     { query: "$.features@", pattern: /Unexpected token/i },
     { query: "$.store...book", pattern: /Invalid recursive target/i },
   ];
@@ -270,7 +285,10 @@ test("evaluateJsonPath prevents invalid queries from executing against data or n
   assert.equal(nullResult.count, 0);
 
   // When data is populated
-  const dataResult = JsonPathEngine.evaluateJsonPath(SAMPLE_PAYLOAD, invalidQuery);
+  const dataResult = JsonPathEngine.evaluateJsonPath(
+    SAMPLE_PAYLOAD,
+    invalidQuery
+  );
   assert.equal(dataResult.isValid, false);
   assert.match(dataResult.error, /Incomplete filter/i);
   assert.equal(dataResult.count, 0);
@@ -285,4 +303,3 @@ test("findMatchingBracket handles brackets nested in quotes accurately", () => {
   assert.equal(validation.segments[0].type, "property");
   assert.equal(validation.segments[0].name, "book[0]");
 });
-

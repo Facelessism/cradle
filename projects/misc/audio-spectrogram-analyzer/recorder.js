@@ -66,10 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Update harmonic peaks chips
       if (harmonicsChips) {
-        const harmonics = audioProcessor.getHarmonicPeaks(
-          pitchResult.freq,
-          4
-        );
+        const harmonics = audioProcessor.getHarmonicPeaks(pitchResult.freq, 4);
         if (harmonics.length > 0) {
           harmonicsChips.innerHTML = harmonics
             .map(

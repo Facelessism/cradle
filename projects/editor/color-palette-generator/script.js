@@ -103,7 +103,9 @@ function srgbToLinear(c) {
 /** Convert linear sRGB 0.0-1.0 to sRGB 0-255 */
 function linearToSrgb(c) {
   const v =
-    c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(Math.max(0, c), 1 / 2.4) - 0.055;
+    c <= 0.0031308
+      ? 12.92 * c
+      : 1.055 * Math.pow(Math.max(0, c), 1 / 2.4) - 0.055;
   return Math.max(0, Math.min(255, Math.round(v * 255)));
 }
 
@@ -116,13 +118,19 @@ function rgbToOklch(r, g, b) {
   const lg = srgbToLinear(g);
   const lb = srgbToLinear(b);
 
-  const l_ = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
-  const m_ = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
-  const s_ = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+  const l_ = Math.cbrt(
+    0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb
+  );
+  const m_ = Math.cbrt(
+    0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb
+  );
+  const s_ = Math.cbrt(
+    0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb
+  );
 
-  const L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
-  const a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
-  const bVal = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+  const L = 0.2104542553 * l_ + 0.793617785 * m_ - 0.0040720468 * s_;
+  const a = 1.9779984951 * l_ - 2.428592205 * m_ + 0.4505937099 * s_;
+  const bVal = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.808675766 * s_;
 
   const C = Math.sqrt(a * a + bVal * bVal);
   let h = (Math.atan2(bVal, a) * 180) / Math.PI;
@@ -151,15 +159,18 @@ function oklchToRgb(l, c, h) {
 
   const l_ = L + 0.3963377774 * a + 0.2158037573 * bVal;
   const m_ = L - 0.1055613458 * a - 0.0638541728 * bVal;
-  const s_ = L - 0.0894841775 * a - 1.2914855480 * bVal;
+  const s_ = L - 0.0894841775 * a - 1.291485548 * bVal;
 
   const lCube = l_ * l_ * l_;
   const mCube = m_ * m_ * m_;
   const sCube = s_ * s_ * s_;
 
-  const rLin = +4.0767416621 * lCube - 3.3077115913 * mCube + 0.2309699292 * sCube;
-  const gLin = -1.2684380046 * lCube + 2.6097574011 * mCube - 0.3413193965 * sCube;
-  const bLin = -0.0041960863 * lCube - 0.7034186147 * mCube + 1.7076147010 * sCube;
+  const rLin =
+    +4.0767416621 * lCube - 3.3077115913 * mCube + 0.2309699292 * sCube;
+  const gLin =
+    -1.2684380046 * lCube + 2.6097574011 * mCube - 0.3413193965 * sCube;
+  const bLin =
+    -0.0041960863 * lCube - 0.7034186147 * mCube + 1.707614701 * sCube;
 
   return {
     r: linearToSrgb(rLin),
@@ -299,11 +310,19 @@ function generateOklchPalette(hex, mode) {
       colors.push(oklchToHex(l, c, wrapHue(h + 240)).toLowerCase());
       // Accent 1: Soft tint of triad 1
       colors.push(
-        oklchToHex(Math.min(0.9, l + 0.16), c * 0.75, wrapHue(h + 120)).toLowerCase()
+        oklchToHex(
+          Math.min(0.9, l + 0.16),
+          c * 0.75,
+          wrapHue(h + 120)
+        ).toLowerCase()
       );
       // Accent 2: Rich shade of triad 2
       colors.push(
-        oklchToHex(Math.max(0.2, l - 0.2), c * 0.85, wrapHue(h + 240)).toLowerCase()
+        oklchToHex(
+          Math.max(0.2, l - 0.2),
+          c * 0.85,
+          wrapHue(h + 240)
+        ).toLowerCase()
       );
       break;
 
@@ -315,7 +334,11 @@ function generateOklchPalette(hex, mode) {
       colors.push(oklchToHex(l, c, wrapHue(h + 270)).toLowerCase());
       // Complementary highlight
       colors.push(
-        oklchToHex(Math.min(0.92, l + 0.14), c * 0.7, wrapHue(h + 45)).toLowerCase()
+        oklchToHex(
+          Math.min(0.92, l + 0.14),
+          c * 0.7,
+          wrapHue(h + 45)
+        ).toLowerCase()
       );
       break;
 
@@ -326,11 +349,19 @@ function generateOklchPalette(hex, mode) {
       colors.push(oklchToHex(l, c, wrapHue(h + 210)).toLowerCase());
       // Soft tint of split 1
       colors.push(
-        oklchToHex(Math.min(0.9, l + 0.16), c * 0.7, wrapHue(h + 150)).toLowerCase()
+        oklchToHex(
+          Math.min(0.9, l + 0.16),
+          c * 0.7,
+          wrapHue(h + 150)
+        ).toLowerCase()
       );
       // Soft tint of split 2
       colors.push(
-        oklchToHex(Math.min(0.9, l + 0.16), c * 0.7, wrapHue(h + 210)).toLowerCase()
+        oklchToHex(
+          Math.min(0.9, l + 0.16),
+          c * 0.7,
+          wrapHue(h + 210)
+        ).toLowerCase()
       );
       break;
 
@@ -339,13 +370,21 @@ function generateOklchPalette(hex, mode) {
       colors.push(hex.toLowerCase());
       colors.push(oklchToHex(l, c, wrapHue(h + 180)).toLowerCase());
       // Soft tint of base
-      colors.push(oklchToHex(Math.min(0.9, l + 0.16), c * 0.65, h).toLowerCase());
+      colors.push(
+        oklchToHex(Math.min(0.9, l + 0.16), c * 0.65, h).toLowerCase()
+      );
       // Soft tint of complement
       colors.push(
-        oklchToHex(Math.min(0.9, l + 0.16), c * 0.65, wrapHue(h + 180)).toLowerCase()
+        oklchToHex(
+          Math.min(0.9, l + 0.16),
+          c * 0.65,
+          wrapHue(h + 180)
+        ).toLowerCase()
       );
       // Deep shade of base
-      colors.push(oklchToHex(Math.max(0.18, l - 0.22), c * 0.9, h).toLowerCase());
+      colors.push(
+        oklchToHex(Math.max(0.18, l - 0.22), c * 0.9, h).toLowerCase()
+      );
       break;
   }
 

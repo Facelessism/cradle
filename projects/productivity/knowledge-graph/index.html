@@ -51,10 +51,18 @@
               aria-label="Note Title"
             />
             <div class="pane-actions">
-              <button id="btn-save" class="btn btn-primary" aria-label="Save Note">
+              <button
+                id="btn-save"
+                class="btn btn-primary"
+                aria-label="Save Note"
+              >
                 Save
               </button>
-              <button id="btn-delete" class="btn btn-danger" aria-label="Delete Note">
+              <button
+                id="btn-delete"
+                class="btn btn-danger"
+                aria-label="Delete Note"
+              >
                 Delete
               </button>
               <button
@@ -77,7 +85,9 @@
           <div id="note-inspector" class="note-inspector">
             <div class="inspector-section">
               <div class="inspector-header">
-                <span class="inspector-title">Backlinks (Linked References)</span>
+                <span class="inspector-title"
+                  >Backlinks (Linked References)</span
+                >
                 <span id="backlinks-count" class="badge">0</span>
               </div>
               <div id="backlinks-list" class="link-chips">
@@ -98,7 +108,12 @@
             <div class="inspector-section">
               <div class="inspector-header">
                 <span class="inspector-title">Tags &amp; Community</span>
-                <span id="cluster-badge" class="badge badge-cluster" style="display: none;">Cluster</span>
+                <span
+                  id="cluster-badge"
+                  class="badge badge-cluster"
+                  style="display: none"
+                  >Cluster</span
+                >
               </div>
               <div id="tags-list" class="tag-chips">
                 <span class="empty-hint">No tags</span>
@@ -124,7 +139,7 @@
                   id="vault-file-input"
                   multiple
                   accept=".md,.markdown"
-                  style="display: none;"
+                  style="display: none"
                   aria-label="Upload Markdown Files"
                 />
                 <button
@@ -151,7 +166,11 @@
                 class="search-input"
                 aria-label="Search knowledge graph"
               />
-              <span id="search-count" class="search-count" aria-live="polite"></span>
+              <span
+                id="search-count"
+                class="search-count"
+                aria-live="polite"
+              ></span>
             </div>
             <div class="graph-controls">
               <button
@@ -173,7 +192,7 @@
           </div>
           <div class="canvas-wrapper" id="canvas-wrapper">
             <canvas id="graph-canvas"></canvas>
-            <div id="drop-overlay" class="drop-overlay" style="display: none;">
+            <div id="drop-overlay" class="drop-overlay" style="display: none">
               <div class="drop-message">
                 <svg
                   width="48"
@@ -191,12 +210,17 @@
                   <line x1="12" y1="3" x2="12" y2="15" />
                 </svg>
                 <p>Drop Markdown (.md) vault files here</p>
-                <span class="drop-subtext">YAML frontmatter and wikilinks will be preserved</span>
+                <span class="drop-subtext"
+                  >YAML frontmatter and wikilinks will be preserved</span
+                >
               </div>
             </div>
           </div>
           <div class="graph-footer">
-            <span class="graph-hint">Double-click or Right-click node to pin &bull; Click node to focus camera</span>
+            <span class="graph-hint"
+              >Double-click or Right-click node to pin &bull; Click node to
+              focus camera</span
+            >
           </div>
         </section>
       </div>

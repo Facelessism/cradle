@@ -559,19 +559,25 @@ html.light-theme .preview-container::before {
 }
 
 .preview-container {
-  transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  transition:
+    max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
 }
 
 .preview-container.viewport-tablet {
   max-width: 768px !important;
   margin: 0 auto;
-  box-shadow: 0 0 0 2px var(--border), 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 0 0 2px var(--border),
+    0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .preview-container.viewport-mobile {
   max-width: 375px !important;
   margin: 0 auto;
-  box-shadow: 0 0 0 2px var(--border), 0 12px 36px rgba(0, 0, 0, 0.6);
+  box-shadow:
+    0 0 0 2px var(--border),
+    0 12px 36px rgba(0, 0, 0, 0.6);
 }
 
 /* ========== Drag-to-Merge Cell Canvas ========== */
@@ -595,7 +601,10 @@ html.light-theme .preview-container::before {
   background: rgba(255, 255, 255, 0.015);
   min-height: 52px;
   cursor: crosshair;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
   display: flex;
   align-items: center;
   justify-content: center;

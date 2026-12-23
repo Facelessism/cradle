@@ -608,7 +608,6 @@
     return true;
   }
 
-
   function isValidLogoType(type) {
     return ["image/png", "image/jpeg", "image/svg+xml"].includes(type);
   }

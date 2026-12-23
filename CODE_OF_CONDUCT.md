@@ -131,6 +131,7 @@ If you experience or witness behavior that violates this Code of Conduct, please
 ### How to Submit a Code of Conduct Report
 
 You can reach the maintainers confidentially via:
+
 - **Email:** **`conduct@cradle.dev`** (or maintainer direct: `facelessism@users.noreply.github.com`)
 - **Lead Maintainer:** Contact `@Facelessism` on GitHub
 
@@ -151,6 +152,7 @@ Community members are encouraged to report concerns in good faith and avoid publ
 > If you have discovered a technical security flaw, software vulnerability, or security exposure (such as an XSS vector or worker bypass), **do not** use the Code of Conduct channel. Instead, follow the [Vulnerability Disclosure & Incident Response Policy](SECURITY.md) and submit your report privately via [GitHub Security Advisories](https://github.com/Facelessism/cradle/security/advisories/new) or email `security@cradle.dev`.
 
 ---
+
 ## Enforcement Process
 
 Maintainers are responsible for evaluating reported incidents and determining an appropriate response based on the severity and context of the behavior.

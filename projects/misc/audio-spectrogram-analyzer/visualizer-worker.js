@@ -290,8 +290,7 @@ export class SpectrogramWorkerRenderer {
     const ticks = getFrequencyTicks(nyquist, this.scaleMode);
     for (const tick of ticks) {
       const y =
-        plotY +
-        frequencyToY(tick.freq, nyquist, plotHeight, this.scaleMode);
+        plotY + frequencyToY(tick.freq, nyquist, plotHeight, this.scaleMode);
 
       ctx.strokeStyle = "#6b7280";
       ctx.beginPath();
@@ -472,8 +471,7 @@ export class SpectrogramWorkerRenderer {
     // 1. Draw Fundamental Frequency (F0) & Harmonics tracking line
     if (this.latestPitch && this.latestPitch > 0) {
       const f0 = this.latestPitch;
-      const yF0 =
-        plotY + frequencyToY(f0, nyquist, plotHeight, this.scaleMode);
+      const yF0 = plotY + frequencyToY(f0, nyquist, plotHeight, this.scaleMode);
 
       if (yF0 >= plotY && yF0 <= plotY + plotHeight) {
         ctx.save();

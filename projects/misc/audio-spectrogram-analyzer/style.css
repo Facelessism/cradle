@@ -318,7 +318,9 @@ canvas {
   background: #ef4444;
   border-radius: 2px;
   transform: translateX(-50%);
-  transition: left 0.08s ease-out, background 0.15s ease;
+  transition:
+    left 0.08s ease-out,
+    background 0.15s ease;
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
 }
 

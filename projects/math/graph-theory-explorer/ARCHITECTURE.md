@@ -57,12 +57,12 @@ graph TD
 
 ## Component Breakdown
 
-| File            | Role                                                                                                                                                              |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`    | Declares algorithm selectors, node pickers, directed toggle, SVG canvas workspace, frontier inspection table, stepper player, and import/export modal.         |
+| File            | Role                                                                                                                                                             |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`    | Declares algorithm selectors, node pickers, directed toggle, SVG canvas workspace, frontier inspection table, stepper player, and import/export modal.           |
 | `style.css`     | Handles responsive layout, SVG node/edge highlighting, directed arrow markers, open/closed frontier chips, state telemetry table, and modal dialog presentation. |
 | `script.js`     | Controller managing in-memory graph state, SVG rendering, click/drag editing, animation stepper, live frontier table updates, and import/export flows.           |
-| `graphLogic.js` | Pure algorithm engine implementing DSU, BFS, DFS, Prim's, Kruskal's, Dijkstra, Kahn's Topo Sort, Tarjan's SCC, and matrix/edge-list/JSON converters.           |
+| `graphLogic.js` | Pure algorithm engine implementing DSU, BFS, DFS, Prim's, Kruskal's, Dijkstra, Kahn's Topo Sort, Tarjan's SCC, and matrix/edge-list/JSON converters.             |
 
 ---
 
@@ -104,6 +104,7 @@ speed: 300ms to 2500ms per step
 ```
 
 `graphLogic.js` operates purely on the minimal mathematical graph model:
+
 - `nodes`: `[{ id: string }]`
 - `edges`: `[{ from: string, to: string, weight?: number }]`
 
@@ -123,6 +124,7 @@ speed: 300ms to 2500ms per step
 8. **`tarjanSCC(nodes, edges)`** — Strongly Connected Components decomposition using DFS discovery (`disc`) and low-link (`low`) numbers with stack tracking.
 
 Every algorithm returns structured step entries containing:
+
 - `type`: `visit`, `frontier-edge`, `tree-edge`, `reject-edge`, `settle`, `relax`, `enqueue`, `scc-found`, or `info`.
 - `description`: Detailed explanation of the operation performed.
 - `openSet`: Elements currently in the active frontier (queue, priority candidates, call stack, or disjoint sets).
@@ -134,19 +136,21 @@ Every algorithm returns structured step entries containing:
 ## Open / Closed Frontier Table Inspection
 
 The Frontier Inspection card renders:
+
 - **Open Set / Frontier**: Real-time chips displaying pending queue items, candidate edges, or active DFS stack nodes.
 - **Closed Set / Settled**: Visual badges representing finalized nodes, tree edges, or closed components.
 - **Node Telemetry Table**:
-  - *Dijkstra*: Node ID, Status (Settled / Current / Frontier / Unvisited), Shortest Distance from source.
-  - *Topological Sort*: Node ID, Status (Ordered / In Queue / Pending), In-Degree count.
-  - *Tarjan's SCC*: Node ID, Status (In SCC / On Stack / Visiting / Unvisited), `disc` and `low` metrics.
-  - *MST & Traversals*: Node/Edge ID, Status (Visited / Frontier / Pending), Telemetry details.
+  - _Dijkstra_: Node ID, Status (Settled / Current / Frontier / Unvisited), Shortest Distance from source.
+  - _Topological Sort_: Node ID, Status (Ordered / In Queue / Pending), In-Degree count.
+  - _Tarjan's SCC_: Node ID, Status (In SCC / On Stack / Visiting / Unvisited), `disc` and `low` metrics.
+  - _MST & Traversals_: Node/Edge ID, Status (Visited / Frontier / Pending), Telemetry details.
 
 ---
 
 ## Import / Export Specifications
 
 The application includes an integrated dialog supporting three standardized formats:
+
 1. **Adjacency Matrix (CSV)**:
    - Header with comma-separated node IDs.
    - Row-by-row cell weights (0 for non-adjacent pairs).
@@ -162,6 +166,7 @@ The application includes an integrated dialog supporting three standardized form
      "edges": [{ "from": "A", "to": "B", "weight": 4 }]
    }
    ```
+
 Features include one-click clipboard copying, downloadable file exports, and validation feedback.
 
 ---
@@ -182,6 +187,7 @@ Features include one-click clipboard copying, downloadable file exports, and val
 ## Testing Notes
 
 All algorithm logic in `graphLogic.js` is isolated and exported via CommonJS and `window.GraphLogic`. Headless unit tests in `tests/graph-theory-explorer-logic.test.js` validate:
+
 - BFS & DFS traversals
 - Prim's and Kruskal's MST weight correctness and cycle rejection
 - Dijkstra shortest path accuracy and unreachable node handling
@@ -206,27 +212,27 @@ All algorithm logic in `graphLogic.js` is isolated and exported via CommonJS and
 
 ## Technologies Used
 
-| Technology                                          | Purpose                                           |
-| --------------------------------------------------- | ------------------------------------------------- |
-| HTML5                                               | Semantic layout, canvas workspace, modal dialogs  |
-| CSS3 (Flexbox, Grid, Custom Properties)             | Responsive styling, frontier tables, themes       |
-| Vanilla JavaScript (ES6+)                           | Graph state management, playback animation        |
-| SVG & SVG Markers                                   | Scalable node/edge rendering and arrow markers    |
-| Font Awesome 6.5.1 (CDN)                            | User interface icons                              |
-| Cradle tokens.css & BackToHome.js                   | Shared design system and navigation               |
+| Technology                              | Purpose                                          |
+| --------------------------------------- | ------------------------------------------------ |
+| HTML5                                   | Semantic layout, canvas workspace, modal dialogs |
+| CSS3 (Flexbox, Grid, Custom Properties) | Responsive styling, frontier tables, themes      |
+| Vanilla JavaScript (ES6+)               | Graph state management, playback animation       |
+| SVG & SVG Markers                       | Scalable node/edge rendering and arrow markers   |
+| Font Awesome 6.5.1 (CDN)                | User interface icons                             |
+| Cradle tokens.css & BackToHome.js       | Shared design system and navigation              |
 
 ---
 
 ## File Responsibilities
 
-| File                 | Responsibility                                                                                                   |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `index.html`         | App structure, algorithm options, directed toggle, player toolbar, frontier inspection view, and IO modal.       |
-| `style.css`          | Styling for graph nodes, edges, directed markers, frontier cards, telemetry tables, and import/export modal.      |
-| `script.js`          | App controller, canvas editing, SVG rendering, animation stepping, frontier table updates, and IO modal wiring. |
-| `graphLogic.js`      | Pure algorithms (BFS, DFS, Prim, Kruskal, Dijkstra, Kahn, Tarjan) and serialization utilities.                  |
-| `thumbnail.svg`      | Preview graphic for the project catalog.                                                                         |
-| `ARCHITECTURE.md`    | Architecture specification and design documentation.                                                             |
+| File              | Responsibility                                                                                                  |
+| ----------------- | --------------------------------------------------------------------------------------------------------------- |
+| `index.html`      | App structure, algorithm options, directed toggle, player toolbar, frontier inspection view, and IO modal.      |
+| `style.css`       | Styling for graph nodes, edges, directed markers, frontier cards, telemetry tables, and import/export modal.    |
+| `script.js`       | App controller, canvas editing, SVG rendering, animation stepping, frontier table updates, and IO modal wiring. |
+| `graphLogic.js`   | Pure algorithms (BFS, DFS, Prim, Kruskal, Dijkstra, Kahn, Tarjan) and serialization utilities.                  |
+| `thumbnail.svg`   | Preview graphic for the project catalog.                                                                        |
+| `ARCHITECTURE.md` | Architecture specification and design documentation.                                                            |
 
 ---
 

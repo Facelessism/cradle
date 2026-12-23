@@ -190,7 +190,6 @@ function validateProjectFavicons(diskProjects) {
   return issues;
 }
 
-
 function validateProjectTitles(diskProjects) {
   const issues = [];
 

@@ -82,7 +82,9 @@ const {
   // ---------- Diff Options ----------
   function getDiffOptions() {
     return {
-      ignoreWhitespace: chkIgnoreWhitespace ? chkIgnoreWhitespace.checked : false,
+      ignoreWhitespace: chkIgnoreWhitespace
+        ? chkIgnoreWhitespace.checked
+        : false,
       ignoreCase: chkIgnoreCase ? chkIgnoreCase.checked : false,
       trimLineEndings: chkTrimEndings ? chkTrimEndings.checked : true,
       collapseContext: chkCollapseContext ? chkCollapseContext.checked : true,
@@ -111,11 +113,8 @@ const {
     const lineOps = myersDiff(oldLines, newLines, options);
 
     // Group adjacent del/add ops into paired rows
-    const { rows, additions, deletions, modifications, hunksCount } = processLineOps(
-      lineOps,
-      diffMode,
-      options
-    );
+    const { rows, additions, deletions, modifications, hunksCount } =
+      processLineOps(lineOps, diffMode, options);
 
     // Render Split View
     renderSplitView(rows, options);
@@ -376,7 +375,13 @@ const {
           if (!isExpanded) {
             for (let c = runStart; c < runStart + contextSize; c++) {
               const r = rows[c];
-              html += makeUnifiedRow(r.leftNum, r.rightNum, " ", escapeHtml(r.left), "");
+              html += makeUnifiedRow(
+                r.leftNum,
+                r.rightNum,
+                " ",
+                escapeHtml(r.left),
+                ""
+              );
             }
 
             const hiddenCount = runLen - contextSize * 2;
@@ -386,7 +391,13 @@ const {
 
             for (let c = i - contextSize; c < i; c++) {
               const r = rows[c];
-              html += makeUnifiedRow(r.leftNum, r.rightNum, " ", escapeHtml(r.left), "");
+              html += makeUnifiedRow(
+                r.leftNum,
+                r.rightNum,
+                " ",
+                escapeHtml(r.left),
+                ""
+              );
             }
             continue;
           }
@@ -394,18 +405,42 @@ const {
 
         for (let c = runStart; c < i; c++) {
           const r = rows[c];
-          html += makeUnifiedRow(r.leftNum, r.rightNum, " ", escapeHtml(r.left), "");
+          html += makeUnifiedRow(
+            r.leftNum,
+            r.rightNum,
+            " ",
+            escapeHtml(r.left),
+            ""
+          );
         }
         continue;
       }
 
       const row = rows[i];
       if (row.type === "equal") {
-        html += makeUnifiedRow(row.leftNum, row.rightNum, " ", escapeHtml(row.left), "");
+        html += makeUnifiedRow(
+          row.leftNum,
+          row.rightNum,
+          " ",
+          escapeHtml(row.left),
+          ""
+        );
       } else if (row.type === "del") {
-        html += makeUnifiedRow(row.leftNum, "", "-", escapeHtml(row.left), "del");
+        html += makeUnifiedRow(
+          row.leftNum,
+          "",
+          "-",
+          escapeHtml(row.left),
+          "del"
+        );
       } else if (row.type === "add") {
-        html += makeUnifiedRow("", row.rightNum, "+", escapeHtml(row.right), "add");
+        html += makeUnifiedRow(
+          "",
+          row.rightNum,
+          "+",
+          escapeHtml(row.right),
+          "add"
+        );
       } else if (row.type === "mod") {
         let l, r;
         if (diffMode === "char") {
@@ -552,14 +587,24 @@ const {
     });
   }
 
-  if (lineModeBtn) lineModeBtn.addEventListener("click", () => setDiffMode("line"));
-  if (wordModeBtn) wordModeBtn.addEventListener("click", () => setDiffMode("word"));
-  if (charModeBtn) charModeBtn.addEventListener("click", () => setDiffMode("char"));
+  if (lineModeBtn)
+    lineModeBtn.addEventListener("click", () => setDiffMode("line"));
+  if (wordModeBtn)
+    wordModeBtn.addEventListener("click", () => setDiffMode("word"));
+  if (charModeBtn)
+    charModeBtn.addEventListener("click", () => setDiffMode("char"));
 
-  if (splitViewBtn) splitViewBtn.addEventListener("click", () => setViewLayout("split"));
-  if (unifiedViewBtn) unifiedViewBtn.addEventListener("click", () => setViewLayout("unified"));
+  if (splitViewBtn)
+    splitViewBtn.addEventListener("click", () => setViewLayout("split"));
+  if (unifiedViewBtn)
+    unifiedViewBtn.addEventListener("click", () => setViewLayout("unified"));
 
-  [chkIgnoreWhitespace, chkIgnoreCase, chkTrimEndings, chkCollapseContext].forEach(chk => {
+  [
+    chkIgnoreWhitespace,
+    chkIgnoreCase,
+    chkTrimEndings,
+    chkCollapseContext,
+  ].forEach(chk => {
     if (chk) {
       chk.addEventListener("change", () => {
         expandedCollapseBlocks.clear();
@@ -573,7 +618,11 @@ const {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
       e.preventDefault();
       compare();
-    } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "S" || e.key === "s")) {
+    } else if (
+      (e.ctrlKey || e.metaKey) &&
+      e.shiftKey &&
+      (e.key === "S" || e.key === "s")
+    ) {
       e.preventDefault();
       if (swapBtn) swapBtn.click();
     }

@@ -11,7 +11,11 @@ import {
   setCachedProjects,
 } from "../src/utils/cradleDb.js";
 
-const chess = { title: "Chess", category: "games", path: "projects/games/chess/" };
+const chess = {
+  title: "Chess",
+  category: "games",
+  path: "projects/games/chess/",
+};
 const math = { title: "Sum", category: "math", path: "projects/math/sum/" };
 const mixed = [
   null,

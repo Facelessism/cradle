@@ -92,7 +92,9 @@ function getFilesInDir(dir, prefix = "") {
 function validateBuildStrategy(projects) {
   const issues = [];
   const centralMap = new Map(BUILD_REGISTRY.central.map(p => [p.slug, p]));
-  const individualMap = new Map(BUILD_REGISTRY.individual.map(p => [p.slug, p]));
+  const individualMap = new Map(
+    BUILD_REGISTRY.individual.map(p => [p.slug, p])
+  );
 
   for (const project of projects) {
     const relPath = project.relPath;
@@ -196,7 +198,10 @@ function validateBuildStrategy(projects) {
       const archPath = path.join(absPath, "ARCHITECTURE.md");
       if (fs.existsSync(archPath)) {
         const archContent = fs.readFileSync(archPath, "utf8");
-        if (!archContent.includes("Build & Tooling") && !archContent.includes("build")) {
+        if (
+          !archContent.includes("Build & Tooling") &&
+          !archContent.includes("build")
+        ) {
           issues.push({
             severity: "warning",
             project: relPath,
@@ -217,14 +222,20 @@ function validateBuildStrategy(projects) {
 function buildCentralMinis() {
   console.log("[build-minis] Executing centralized build pipeline...");
   if (BUILD_REGISTRY.central.length === 0) {
-    console.log("[build-minis] No Tier 2 centrally bundled minis currently registered.");
-    console.log("[build-minis] All minis are running on Tier 1 (Static) or Tier 3 (Pre-built).");
+    console.log(
+      "[build-minis] No Tier 2 centrally bundled minis currently registered."
+    );
+    console.log(
+      "[build-minis] All minis are running on Tier 1 (Static) or Tier 3 (Pre-built)."
+    );
     return 0;
   }
 
   // When Tier 2 projects are registered, the central bundler executes here.
   for (const config of BUILD_REGISTRY.central) {
-    console.log(`[build-minis] Building ${config.slug} (${config.entry} -> ${config.output})...`);
+    console.log(
+      `[build-minis] Building ${config.slug} (${config.entry} -> ${config.output})...`
+    );
     // Example: call central esbuild/rollup or custom build step
   }
   return 0;
@@ -259,10 +270,18 @@ function main() {
       return 0;
     }
 
-    console.log(`\nCradle Mini Build Model Distribution (${projects.length} total projects):\n`);
-    console.log(`  Tier 1: Static (Zero-Build)       : ${tiers.tier1.length} projects`);
-    console.log(`  Tier 2: Centrally Bundled         : ${tiers.tier2.length} projects`);
-    console.log(`  Tier 3: Individually Bundled      : ${tiers.tier3.length} projects\n`);
+    console.log(
+      `\nCradle Mini Build Model Distribution (${projects.length} total projects):\n`
+    );
+    console.log(
+      `  Tier 1: Static (Zero-Build)       : ${tiers.tier1.length} projects`
+    );
+    console.log(
+      `  Tier 2: Centrally Bundled         : ${tiers.tier2.length} projects`
+    );
+    console.log(
+      `  Tier 3: Individually Bundled      : ${tiers.tier3.length} projects\n`
+    );
     return 0;
   }
 
@@ -291,10 +310,14 @@ function main() {
     return errors.length > 0 ? 1 : 0;
   }
 
-  console.log(`\nValidating mini projects against Centralized Build Strategy (${projects.length} minis scanned)...`);
+  console.log(
+    `\nValidating mini projects against Centralized Build Strategy (${projects.length} minis scanned)...`
+  );
 
   if (issues.length === 0) {
-    console.log(`✓ All minis comply with the Centralized Build Strategy (zero rogue tooling detected).\n`);
+    console.log(
+      `✓ All minis comply with the Centralized Build Strategy (zero rogue tooling detected).\n`
+    );
     return 0;
   }
 
@@ -308,7 +331,9 @@ function main() {
   );
 
   if (errors.length > 0) {
-    console.error(`Build strategy validation failed. Please address errors above.\nSee docs/BUILD_STRATEGY.md for guidelines.`);
+    console.error(
+      `Build strategy validation failed. Please address errors above.\nSee docs/BUILD_STRATEGY.md for guidelines.`
+    );
     return 1;
   }
 
@@ -324,4 +349,3 @@ module.exports = {
   BUILD_REGISTRY,
   validateBuildStrategy,
 };
-

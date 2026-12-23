@@ -59,11 +59,11 @@ graph TD
 
 ## Component Breakdown
 
-| File         | Responsibility                                                                                                           |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| File         | Responsibility                                                                                                                            |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `index.html` | Page structure, semantic HTML, toolbar buttons (including Math & Sync Scroll), split pane, status bar, loads tokens, Marked.js, and KaTeX |
-| `script.js`  | Markdown parsing, KaTeX math extraction/restoration, bi-directional sync scrolling, toolbar actions, shortcuts, export, auto-save |
-| `style.css`  | Split-pane layout, toolbar button states, KaTeX math rendering and fallback styling, responsive breakpoints              |
+| `script.js`  | Markdown parsing, KaTeX math extraction/restoration, bi-directional sync scrolling, toolbar actions, shortcuts, export, auto-save         |
+| `style.css`  | Split-pane layout, toolbar button states, KaTeX math rendering and fallback styling, responsive breakpoints                               |
 
 ---
 
@@ -116,18 +116,18 @@ User clicks Export → blob created → browser download prompt
 
 ## Technologies Used
 
-| Technology                                          | Purpose                                           |
-| --------------------------------------------------- | ------------------------------------------------- |
-| HTML5                                               | Page structure and semantic markup                |
-| CSS3 (Flexbox, Custom Properties)                   | Split-pane layout, responsive design              |
-| Vanilla JavaScript (ES6+)                           | Editor logic, preview, export, keyboard shortcuts |
-| Marked.js 12.x (CDN)                                | Markdown-to-HTML parsing with GFM support         |
-| KaTeX 0.16.x (CDN)                                  | Zero-latency mathematical typesetting (LaTeX math)|
-| localStorage API                                    | Auto-save document content across sessions        |
-| Cradle `tokens.css`                                 | Shared design token system                        |
-| Cradle `BackToHome.js`                              | Back-to-home navigation component                 |
-| Font Awesome 6.x (CDN)                              | Toolbar and UI icons                              |
-| Google Fonts (Space Grotesk, Inter, JetBrains Mono) | UI and monospace typography                       |
+| Technology                                          | Purpose                                            |
+| --------------------------------------------------- | -------------------------------------------------- |
+| HTML5                                               | Page structure and semantic markup                 |
+| CSS3 (Flexbox, Custom Properties)                   | Split-pane layout, responsive design               |
+| Vanilla JavaScript (ES6+)                           | Editor logic, preview, export, keyboard shortcuts  |
+| Marked.js 12.x (CDN)                                | Markdown-to-HTML parsing with GFM support          |
+| KaTeX 0.16.x (CDN)                                  | Zero-latency mathematical typesetting (LaTeX math) |
+| localStorage API                                    | Auto-save document content across sessions         |
+| Cradle `tokens.css`                                 | Shared design token system                         |
+| Cradle `BackToHome.js`                              | Back-to-home navigation component                  |
+| Font Awesome 6.x (CDN)                              | Toolbar and UI icons                               |
+| Google Fonts (Space Grotesk, Inter, JetBrains Mono) | UI and monospace typography                        |
 
 ---
 
@@ -189,14 +189,14 @@ User clicks Export → blob created → browser download prompt
 
 ## Dependencies
 
-| Dependency                                          | Version | How loaded           | Purpose                              |
-| --------------------------------------------------- | ------- | -------------------- | ------------------------------------ |
-| Marked.js                                           | 12.x    | CDN `<script>` tag   | Markdown-to-HTML parsing             |
+| Dependency                                          | Version | How loaded              | Purpose                             |
+| --------------------------------------------------- | ------- | ----------------------- | ----------------------------------- |
+| Marked.js                                           | 12.x    | CDN `<script>` tag      | Markdown-to-HTML parsing            |
 | KaTeX                                               | 0.16.11 | CDN `<link>`/`<script>` | Fast mathematical LaTeX typesetting |
-| Cradle `tokens.css`                                 | —       | Local `<link>` tag   | Design tokens                        |
-| Cradle `BackToHome.js`                              | —       | Local `<script>` tag | Navigation                           |
-| Font Awesome                                        | 6.5.1   | CDN                  | Icons                                |
-| Google Fonts (Space Grotesk, Inter, JetBrains Mono) | —       | Google Fonts CDN     | Typography                           |
+| Cradle `tokens.css`                                 | —       | Local `<link>` tag      | Design tokens                       |
+| Cradle `BackToHome.js`                              | —       | Local `<script>` tag    | Navigation                          |
+| Font Awesome                                        | 6.5.1   | CDN                     | Icons                               |
+| Google Fonts (Space Grotesk, Inter, JetBrains Mono) | —       | Google Fonts CDN        | Typography                          |
 
 ---
 

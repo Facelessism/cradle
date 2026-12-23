@@ -66,7 +66,11 @@ function computeFileHash(filePath, algorithm = "sha256") {
  * @param {string} [algorithm='sha256'] - Hash algorithm.
  * @returns {string} - Formatted checksum file content.
  */
-function generateChecksumList(filePaths, baseDir = process.cwd(), algorithm = "sha256") {
+function generateChecksumList(
+  filePaths,
+  baseDir = process.cwd(),
+  algorithm = "sha256"
+) {
   if (!Array.isArray(filePaths)) {
     throw new TypeError("filePaths must be an array of paths.");
   }
@@ -91,7 +95,11 @@ function generateChecksumList(filePaths, baseDir = process.cwd(), algorithm = "s
  * @param {Object} [meta={}] - Optional metadata (release name, version, repository).
  * @returns {Object} - Release integrity manifest object.
  */
-function generateReleaseManifest(filePaths, baseDir = process.cwd(), meta = {}) {
+function generateReleaseManifest(
+  filePaths,
+  baseDir = process.cwd(),
+  meta = {}
+) {
   let pkgVersion = "1.0.0";
   try {
     const pkg = JSON.parse(
@@ -146,7 +154,9 @@ function parseChecksumFile(content) {
     if (!trimmed || trimmed.startsWith("#")) continue;
 
     // Pattern: <hex-hash> <mode><filename> where mode is space or *
-    const match = trimmed.match(/^([a-fA-F0-9]{64}|[a-fA-F0-9]{128})\s+[* ]?(.+)$/);
+    const match = trimmed.match(
+      /^([a-fA-F0-9]{64}|[a-fA-F0-9]{128})\s+[* ]?(.+)$/
+    );
     if (match) {
       records.push({
         hash: match[1].toLowerCase(),
@@ -167,7 +177,9 @@ function parseChecksumFile(content) {
  * @returns {{ valid: boolean, file: string, expectedHash: string, actualHash: string|null, error: string|null }}
  */
 function verifyFileChecksum(filePath, expectedHash, algorithm) {
-  const cleanExpected = String(expectedHash || "").trim().toLowerCase();
+  const cleanExpected = String(expectedHash || "")
+    .trim()
+    .toLowerCase();
   const algo =
     algorithm ||
     (cleanExpected.length === 128
@@ -242,7 +254,9 @@ function verifyReleaseChecksums(manifestPath, baseDir) {
     return {
       total: 0,
       matched: 0,
-      failed: [{ file: manifestPath, reason: "No valid checksum entries found." }],
+      failed: [
+        { file: manifestPath, reason: "No valid checksum entries found." },
+      ],
       allPassed: false,
     };
   }
@@ -306,7 +320,11 @@ function writeReleaseIntegrityFiles(filePaths, outputDir, baseDir = outputDir) {
 
   fs.writeFileSync(sha256sumsPath, sha256Content, "utf8");
   fs.writeFileSync(sha512sumsPath, sha512Content, "utf8");
-  fs.writeFileSync(jsonManifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+  fs.writeFileSync(
+    jsonManifestPath,
+    JSON.stringify(manifest, null, 2) + "\n",
+    "utf8"
+  );
 
   return {
     sha256sumsPath,
@@ -364,17 +382,25 @@ function runCli(args = process.argv.slice(2)) {
 
   if (opts.command === "check-file") {
     if (!opts.singleFile || !opts.expectedHash) {
-      console.error("Error: --check-file requires <filePath> and <expectedHash>.");
+      console.error(
+        "Error: --check-file requires <filePath> and <expectedHash>."
+      );
       return 1;
     }
-    const result = verifyFileChecksum(opts.singleFile, opts.expectedHash, opts.algorithm);
+    const result = verifyFileChecksum(
+      opts.singleFile,
+      opts.expectedHash,
+      opts.algorithm
+    );
     if (result.valid) {
       console.log(`✅ OK: ${opts.singleFile}`);
       return 0;
     } else {
       console.error(`❌ FAILED: ${opts.singleFile}`);
       console.error(`  Expected: ${result.expectedHash}`);
-      console.error(`  Actual:   ${result.actualHash || "ERROR (" + result.error + ")"}`);
+      console.error(
+        `  Actual:   ${result.actualHash || "ERROR (" + result.error + ")"}`
+      );
       return 1;
     }
   }
@@ -384,10 +410,14 @@ function runCli(args = process.argv.slice(2)) {
     console.log(`🔍 Verifying release integrity using manifest: ${file}...`);
     try {
       const res = verifyReleaseChecksums(file, opts.baseDir);
-      console.log(`Results: ${res.matched}/${res.total} files verified successfully.`);
+      console.log(
+        `Results: ${res.matched}/${res.total} files verified successfully.`
+      );
 
       if (!res.allPassed) {
-        console.error(`\n❌ Verification failed for ${res.failed.length} file(s):`);
+        console.error(
+          `\n❌ Verification failed for ${res.failed.length} file(s):`
+        );
         for (const f of res.failed) {
           console.error(`  - ${f.file}: ${f.reason}`);
           if (f.expected) console.error(`    Expected: ${f.expected}`);
@@ -396,7 +426,9 @@ function runCli(args = process.argv.slice(2)) {
         return 1;
       }
 
-      console.log("✅ All release assets match expected cryptographic checksums.");
+      console.log(
+        "✅ All release assets match expected cryptographic checksums."
+      );
       return 0;
     } catch (err) {
       console.error(`❌ Verification error: ${err.message}`);
@@ -423,12 +455,20 @@ function runCli(args = process.argv.slice(2)) {
     const outDir = opts.outDir ? path.resolve(opts.outDir) : REPO_ROOT;
     const baseDir = opts.baseDir ? path.resolve(opts.baseDir) : REPO_ROOT;
 
-    console.log(`📦 Generating release checksums for ${filesToHash.length} file(s)...`);
+    console.log(
+      `📦 Generating release checksums for ${filesToHash.length} file(s)...`
+    );
     const written = writeReleaseIntegrityFiles(filesToHash, outDir, baseDir);
 
-    console.log(`✅ Generated SHA-256 digests: ${path.relative(REPO_ROOT, written.sha256sumsPath)}`);
-    console.log(`✅ Generated SHA-512 digests: ${path.relative(REPO_ROOT, written.sha512sumsPath)}`);
-    console.log(`✅ Generated JSON manifest:  ${path.relative(REPO_ROOT, written.jsonManifestPath)}`);
+    console.log(
+      `✅ Generated SHA-256 digests: ${path.relative(REPO_ROOT, written.sha256sumsPath)}`
+    );
+    console.log(
+      `✅ Generated SHA-512 digests: ${path.relative(REPO_ROOT, written.sha512sumsPath)}`
+    );
+    console.log(
+      `✅ Generated JSON manifest:  ${path.relative(REPO_ROOT, written.jsonManifestPath)}`
+    );
     return 0;
   }
 

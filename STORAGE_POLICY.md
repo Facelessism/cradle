@@ -72,11 +72,12 @@ const highScore = storage.getNumber("high_score", 0, {
 `localStorage` is synchronous and blockingly slow for large payloads. It is capped at around ~5MB total for the entire domain.
 
 You must step up to IndexedDB if your project:
+
 - Stores binary data, Blobs, or File objects.
 - Routinely saves payloads larger than 500KB.
 - Requires complex indexing or relational queries.
 
-*Note: Projects using `window.indexedDB` (such as `knowledge-graph`) must explicitly handle `onupgradeneeded`, `onerror`, and quota limitations.*
+_Note: Projects using `window.indexedDB` (such as `knowledge-graph`) must explicitly handle `onupgradeneeded`, `onerror`, and quota limitations._
 
 ---
 
@@ -106,12 +107,12 @@ Because browser storage (`localStorage`, `IndexedDB`) stores data unencrypted in
 
 ### 6.1 Data Sensitivity Classification Matrix
 
-| Tier | Sensitivity Level | Examples | Persistence Rules |
-| :--- | :--- | :--- | :--- |
-| **Tier 1** | **Public / Non-Sensitive** | UI Theme (`"light"`/`"dark"`), layout toggles, sound preferences, volume levels. | Safe for standard `localStorage` with long-term retention. |
-| **Tier 2** | **Pseudonymous / Telemetry** | High scores, gameplay statistics, win streaks, anonymous session counts. | Safe for `localStorage` with bounded numeric validation. |
-| **Tier 3** | **Personal User Content (PII)** | Resumes (`markdown-resume-generator`), Invoices (`invoice-generator`), personal notes (`markdown-editor`, `brain-dump-collector`), student/employee attendance lists (`attendance-tracker`), daily schedules (`time-blocking-planner`). | **High Sensitivity**. Must minimize stored fields, offer an explicit "Clear / Reset Data" action, and support session-only persistence or TTL expiration. |
-| **Tier 4** | **Restricted / Critical Secrets** | API keys, passwords, bearer tokens, OAuth secrets, session cookies, payment card / banking credentials. | **STRICTLY PROHIBITED**. Must NEVER be persisted to browser storage. |
+| Tier       | Sensitivity Level                 | Examples                                                                                                                                                                                                                                | Persistence Rules                                                                                                                                         |
+| :--------- | :-------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tier 1** | **Public / Non-Sensitive**        | UI Theme (`"light"`/`"dark"`), layout toggles, sound preferences, volume levels.                                                                                                                                                        | Safe for standard `localStorage` with long-term retention.                                                                                                |
+| **Tier 2** | **Pseudonymous / Telemetry**      | High scores, gameplay statistics, win streaks, anonymous session counts.                                                                                                                                                                | Safe for `localStorage` with bounded numeric validation.                                                                                                  |
+| **Tier 3** | **Personal User Content (PII)**   | Resumes (`markdown-resume-generator`), Invoices (`invoice-generator`), personal notes (`markdown-editor`, `brain-dump-collector`), student/employee attendance lists (`attendance-tracker`), daily schedules (`time-blocking-planner`). | **High Sensitivity**. Must minimize stored fields, offer an explicit "Clear / Reset Data" action, and support session-only persistence or TTL expiration. |
+| **Tier 4** | **Restricted / Critical Secrets** | API keys, passwords, bearer tokens, OAuth secrets, session cookies, payment card / banking credentials.                                                                                                                                 | **STRICTLY PROHIBITED**. Must NEVER be persisted to browser storage.                                                                                      |
 
 ### 6.2 The Zero-Storage Rule for Secrets (Tier 4)
 
@@ -160,13 +161,13 @@ sessionStore.set("draft_content", sensitiveNotes);
 
 ### 7.3 Recommended Retention Schedules
 
-| Data Category | Target Store | Recommended Retention | Cleanup Trigger |
-| :--- | :--- | :--- | :--- |
-| **UI Preferences** | `localStorage` | Indefinite | User clears browser data or changes setting. |
-| **Game High Scores** | `localStorage` | Indefinite | User resets high score or clears data. |
-| **Activity History / Logs** | `localStorage` | Rolling window (e.g. max 50 entries) | Pruned FIFO when inserting new entries. |
+| Data Category                | Target Store                      | Recommended Retention                                       | Cleanup Trigger                                           |
+| :--------------------------- | :-------------------------------- | :---------------------------------------------------------- | :-------------------------------------------------------- |
+| **UI Preferences**           | `localStorage`                    | Indefinite                                                  | User clears browser data or changes setting.              |
+| **Game High Scores**         | `localStorage`                    | Indefinite                                                  | User resets high score or clears data.                    |
+| **Activity History / Logs**  | `localStorage`                    | Rolling window (e.g. max 50 entries)                        | Pruned FIFO when inserting new entries.                   |
 | **Draft Personal Documents** | `localStorage` / `sessionStorage` | 14 to 30 days maximum (via `setWithExpiry`) or session-only | Auto-pruned on expiration or via explicit "Clear" button. |
-| **Temporary Scratchpads** | `sessionStorage` | Tab session | Auto-purged when the browser tab closes. |
+| **Temporary Scratchpads**    | `sessionStorage`                  | Tab session                                                 | Auto-purged when the browser tab closes.                  |
 
 ---
 
@@ -184,31 +185,31 @@ Every mini-project that persists Tier 3 user-created content (resumes, invoices,
 
 The table below catalogs every known client-side storage key across the Cradle repository:
 
-| Project | Storage Mechanism | Key / Prefix | Data Stored | Sensitivity Tier | Retention Strategy |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Landing Shell** | `localStorage` | `theme` | UI theme (`"dark"`/`"light"`) | Tier 1 (Public) | Indefinite |
-| **Landing Shell** | `localStorage` | `cradle_recent_projects_collapsed` | Boolean accordion collapse state | Tier 1 (Public) | Indefinite |
-| **Landing Shell** | `localStorage` | `cradle_recent_projects` | Array of recently opened project paths | Tier 1 (Public) | Rolling window (max 6 items) |
-| **ThemeToggle** | `localStorage` | `theme` | Global theme preference | Tier 1 (Public) | Indefinite |
-| **2048 Game** | `localStorage` | `cradle_2048_best_*` | High score per grid size (3x3, 4x4, etc.) | Tier 2 (Pseudonymous) | Indefinite |
-| **Cannon Shooting** | `localStorage` | `cradle_cannon_high_score` | Best score, sound toggle | Tier 2 (Pseudonymous) | Indefinite |
-| **Snake Game** | `localStorage` | `cradle_snake_high_score` | High score number | Tier 2 (Pseudonymous) | Indefinite |
-| **Ludo Game** | `localStorage` | `cradle_ludo_save` | Board piece positions, active turn | Tier 2 (Pseudonymous) | Overwritten per turn; clearable |
-| **Dot Game** | `localStorage` | `cradle_dot_game_history` | Array of past match results | Tier 2 (Pseudonymous) | Bounded history |
-| **Typing Speed Racer** | `localStorage` | `cradle:typing-racer-best-wpm`| Best words-per-minute number | Tier 2 (Pseudonymous) | Indefinite |
-| **Wordle Clone** | `localStorage` | `cradle-wordle-theme` | Color scheme preference | Tier 1 (Public) | Indefinite |
-| **Pomodoro Timer** | `localStorage` | `pomodoro-*` | Focus minutes, streaks, session log | Tier 2 (Pseudonymous) | Indefinite; user reset available |
-| **Unit Converter** | `localStorage` | `uc_history` | Recent unit conversion pairs | Tier 1 (Public) | Rolling window (max 20 entries) |
-| **Markdown Resume Generator** | `localStorage` | `cradle:markdown-resume`, `cradle:resume-*` | Resume markdown (Name, contact info, job history) | **Tier 3 (PII / High)** | User-controlled draft; export available |
-| **Invoice Generator** | `localStorage` | `invoice_data` / `cradle_invoice_data` | Client names, line items, amounts, addresses | **Tier 3 (Financial / PII)** | User-controlled draft; clear button present |
-| **Markdown Editor** | `localStorage` | `md_editor_content` | Unsaved note content | **Tier 3 (Personal)** | User-controlled draft; clearable |
-| **Brain Dump Collector** | `localStorage` | `brain_dump_notes` | Freeform notes and ideas | **Tier 3 (Personal)** | User-managed note list; delete available |
-| **Attendance Tracker** | `localStorage` | `att_v5` | Group/class attendance records and names | **Tier 3 (PII)** | Local records; export available |
-| **Time Blocking Planner** | `localStorage` | `cradle_time_blocks_*` | Daily schedule entries and task blocks | **Tier 3 (Personal)** | Daily blocks; reset action available |
-| **Reading Progress Tracker** | `localStorage` | `reading_tracker_data` | Book titles, progress percentages, notes | **Tier 3 (Personal)** | User-managed list |
-| **Flashcard Study** | `localStorage` | `flashcard_decks` | Custom flashcard decks and review scores | Tier 2 / 3 (Personal) | User-managed decks |
-| **Knowledge Graph** | `IndexedDB` | `cradle-knowledge-graph` | Custom nodes, edges, labels | **Tier 3 (Personal)** | Database storage; export available |
-| **Storage Inspector** | `sessionStorage` / `localStorage` | `cradle_user_id`, `tab_id` | Mock inspector data | Tier 1 (Mock dev data) | Clearable via inspector UI |
+| Project                       | Storage Mechanism                 | Key / Prefix                                | Data Stored                                       | Sensitivity Tier             | Retention Strategy                          |
+| :---------------------------- | :-------------------------------- | :------------------------------------------ | :------------------------------------------------ | :--------------------------- | :------------------------------------------ |
+| **Landing Shell**             | `localStorage`                    | `theme`                                     | UI theme (`"dark"`/`"light"`)                     | Tier 1 (Public)              | Indefinite                                  |
+| **Landing Shell**             | `localStorage`                    | `cradle_recent_projects_collapsed`          | Boolean accordion collapse state                  | Tier 1 (Public)              | Indefinite                                  |
+| **Landing Shell**             | `localStorage`                    | `cradle_recent_projects`                    | Array of recently opened project paths            | Tier 1 (Public)              | Rolling window (max 6 items)                |
+| **ThemeToggle**               | `localStorage`                    | `theme`                                     | Global theme preference                           | Tier 1 (Public)              | Indefinite                                  |
+| **2048 Game**                 | `localStorage`                    | `cradle_2048_best_*`                        | High score per grid size (3x3, 4x4, etc.)         | Tier 2 (Pseudonymous)        | Indefinite                                  |
+| **Cannon Shooting**           | `localStorage`                    | `cradle_cannon_high_score`                  | Best score, sound toggle                          | Tier 2 (Pseudonymous)        | Indefinite                                  |
+| **Snake Game**                | `localStorage`                    | `cradle_snake_high_score`                   | High score number                                 | Tier 2 (Pseudonymous)        | Indefinite                                  |
+| **Ludo Game**                 | `localStorage`                    | `cradle_ludo_save`                          | Board piece positions, active turn                | Tier 2 (Pseudonymous)        | Overwritten per turn; clearable             |
+| **Dot Game**                  | `localStorage`                    | `cradle_dot_game_history`                   | Array of past match results                       | Tier 2 (Pseudonymous)        | Bounded history                             |
+| **Typing Speed Racer**        | `localStorage`                    | `cradle:typing-racer-best-wpm`              | Best words-per-minute number                      | Tier 2 (Pseudonymous)        | Indefinite                                  |
+| **Wordle Clone**              | `localStorage`                    | `cradle-wordle-theme`                       | Color scheme preference                           | Tier 1 (Public)              | Indefinite                                  |
+| **Pomodoro Timer**            | `localStorage`                    | `pomodoro-*`                                | Focus minutes, streaks, session log               | Tier 2 (Pseudonymous)        | Indefinite; user reset available            |
+| **Unit Converter**            | `localStorage`                    | `uc_history`                                | Recent unit conversion pairs                      | Tier 1 (Public)              | Rolling window (max 20 entries)             |
+| **Markdown Resume Generator** | `localStorage`                    | `cradle:markdown-resume`, `cradle:resume-*` | Resume markdown (Name, contact info, job history) | **Tier 3 (PII / High)**      | User-controlled draft; export available     |
+| **Invoice Generator**         | `localStorage`                    | `invoice_data` / `cradle_invoice_data`      | Client names, line items, amounts, addresses      | **Tier 3 (Financial / PII)** | User-controlled draft; clear button present |
+| **Markdown Editor**           | `localStorage`                    | `md_editor_content`                         | Unsaved note content                              | **Tier 3 (Personal)**        | User-controlled draft; clearable            |
+| **Brain Dump Collector**      | `localStorage`                    | `brain_dump_notes`                          | Freeform notes and ideas                          | **Tier 3 (Personal)**        | User-managed note list; delete available    |
+| **Attendance Tracker**        | `localStorage`                    | `att_v5`                                    | Group/class attendance records and names          | **Tier 3 (PII)**             | Local records; export available             |
+| **Time Blocking Planner**     | `localStorage`                    | `cradle_time_blocks_*`                      | Daily schedule entries and task blocks            | **Tier 3 (Personal)**        | Daily blocks; reset action available        |
+| **Reading Progress Tracker**  | `localStorage`                    | `reading_tracker_data`                      | Book titles, progress percentages, notes          | **Tier 3 (Personal)**        | User-managed list                           |
+| **Flashcard Study**           | `localStorage`                    | `flashcard_decks`                           | Custom flashcard decks and review scores          | Tier 2 / 3 (Personal)        | User-managed decks                          |
+| **Knowledge Graph**           | `IndexedDB`                       | `cradle-knowledge-graph`                    | Custom nodes, edges, labels                       | **Tier 3 (Personal)**        | Database storage; export available          |
+| **Storage Inspector**         | `sessionStorage` / `localStorage` | `cradle_user_id`, `tab_id`                  | Mock inspector data                               | Tier 1 (Mock dev data)       | Clearable via inspector UI                  |
 
 ---
 

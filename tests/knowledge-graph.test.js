@@ -646,8 +646,7 @@ test("GraphEngine searchNotes filters by text, title, and hashtag query", async 
   const initialNotes = [
     {
       title: "Zettelkasten",
-      content:
-        "---\ntags: [pkm, methodology]\n---\nSlip box note taking.",
+      content: "---\ntags: [pkm, methodology]\n---\nSlip box note taking.",
     },
     {
       title: "Obsidian",
@@ -718,4 +717,3 @@ test("GraphEngine focusNode centers viewport transform on target node coordinate
   assert.equal(engine.transform.k, 2.0);
   assert.equal(engine.focusedNodeId, "TargetNode");
 });
-

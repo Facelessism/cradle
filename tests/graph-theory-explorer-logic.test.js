@@ -126,7 +126,9 @@ test("tarjanSCC detects strongly connected components in directed graphs", () =>
   const cycleSCC = result.components.find(c => c.length === 3);
   const singleSCC = result.components.find(c => c.length === 1);
   assert.ok(cycleSCC);
-  assert.ok(cycleSCC.includes("A") && cycleSCC.includes("B") && cycleSCC.includes("C"));
+  assert.ok(
+    cycleSCC.includes("A") && cycleSCC.includes("B") && cycleSCC.includes("C")
+  );
   assert.deepStrictEqual(singleSCC, ["D"]);
 });
 
@@ -138,8 +140,9 @@ test("exportAdjacencyMatrix and importAdjacencyMatrix round-trip correctly", () 
   assert.equal(imported.nodes.length, 4);
   assert.ok(imported.edges.length >= 4);
   const hasAB = imported.edges.some(
-    e => (e.from === "A" && e.to === "B" && e.weight === 1) ||
-         (e.from === "B" && e.to === "A" && e.weight === 1)
+    e =>
+      (e.from === "A" && e.to === "B" && e.weight === 1) ||
+      (e.from === "B" && e.to === "A" && e.weight === 1)
   );
   assert.ok(hasAB);
 });

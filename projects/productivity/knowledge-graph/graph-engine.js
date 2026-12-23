@@ -366,12 +366,14 @@ export class GraphEngine {
     const tagsListEl = document.getElementById("tags-list");
     const clusterBadgeEl = document.getElementById("cluster-badge");
 
-    const backlinks = node && Array.isArray(node.backlinks) ? node.backlinks : [];
+    const backlinks =
+      node && Array.isArray(node.backlinks) ? node.backlinks : [];
     const outlinks = node && Array.isArray(node.outlinks) ? node.outlinks : [];
     const tags = node && Array.isArray(node.tags) ? node.tags : [];
 
     // Backlinks (Linked References)
-    if (backlinksCountEl) backlinksCountEl.textContent = String(backlinks.length);
+    if (backlinksCountEl)
+      backlinksCountEl.textContent = String(backlinks.length);
     if (backlinksListEl) {
       backlinksListEl.innerHTML = "";
       if (backlinks.length === 0) {
@@ -513,11 +515,11 @@ export class GraphEngine {
   isNodePinned(node) {
     return Boolean(
       node &&
-        (node.pinned ||
-          (node.fx !== undefined &&
-            node.fx !== null &&
-            node.fy !== undefined &&
-            node.fy !== null))
+      (node.pinned ||
+        (node.fx !== undefined &&
+          node.fx !== null &&
+          node.fy !== undefined &&
+          node.fy !== null))
     );
   }
 
@@ -708,9 +710,7 @@ export class GraphEngine {
 
         if (e.dataTransfer && e.dataTransfer.files) {
           const files = Array.from(e.dataTransfer.files);
-          const mdFiles = files.filter(f =>
-            /\.(md|markdown)$/i.test(f.name)
-          );
+          const mdFiles = files.filter(f => /\.(md|markdown)$/i.test(f.name));
           if (mdFiles.length > 0) {
             await this.importMarkdownFiles(mdFiles);
           }
@@ -741,7 +741,9 @@ export class GraphEngine {
         const content = (contentInput && contentInput.value) || "";
 
         const formatted = exportNoteMarkdown({ title, content });
-        const blob = new Blob([formatted], { type: "text/markdown;charset=utf-8" });
+        const blob = new Blob([formatted], {
+          type: "text/markdown;charset=utf-8",
+        });
         const safeTitle = title.replace(/[/\\?%*:|"<>]/g, "-");
         this.downloadBlob(blob, `${safeTitle}.md`);
       });

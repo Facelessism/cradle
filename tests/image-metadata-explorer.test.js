@@ -477,7 +477,11 @@ test("parse handles null/undefined input gracefully", async () => {
 
 test("FileReadError instantiates with code, name, and cause", () => {
   const cause = new Error("Underlying reason");
-  const err = new FileReadError("Permission denied", "PERMISSION_DENIED", cause);
+  const err = new FileReadError(
+    "Permission denied",
+    "PERMISSION_DENIED",
+    cause
+  );
 
   assert.strictEqual(err.name, "FileReadError");
   assert.strictEqual(err.message, "Permission denied");
@@ -621,7 +625,9 @@ test("detectFormat detects various formats correctly", () => {
   );
   assert.strictEqual(detectFormat(gifHeader), "gif");
 
-  const bmpHeader = new DataView(new Uint8Array([0x42, 0x4d, 0x00, 0x00]).buffer);
+  const bmpHeader = new DataView(
+    new Uint8Array([0x42, 0x4d, 0x00, 0x00]).buffer
+  );
   assert.strictEqual(detectFormat(bmpHeader), "bmp");
 
   const tiffHeader = new DataView(
@@ -649,7 +655,9 @@ test("parse rejects BMP format with descriptive UNSUPPORTED_FORMAT error", async
 });
 
 test("parse rejects TIFF format with descriptive UNSUPPORTED_FORMAT error", async () => {
-  const tiffBuffer = Buffer.from([0x49, 0x49, 0x2a, 0x00, 0x08, 0x00, 0x00, 0x00]);
+  const tiffBuffer = Buffer.from([
+    0x49, 0x49, 0x2a, 0x00, 0x08, 0x00, 0x00, 0x00,
+  ]);
   const mockFile = createMockFile(tiffBuffer, "test.tiff", "image/tiff");
 
   await assert.rejects(
@@ -739,7 +747,13 @@ test("parseIPTC decodes Photoshop 8BIM IPTC record 2 datasets", () => {
   const iptcData = [];
   function addIptcTag(record, dataset, str) {
     const bytes = Buffer.from(str, "utf8");
-    iptcData.push(0x1c, record, dataset, (bytes.length >> 8) & 0xff, bytes.length & 0xff);
+    iptcData.push(
+      0x1c,
+      record,
+      dataset,
+      (bytes.length >> 8) & 0xff,
+      bytes.length & 0xff
+    );
     for (const b of bytes) iptcData.push(b);
   }
 
@@ -752,9 +766,14 @@ test("parseIPTC decodes Photoshop 8BIM IPTC record 2 datasets", () => {
 
   const dataLen = iptcData.length;
   const bimBlock = [
-    0x38, 0x42, 0x49, 0x4d, // '8BIM'
-    0x04, 0x04,             // IPTC-NAA ID
-    0x00, 0x00,             // empty Pascal name + padding
+    0x38,
+    0x42,
+    0x49,
+    0x4d, // '8BIM'
+    0x04,
+    0x04, // IPTC-NAA ID
+    0x00,
+    0x00, // empty Pascal name + padding
     (dataLen >> 24) & 0xff,
     (dataLen >> 16) & 0xff,
     (dataLen >> 8) & 0xff,
@@ -780,30 +799,39 @@ test("scrubMetadata strips all EXIF and metadata markers from JPEG", async () =>
   ]);
 
   // Verify EXIF is present initially
-  const initialMeta = await parse(createMockFile(jpegWithExif, "test.jpg", "image/jpeg"));
+  const initialMeta = await parse(
+    createMockFile(jpegWithExif, "test.jpg", "image/jpeg")
+  );
   assert.strictEqual(initialMeta.make, "Nikon");
   assert.strictEqual(initialMeta.model, "D850");
 
   // Scrub the binary buffer
   const scrubbedBuffer = scrubMetadata(jpegWithExif);
-  assert.ok(scrubbedBuffer.byteLength < jpegWithExif.length, "Scrubbed JPEG should be smaller");
+  assert.ok(
+    scrubbedBuffer.byteLength < jpegWithExif.length,
+    "Scrubbed JPEG should be smaller"
+  );
 
   // Re-parse scrubbed buffer: EXIF should be completely gone
-  const scrubbedMeta = await parse(createMockFile(Buffer.from(scrubbedBuffer), "clean.jpg", "image/jpeg"));
+  const scrubbedMeta = await parse(
+    createMockFile(Buffer.from(scrubbedBuffer), "clean.jpg", "image/jpeg")
+  );
   assert.strictEqual(scrubbedMeta.make, undefined);
   assert.strictEqual(scrubbedMeta.model, undefined);
 });
 
 test("scrubMetadata strips eXIf and tEXt chunks from PNG", async () => {
-  const pngWithExif = createFakePng([
-    { tag: 0x010f, type: 2, value: "Canon" },
-  ]);
+  const pngWithExif = createFakePng([{ tag: 0x010f, type: 2, value: "Canon" }]);
 
-  const initialMeta = await parse(createMockFile(pngWithExif, "test.png", "image/png"));
+  const initialMeta = await parse(
+    createMockFile(pngWithExif, "test.png", "image/png")
+  );
   assert.strictEqual(initialMeta.make, "Canon");
 
   const scrubbedBuffer = scrubMetadata(pngWithExif);
-  const scrubbedMeta = await parse(createMockFile(Buffer.from(scrubbedBuffer), "clean.png", "image/png"));
+  const scrubbedMeta = await parse(
+    createMockFile(Buffer.from(scrubbedBuffer), "clean.png", "image/png")
+  );
   assert.strictEqual(scrubbedMeta.make, undefined);
 });
 
@@ -812,10 +840,14 @@ test("scrubMetadata strips EXIF chunks and clears VP8X flags from WebP", async (
     { tag: 0x010f, type: 2, value: "Sony" },
   ]);
 
-  const initialMeta = await parse(createMockFile(webpWithExif, "test.webp", "image/webp"));
+  const initialMeta = await parse(
+    createMockFile(webpWithExif, "test.webp", "image/webp")
+  );
   assert.strictEqual(initialMeta.make, "Sony");
 
   const scrubbedBuffer = scrubMetadata(webpWithExif);
-  const scrubbedMeta = await parse(createMockFile(Buffer.from(scrubbedBuffer), "clean.webp", "image/webp"));
+  const scrubbedMeta = await parse(
+    createMockFile(Buffer.from(scrubbedBuffer), "clean.webp", "image/webp")
+  );
   assert.strictEqual(scrubbedMeta.make, undefined);
 });

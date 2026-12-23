@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -9,12 +9,19 @@
     />
     <title>Regex Railroad & Match Debugger — Cradle</title>
     <link rel="stylesheet" href="style.css" />
-      <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
-</head>
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
+  </head>
   <body>
     <header class="mini-header">
       <nav aria-label="Breadcrumb">
-        <a href="../../../index.html" class="back-home-link" aria-label="Back to Home" data-cradle-back-to-home data-variant="minimal" data-retain-category="true">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+          data-cradle-back-to-home
+          data-variant="minimal"
+          data-retain-category="true"
+        >
           ← Back to Home
         </a>
       </nav>
@@ -33,9 +40,9 @@
       <section class="regex-hero">
         <h1>Regex Railroad & Match Debugger</h1>
         <p>
-          Parse regular expressions into interactive SVG railroad diagrams, inspect
-          numbered and named capture groups, catch nested quantifier backtracking
-          risks, and test multi-line matches live.
+          Parse regular expressions into interactive SVG railroad diagrams,
+          inspect numbered and named capture groups, catch nested quantifier
+          backtracking risks, and test multi-line matches live.
         </p>
       </section>
 
@@ -93,11 +100,19 @@
           </div>
         </div>
 
-        <div id="regex-status" class="status-banner" role="status" aria-live="polite"></div>
+        <div
+          id="regex-status"
+          class="status-banner"
+          role="status"
+          aria-live="polite"
+        ></div>
         <div id="warnings-box" class="warnings-box" hidden></div>
       </section>
 
-      <section class="regex-card diagram-card" aria-label="Railroad Syntax Diagram">
+      <section
+        class="regex-card diagram-card"
+        aria-label="Railroad Syntax Diagram"
+      >
         <div class="section-header">
           <h2>Railroad Syntax Diagram</h2>
           <button type="button" id="copy-svg-btn" class="chip">Copy SVG</button>
@@ -105,14 +120,14 @@
         <div id="railroad-stage" class="railroad-stage"></div>
       </section>
 
-      <section class="regex-grid" aria-label="Match Debugger and Capture Groups">
+      <section
+        class="regex-grid"
+        aria-label="Match Debugger and Capture Groups"
+      >
         <article class="regex-card">
           <h2>Test String & Highlighted Matches</h2>
-          <textarea
-            id="test-input"
-            rows="6"
-            spellcheck="false"
-          >Release dates:
+          <textarea id="test-input" rows="6" spellcheck="false">
+Release dates:
 2026-12-06 (Stable)
 2027-01-15 (Beta)
 Invalid: 2026-13-45</textarea>
@@ -130,6 +145,9 @@ Invalid: 2026-13-45</textarea>
 
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-      <script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
-</body>
+    <script
+      src="../../../src/components/ui/BackToHome/BackToHome.js"
+      defer
+    ></script>
+  </body>
 </html>

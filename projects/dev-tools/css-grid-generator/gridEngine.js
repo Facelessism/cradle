@@ -516,9 +516,11 @@ const GridEngine = (() => {
       const startRowTag = `${name}-start`;
       const endRowTag = `${name}-end`;
 
-      if (!colLines[cStart].includes(startColTag)) colLines[cStart].push(startColTag);
+      if (!colLines[cStart].includes(startColTag))
+        colLines[cStart].push(startColTag);
       if (!colLines[cEnd].includes(endColTag)) colLines[cEnd].push(endColTag);
-      if (!rowLines[rStart].includes(startRowTag)) rowLines[rStart].push(startRowTag);
+      if (!rowLines[rStart].includes(startRowTag))
+        rowLines[rStart].push(startRowTag);
       if (!rowLines[rEnd].includes(endRowTag)) rowLines[rEnd].push(endRowTag);
     });
 
@@ -538,7 +540,14 @@ const GridEngine = (() => {
    * @param {string} [color]
    * @returns {object}
    */
-  function mergeCellsToItem(startRow, startCol, endRow, endCol, areaName = "", color = "#3b82f6") {
+  function mergeCellsToItem(
+    startRow,
+    startCol,
+    endRow,
+    endCol,
+    areaName = "",
+    color = "#3b82f6"
+  ) {
     const rMin = Math.min(startRow, endRow);
     const rMax = Math.max(startRow, endRow);
     const cMin = Math.min(startCol, endCol);

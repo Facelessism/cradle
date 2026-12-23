@@ -189,12 +189,7 @@ function updateCvdInfoBar() {
 function renderCvdMatrix(report) {
   if (!cvdCardsGrid || !report.cvd) return;
 
-  const cvdKeys = [
-    "protanopia",
-    "deuteranopia",
-    "tritanopia",
-    "achromatopsia",
-  ];
+  const cvdKeys = ["protanopia", "deuteranopia", "tritanopia", "achromatopsia"];
   cvdCardsGrid.innerHTML = cvdKeys
     .map(key => {
       const sim = report.cvd[key];

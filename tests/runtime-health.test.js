@@ -9,7 +9,7 @@ const path = require("node:path");
 const {
   inspectProject,
   discoverRegisteredProjects,
-  classifyProject
+  classifyProject,
 } = require("../scripts/runtime-health");
 
 function createFixture(prefix, html) {
@@ -42,7 +42,7 @@ test("detects healthy project entry files and assets", () => {
       name: "Healthy Fixture",
       category: "test",
       relPath: "fixtures/healthy/",
-      absPath: root
+      absPath: root,
     });
 
     assert.equal(result.checks.entryFile, true);
@@ -61,7 +61,7 @@ test("detects missing entry files", () => {
       name: "Broken Fixture",
       category: "test",
       relPath: "fixtures/broken/",
-      absPath: root
+      absPath: root,
     });
 
     assert.equal(result.status, "unhealthy");
@@ -83,13 +83,11 @@ test("detects missing local resources", () => {
       name: "Missing Asset Fixture",
       category: "test",
       relPath: "fixtures/assets/",
-      absPath: root
+      absPath: root,
     });
 
     assert.equal(result.status, "unhealthy");
-    assert.ok(
-      result.errors.some(error => error.type === "missing-resource")
-    );
+    assert.ok(result.errors.some(error => error.type === "missing-resource"));
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -102,8 +100,8 @@ test("classifies uncaught runtime exceptions as unhealthy", () => {
     runtime: {
       status: "completed",
       errors: [{ type: "uncaught-exception", message: "Test error" }],
-      failedRequests: []
-    }
+      failedRequests: [],
+    },
   };
 
   assert.equal(classifyProject(result, true), "unhealthy");
@@ -117,8 +115,8 @@ test("does not classify console warnings as fatal errors", () => {
       status: "completed",
       errors: [],
       warnings: [{ type: "console-error", message: "Browser warning" }],
-      failedRequests: []
-    }
+      failedRequests: [],
+    },
   };
 
   assert.equal(classifyProject(result, true), "healthy");
@@ -131,8 +129,8 @@ test("classifies unavailable runtime checks as unknown", () => {
     runtime: {
       status: "unavailable",
       errors: [],
-      failedRequests: []
-    }
+      failedRequests: [],
+    },
   };
 
   assert.equal(classifyProject(result, true), "unknown");
@@ -145,10 +143,8 @@ test("classifies failed local resource requests as unhealthy", () => {
     runtime: {
       status: "completed",
       errors: [],
-      failedRequests: [
-        { url: "http://127.0.0.1/missing.js", local: true }
-      ]
-    }
+      failedRequests: [{ url: "http://127.0.0.1/missing.js", local: true }],
+    },
   };
 
   assert.equal(classifyProject(result, true), "unhealthy");
@@ -162,10 +158,8 @@ test("does not classify external request failures as fatal", () => {
       status: "completed",
       errors: [],
       warnings: [{ type: "external-request-failed" }],
-      failedRequests: [
-        { url: "https://example.com/audio.mp3", local: false }
-      ]
-    }
+      failedRequests: [{ url: "https://example.com/audio.mp3", local: false }],
+    },
   };
 
   assert.equal(classifyProject(result, true), "healthy");

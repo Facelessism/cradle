@@ -19,7 +19,14 @@ test("parseAuditReport handles empty or 0-vulnerability audit output", () => {
     auditReportVersion: 2,
     vulnerabilities: {},
     metadata: {
-      vulnerabilities: { info: 0, low: 0, moderate: 0, high: 0, critical: 0, total: 0 },
+      vulnerabilities: {
+        info: 0,
+        low: 0,
+        moderate: 0,
+        high: 0,
+        critical: 0,
+        total: 0,
+      },
       dependencies: { prod: 5, dev: 10, optional: 0, peer: 0, total: 15 },
     },
   };
@@ -60,7 +67,14 @@ test("parseAuditReport extracts direct and transitive advisories", () => {
       },
     },
     metadata: {
-      vulnerabilities: { info: 0, low: 1, moderate: 0, high: 1, critical: 0, total: 2 },
+      vulnerabilities: {
+        info: 0,
+        low: 1,
+        moderate: 0,
+        high: 1,
+        critical: 0,
+        total: 2,
+      },
       dependencies: { prod: 2, dev: 0, optional: 0, peer: 0, total: 2 },
     },
   };
@@ -96,7 +110,12 @@ test("evaluatePolicy passes when all findings are below auditLevel threshold", (
 test("evaluatePolicy fails when finding meets high severity threshold", () => {
   const findings = [
     { package: "pkg-a", severity: "low", title: "Low bug" },
-    { package: "pkg-b", severity: "high", title: "High security flaw", url: "https://example.com/advisory" },
+    {
+      package: "pkg-b",
+      severity: "high",
+      title: "High security flaw",
+      url: "https://example.com/advisory",
+    },
   ];
 
   const evaluation = evaluatePolicy(findings, { auditLevel: "high" });
@@ -108,7 +127,12 @@ test("evaluatePolicy fails when finding meets high severity threshold", () => {
 
 test("evaluatePolicy fails when finding is critical severity", () => {
   const findings = [
-    { package: "crypto-lib", severity: "critical", title: "Remote Code Execution", url: "https://example.com/rce" },
+    {
+      package: "crypto-lib",
+      severity: "critical",
+      title: "Remote Code Execution",
+      url: "https://example.com/rce",
+    },
   ];
 
   const evaluation = evaluatePolicy(findings, { auditLevel: "high" });
@@ -121,7 +145,14 @@ test("evaluatePolicy fails when finding is critical severity", () => {
 test("generateStepSummary formats markdown report with status and remediation", () => {
   const mockReport = {
     metadata: {
-      vulnerabilities: { info: 0, low: 0, moderate: 0, high: 1, critical: 0, total: 1 },
+      vulnerabilities: {
+        info: 0,
+        low: 0,
+        moderate: 0,
+        high: 1,
+        critical: 0,
+        total: 1,
+      },
       dependencies: { prod: 1, dev: 0, optional: 0, peer: 0, total: 1 },
     },
     findings: [],
@@ -141,7 +172,9 @@ test("generateStepSummary formats markdown report with status and remediation", 
     ],
   };
 
-  const summary = generateStepSummary(mockReport, mockEvaluation, { omitDev: true });
+  const summary = generateStepSummary(mockReport, mockEvaluation, {
+    omitDev: true,
+  });
 
   assert.ok(summary.includes("Dependency Vulnerability Audit: FAILED"));
   assert.ok(summary.includes("Production Dependencies"));
@@ -154,7 +187,14 @@ test("generateStepSummary formats markdown report with status and remediation", 
 test("generateStepSummary formats clean success message on zero policy violations", () => {
   const mockReport = {
     metadata: {
-      vulnerabilities: { info: 0, low: 0, moderate: 0, high: 0, critical: 0, total: 0 },
+      vulnerabilities: {
+        info: 0,
+        low: 0,
+        moderate: 0,
+        high: 0,
+        critical: 0,
+        total: 0,
+      },
       dependencies: { prod: 5, dev: 0, optional: 0, peer: 0, total: 5 },
     },
     findings: [],
@@ -166,7 +206,9 @@ test("generateStepSummary formats clean success message on zero policy violation
     violations: [],
   };
 
-  const summary = generateStepSummary(mockReport, mockEvaluation, { omitDev: true });
+  const summary = generateStepSummary(mockReport, mockEvaluation, {
+    omitDev: true,
+  });
 
   assert.ok(summary.includes("Dependency Vulnerability Audit: PASSED"));
   assert.ok(summary.includes("Policy Satisfied"));

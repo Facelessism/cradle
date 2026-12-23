@@ -436,11 +436,11 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 
 #### Directive Reference
 
-| Directive | Description | Recommended Production Value |
-| --- | --- | --- |
-| `max-age=<seconds>` | Time (in seconds) the browser caches the policy and forces HTTPS. | `63072000` (2 years) or `31536000` (1 year) |
-| `includeSubDomains` | Applies the HSTS policy to all existing and future subdomains. | Enabled (ensure all subdomains support HTTPS first) |
-| `preload` | Signals consent to include the domain in browser-bundled preload lists. | Enabled when permanently committed to HTTPS |
+| Directive           | Description                                                             | Recommended Production Value                        |
+| ------------------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
+| `max-age=<seconds>` | Time (in seconds) the browser caches the policy and forces HTTPS.       | `63072000` (2 years) or `31536000` (1 year)         |
+| `includeSubDomains` | Applies the HSTS policy to all existing and future subdomains.          | Enabled (ensure all subdomains support HTTPS first) |
+| `preload`           | Signals consent to include the domain in browser-bundled preload lists. | Enabled when permanently committed to HTTPS         |
 
 > [!WARNING]
 > Do not enable `preload` or long `max-age` values until you have confirmed that your domain and all subdomains serve valid TLS certificates. Once preloaded into browsers, removing the policy can take months.
@@ -553,7 +553,7 @@ For repositories hosted on GitHub Pages:
 - Open **Repository Settings** → **Pages**.
 - Ensure your custom domain is configured and DNS records (`CNAME` / `A`) are verified.
 - Check the **Enforce HTTPS** checkbox. GitHub Pages automatically provisions a TLS certificate and redirects HTTP to HTTPS.
-- *Note:* If using a custom apex domain behind Cloudflare CDN in front of GitHub Pages, configure HSTS directly on Cloudflare.
+- _Note:_ If using a custom apex domain behind Cloudflare CDN in front of GitHub Pages, configure HSTS directly on Cloudflare.
 
 #### 5. Cloudflare (CDN / Reverse Proxy)
 
@@ -601,6 +601,7 @@ When routing traffic through Cloudflare:
 ### Troubleshooting HSTS Issues
 
 #### Browser certificate warning cannot be bypassed
+
 - **Symptom:** The browser displays `NET::ERR_CERT_COMMON_NAME_INVALID`, `SEC_ERROR_EXPIRED_CERTIFICATE`, or `SSL_ERROR_BAD_CERT_DOMAIN`, and the "Advanced → Proceed" button is absent.
 - **Cause:** HSTS disallows manual certificate bypasses by design to protect users from spoofing.
 - **Fix:**
@@ -612,11 +613,13 @@ When routing traffic through Cloudflare:
     - **Safari:** Close Safari, clear cache, and remove `~/Library/Cookies/HSTS.plist` if necessary.
 
 #### Mixed content blocked in projects
+
 - **Symptom:** Console displays `Mixed Content: The page at 'https://...' was loaded over HTTPS, but requested an insecure resource 'http://...'`. Scripts or stylesheets fail to load.
 - **Cause:** Project files reference dependencies, external fonts, or APIs using insecure `http://` URLs.
 - **Fix:** Update all external asset URLs to `https://` (e.g., `https://fonts.googleapis.com`, `https://cdnjs.cloudflare.com`) and use relative paths for local assets.
 
 #### Subdomain lockout
+
 - **Symptom:** An auxiliary or internal subdomain (e.g., `staging.example.com` or `dev.example.com`) becomes unreachable with SSL errors.
 - **Cause:** `includeSubDomains` was set on the apex domain before all subdomains were configured with valid TLS certificates.
 - **Fix:** Either provision valid TLS certificates on all subdomains or remove `includeSubDomains` from the header during testing until all subdomains are HTTPS-ready.

@@ -13,3 +13,4 @@ projects/instruments/pitch-spectrogram-studio/
 ├── pitchEngine.js    # Pure YIN autocorrelation detector, windowing, and dB-to-RGB colormap engine
 ├── script.js         # Web Audio AnalyserNode graph, microphone/oscillator switcher, and Canvas loop
 └── style.css         # Responsive light/dark theme styling using Cradle tokens
+```

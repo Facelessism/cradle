@@ -141,139 +141,143 @@ const TEMPLATE_HTML = `
 `;
 
 const BaseHTMLElement =
-    typeof globalThis.HTMLElement === "function"
-        ? globalThis.HTMLElement
-        : class { };
+  typeof globalThis.HTMLElement === "function"
+    ? globalThis.HTMLElement
+    : class {};
 
 export class CradleMiniShell extends BaseHTMLElement {
-    static get observedAttributes() {
-        return ["title", "category", "home-href"];
-    }
+  static get observedAttributes() {
+    return ["title", "category", "home-href"];
+  }
 
-    constructor() {
-        super();
-        const root = this.attachShadow({ mode: "open" });
-        root.innerHTML = TEMPLATE_HTML;
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: "open" });
+    root.innerHTML = TEMPLATE_HTML;
 
-        this._homeLink = root.querySelector(".back-home-link");
-        this._categoryBadge = root.querySelector(".category-badge");
-        this._titleEl = root.querySelector(".shell-title");
-        this._themeBtn = root.querySelector(".theme-toggle");
+    this._homeLink = root.querySelector(".back-home-link");
+    this._categoryBadge = root.querySelector(".category-badge");
+    this._titleEl = root.querySelector(".shell-title");
+    this._themeBtn = root.querySelector(".theme-toggle");
 
-        this._onThemeToggleClick = () => {
-            const rootEl = globalThis.document?.documentElement;
-            if (rootEl) {
-                const current = rootEl.getAttribute("data-theme") || "dark";
-                const next = current === "light" ? "dark" : "light";
-                rootEl.setAttribute("data-theme", next);
-                try {
-                    globalThis.localStorage?.setItem("cradle:theme", next);
-                } catch {
-                    // Ignore restricted storage environments
-                }
-            }
-            this.dispatchEvent(
-                new CustomEvent("cradle-theme-toggle", {
-                    bubbles: true,
-                    composed: true,
-                })
-            );
-        };
-
-        this._themeBtn?.addEventListener("click", this._onThemeToggleClick);
-    }
-
-    connectedCallback() {
-        this._syncHomeHref();
-        this._syncTitle();
-        this._syncCategory();
-    }
-
-    attributeChangedCallback(name, oldValue, newValue) {
-        if (oldValue === newValue) return;
-        if (name === "home-href") {
-            this._syncHomeHref();
-        } else if (name === "title") {
-            this._syncTitle();
-        } else if (name === "category") {
-            this._syncCategory();
+    this._onThemeToggleClick = () => {
+      const rootEl = globalThis.document?.documentElement;
+      if (rootEl) {
+        const current = rootEl.getAttribute("data-theme") || "dark";
+        const next = current === "light" ? "dark" : "light";
+        rootEl.setAttribute("data-theme", next);
+        try {
+          globalThis.localStorage?.setItem("cradle:theme", next);
+        } catch {
+          // Ignore restricted storage environments
         }
-    }
+      }
+      this.dispatchEvent(
+        new CustomEvent("cradle-theme-toggle", {
+          bubbles: true,
+          composed: true,
+        })
+      );
+    };
 
-    get title() {
-        return this.getAttribute("title") || "";
-    }
+    this._themeBtn?.addEventListener("click", this._onThemeToggleClick);
+  }
 
-    set title(value) {
-        if (value === null || value === undefined || value === "") {
-            this.removeAttribute("title");
-        } else {
-            this.setAttribute("title", String(value));
-        }
-    }
+  connectedCallback() {
+    this._syncHomeHref();
+    this._syncTitle();
+    this._syncCategory();
+  }
 
-    get category() {
-        return this.getAttribute("category") || "";
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (oldValue === newValue) return;
+    if (name === "home-href") {
+      this._syncHomeHref();
+    } else if (name === "title") {
+      this._syncTitle();
+    } else if (name === "category") {
+      this._syncCategory();
     }
+  }
 
-    set category(value) {
-        if (value === null || value === undefined || value === "") {
-            this.removeAttribute("category");
-        } else {
-            this.setAttribute("category", String(value));
-        }
-    }
+  get title() {
+    return this.getAttribute("title") || "";
+  }
 
-    get homeHref() {
-        return this.getAttribute("home-href") || "../../../index.html";
+  set title(value) {
+    if (value === null || value === undefined || value === "") {
+      this.removeAttribute("title");
+    } else {
+      this.setAttribute("title", String(value));
     }
+  }
 
-    set homeHref(value) {
-        if (value === null || value === undefined || value === "") {
-            this.removeAttribute("home-href");
-        } else {
-            this.setAttribute("home-href", String(value));
-        }
-    }
+  get category() {
+    return this.getAttribute("category") || "";
+  }
 
-    _syncHomeHref() {
-        if (!this._homeLink) return;
-        const href = this.getAttribute("home-href") || "../../../index.html";
-        this._homeLink.setAttribute("href", href);
+  set category(value) {
+    if (value === null || value === undefined || value === "") {
+      this.removeAttribute("category");
+    } else {
+      this.setAttribute("category", String(value));
     }
+  }
 
-    _syncTitle() {
-        if (!this._titleEl) return;
-        const text = (this.getAttribute("title") || "").trim();
-        this._titleEl.textContent = text;
-        if (text) {
-            this._titleEl.removeAttribute("hidden");
-            this._titleEl.hidden = false;
-        } else {
-            this._titleEl.setAttribute("hidden", "");
-            this._titleEl.hidden = true;
-        }
-    }
+  get homeHref() {
+    return this.getAttribute("home-href") || "../../../index.html";
+  }
 
-    _syncCategory() {
-        if (!this._categoryBadge) return;
-        const text = (this.getAttribute("category") || "").trim();
-        this._categoryBadge.textContent = text;
-        if (text) {
-            this._categoryBadge.removeAttribute("hidden");
-            this._categoryBadge.hidden = false;
-        } else {
-            this._categoryBadge.setAttribute("hidden", "");
-            this._categoryBadge.hidden = true;
-        }
+  set homeHref(value) {
+    if (value === null || value === undefined || value === "") {
+      this.removeAttribute("home-href");
+    } else {
+      this.setAttribute("home-href", String(value));
     }
+  }
+
+  _syncHomeHref() {
+    if (!this._homeLink) return;
+    const href = this.getAttribute("home-href") || "../../../index.html";
+    this._homeLink.setAttribute("href", href);
+  }
+
+  _syncTitle() {
+    if (!this._titleEl) return;
+    const text = (this.getAttribute("title") || "").trim();
+    this._titleEl.textContent = text;
+    if (text) {
+      this._titleEl.removeAttribute("hidden");
+      this._titleEl.hidden = false;
+    } else {
+      this._titleEl.setAttribute("hidden", "");
+      this._titleEl.hidden = true;
+    }
+  }
+
+  _syncCategory() {
+    if (!this._categoryBadge) return;
+    const text = (this.getAttribute("category") || "").trim();
+    this._categoryBadge.textContent = text;
+    if (text) {
+      this._categoryBadge.removeAttribute("hidden");
+      this._categoryBadge.hidden = false;
+    } else {
+      this._categoryBadge.setAttribute("hidden", "");
+      this._categoryBadge.hidden = true;
+    }
+  }
 }
 
 export function registerMiniShell(registry = globalThis.customElements) {
-    if (registry && typeof registry.get === "function" && !registry.get("cradle-mini-shell")) {
-        registry.define("cradle-mini-shell", CradleMiniShell);
-    }
-    return CradleMiniShell;
+  if (
+    registry &&
+    typeof registry.get === "function" &&
+    !registry.get("cradle-mini-shell")
+  ) {
+    registry.define("cradle-mini-shell", CradleMiniShell);
+  }
+  return CradleMiniShell;
 }
 
 registerMiniShell();

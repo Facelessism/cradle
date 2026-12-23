@@ -13,7 +13,6 @@
     root.ResumeEngine = factory();
   }
 })(typeof self !== "undefined" ? self : this, function () {
-
   class ResumeValidationError extends Error {
     constructor(message, details = {}) {
       super(message);
@@ -35,7 +34,8 @@
    * @returns {{ hasCircular: boolean, path: string|null, error: string|null }}
    */
   function detectCircularReferences(value, options = {}) {
-    const maxDepth = typeof options.maxDepth === "number" ? options.maxDepth : 100;
+    const maxDepth =
+      typeof options.maxDepth === "number" ? options.maxDepth : 100;
 
     function traverse(val, currentPath, depth, stack) {
       if (depth > maxDepth) {
@@ -70,7 +70,8 @@
         } else {
           const keys = Object.keys(val);
           for (const key of keys) {
-            const propPath = currentPath === "root" ? key : `${currentPath}.${key}`;
+            const propPath =
+              currentPath === "root" ? key : `${currentPath}.${key}`;
             let propVal;
             try {
               propVal = val[key];
@@ -119,7 +120,8 @@
     const throwOnError = options.throwOnError === true;
 
     if (data === undefined || data === null) {
-      const errorMsg = "Invalid resume data: payload cannot be null or undefined.";
+      const errorMsg =
+        "Invalid resume data: payload cannot be null or undefined.";
       const result = {
         isValid: false,
         success: false,
@@ -130,7 +132,9 @@
         path: null,
       };
       if (throwOnError) {
-        const err = new ResumeValidationError(errorMsg, { code: "INVALID_INPUT" });
+        const err = new ResumeValidationError(errorMsg, {
+          code: "INVALID_INPUT",
+        });
         Object.assign(err, result);
         throw err;
       }
@@ -178,7 +182,10 @@
     const throwOnError = options.throwOnError === true;
     const indent = typeof options.indent === "number" ? options.indent : 2;
 
-    const validation = validateResumeData(data, { ...options, throwOnError: false });
+    const validation = validateResumeData(data, {
+      ...options,
+      throwOnError: false,
+    });
 
     if (!validation.isValid) {
       if (throwOnError) {
@@ -330,7 +337,12 @@
     if (typeof markdown === "object" && markdown !== null) {
       const cycle = detectCircularReferences(markdown);
       if (cycle.hasCircular) {
-        return { words: 0, characters: 0, readTimeMinutes: 0, error: cycle.error };
+        return {
+          words: 0,
+          characters: 0,
+          readTimeMinutes: 0,
+          error: cycle.error,
+        };
       }
       markdown =
         typeof markdown.markdown === "string"

@@ -11,7 +11,7 @@ const {
   normalizeViolation,
   buildReport,
   writeReports,
-  parseArgs
+  parseArgs,
 } = require("../scripts/accessibility-audit");
 
 test("discovers registered projects", () => {
@@ -29,12 +29,14 @@ test("normalizes axe violations", () => {
     help: "Add alternative text",
     helpUrl: "https://example.com",
     tags: ["wcag2a"],
-    nodes: [{
-      target: ["img"],
-      html: "<img src='test.png'>",
-      failureSummary: "Missing alt attribute",
-      impact: "critical"
-    }]
+    nodes: [
+      {
+        target: ["img"],
+        html: "<img src='test.png'>",
+        failureSummary: "Missing alt attribute",
+        impact: "critical",
+      },
+    ],
   });
 
   assert.equal(violation.id, "image-alt");
@@ -45,8 +47,12 @@ test("normalizes axe violations", () => {
 test("builds project-specific summary", () => {
   const report = buildReport([
     { name: "Project A", status: "passed", violations: [] },
-    { name: "Project B", status: "failed", violations: [{ id: "color-contrast" }] },
-    { name: "Project C", status: "error", violations: [] }
+    {
+      name: "Project B",
+      status: "failed",
+      violations: [{ id: "color-contrast" }],
+    },
+    { name: "Project C", status: "error", violations: [] },
   ]);
 
   assert.equal(report.summary.total, 3);
@@ -57,9 +63,7 @@ test("builds project-specific summary", () => {
 });
 
 test("writes aggregate and individual reports", () => {
-  const directory = fs.mkdtempSync(
-    path.join(os.tmpdir(), "cradle-a11y-")
-  );
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "cradle-a11y-"));
 
   try {
     const report = buildReport([
@@ -68,8 +72,8 @@ test("writes aggregate and individual reports", () => {
         category: "games",
         path: "projects/games/2048-game/",
         status: "passed",
-        violations: []
-      }
+        violations: [],
+      },
     ]);
 
     const output = writeReports(report, directory);
@@ -86,8 +90,10 @@ test("writes aggregate and individual reports", () => {
 
 test("supports individual project arguments", () => {
   const options = parseArgs([
-    "--project", "2048 Game",
-    "--base-url", "http://localhost:8080"
+    "--project",
+    "2048 Game",
+    "--base-url",
+    "http://localhost:8080",
   ]);
 
   assert.equal(options.project, "2048 Game");

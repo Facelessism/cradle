@@ -55,7 +55,9 @@
           <div class="header-left">
             <h2>Assembly Editor & Debugger</h2>
             <div class="preset-controls">
-              <label for="preset-selector" class="sr-only">Assembly code examples</label>
+              <label for="preset-selector" class="sr-only"
+                >Assembly code examples</label
+              >
               <select
                 id="preset-selector"
                 data-cradle-select
@@ -65,7 +67,8 @@
                   border-radius: 4px;
                   background: var(--bg-card, #14161f);
                   color: var(--text-main, #f1f2f6);
-                  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+                  border: 1px solid
+                    var(--border-color, rgba(255, 255, 255, 0.1));
                   font-size: 0.8rem;
                   color-scheme: dark;
                 "
@@ -96,16 +99,28 @@
                 >
                   Memory Copy
                 </option>
-                <option value="cond" style="background: #0f172a; color: #e2e8f0">
+                <option
+                  value="cond"
+                  style="background: #0f172a; color: #e2e8f0"
+                >
                   Conditional Logic
                 </option>
-                <option value="call_subroutine" style="background: #0f172a; color: #e2e8f0">
+                <option
+                  value="call_subroutine"
+                  style="background: #0f172a; color: #e2e8f0"
+                >
                   Subroutine & Stack (CALL/RET)
                 </option>
-                <option value="flag_demo" style="background: #0f172a; color: #e2e8f0">
+                <option
+                  value="flag_demo"
+                  style="background: #0f172a; color: #e2e8f0"
+                >
                   Flag Indicators (Z/C/N/V)
                 </option>
-                <option value="nested_subroutines" style="background: #0f172a; color: #e2e8f0">
+                <option
+                  value="nested_subroutines"
+                  style="background: #0f172a; color: #e2e8f0"
+                >
                   Nested Subroutines &amp; Debugging
                 </option>
               </select>
@@ -124,7 +139,12 @@
                 cursor: pointer;
               "
             >
-              <input type="checkbox" id="chk-animate" checked aria-label="Toggle data flow animation" />
+              <input
+                type="checkbox"
+                id="chk-animate"
+                checked
+                aria-label="Toggle data flow animation"
+              />
               Animate
             </label>
             <button
@@ -296,21 +316,43 @@
             </div>
             <div class="register-card flags-card">
               <span class="reg-label">Status Flags</span>
-              <span class="reg-val sr-only" id="reg-flags">Z:1 C:0 N:0 V:0</span>
-              <div class="flags-badges" role="region" aria-label="Live CPU Flags">
-                <div class="flag-pill active" id="flag-badge-z" title="Zero Flag (Z): Set when ALU result is zero">
+              <span class="reg-val sr-only" id="reg-flags"
+                >Z:1 C:0 N:0 V:0</span
+              >
+              <div
+                class="flags-badges"
+                role="region"
+                aria-label="Live CPU Flags"
+              >
+                <div
+                  class="flag-pill active"
+                  id="flag-badge-z"
+                  title="Zero Flag (Z): Set when ALU result is zero"
+                >
                   <span class="flag-key">Z</span>
                   <span class="flag-bit" id="flag-bit-z">1</span>
                 </div>
-                <div class="flag-pill" id="flag-badge-c" title="Carry Flag (C): Set on unsigned overflow or borrow">
+                <div
+                  class="flag-pill"
+                  id="flag-badge-c"
+                  title="Carry Flag (C): Set on unsigned overflow or borrow"
+                >
                   <span class="flag-key">C</span>
                   <span class="flag-bit" id="flag-bit-c">0</span>
                 </div>
-                <div class="flag-pill" id="flag-badge-n" title="Negative Flag (N): Set when MSB (bit 7) is 1">
+                <div
+                  class="flag-pill"
+                  id="flag-badge-n"
+                  title="Negative Flag (N): Set when MSB (bit 7) is 1"
+                >
                   <span class="flag-key">N</span>
                   <span class="flag-bit" id="flag-bit-n">0</span>
                 </div>
-                <div class="flag-pill" id="flag-badge-v" title="Overflow Flag (V): Set on signed two's-complement overflow">
+                <div
+                  class="flag-pill"
+                  id="flag-badge-v"
+                  title="Overflow Flag (V): Set on signed two's-complement overflow"
+                >
                   <span class="flag-key">V</span>
                   <span class="flag-bit" id="flag-bit-v">0</span>
                 </div>
@@ -322,7 +364,11 @@
         <section class="hardware-section memory-suite-section">
           <div class="section-header-tabs">
             <h2>Memory & Disassembler</h2>
-            <div class="tab-controls" role="tablist" aria-label="Memory inspection views">
+            <div
+              class="tab-controls"
+              role="tablist"
+              aria-label="Memory inspection views"
+            >
               <button
                 id="tab-btn-hex"
                 class="view-tab-btn active"
@@ -367,7 +413,12 @@
           </div>
 
           <!-- Hex Memory View Panel -->
-          <div id="view-hex" class="memory-panel-view active" role="tabpanel" aria-labelledby="tab-btn-hex">
+          <div
+            id="view-hex"
+            class="memory-panel-view active"
+            role="tabpanel"
+            aria-labelledby="tab-btn-hex"
+          >
             <div class="hex-viewer-toolbar">
               <div class="hex-legend">
                 <span class="legend-badge pc-legend">● PC</span>
@@ -386,7 +437,10 @@
               </div>
             </div>
             <div class="hex-scroll-area">
-              <table class="hex-dump-table" aria-label="Memory hex dump table with ASCII decoding">
+              <table
+                class="hex-dump-table"
+                aria-label="Memory hex dump table with ASCII decoding"
+              >
                 <thead>
                   <tr>
                     <th scope="col" class="col-offset">Offset</th>
@@ -407,7 +461,13 @@
           </div>
 
           <!-- Disassembler View Panel -->
-          <div id="view-disasm" class="memory-panel-view" role="tabpanel" aria-labelledby="tab-btn-disasm" hidden>
+          <div
+            id="view-disasm"
+            class="memory-panel-view"
+            role="tabpanel"
+            aria-labelledby="tab-btn-disasm"
+            hidden
+          >
             <div class="disasm-toolbar">
               <span class="disasm-legend">Click ● to toggle breakpoint</span>
               <button
@@ -428,16 +488,30 @@
           </div>
 
           <!-- RAM Matrix View Panel -->
-          <div id="view-ram" class="memory-panel-view" role="tabpanel" aria-labelledby="tab-btn-ram" hidden>
+          <div
+            id="view-ram"
+            class="memory-panel-view"
+            role="tabpanel"
+            aria-labelledby="tab-btn-ram"
+            hidden
+          >
             <div class="ram-grid" id="ram-matrix"></div>
           </div>
 
           <!-- Call Stack & Execution Flow Panel -->
-          <div id="view-callstack" class="memory-panel-view" role="tabpanel" aria-labelledby="tab-btn-callstack" hidden>
+          <div
+            id="view-callstack"
+            class="memory-panel-view"
+            role="tabpanel"
+            aria-labelledby="tab-btn-callstack"
+            hidden
+          >
             <div class="callstack-toolbar">
               <div class="callstack-status">
                 <span class="status-label">Active Subroutine Frames:</span>
-                <span class="callstack-depth-badge" id="badge-callstack-depth">0 Frames</span>
+                <span class="callstack-depth-badge" id="badge-callstack-depth"
+                  >0 Frames</span
+                >
               </div>
               <div class="callstack-actions">
                 <button
@@ -452,16 +526,34 @@
             </div>
 
             <div class="callstack-section">
-              <div class="callstack-section-title">Active Call Stack Frames (SP &amp; Return Addresses)</div>
-              <div id="callstack-frames-list" class="callstack-frames-list" role="region" aria-label="Active Call Stack Frames">
-                <div class="callstack-empty-msg">No active subroutine frames (Main execution context)</div>
+              <div class="callstack-section-title">
+                Active Call Stack Frames (SP &amp; Return Addresses)
+              </div>
+              <div
+                id="callstack-frames-list"
+                class="callstack-frames-list"
+                role="region"
+                aria-label="Active Call Stack Frames"
+              >
+                <div class="callstack-empty-msg">
+                  No active subroutine frames (Main execution context)
+                </div>
               </div>
             </div>
 
             <div class="trace-section">
-              <div class="callstack-section-title">Execution Flow &amp; Step Trace</div>
-              <div id="trace-scroll-list" class="trace-scroll-area" role="region" aria-label="Execution Flow and Instruction Step Trace">
-                <div class="trace-empty-msg">Trace is empty. Execute steps or clock cycles to inspect flow.</div>
+              <div class="callstack-section-title">
+                Execution Flow &amp; Step Trace
+              </div>
+              <div
+                id="trace-scroll-list"
+                class="trace-scroll-area"
+                role="region"
+                aria-label="Execution Flow and Instruction Step Trace"
+              >
+                <div class="trace-empty-msg">
+                  Trace is empty. Execute steps or clock cycles to inspect flow.
+                </div>
               </div>
             </div>
           </div>

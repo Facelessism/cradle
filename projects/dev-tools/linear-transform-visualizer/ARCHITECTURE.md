@@ -13,3 +13,4 @@ projects/math/linear-transform-visualizer/
 ├── matrixMath.js     # Pure 2x2 and 3x3 determinant, inverse, rank, eigen, and interpolation engine
 ├── script.js         # Canvas 2D/3D isometric renderer, animation controller, and preset bindings
 └── style.css         # Responsive light/dark theme styling using Cradle tokens
+```

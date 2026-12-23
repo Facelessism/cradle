@@ -65,13 +65,13 @@ projects/dev-tools/cpu-emulator/
 
 ## Component Breakdown
 
-| File              | Responsibility                                                                                                 |
-| ----------------- | -------------------------------------------------------------------------------------------------------------- |
-| `index.html`      | UI shell: assembly editor, gutter, stepping buttons, pipeline, registers/flags, memory hex dump & disassembler |
-| `assembler.js`    | Assembly parser that converts mnemonics and operands into bytecode; generates bidirectional source-address maps|
-| `emulatorCore.js` | CPU state, ALU flag calculations (Z, C, N, V), reference instruction executor, and memory disassembler engine   |
-| `script.js`       | DOM bindings, pipeline simulation, debugger stepping (Step Over/Into/Out), hex dump editing, and SVG animations|
-| `style.css`       | Theme, breakpoint gutter, register cards, flag status pills, hex table layout, disassembler feed, and animations|
+| File              | Responsibility                                                                                                   |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `index.html`      | UI shell: assembly editor, gutter, stepping buttons, pipeline, registers/flags, memory hex dump & disassembler   |
+| `assembler.js`    | Assembly parser that converts mnemonics and operands into bytecode; generates bidirectional source-address maps  |
+| `emulatorCore.js` | CPU state, ALU flag calculations (Z, C, N, V), reference instruction executor, and memory disassembler engine    |
+| `script.js`       | DOM bindings, pipeline simulation, debugger stepping (Step Over/Into/Out), hex dump editing, and SVG animations  |
+| `style.css`       | Theme, breakpoint gutter, register cards, flag status pills, hex table layout, disassembler feed, and animations |
 
 ---
 
@@ -99,29 +99,29 @@ projects/dev-tools/cpu-emulator/
 
 ## Opcodes & Instruction Set
 
-| Opcode (Hex) | Mnemonic    | Format          | Length | Description                                                            |
-| ------------ | ----------- | --------------- | ------ | ---------------------------------------------------------------------- |
-| `0x00`       | `HALT`      | `HALT`          | 1 Byte | Stops CPU clock execution loop                                         |
-| `0x01`       | `MOV_LIT`   | `MOV R, Lit`    | 3 Byte | Loads 8-bit immediate value into register                              |
-| `0x02`       | `ADD`       | `ADD R1, R2`    | 3 Byte | `R1 = (R1 + R2) & 0xFF`, updates Z, C, N, and V flags                  |
-| `0x03`       | `SUB`       | `SUB R1, R2`    | 3 Byte | `R1 = (R1 - R2) & 0xFF`, updates Z, C, N, and V flags                  |
-| `0x04`       | `JMP`       | `JMP Addr`      | 2 Byte | Unconditional jump to target RAM address                               |
-| `0x05`       | `MOV_REG`   | `MOV R1, R2`    | 3 Byte | Copies value of R2 into R1                                             |
-| `0x06`       | `MOV_MEM_R` | `MOV R, [Addr]` | 3 Byte | Reads RAM address into register                                        |
-| `0x07`       | `MOV_R_MEM` | `MOV [Addr], R` | 3 Byte | Writes register value to RAM address                                   |
-| `0x08`       | `JNZ`       | `JNZ Addr`      | 2 Byte | Jumps to target RAM address if Zero Flag Z == 0                        |
-| `0x09`       | `AND`       | `AND R1, R2`    | 3 Byte | Bitwise AND between R1 and R2, stores in R1 (updates Z, N)             |
-| `0x0A`       | `OR`        | `OR R1, R2`     | 3 Byte | Bitwise OR between R1 and R2, stores in R1 (updates Z, N)              |
-| `0x0B`       | `XOR`       | `XOR R1, R2`    | 3 Byte | Bitwise XOR between R1 and R2, stores in R1 (updates Z, N)             |
-| `0x0C`       | `NOT`       | `NOT R`         | 2 Byte | Bitwise NOT on register R (updates Z, N)                               |
-| `0x0D`       | `INC`       | `INC R`         | 2 Byte | Increments register R by 1 (updates Z, C, N, V)                        |
-| `0x0E`       | `DEC`       | `DEC R`         | 2 Byte | Decrements register R by 1 (updates Z, C, N, V)                        |
-| `0x0F`       | `JZ`        | `JZ Addr`       | 2 Byte | Jumps to target RAM address if Zero Flag Z == 1                        |
-| `0x10`       | `CMP`       | `CMP R1, R2`    | 3 Byte | Compares R1 - R2 without writing result; updates Z, C, N, V flags      |
-| `0x11`       | `PUSH`      | `PUSH R`        | 2 Byte | Decrements SP, stores register R at RAM[SP]                            |
-| `0x12`       | `POP`       | `POP R`         | 2 Byte | Loads RAM[SP] into register R, increments SP                           |
-| `0x13`       | `CALL`      | `CALL Addr`     | 2 Byte | Pushes return address (PC+2) to stack & callStack, jumps to Addr       |
-| `0x14`       | `RET`       | `RET`           | 1 Byte | Pops return address from stack & callStack, jumps to return address    |
+| Opcode (Hex) | Mnemonic    | Format          | Length | Description                                                         |
+| ------------ | ----------- | --------------- | ------ | ------------------------------------------------------------------- |
+| `0x00`       | `HALT`      | `HALT`          | 1 Byte | Stops CPU clock execution loop                                      |
+| `0x01`       | `MOV_LIT`   | `MOV R, Lit`    | 3 Byte | Loads 8-bit immediate value into register                           |
+| `0x02`       | `ADD`       | `ADD R1, R2`    | 3 Byte | `R1 = (R1 + R2) & 0xFF`, updates Z, C, N, and V flags               |
+| `0x03`       | `SUB`       | `SUB R1, R2`    | 3 Byte | `R1 = (R1 - R2) & 0xFF`, updates Z, C, N, and V flags               |
+| `0x04`       | `JMP`       | `JMP Addr`      | 2 Byte | Unconditional jump to target RAM address                            |
+| `0x05`       | `MOV_REG`   | `MOV R1, R2`    | 3 Byte | Copies value of R2 into R1                                          |
+| `0x06`       | `MOV_MEM_R` | `MOV R, [Addr]` | 3 Byte | Reads RAM address into register                                     |
+| `0x07`       | `MOV_R_MEM` | `MOV [Addr], R` | 3 Byte | Writes register value to RAM address                                |
+| `0x08`       | `JNZ`       | `JNZ Addr`      | 2 Byte | Jumps to target RAM address if Zero Flag Z == 0                     |
+| `0x09`       | `AND`       | `AND R1, R2`    | 3 Byte | Bitwise AND between R1 and R2, stores in R1 (updates Z, N)          |
+| `0x0A`       | `OR`        | `OR R1, R2`     | 3 Byte | Bitwise OR between R1 and R2, stores in R1 (updates Z, N)           |
+| `0x0B`       | `XOR`       | `XOR R1, R2`    | 3 Byte | Bitwise XOR between R1 and R2, stores in R1 (updates Z, N)          |
+| `0x0C`       | `NOT`       | `NOT R`         | 2 Byte | Bitwise NOT on register R (updates Z, N)                            |
+| `0x0D`       | `INC`       | `INC R`         | 2 Byte | Increments register R by 1 (updates Z, C, N, V)                     |
+| `0x0E`       | `DEC`       | `DEC R`         | 2 Byte | Decrements register R by 1 (updates Z, C, N, V)                     |
+| `0x0F`       | `JZ`        | `JZ Addr`       | 2 Byte | Jumps to target RAM address if Zero Flag Z == 1                     |
+| `0x10`       | `CMP`       | `CMP R1, R2`    | 3 Byte | Compares R1 - R2 without writing result; updates Z, C, N, V flags   |
+| `0x11`       | `PUSH`      | `PUSH R`        | 2 Byte | Decrements SP, stores register R at RAM[SP]                         |
+| `0x12`       | `POP`       | `POP R`         | 2 Byte | Loads RAM[SP] into register R, increments SP                        |
+| `0x13`       | `CALL`      | `CALL Addr`     | 2 Byte | Pushes return address (PC+2) to stack & callStack, jumps to Addr    |
+| `0x14`       | `RET`       | `RET`           | 1 Byte | Pops return address from stack & callStack, jumps to return address |
 
 ---
 

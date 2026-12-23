@@ -17,7 +17,9 @@ const pitchSlider = doc ? doc.getElementById("pitchSlider") : null;
 const pitchValue = doc ? doc.getElementById("pitchValue") : null;
 const testPitchBtn = doc ? doc.getElementById("testPitchBtn") : null;
 const farnsworthToggle = doc ? doc.getElementById("farnsworthToggle") : null;
-const farnsworthControls = doc ? doc.getElementById("farnsworthControls") : null;
+const farnsworthControls = doc
+  ? doc.getElementById("farnsworthControls")
+  : null;
 const farnsworthSlider = doc ? doc.getElementById("farnsworthSlider") : null;
 const farnsworthValue = doc ? doc.getElementById("farnsworthValue") : null;
 
@@ -32,8 +34,12 @@ const signalLevelText = doc ? doc.getElementById("signalLevelText") : null;
 const thresholdLineText = doc ? doc.getElementById("thresholdLineText") : null;
 const decoderFreqSlider = doc ? doc.getElementById("decoderFreqSlider") : null;
 const decoderFreqValue = doc ? doc.getElementById("decoderFreqValue") : null;
-const decoderThresholdSlider = doc ? doc.getElementById("decoderThresholdSlider") : null;
-const decoderThresholdValue = doc ? doc.getElementById("decoderThresholdValue") : null;
+const decoderThresholdSlider = doc
+  ? doc.getElementById("decoderThresholdSlider")
+  : null;
+const decoderThresholdValue = doc
+  ? doc.getElementById("decoderThresholdValue")
+  : null;
 const decoderWpmSlider = doc ? doc.getElementById("decoderWpmSlider") : null;
 const decoderWpmValue = doc ? doc.getElementById("decoderWpmValue") : null;
 const decodedFeed = doc ? doc.getElementById("decodedFeed") : null;
@@ -122,7 +128,9 @@ function updateFarnsworth() {
     farnsworthSlider.disabled = !isEnabled;
   }
   if (farnsworthValue) {
-    const val = getFarnsworthWpm() || (farnsworthSlider ? Number(farnsworthSlider.value) : 12);
+    const val =
+      getFarnsworthWpm() ||
+      (farnsworthSlider ? Number(farnsworthSlider.value) : 12);
     farnsworthValue.textContent = `${val} WPM`;
   }
 }
@@ -140,7 +148,10 @@ function updateDecoderFreq() {
   }
   if (decoderFilterNode && audioContext && audioContext.state !== "closed") {
     try {
-      decoderFilterNode.frequency.setValueAtTime(freq, audioContext.currentTime);
+      decoderFilterNode.frequency.setValueAtTime(
+        freq,
+        audioContext.currentTime
+      );
     } catch {
       // Ignored if audio context state unavailable
     }
@@ -559,7 +570,10 @@ function drawVisualizer(freqData, sampleRate, targetFreq, threshold) {
   const startFreq = 200;
   const endFreq = 1200;
   const startBin = Math.max(0, Math.floor(startFreq / binResolution));
-  const endBin = Math.min(freqData.length - 1, Math.ceil(endFreq / binResolution));
+  const endBin = Math.min(
+    freqData.length - 1,
+    Math.ceil(endFreq / binResolution)
+  );
   const totalBins = Math.max(1, endBin - startBin);
   const barWidth = width / totalBins;
 
@@ -628,7 +642,8 @@ function processDecoderFrame() {
     : { active: false, level: 0 };
 
   const isToneOn = toneCheck.active;
-  const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+  const now =
+    typeof performance !== "undefined" ? performance.now() : Date.now();
 
   if (streamDecoder) {
     streamDecoder.processState(isToneOn, now);
@@ -666,14 +681,21 @@ function processDecoderFrame() {
   drawVisualizer(freqDataArray, sampleRate, targetFreq, threshold);
 
   if (isListening) {
-    decoderRafId = (win && win.requestAnimationFrame) ? win.requestAnimationFrame(processDecoderFrame) : null;
+    decoderRafId =
+      win && win.requestAnimationFrame
+        ? win.requestAnimationFrame(processDecoderFrame)
+        : null;
   }
 }
 
 async function startListening() {
   if (isListening) return;
 
-  if (typeof navigator === "undefined" || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+  if (
+    typeof navigator === "undefined" ||
+    !navigator.mediaDevices ||
+    !navigator.mediaDevices.getUserMedia
+  ) {
     if (decoderStatus) {
       decoderStatus.className = "status-badge status-error";
       decoderStatus.textContent = "Mic Unsupported";
@@ -707,7 +729,10 @@ async function startListening() {
     decoderSourceNode = audioContext.createMediaStreamSource(decoderStream);
     decoderFilterNode = audioContext.createBiquadFilter();
     decoderFilterNode.type = "bandpass";
-    decoderFilterNode.frequency.setValueAtTime(getDecoderFreq(), audioContext.currentTime);
+    decoderFilterNode.frequency.setValueAtTime(
+      getDecoderFreq(),
+      audioContext.currentTime
+    );
     decoderFilterNode.Q.value = 6;
 
     decoderAnalyserNode = audioContext.createAnalyser();
@@ -718,34 +743,36 @@ async function startListening() {
     decoderFilterNode.connect(decoderAnalyserNode);
     // Note: Do NOT connect to audioContext.destination to avoid acoustic feedback!
 
-    streamDecoder = engine ? engine.createMorseStreamDecoder({
-      wpm: getDecoderWpm(),
-      onSymbol: (_symbol, buffer) => {
-        if (liveMorseBuffer) {
-          liveMorseBuffer.textContent = buffer || "—";
-        }
-      },
-      onCharacter: (char) => {
-        if (decodedFeed) {
-          decodedFeed.value += char;
-          decodedFeed.scrollTop = decodedFeed.scrollHeight;
-        }
-        if (liveMorseBuffer) {
-          liveMorseBuffer.textContent = "—";
-        }
-      },
-      onWordSpace: () => {
-        if (decodedFeed && !decodedFeed.value.endsWith(" ")) {
-          decodedFeed.value += " ";
-          decodedFeed.scrollTop = decodedFeed.scrollHeight;
-        }
-      },
-      onUpdate: (state) => {
-        if (liveMorseBuffer && !state.buffer) {
-          liveMorseBuffer.textContent = "—";
-        }
-      },
-    }) : null;
+    streamDecoder = engine
+      ? engine.createMorseStreamDecoder({
+          wpm: getDecoderWpm(),
+          onSymbol: (_symbol, buffer) => {
+            if (liveMorseBuffer) {
+              liveMorseBuffer.textContent = buffer || "—";
+            }
+          },
+          onCharacter: char => {
+            if (decodedFeed) {
+              decodedFeed.value += char;
+              decodedFeed.scrollTop = decodedFeed.scrollHeight;
+            }
+            if (liveMorseBuffer) {
+              liveMorseBuffer.textContent = "—";
+            }
+          },
+          onWordSpace: () => {
+            if (decodedFeed && !decodedFeed.value.endsWith(" ")) {
+              decodedFeed.value += " ";
+              decodedFeed.scrollTop = decodedFeed.scrollHeight;
+            }
+          },
+          onUpdate: state => {
+            if (liveMorseBuffer && !state.buffer) {
+              liveMorseBuffer.textContent = "—";
+            }
+          },
+        })
+      : null;
 
     isListening = true;
 
@@ -899,8 +926,10 @@ function sendDecodedToInput() {
 if (speedSlider) speedSlider.addEventListener("input", updateSpeed);
 if (pitchSlider) pitchSlider.addEventListener("input", updatePitch);
 if (testPitchBtn) testPitchBtn.addEventListener("click", testPitch);
-if (farnsworthToggle) farnsworthToggle.addEventListener("change", updateFarnsworth);
-if (farnsworthSlider) farnsworthSlider.addEventListener("input", updateFarnsworth);
+if (farnsworthToggle)
+  farnsworthToggle.addEventListener("change", updateFarnsworth);
+if (farnsworthSlider)
+  farnsworthSlider.addEventListener("input", updateFarnsworth);
 
 if (encodeBtn) encodeBtn.addEventListener("click", encodeText);
 if (decodeBtn) decodeBtn.addEventListener("click", decodeText);
@@ -909,12 +938,17 @@ if (copyBtn) copyBtn.addEventListener("click", copyOutput);
 if (playBtn) playBtn.addEventListener("click", playMorse);
 
 if (startDecoderBtn) startDecoderBtn.addEventListener("click", toggleDecoder);
-if (decoderFreqSlider) decoderFreqSlider.addEventListener("input", updateDecoderFreq);
-if (decoderThresholdSlider) decoderThresholdSlider.addEventListener("input", updateDecoderThreshold);
-if (decoderWpmSlider) decoderWpmSlider.addEventListener("input", updateDecoderWpm);
+if (decoderFreqSlider)
+  decoderFreqSlider.addEventListener("input", updateDecoderFreq);
+if (decoderThresholdSlider)
+  decoderThresholdSlider.addEventListener("input", updateDecoderThreshold);
+if (decoderWpmSlider)
+  decoderWpmSlider.addEventListener("input", updateDecoderWpm);
 if (copyDecodedBtn) copyDecodedBtn.addEventListener("click", copyDecodedText);
-if (clearDecodedBtn) clearDecodedBtn.addEventListener("click", clearDecodedText);
-if (sendToInputBtn) sendToInputBtn.addEventListener("click", sendDecodedToInput);
+if (clearDecodedBtn)
+  clearDecodedBtn.addEventListener("click", clearDecodedText);
+if (sendToInputBtn)
+  sendToInputBtn.addEventListener("click", sendDecodedToInput);
 
 // Initial values update
 if (speedSlider && speedValue) updateSpeed();

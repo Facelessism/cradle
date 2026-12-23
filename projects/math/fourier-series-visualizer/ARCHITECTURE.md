@@ -41,12 +41,12 @@ graph TD
     A --> C[style.css]
     A --> D[tokens.css]
     B --> E[fourierEngine.js]
-    
+
     subgraph Waveforms Mode
         E --> F[fourierCoeff / computeWaveform]
         F --> G[Composite & Harmonics Canvases]
     end
-    
+
     subgraph Epicycles Mode
         U[User Drawing / SVG Upload / Presets] --> R[resamplePoints & centerAndScale]
         R --> H[dft1DComplex]
@@ -60,18 +60,19 @@ graph TD
 
 ## Component Breakdown
 
-| File               | Responsibility                                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| File               | Responsibility                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------- |
 | `index.html`       | Semantic structure, header mode switcher tabs, dual control panels and canvas viewports               |
 | `style.css`        | Visual presentation, theme tokens, mode layouts, epicycle stage, preset grids, and dropzone styling   |
 | `script.js`        | DOM controller, interactive canvas sketching, SVG parser, epicycle orbit rAF loop, and spectrum chart |
-| `fourierEngine.js` | Pure math engine: Fourier coefficients, 1D complex DFT, epicycle sampling, arc-length resampling       |
+| `fourierEngine.js` | Pure math engine: Fourier coefficients, 1D complex DFT, epicycle sampling, arc-length resampling      |
 
 ---
 
 ## Data Flow / Execution Flow
 
 ### 1. 2D Epicycle Tracing & Complex DFT Flow
+
 ```text
 User action (Draw on canvas / Select Preset / Upload SVG)
 │
@@ -119,6 +120,7 @@ updateAndRenderEpicycles() loop (requestAnimationFrame):
 ## Mathematical Formulation
 
 ### 1. Complex 1D Discrete Fourier Transform
+
 For a sequence of $N$ points in the 2D plane treated as complex numbers $z_n = x_n + i y_n$ for $n = 0, 1, \dots, N-1$:
 
 $$X_k = \frac{1}{N} \sum_{n=0}^{N-1} z_n \cdot e^{-i \cdot \frac{2\pi k n}{N}}$$
@@ -131,10 +133,12 @@ $$\text{Im}(X_k) = \frac{1}{N} \sum_{n=0}^{N-1} \big(y_n \cos\theta - x_n \sin\t
 where $\theta = \frac{2\pi k n}{N}$.
 
 ### 2. Amplitude and Phase
+
 $$\text{amp}_k = \sqrt{\text{Re}(X_k)^2 + \text{Im}(X_k)^2}$$
 $$\phi_k = \text{atan2}\big(\text{Im}(X_k), \text{Re}(X_k)\big)$$
 
 ### 3. Continuous Epicycle Reconstruction
+
 At continuous time $t \in [0, 2\pi]$:
 
 $$z(t) = \sum_{k=0}^{K-1} \text{amp}_k \cdot \big(\cos(k t + \phi_k) + i \sin(k t + \phi_k)\big)$$

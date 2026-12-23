@@ -13,3 +13,4 @@ projects/games/sokoban-warehouse/
 ├── script.js          # Board renderer, keyboard/D-pad dispatcher, and undo/redo history manager
 ├── sokobanEngine.js   # Pure ASCII map parser, immutable move reducer, deadlock analyzer, and store
 └── style.css          # Responsive light/dark theme styling using Cradle tokens
+```

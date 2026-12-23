@@ -94,13 +94,18 @@ test("Origin Allowlist: validates trusted CDN origins", () => {
       "https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"
     )
   );
-  assert.ok(isAllowedOrigin("https://huggingface.co/models/bert-base/model.json"));
+  assert.ok(
+    isAllowedOrigin("https://huggingface.co/models/bert-base/model.json")
+  );
 });
 
 test("Origin Allowlist: rejects untrusted, spoofed, and insecure origins", () => {
   assert.equal(isAllowedOrigin("http://cdn.jsdelivr.net/script.js"), false);
   assert.equal(isAllowedOrigin("https://evil-jsdelivr.net/script.js"), false);
-  assert.equal(isAllowedOrigin("https://unpkg.com.attacker.com/script.js"), false);
+  assert.equal(
+    isAllowedOrigin("https://unpkg.com.attacker.com/script.js"),
+    false
+  );
   assert.equal(isAllowedOrigin("https://malicious.org/script.js"), false);
   assert.equal(isAllowedOrigin("javascript:alert(1)"), false);
   assert.equal(isAllowedOrigin("data:text/javascript,alert(1)"), false);
@@ -139,10 +144,7 @@ test("validateScriptUrl: parses valid trusted URLs and rejects disallowed protoc
 
 test("validateScriptUrl: supports custom allowed origins when explicitly configured", () => {
   const customUrl = "https://trusted-partner.org/model.js";
-  assert.throws(
-    () => validateScriptUrl(customUrl),
-    /Untrusted script origin/i
-  );
+  assert.throws(() => validateScriptUrl(customUrl), /Untrusted script origin/i);
 
   const allowed = validateScriptUrl(customUrl, {
     customAllowedOrigins: ["trusted-partner.org"],
@@ -156,7 +158,9 @@ test("Integrity Verification: validates SRI hash syntax correctly", () => {
       "sha384-vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre"
     )
   );
-  assert.ok(isValidSriHash("sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="));
+  assert.ok(
+    isValidSriHash("sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=")
+  );
   assert.ok(isValidSriHash("sha512-AA=="));
 
   assert.equal(isValidSriHash("md5-invalid"), false);
@@ -185,7 +189,8 @@ test("Integrity Registry: resolves pre-registered and dynamic model hashes", () 
     "sha384-oBAqwJ0tv9zzKlbIZyBhhXlEvU/PMrSMqDyOHlEZVC8xWHx4yPySuS7vRikRcYFq"
   );
 
-  const customUrl = "https://cdn.jsdelivr.net/npm/my-custom-model@1.0.0/model.js";
+  const customUrl =
+    "https://cdn.jsdelivr.net/npm/my-custom-model@1.0.0/model.js";
   assert.equal(getRegisteredIntegrity(customUrl), null);
 
   const customHash =
@@ -203,12 +208,9 @@ test("Controlled Loading: enforces SRI hash requirement on remote scripts", asyn
   _resetLoaderState();
   const unknownRemote = "https://unpkg.com/unknown-pkg@1.0.0/index.js";
 
-  await assert.rejects(
-    async () => {
-      await loadScriptAsync(unknownRemote, { requireIntegrity: true });
-    },
-    /Subresource Integrity \(SRI\) hash is required/i
-  );
+  await assert.rejects(async () => {
+    await loadScriptAsync(unknownRemote, { requireIntegrity: true });
+  }, /Subresource Integrity \(SRI\) hash is required/i);
 });
 
 test("Controlled Loading: attaches integrity and crossorigin attributes", async () => {
@@ -225,10 +227,7 @@ test("Controlled Loading: attaches integrity and crossorigin attributes", async 
     assert.equal(scripts.length, 1);
     const injected = scripts[0];
     assert.equal(injected.src, knownUrl);
-    assert.equal(
-      injected.integrity,
-      KNOWN_MODEL_INTEGRITY[knownUrl]
-    );
+    assert.equal(injected.integrity, KNOWN_MODEL_INTEGRITY[knownUrl]);
     assert.equal(injected.crossOrigin, "anonymous");
 
     // Simulate successful load
@@ -302,9 +301,12 @@ test("Controlled Loading: handles timeout by cleaning up DOM and throwing Timeou
 
     assert.equal(scripts.length, 1);
 
-    await assert.rejects(async () => {
-      await loadPromise;
-    }, err => err.name === "TimeoutError" && /exceeded 50ms/i.test(err.message));
+    await assert.rejects(
+      async () => {
+        await loadPromise;
+      },
+      err => err.name === "TimeoutError" && /exceeded 50ms/i.test(err.message)
+    );
 
     // Element must have been removed from DOM on timeout
     assert.equal(elements.length, 0);
@@ -362,14 +364,8 @@ test("Isolation Strategy: creates sandboxed iframe omitting allow-same-origin", 
     });
 
     assert.ok(frameHandle.iframe);
-    assert.equal(
-      frameHandle.iframe.getAttribute("sandbox"),
-      "allow-scripts"
-    );
-    assert.equal(
-      frameHandle.iframe.getAttribute("aria-hidden"),
-      "true"
-    );
+    assert.equal(frameHandle.iframe.getAttribute("sandbox"), "allow-scripts");
+    assert.equal(frameHandle.iframe.getAttribute("aria-hidden"), "true");
     assert.equal(elements.length, 1);
 
     frameHandle.destroy();

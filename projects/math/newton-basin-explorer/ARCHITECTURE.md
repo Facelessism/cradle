@@ -13,3 +13,4 @@ projects/math/newton-basin-explorer/
 ├── polynomialMath.js   # Pure complex Horner evaluator, derivative calculator, and root solver
 ├── script.js           # Basin pixel buffer painter, zoom controller, and interactive orbit tracer
 └── style.css           # Responsive light/dark theme styling using Cradle tokens
+```

@@ -849,7 +849,8 @@ export async function loadProjects({
     const cached = sanitizeProjectList(await getCachedProjects(db));
     const connection = keepOpen ? db : null;
     if (cached.length) {
-      if (!onCached) return { projects: cached, fromCache: true, db: connection };
+      if (!onCached)
+        return { projects: cached, fromCache: true, db: connection };
       onCached(cached);
     }
 
@@ -858,7 +859,12 @@ export async function loadProjects({
       return { projects, fromCache: false, db: connection };
     } catch (refreshError) {
       if (!cached.length) throw refreshError;
-      return { projects: cached, fromCache: true, db: connection, refreshError };
+      return {
+        projects: cached,
+        fromCache: true,
+        db: connection,
+        refreshError,
+      };
     }
   } catch (error) {
     if (keepOpen) db?.close();

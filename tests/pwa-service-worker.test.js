@@ -758,6 +758,5 @@ test("Service Worker fetch handler serves fresh runtime copy offline, not the st
     else global.self = previousSelf;
     global.caches = previousCaches;
     global.fetch = previousFetch;
-
   }
 });

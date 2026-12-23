@@ -324,8 +324,8 @@
           (parsed.protocol === "https:"
             ? "443"
             : parsed.protocol === "http:"
-            ? "80"
-            : ""),
+              ? "80"
+              : ""),
         pathname: parsed.pathname,
         search: parsed.search,
         hash: parsed.hash,

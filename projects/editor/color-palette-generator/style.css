@@ -541,7 +541,10 @@ input[type="color"]::-webkit-color-swatch {
   border-radius: 8px;
   cursor: pointer;
   outline: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, outline 0.12s ease;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    outline 0.12s ease;
   user-select: none;
 }
 

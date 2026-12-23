@@ -87,7 +87,6 @@
     });
   }
 
-
   let onBlockedCallback = null;
 
   async function resumeAudio() {
@@ -114,8 +113,10 @@
     }
 
     const AudioContext =
-      (typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext)) ||
-      (typeof globalThis !== "undefined" && (globalThis.AudioContext || globalThis.webkitAudioContext));
+      (typeof window !== "undefined" &&
+        (window.AudioContext || window.webkitAudioContext)) ||
+      (typeof globalThis !== "undefined" &&
+        (globalThis.AudioContext || globalThis.webkitAudioContext));
 
     if (!AudioContext) {
       return null;
@@ -196,7 +197,10 @@
         source.start(time);
         return true;
       } catch (err) {
-        console.warn(`Failed to play sample for note "${note}", falling back to synthesis:`, err);
+        console.warn(
+          `Failed to play sample for note "${note}", falling back to synthesis:`,
+          err
+        );
       }
     }
     const frequency = NOTE_TO_FREQ[note];
@@ -273,7 +277,6 @@
     return STRINGS.map(s => ({ ...s }));
   }
 
-
   async function loadSample(note, url, options = {}) {
     if (!isValidNote(note)) {
       const err = new SampleLoadError(
@@ -283,7 +286,14 @@
       sampleLoadErrors.set(note, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        note,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     const context = options.audioContext || getAudioContext();
@@ -295,13 +305,21 @@
       sampleLoadErrors.set(note, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        note,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     const fetchFn =
       options.fetchFn ||
       (typeof fetch === "function" ? fetch : null) ||
-      (typeof globalThis !== "undefined" && typeof globalThis.fetch === "function"
+      (typeof globalThis !== "undefined" &&
+      typeof globalThis.fetch === "function"
         ? globalThis.fetch
         : null);
 
@@ -313,7 +331,14 @@
       sampleLoadErrors.set(note, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        note,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     if (!url || typeof url !== "string" || !url.trim()) {
@@ -324,7 +349,14 @@
       sampleLoadErrors.set(note, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        note,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     const trimmedUrl = url.trim();
@@ -339,7 +371,8 @@
     } catch (fetchErr) {
       const isAborted = fetchErr.name === "AbortError";
       const msg = fetchErr.message || "";
-      const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+      const isOffline =
+        typeof navigator !== "undefined" && navigator.onLine === false;
       const isCors =
         !isOffline &&
         (fetchErr.name === "SecurityError" ||
@@ -366,7 +399,14 @@
       if (typeof options.onError === "function") options.onError(err);
       if (!options.silent) console.error(`[GuzhengEngine] ${errMsg}`);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: errMsg, errorDetails: err, type: errType, url: trimmedUrl };
+      return {
+        success: false,
+        note,
+        error: errMsg,
+        errorDetails: err,
+        type: errType,
+        url: trimmedUrl,
+      };
     }
 
     if (!response.ok) {
@@ -400,7 +440,15 @@
       if (typeof options.onError === "function") options.onError(err);
       if (!options.silent) console.error(`[GuzhengEngine] ${errMsg}`);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: errMsg, errorDetails: err, type: errType, url: trimmedUrl, status };
+      return {
+        success: false,
+        note,
+        error: errMsg,
+        errorDetails: err,
+        type: errType,
+        url: trimmedUrl,
+        status,
+      };
     }
 
     let arrayBuffer;
@@ -414,7 +462,14 @@
         sampleLoadErrors.set(note, err);
         emitSampleError(err);
         if (options.throwOnError) throw err;
-        return { success: false, note, error: err.message, errorDetails: err, type: "DECODE", url: trimmedUrl };
+        return {
+          success: false,
+          note,
+          error: err.message,
+          errorDetails: err,
+          type: "DECODE",
+          url: trimmedUrl,
+        };
       }
     } catch (readErr) {
       const err = new SampleLoadError(
@@ -424,7 +479,14 @@
       sampleLoadErrors.set(note, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, note, error: err.message, errorDetails: err, type: "NETWORK", url: trimmedUrl };
+      return {
+        success: false,
+        note,
+        error: err.message,
+        errorDetails: err,
+        type: "NETWORK",
+        url: trimmedUrl,
+      };
     }
 
     return new Promise((resolve, reject) => {

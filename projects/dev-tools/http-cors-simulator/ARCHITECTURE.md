@@ -13,3 +13,4 @@ projects/dev-tools/http-cors-simulator/
 ├── index.html         # Accessible UI with scenario presets, theme toggle, and Back to Home link
 ├── script.js          # Interactive simulation controller and trace renderer
 └── style.css          # Responsive light/dark theme styling using Cradle tokens
+```

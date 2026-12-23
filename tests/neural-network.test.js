@@ -233,7 +233,11 @@ test("custom dynamic MLP architectures with 1 to 6 hidden layers forward pass pr
   assert.ok(out4 >= 0 && out4 <= 1);
 
   // 6 hidden layers (very deep custom topology)
-  const veryDeep = new NeuralNetwork([2, 8, 6, 6, 4, 4, 2, 1], "leaky_relu", 0.05);
+  const veryDeep = new NeuralNetwork(
+    [2, 8, 6, 6, 4, 4, 2, 1],
+    "leaky_relu",
+    0.05
+  );
   assert.equal(veryDeep.weights.length, 7);
   const out6 = veryDeep.predict([0.1, 0.1]);
   assert.ok(out6 >= 0 && out6 <= 1);
@@ -261,12 +265,8 @@ test("L2 regularization penalizes large weights during backpropagation", () => {
   }
 
   // Calculate sum of squared weights for both
-  const normUnreg = netUnreg.weights
-    .flat(2)
-    .reduce((sum, w) => sum + w * w, 0);
-  const normReg = netReg.weights
-    .flat(2)
-    .reduce((sum, w) => sum + w * w, 0);
+  const normUnreg = netUnreg.weights.flat(2).reduce((sum, w) => sum + w * w, 0);
+  const normReg = netReg.weights.flat(2).reduce((sum, w) => sum + w * w, 0);
 
   assert.ok(
     normReg < normUnreg,
@@ -304,4 +304,3 @@ test("backpropagation captures layer gradient flow and vanishing gradients in de
   assert.ok(Array.isArray(resultReLU.layerGradients));
   assert.equal(resultReLU.layerGradients.length, 5);
 });
-

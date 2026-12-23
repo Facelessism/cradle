@@ -117,7 +117,6 @@ function exportMemeCanvas(canvas) {
   return canvas.toDataURL("image/png");
 }
 
-
 function validateImageSignature(bytes) {
   if (!bytes || bytes.length < 3) return { valid: false, mimeType: null };
   const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
