@@ -251,6 +251,7 @@ function init() {
     const info = frequencyToPitchInfo(hz);
     if (toneFreqVal) {
       toneFreqVal.textContent = `${hz} Hz${info ? ` (${info.noteName})` : ""}`;
+      toneFreqRange.setAttribute("aria-valuetext", toneFreqVal.textContent);
     }
     if (toneOscillator && audioCtx) {
       toneOscillator.frequency.setValueAtTime(hz, audioCtx.currentTime);

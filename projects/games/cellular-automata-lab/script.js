@@ -211,7 +211,10 @@ function init() {
   });
 
   speedRange?.addEventListener("input", () => {
-    if (speedVal) speedVal.textContent = `${speedRange.value} gen/s`;
+    if (speedVal) {
+      speedVal.textContent = `${speedRange.value} gen/s`;
+      speedRange.setAttribute("aria-valuetext", speedVal.textContent);
+    }
     if (timerId !== null) {
       startSimulation();
     }

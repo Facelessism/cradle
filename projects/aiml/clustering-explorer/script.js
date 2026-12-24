@@ -247,7 +247,10 @@ function init() {
   });
 
   kRange?.addEventListener("input", () => {
-    if (kVal) kVal.textContent = kRange.value;
+    if (kVal) {
+      kVal.textContent = kRange.value;
+      kRange.setAttribute("aria-valuetext", kVal.textContent);
+    }
     evaluate();
   });
 
@@ -255,12 +258,18 @@ function init() {
   voronoiToggle?.addEventListener("change", evaluate);
 
   epsRange?.addEventListener("input", () => {
-    if (epsVal) epsVal.textContent = Number(epsRange.value).toFixed(2);
+    if (epsVal) {
+      epsVal.textContent = Number(epsRange.value).toFixed(2);
+      epsRange.setAttribute("aria-valuetext", epsVal.textContent);
+    }
     evaluate();
   });
 
   minPtsRange?.addEventListener("input", () => {
-    if (minPtsVal) minPtsVal.textContent = minPtsRange.value;
+    if (minPtsVal) {
+      minPtsVal.textContent = minPtsRange.value;
+      minPtsRange.setAttribute("aria-valuetext", minPtsVal.textContent);
+    }
     evaluate();
   });
 

@@ -143,7 +143,10 @@ function init() {
   function rebuildSieve() {
     stopAutoPlay();
     const limit = Number(limitRange.value) || 100;
-    if (limitValue) limitValue.textContent = String(limit);
+    if (limitValue) {
+      limitValue.textContent = String(limit);
+      limitRange.setAttribute("aria-valuetext", limitValue.textContent);
+    }
     snapshots = buildSieveSteps(limit);
     renderStep(0);
   }

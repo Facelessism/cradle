@@ -182,7 +182,10 @@ function init() {
     if (mirrorYToggle) mirrorYToggle.checked = Boolean(state.mirrorY);
     if (customPicker) customPicker.value = state.activeColor;
     if (fpsRange) fpsRange.value = String(state.fps);
-    if (fpsVal) fpsVal.textContent = `${state.fps} FPS`;
+    if (fpsVal) {
+      fpsVal.textContent = `${state.fps} FPS`;
+      fpsRange?.setAttribute("aria-valuetext", fpsVal.textContent);
+    }
 
     if (undoBtn) undoBtn.disabled = undoStack.length === 0;
     if (redoBtn) redoBtn.disabled = redoStack.length === 0;
@@ -392,7 +395,10 @@ function init() {
 
   fpsRange?.addEventListener("input", () => {
     state.fps = Number(fpsRange.value) || 6;
-    if (fpsVal) fpsVal.textContent = `${state.fps} FPS`;
+    if (fpsVal) {
+      fpsVal.textContent = `${state.fps} FPS`;
+      fpsRange.setAttribute("aria-valuetext", fpsVal.textContent);
+    }
     store.save(state);
     restartPreviewLoop();
   });
