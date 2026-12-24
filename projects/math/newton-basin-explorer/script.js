@@ -201,13 +201,18 @@ function init() {
   });
 
   iterRange?.addEventListener("input", () => {
-    if (iterVal) iterVal.textContent = iterRange.value;
+    if (iterVal) {
+      iterVal.textContent = iterRange.value;
+      iterRange.setAttribute("aria-valuetext", iterVal.textContent);
+    }
     recomputeBasin();
   });
 
   dampingRange?.addEventListener("input", () => {
-    if (dampingVal)
+    if (dampingVal) {
       dampingVal.textContent = Number(dampingRange.value).toFixed(2);
+      dampingRange.setAttribute("aria-valuetext", dampingVal.textContent);
+    }
     recomputeBasin();
   });
 

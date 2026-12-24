@@ -197,16 +197,25 @@ function init() {
   activationSelect.addEventListener("change", buildNetwork);
 
   hiddenRange.addEventListener("input", () => {
-    if (hiddenVal) hiddenVal.textContent = hiddenRange.value;
+    if (hiddenVal) {
+      hiddenVal.textContent = hiddenRange.value;
+      hiddenRange.setAttribute("aria-valuetext", hiddenVal.textContent);
+    }
     buildNetwork();
   });
 
   lrRange.addEventListener("input", () => {
-    if (lrVal) lrVal.textContent = Number(lrRange.value).toFixed(3);
+    if (lrVal) {
+      lrVal.textContent = Number(lrRange.value).toFixed(3);
+      lrRange.setAttribute("aria-valuetext", lrVal.textContent);
+    }
   });
 
   l2Range.addEventListener("input", () => {
-    if (l2Val) l2Val.textContent = Number(l2Range.value).toFixed(3);
+    if (l2Val) {
+      l2Val.textContent = Number(l2Range.value).toFixed(3);
+      l2Range.setAttribute("aria-valuetext", l2Val.textContent);
+    }
   });
 
   seedInput.addEventListener("change", buildNetwork);

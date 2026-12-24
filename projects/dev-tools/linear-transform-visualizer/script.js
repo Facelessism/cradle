@@ -388,6 +388,7 @@ function init() {
     const t = Number(interpSlider?.value ?? 1);
     if (interpValEl) {
       interpValEl.textContent = t.toFixed(2);
+      interpSlider?.setAttribute("aria-valuetext", interpValEl.textContent);
     }
 
     const interpolated = interpolateMatrix(targetMatrix, t);

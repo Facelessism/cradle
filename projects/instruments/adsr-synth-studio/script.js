@@ -272,44 +272,62 @@ function init() {
 
   detuneRange?.addEventListener("input", () => {
     const val = Number(detuneRange.value);
-    if (detuneVal) detuneVal.textContent = `${val >= 0 ? "+" : ""}${val} cents`;
+    if (detuneVal) {
+      detuneVal.textContent = `${val >= 0 ? "+" : ""}${val} cents`;
+      detuneRange.setAttribute("aria-valuetext", detuneVal.textContent);
+    }
   });
 
   mixRange?.addEventListener("input", () => {
-    if (mixVal)
+    if (mixVal) {
       mixVal.textContent = `${Math.round(Number(mixRange.value) * 100)}%`;
+      mixRange.setAttribute("aria-valuetext", mixVal.textContent);
+    }
   });
 
   cutoffRange?.addEventListener("input", () => {
-    if (cutoffVal) cutoffVal.textContent = `${cutoffRange.value} Hz`;
+    if (cutoffVal) {
+      cutoffVal.textContent = `${cutoffRange.value} Hz`;
+      cutoffRange.setAttribute("aria-valuetext", cutoffVal.textContent);
+    }
   });
 
   resonanceRange?.addEventListener("input", () => {
-    if (resonanceVal)
+    if (resonanceVal) {
       resonanceVal.textContent = Number(resonanceRange.value).toFixed(1);
+      resonanceRange.setAttribute("aria-valuetext", resonanceVal.textContent);
+    }
   });
 
   attackRange?.addEventListener("input", () => {
-    if (attackVal)
+    if (attackVal) {
       attackVal.textContent = `${Number(attackRange.value).toFixed(2)}s`;
+      attackRange.setAttribute("aria-valuetext", attackVal.textContent);
+    }
     renderEnvelopeSvg();
   });
 
   decayRange?.addEventListener("input", () => {
-    if (decayVal)
+    if (decayVal) {
       decayVal.textContent = `${Number(decayRange.value).toFixed(2)}s`;
+      decayRange.setAttribute("aria-valuetext", decayVal.textContent);
+    }
     renderEnvelopeSvg();
   });
 
   sustainRange?.addEventListener("input", () => {
-    if (sustainVal)
+    if (sustainVal) {
       sustainVal.textContent = `${Math.round(Number(sustainRange.value) * 100)}%`;
+      sustainRange.setAttribute("aria-valuetext", sustainVal.textContent);
+    }
     renderEnvelopeSvg();
   });
 
   releaseRange?.addEventListener("input", () => {
-    if (releaseVal)
+    if (releaseVal) {
       releaseVal.textContent = `${Number(releaseRange.value).toFixed(2)}s`;
+      releaseRange.setAttribute("aria-valuetext", releaseVal.textContent);
+    }
     renderEnvelopeSvg();
   });
 

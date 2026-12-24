@@ -150,7 +150,16 @@
             <label for="speed-range">
               Tick Speed: <strong id="speed-val">18 gen/s</strong>
             </label>
-            <input id="speed-range" type="range" min="2" max="60" value="18" />
+            <input
+              id="speed-range"
+              type="range"
+              min="2"
+              max="60"
+              value="18"
+              aria-label="Tick Speed"
+              aria-valuetext="18 gen/s"
+              title="Simulation speed in generations per second"
+            />
           </div>
 
           <div class="rle-section">
@@ -196,6 +205,8 @@ x = 36, y = 9, rule = B3/S23
       </section>
     </main>
 
+    <script src="../../../src/components/ui/storage.js"></script>
+    <script src="../../../src/components/ui/Keybindings/Keybindings.js"></script>
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
     <script

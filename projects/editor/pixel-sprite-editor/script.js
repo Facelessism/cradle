@@ -89,6 +89,7 @@ function init() {
   const fpsVal = document.getElementById("fps-val");
   const animToggleBtn = document.getElementById("anim-toggle-btn");
   const atlasReadout = document.getElementById("atlas-readout");
+  const statusEl = document.getElementById("editor-status");
 
   if (!editorCanvas || !previewCanvas || !paletteGrid || !framesStrip) return;
 
@@ -99,6 +100,10 @@ function init() {
   let previewFrameIdx = 0;
   let isPlaying = true;
   let animTimer = null;
+
+  function setStatus(message) {
+    if (statusEl) statusEl.textContent = message;
+  }
 
   function getActiveFrame() {
     return state.frames[state.activeFrameIndex];
@@ -177,7 +182,10 @@ function init() {
     if (mirrorYToggle) mirrorYToggle.checked = Boolean(state.mirrorY);
     if (customPicker) customPicker.value = state.activeColor;
     if (fpsRange) fpsRange.value = String(state.fps);
-    if (fpsVal) fpsVal.textContent = `${state.fps} FPS`;
+    if (fpsVal) {
+      fpsVal.textContent = `${state.fps} FPS`;
+      fpsRange?.setAttribute("aria-valuetext", fpsVal.textContent);
+    }
 
     if (undoBtn) undoBtn.disabled = undoStack.length === 0;
     if (redoBtn) redoBtn.disabled = redoStack.length === 0;
@@ -387,7 +395,10 @@ function init() {
 
   fpsRange?.addEventListener("input", () => {
     state.fps = Number(fpsRange.value) || 6;
-    if (fpsVal) fpsVal.textContent = `${state.fps} FPS`;
+    if (fpsVal) {
+      fpsVal.textContent = `${state.fps} FPS`;
+      fpsRange.setAttribute("aria-valuetext", fpsVal.textContent);
+    }
     store.save(state);
     restartPreviewLoop();
   });
@@ -395,6 +406,7 @@ function init() {
   animToggleBtn?.addEventListener("click", () => {
     isPlaying = !isPlaying;
     animToggleBtn.textContent = isPlaying ? "Pause Preview" : "Play Preview";
+    setStatus(isPlaying ? "Preview playing." : "Preview paused.");
     restartPreviewLoop();
   });
 
@@ -427,6 +439,7 @@ function init() {
       link.click();
       document.body.removeChild(link);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus("Sprite sheet PNG exported.");
     }, "image/png");
   });
 
@@ -448,6 +461,7 @@ function init() {
     link.click();
     document.body.removeChild(link);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStatus("Atlas JSON exported.");
   });
 
   renderAll();
