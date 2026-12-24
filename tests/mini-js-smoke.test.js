@@ -7,6 +7,12 @@ const vm = require("vm");
 const REPO_ROOT = path.resolve(__dirname, "..");
 const PROJECTS_JSON = path.join(REPO_ROOT, "data", "projects.json");
 
+// Dropdowns whose scripts reject the mock's default value of "0".
+const SELECT_DEFAULTS = {
+  "metric-select": "euclidean",
+  "activation-select": "tanh",
+};
+
 /**
  * Creates a mocked browser environment for evaluating scripts in Node.js VM context.
  */
@@ -255,6 +261,7 @@ function createBrowserSandbox() {
         rotate: () => {},
         transform: () => {},
         setTransform: () => {},
+        setLineDash: () => {},
         createLinearGradient: () => ({ addColorStop: () => {} }),
         createRadialGradient: () => ({ addColorStop: () => {} }),
         createPattern: () => ({}),
@@ -284,7 +291,11 @@ function createBrowserSandbox() {
     createElementNS: (ns, tag) => createDummyElement(tag),
     createTextNode: text => ({ nodeType: 3, textContent: String(text || "") }),
     createDocumentFragment: () => createDummyElement("fragment"),
-    getElementById: () => createDummyElement("div"),
+    getElementById: id => {
+      const element = createDummyElement("div");
+      element.value = SELECT_DEFAULTS[id] ?? element.value;
+      return element;
+    },
     querySelector: () => createDummyElement("div"),
     querySelectorAll: () => [createDummyElement("div")],
     getElementsByClassName: () => [createDummyElement("div")],
