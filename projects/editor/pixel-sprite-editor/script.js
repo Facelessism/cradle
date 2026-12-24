@@ -89,6 +89,7 @@ function init() {
   const fpsVal = document.getElementById("fps-val");
   const animToggleBtn = document.getElementById("anim-toggle-btn");
   const atlasReadout = document.getElementById("atlas-readout");
+  const statusEl = document.getElementById("editor-status");
 
   if (!editorCanvas || !previewCanvas || !paletteGrid || !framesStrip) return;
 
@@ -99,6 +100,10 @@ function init() {
   let previewFrameIdx = 0;
   let isPlaying = true;
   let animTimer = null;
+
+  function setStatus(message) {
+    if (statusEl) statusEl.textContent = message;
+  }
 
   function getActiveFrame() {
     return state.frames[state.activeFrameIndex];
@@ -395,6 +400,7 @@ function init() {
   animToggleBtn?.addEventListener("click", () => {
     isPlaying = !isPlaying;
     animToggleBtn.textContent = isPlaying ? "Pause Preview" : "Play Preview";
+    setStatus(isPlaying ? "Preview playing." : "Preview paused.");
     restartPreviewLoop();
   });
 
@@ -427,6 +433,7 @@ function init() {
       link.click();
       document.body.removeChild(link);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus("Sprite sheet PNG exported.");
     }, "image/png");
   });
 
@@ -448,6 +455,7 @@ function init() {
     link.click();
     document.body.removeChild(link);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStatus("Atlas JSON exported.");
   });
 
   renderAll();
