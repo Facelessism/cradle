@@ -235,7 +235,12 @@ function dft1DComplex(points, sortByAmplitude = true) {
  * @param {{x: number, y: number}} [origin={x: 0, y: 0}] - Center anchor of the chain
  * @returns {{ circles: Array<{prevX: number, prevY: number, x: number, y: number, radius: number, angle: number, freq: number, phase: number}>, tip: {x: number, y: number} }}
  */
-function sampleEpicycles(components, time, maxEpicycles, origin = { x: 0, y: 0 }) {
+function sampleEpicycles(
+  components,
+  time,
+  maxEpicycles,
+  origin = { x: 0, y: 0 }
+) {
   if (!components || components.length === 0) {
     return { circles: [], tip: { x: origin.x, y: origin.y } };
   }

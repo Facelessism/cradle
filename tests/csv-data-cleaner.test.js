@@ -180,7 +180,10 @@ test("fuzz testing: parseCsv survives randomized, malformed, and adversarial inp
   // Non-string inputs throw descriptive error instead of crashing
   const nonStringInputs = [null, undefined, 123, {}, [], () => {}];
   for (const input of nonStringInputs) {
-    assert.throws(() => CsvCleaner.parseCsv(input), /CSV input must be a string/);
+    assert.throws(
+      () => CsvCleaner.parseCsv(input),
+      /CSV input must be a string/
+    );
   }
 });
 
@@ -232,7 +235,7 @@ test("detectAnomalies flags outliers, unexpected whitespace, and mixed formats",
       ["51000", "2022-04-01", "Active"],
       ["53000", "2022-05-01", "Pending"],
       ["500000", "2022-06-01", "Active"], // Outlier
-      ["50500", "not-a-date", "Active"],   // Mixed format in DateTime
+      ["50500", "not-a-date", "Active"], // Mixed format in DateTime
       ["51500", "2022-07-01", " Active "], // Whitespace
     ],
   };
@@ -245,10 +248,16 @@ test("detectAnomalies flags outliers, unexpected whitespace, and mixed formats",
   assert.ok(outlierAnomalies.length >= 1, "Should detect salary outlier");
   assert.equal(outlierAnomalies[0].value, "500000");
 
-  assert.ok(whitespaceAnomalies.length >= 1, "Should detect unexpected whitespace");
+  assert.ok(
+    whitespaceAnomalies.length >= 1,
+    "Should detect unexpected whitespace"
+  );
   assert.equal(whitespaceAnomalies[0].value, " Active ");
 
-  assert.ok(mixedAnomalies.length >= 1, "Should detect non-date value in DateTime column");
+  assert.ok(
+    mixedAnomalies.length >= 1,
+    "Should detect non-date value in DateTime column"
+  );
   assert.equal(mixedAnomalies[0].value, "not-a-date");
 });
 
@@ -264,12 +273,16 @@ test("imputeMissingValues fills missing cells using mean, median, and mode", () 
   };
 
   // Mean imputation
-  const imputedMean = CsvCleaner.imputeMissingValues(dataset, { strategy: "mean" });
+  const imputedMean = CsvCleaner.imputeMissingValues(dataset, {
+    strategy: "mean",
+  });
   assert.equal(imputedMean.dataset.rows[3][0], "20");
   assert.equal(imputedMean.imputedCount, 1);
 
   // Auto imputation (mean/median for numeric, mode for categorical)
-  const imputedAuto = CsvCleaner.imputeMissingValues(dataset, { strategy: "auto" });
+  const imputedAuto = CsvCleaner.imputeMissingValues(dataset, {
+    strategy: "auto",
+  });
   assert.equal(imputedAuto.dataset.rows[3][0], "20");
   assert.equal(imputedAuto.dataset.rows[3][1], "Dev");
   assert.equal(imputedAuto.imputedCount, 2);

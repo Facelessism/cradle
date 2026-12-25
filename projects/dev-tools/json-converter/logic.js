@@ -211,7 +211,13 @@ function toYaml(
         "\n" +
         keys
           .map(key => {
-            const value = toYaml(obj[key], indent + 1, depth + 1, maxDepth, seen);
+            const value = toYaml(
+              obj[key],
+              indent + 1,
+              depth + 1,
+              maxDepth,
+              seen
+            );
 
             const needsKeyQuote = /[:\-#\[\]{},"'!&*?|>%@`\n\r\s]/.test(key);
 
@@ -299,7 +305,13 @@ function safeArrayToString(arr, seen = new Set()) {
  * becomes:
  * { "a.b": 1 }
  */
-function flattenObj(obj, prefix = "", result = {}, seen = new Set(), depth = 0) {
+function flattenObj(
+  obj,
+  prefix = "",
+  result = {},
+  seen = new Set(),
+  depth = 0
+) {
   if (depth > 64) {
     if (prefix) {
       result[prefix] = String(obj ?? "");
@@ -513,7 +525,9 @@ function toXml(
       const itemName = name.replace(/s$/, "") || "item";
 
       const items = obj
-        .map(item => toXml(item, itemName, indent + 1, depth + 1, maxDepth, seen))
+        .map(item =>
+          toXml(item, itemName, indent + 1, depth + 1, maxDepth, seen)
+        )
         .join("\n");
 
       return `${pad}<${name}>\n` + `${items}\n` + `${pad}</${name}>`;

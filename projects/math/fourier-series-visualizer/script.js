@@ -63,11 +63,15 @@ const loadSvgPathBtn = document.getElementById("loadSvgPathBtn");
 // Epicycle Controls
 const epicycleCountSlider = document.getElementById("epicycleCountSlider");
 const epicycleCountDisplay = document.getElementById("epicycleCountDisplay");
-const epicycleResolutionSelect = document.getElementById("epicycleResolutionSelect");
+const epicycleResolutionSelect = document.getElementById(
+  "epicycleResolutionSelect"
+);
 const epicycleSpeedSlider = document.getElementById("epicycleSpeedSlider");
 const epicycleSpeedDisplay = document.getElementById("epicycleSpeedDisplay");
 const epicycleScrubber = document.getElementById("epicycleScrubber");
-const epicycleScrubberDisplay = document.getElementById("epicycleScrubberDisplay");
+const epicycleScrubberDisplay = document.getElementById(
+  "epicycleScrubberDisplay"
+);
 const epicyclePlayBtn = document.getElementById("epicyclePlayBtn");
 const epicyclePlayIcon = document.getElementById("epicyclePlayIcon");
 const epicycleResetBtn = document.getElementById("epicycleResetBtn");
@@ -760,11 +764,7 @@ function loadEpicycleShapeFromPoints(rawPoints, shapeLabel = "Custom") {
   const h = epicyclesCanvas ? epicyclesCanvas.height / state.dpr : 380;
 
   // 1. Arc-length uniform resampling
-  const resampled = resamplePoints(
-    rawPoints,
-    epicycleState.resolution,
-    true
-  );
+  const resampled = resamplePoints(rawPoints, epicycleState.resolution, true);
   epicycleState.rawPoints = resampled;
 
   // 2. Center around origin (0, 0) and scale to canvas viewport
@@ -784,7 +784,10 @@ function loadEpicycleShapeFromPoints(rawPoints, shapeLabel = "Custom") {
   // 5. Update slider bounds and epicycles count
   if (epicycleCountSlider) {
     epicycleCountSlider.max = String(dft.length);
-    if (epicycleState.kEpicycles > dft.length || epicycleState.kEpicycles <= 1) {
+    if (
+      epicycleState.kEpicycles > dft.length ||
+      epicycleState.kEpicycles <= 1
+    ) {
       epicycleState.kEpicycles = Math.min(50, dft.length);
       epicycleCountSlider.value = String(epicycleState.kEpicycles);
     }
@@ -801,8 +804,7 @@ function loadEpicycleShapeFromPoints(rawPoints, shapeLabel = "Custom") {
 function loadPreset(presetName) {
   epicycleState.preset = presetName;
   const pts = generateParametricShape(presetName, epicycleState.resolution);
-  const capitalized =
-    presetName.charAt(0).toUpperCase() + presetName.slice(1);
+  const capitalized = presetName.charAt(0).toUpperCase() + presetName.slice(1);
   loadEpicycleShapeFromPoints(pts, capitalized);
 
   presetBtns.forEach(btn => {
@@ -1081,8 +1083,7 @@ function initDrawingOnCanvas() {
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    const last =
-      epicycleState.drawPoints[epicycleState.drawPoints.length - 1];
+    const last = epicycleState.drawPoints[epicycleState.drawPoints.length - 1];
     if (!last || Math.hypot(x - last.x, y - last.y) > 2) {
       epicycleState.drawPoints.push({ x, y });
     }
@@ -1125,10 +1126,7 @@ function handleSvgFile(file) {
     if (typeof text === "string" && text.length > 0) {
       const pathData = extractSvgPathData(text);
       if (pathData) {
-        const pts = parseSvgPathToPoints(
-          pathData,
-          epicycleState.resolution
-        );
+        const pts = parseSvgPathToPoints(pathData, epicycleState.resolution);
         if (pts.length > 0) {
           loadEpicycleShapeFromPoints(pts, file.name.replace(/\.svg$/i, ""));
           if (svgPathInput) svgPathInput.value = pathData.slice(0, 200) + "...";
@@ -1141,8 +1139,12 @@ function handleSvgFile(file) {
 
 function initEpicycleControls() {
   // Mode switcher tabs
-  tabWaveforms?.addEventListener("click", () => switchVisualizerMode("waveforms"));
-  tabEpicycles?.addEventListener("click", () => switchVisualizerMode("epicycles"));
+  tabWaveforms?.addEventListener("click", () =>
+    switchVisualizerMode("waveforms")
+  );
+  tabEpicycles?.addEventListener("click", () =>
+    switchVisualizerMode("epicycles")
+  );
 
   // Source selector tabs
   srcPresetsBtn?.addEventListener("click", () => {

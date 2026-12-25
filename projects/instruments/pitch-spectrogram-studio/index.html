@@ -1,124 +1,170 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Real-time audio spectrogram waterfall and YIN chromatic pitch tuner with Hann/Hamming windowing, dB colormaps, and internal harmonic test generator." />
+    <meta
+      name="description"
+      content="Real-time audio spectrogram waterfall and YIN chromatic pitch tuner with Hann/Hamming windowing, dB colormaps, and internal harmonic test generator."
+    />
     <title>Audio Spectrogram & Pitch Tuner Studio — Cradle</title>
     <link rel="stylesheet" href="style.css" />
-</head>
+    <link rel="canonical" href="https://cradle-zeta.vercel.app/projects/instruments/pitch-spectrogram-studio/" />
+    <meta property="og:title" content="Audio Spectrogram & Pitch Tuner Studio — Cradle" />
+    <meta property="og:description" content="Real-time audio spectrogram waterfall and YIN chromatic pitch tuner with Hann/Hamming windowing, dB colormaps, and internal harmonic test generator." />
+    <meta property="og:url" content="https://cradle-zeta.vercel.app/projects/instruments/pitch-spectrogram-studio/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
+  </head>
 
-<body>
+  <body>
     <header class="mini-header">
-        <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
-                ← Back to Home
-            </a>
-        </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
-            title="Toggle light or dark theme">
-            Toggle Theme
-        </button>
+      <nav aria-label="Breadcrumb">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+        >
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
     </header>
 
     <main class="tuner-app">
-        <section class="tuner-hero">
-            <h1>Audio Spectrogram & Pitch Tuner Studio</h1>
-            <p>
-                Analyze live microphone input or internal harmonic oscillators with a
-                time-domain <strong>YIN</strong> fundamental pitch detector, selectable
-                window functions, and a scrolling dB FFT waterfall spectrogram.
-            </p>
-        </section>
+      <section class="tuner-hero">
+        <h1>Audio Spectrogram & Pitch Tuner Studio</h1>
+        <p>
+          Analyze live microphone input or internal harmonic oscillators with a
+          time-domain <strong>YIN</strong> fundamental pitch detector,
+          selectable window functions, and a scrolling dB FFT waterfall
+          spectrogram.
+        </p>
+      </section>
 
-        <section class="tuner-layout" aria-label="Pitch Meter and Waterfall Spectrogram">
-            <article class="tuner-card">
-                <div class="card-header">
-                    <h2>Chromatic YIN Pitch Tuner</h2>
-                    <span id="source-badge" class="badge">Idle</span>
-                </div>
+      <section
+        class="tuner-layout"
+        aria-label="Pitch Meter and Waterfall Spectrogram"
+      >
+        <article class="tuner-card">
+          <div class="card-header">
+            <h2>Chromatic YIN Pitch Tuner</h2>
+            <span id="source-badge" class="badge">Idle</span>
+          </div>
 
-                <div class="tuner-dial">
-                    <div id="note-display" class="note-name">--</div>
-                    <div id="freq-display" class="freq-readout">0.00 Hz</div>
-                    <div class="cents-meter" aria-label="Pitch deviation in cents">
-                        <div class="cents-center-tick"></div>
-                        <div id="cents-needle" class="cents-needle"></div>
-                    </div>
-                    <div id="cents-display" class="cents-label">0.0 cents</div>
-                </div>
+          <div class="tuner-dial">
+            <div id="note-display" class="note-name">--</div>
+            <div id="freq-display" class="freq-readout">0.00 Hz</div>
+            <div class="cents-meter" aria-label="Pitch deviation in cents">
+              <div class="cents-center-tick"></div>
+              <div id="cents-needle" class="cents-needle"></div>
+            </div>
+            <div id="cents-display" class="cents-label">0.0 cents</div>
+          </div>
 
-                <div class="source-controls">
-                    <button type="button" id="mic-btn" class="btn-primary">
-                        Enable Microphone
-                    </button>
-                    <button type="button" id="tone-btn" class="btn-secondary">
-                        Play Reference Tone
-                    </button>
-                    <button type="button" id="stop-btn" class="btn-secondary">
-                        Stop
-                    </button>
-                </div>
+          <div class="source-controls">
+            <button type="button" id="mic-btn" class="btn-primary">
+              Enable Microphone
+            </button>
+            <button type="button" id="tone-btn" class="btn-secondary">
+              Play Reference Tone
+            </button>
+            <button type="button" id="stop-btn" class="btn-secondary">
+              Stop
+            </button>
+          </div>
 
-                <div class="control-group">
-                    <label for="tone-freq-range">
-                        Reference Tone Pitch: <strong id="tone-freq-val">440 Hz (A4)</strong>
-                    </label>
-                    <input id="tone-freq-range" type="range" min="82" max="880" step="1" value="440" />
-                </div>
+          <div class="control-group">
+            <label for="tone-freq-range">
+              Reference Tone Pitch:
+              <strong id="tone-freq-val">440 Hz (A4)</strong>
+            </label>
+            <input
+              id="tone-freq-range"
+              type="range"
+              min="82"
+              max="880"
+              step="1"
+              value="440"
+              aria-label="Reference Tone Pitch"
+              aria-valuetext="440 Hz (A4)"
+              title="Reference tone frequency in hertz"
+            />
+          </div>
 
-                <div class="control-group">
-                    <label for="tone-wave-select">Reference Tone Waveform</label>
-                    <select id="tone-wave-select">
-                        <option value="sawtooth" selected>Sawtooth (Rich Harmonics)</option>
-                        <option value="triangle">Triangle</option>
-                        <option value="square">Square</option>
-                        <option value="sine">Pure Sine</option>
-                    </select>
-                </div>
+          <div class="control-group">
+            <label for="tone-wave-select">Reference Tone Waveform</label>
+            <select id="tone-wave-select">
+              <option value="sawtooth" selected>
+                Sawtooth (Rich Harmonics)
+              </option>
+              <option value="triangle">Triangle</option>
+              <option value="square">Square</option>
+              <option value="sine">Pure Sine</option>
+            </select>
+          </div>
 
-                <div id="status-banner" class="status-banner" role="status" aria-live="polite">
-                    Select Microphone or Reference Tone to begin spectral analysis.
-                </div>
-            </article>
+          <div
+            id="status-banner"
+            class="status-banner"
+            role="status"
+            aria-live="polite"
+          >
+            Select Microphone or Reference Tone to begin spectral analysis.
+          </div>
+        </article>
 
-            <article class="tuner-card">
-                <div class="card-header">
-                    <h2>Scrolling FFT Waterfall Spectrogram</h2>
-                    <div class="spectrum-options">
-                        <label for="window-select" class="sr-only">Window Function</label>
-                        <select id="window-select" title="Window Function">
-                            <option value="hann" selected>Hann Window</option>
-                            <option value="hamming">Hamming Window</option>
-                            <option value="rectangular">Rectangular</option>
-                        </select>
+        <article class="tuner-card">
+          <div class="card-header">
+            <h2>Scrolling FFT Waterfall Spectrogram</h2>
+            <div class="spectrum-options">
+              <label for="window-select" class="sr-only">Window Function</label>
+              <select id="window-select" title="Window Function">
+                <option value="hann" selected>Hann Window</option>
+                <option value="hamming">Hamming Window</option>
+                <option value="rectangular">Rectangular</option>
+              </select>
 
-                        <label for="colormap-select" class="sr-only">Colormap</label>
-                        <select id="colormap-select" title="dB Colormap">
-                            <option value="inferno" selected>Inferno</option>
-                            <option value="viridis">Viridis</option>
-                            <option value="oceanic">Oceanic</option>
-                        </select>
-                    </div>
-                </div>
+              <label for="colormap-select" class="sr-only">Colormap</label>
+              <select id="colormap-select" title="dB Colormap">
+                <option value="inferno" selected>Inferno</option>
+                <option value="viridis">Viridis</option>
+                <option value="oceanic">Oceanic</option>
+              </select>
+            </div>
+          </div>
 
-                <div class="canvas-wrap">
-                    <canvas id="spectrogram-canvas" width="620" height="320"
-                        aria-label="Scrolling frequency vs time dB spectrogram waterfall"></canvas>
-                </div>
+          <div class="canvas-wrap">
+            <canvas
+              id="spectrogram-canvas"
+              width="620"
+              height="320"
+              aria-label="Scrolling frequency vs time dB spectrogram waterfall"
+            ></canvas>
+          </div>
 
-                <div class="canvas-wrap scope-wrap">
-                    <canvas id="waveform-canvas" width="620" height="100"
-                        aria-label="Windowed time-domain oscilloscope waveform"></canvas>
-                </div>
-            </article>
-        </section>
+          <div class="canvas-wrap scope-wrap">
+            <canvas
+              id="waveform-canvas"
+              width="620"
+              height="100"
+              aria-label="Windowed time-domain oscilloscope waveform"
+            ></canvas>
+          </div>
+        </article>
+      </section>
     </main>
 
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-</body>
-
+    <script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
+  </body>
 </html>

@@ -13,3 +13,4 @@ projects/games/nonogram-puzzle/
 ├── nonogramEngine.js   # Pure clue extractor, board validator, puzzle generator, and scoped store
 ├── script.js           # Interactive grid renderer, drag-to-paint controller, and tool switcher
 └── style.css           # Responsive light/dark theme styling with 5-cell subgrid dividers
+```

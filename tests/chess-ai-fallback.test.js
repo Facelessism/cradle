@@ -5,8 +5,14 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const CHESS_DIR = path.resolve(__dirname, "../projects/games/chess");
-const chessLogicCode = fs.readFileSync(path.join(CHESS_DIR, "chessLogic.js"), "utf8");
-const chessScriptCode = fs.readFileSync(path.join(CHESS_DIR, "script.js"), "utf8");
+const chessLogicCode = fs.readFileSync(
+  path.join(CHESS_DIR, "chessLogic.js"),
+  "utf8"
+);
+const chessScriptCode = fs.readFileSync(
+  path.join(CHESS_DIR, "script.js"),
+  "utf8"
+);
 const chessHtml = fs.readFileSync(path.join(CHESS_DIR, "index.html"), "utf8");
 
 function createMockElement(id = "", tagName = "div") {
@@ -21,9 +27,15 @@ function createMockElement(id = "", tagName = "div") {
     innerHTML: "",
     dataset: {},
     classList: {
-      add(cls) { classes.add(cls); },
-      remove(cls) { classes.delete(cls); },
-      contains(cls) { return classes.has(cls); },
+      add(cls) {
+        classes.add(cls);
+      },
+      remove(cls) {
+        classes.delete(cls);
+      },
+      contains(cls) {
+        return classes.has(cls);
+      },
       toggle(cls, force) {
         if (force === undefined) {
           if (classes.has(cls)) classes.delete(cls);
@@ -44,8 +56,12 @@ function createMockElement(id = "", tagName = "div") {
         listeners[event.type].forEach(fn => fn(event));
       }
     },
-    setAttribute(name, val) { attrs[name] = String(val); },
-    getAttribute(name) { return attrs[name] !== undefined ? attrs[name] : null; },
+    setAttribute(name, val) {
+      attrs[name] = String(val);
+    },
+    getAttribute(name) {
+      return attrs[name] !== undefined ? attrs[name] : null;
+    },
     appendChild() {},
   };
 }
@@ -53,10 +69,25 @@ function createMockElement(id = "", tagName = "div") {
 function createChessEnvironment(options = {}) {
   const elements = {};
   [
-    "board", "status", "turnLabel", "moveList", "moveCount",
-    "whiteCaptures", "blackCaptures", "newGame", "undoMove", "redoMove",
-    "copyPGN", "flipBoard", "gameMode", "aiDifficulty", "fenInput",
-    "loadFEN", "copyFEN", "promotionModal", "promotionOptions"
+    "board",
+    "status",
+    "turnLabel",
+    "moveList",
+    "moveCount",
+    "whiteCaptures",
+    "blackCaptures",
+    "newGame",
+    "undoMove",
+    "redoMove",
+    "copyPGN",
+    "flipBoard",
+    "gameMode",
+    "aiDifficulty",
+    "fenInput",
+    "loadFEN",
+    "copyFEN",
+    "promotionModal",
+    "promotionOptions",
   ].forEach(id => {
     elements[id] = createMockElement(id);
   });
@@ -156,7 +187,9 @@ test("triggerAI with blocked Worker falls back to local mode and unblocks user i
   const BlockedWorker = function () {
     throw new Error("SecurityError: Worker is blocked");
   };
-  const { context, elements } = createChessEnvironment({ Worker: BlockedWorker });
+  const { context, elements } = createChessEnvironment({
+    Worker: BlockedWorker,
+  });
 
   context.window.ChessGame.triggerAI();
 
@@ -193,19 +226,28 @@ test("Worker emitting runtime error falls back to local mode after retries are e
 
   // Attempt 1:
   workerInstances[0].onerror(new Error("Worker failure 1"));
-  assert.match(elements["status"].textContent, /Retrying in \d+ms \(attempt 1\/3\)/);
+  assert.match(
+    elements["status"].textContent,
+    /Retrying in \d+ms \(attempt 1\/3\)/
+  );
 
   // Attempt 2:
   context.window.ChessGame.initAIWorker();
   assert.equal(workerInstances.length, 2);
   workerInstances[1].onerror(new Error("Worker failure 2"));
-  assert.match(elements["status"].textContent, /Retrying in \d+ms \(attempt 2\/3\)/);
+  assert.match(
+    elements["status"].textContent,
+    /Retrying in \d+ms \(attempt 2\/3\)/
+  );
 
   // Attempt 3:
   context.window.ChessGame.initAIWorker();
   assert.equal(workerInstances.length, 3);
   workerInstances[2].onerror(new Error("Worker failure 3"));
-  assert.match(elements["status"].textContent, /Retrying in \d+ms \(attempt 3\/3\)/);
+  assert.match(
+    elements["status"].textContent,
+    /Retrying in \d+ms \(attempt 3\/3\)/
+  );
 
   // Attempt 4 (retries exhausted):
   context.window.ChessGame.initAIWorker();
@@ -236,7 +278,9 @@ test("Worker emitting error message (type: 'error') triggers fallback to local 2
   context.window.ChessGame.initAIWorker();
   assert.ok(workerInstance);
 
-  workerInstance.onmessage({ data: { type: "error", message: "Out of memory" } });
+  workerInstance.onmessage({
+    data: { type: "error", message: "Out of memory" },
+  });
 
   assert.equal(elements["gameMode"].value, "local");
   assert.equal(

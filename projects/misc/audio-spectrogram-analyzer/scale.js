@@ -83,8 +83,7 @@ export function frequencyToY(
   if (height <= 0) return 0;
   if (!nyquist || nyquist <= 0) return height;
 
-  const isLog =
-    scale === true || scale === "logarithmic" || scale === "log";
+  const isLog = scale === true || scale === "logarithmic" || scale === "log";
   const isMel = scale === "mel" || scale === "Mel";
 
   if (isMel) {
@@ -131,8 +130,7 @@ export function yToFrequency(
   const clampedY = Math.max(0, Math.min(y, height));
   const norm = 1 - clampedY / height;
 
-  const isLog =
-    scale === true || scale === "logarithmic" || scale === "log";
+  const isLog = scale === true || scale === "logarithmic" || scale === "log";
   const isMel = scale === "mel" || scale === "Mel";
 
   if (isMel) {
@@ -159,15 +157,10 @@ export function yToFrequency(
  * @param {number} [minFreq=20] - Minimum frequency for log scale.
  * @returns {Array<{ freq: number, label: string }>} Array of tick objects.
  */
-export function getFrequencyTicks(
-  nyquist,
-  scale = "linear",
-  minFreq = 20
-) {
+export function getFrequencyTicks(nyquist, scale = "linear", minFreq = 20) {
   if (!nyquist || nyquist <= 0) return [];
 
-  const isLog =
-    scale === true || scale === "logarithmic" || scale === "log";
+  const isLog = scale === true || scale === "logarithmic" || scale === "log";
   const isMel = scale === "mel" || scale === "Mel";
 
   let candidates;
@@ -347,7 +340,10 @@ export function detectPitchYIN(
   }
 
   const minTau = Math.max(2, Math.floor(sampleRate / maxFreq));
-  const maxTau = Math.min(Math.floor(len / 2), Math.floor(sampleRate / minFreq));
+  const maxTau = Math.min(
+    Math.floor(len / 2),
+    Math.floor(sampleRate / minFreq)
+  );
   if (minTau >= maxTau) return null;
 
   const halfLen = Math.floor(len / 2);

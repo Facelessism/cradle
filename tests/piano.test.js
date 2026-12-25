@@ -442,9 +442,16 @@ test("holding C4 and pressing E4 triggers C4 once and E4 once with no stutter or
   assert.equal(statusEl.textContent, "Ready");
 });
 
-
 test("validateKeyboardMapping gracefully rejects malformed inputs without throwing", () => {
-  const malformedInputs = [null, undefined, 42, "invalid", true, [], Symbol("test")];
+  const malformedInputs = [
+    null,
+    undefined,
+    42,
+    "invalid",
+    true,
+    [],
+    Symbol("test"),
+  ];
 
   malformedInputs.forEach(input => {
     const result = PianoEngine.validateKeyboardMapping(input);
@@ -477,7 +484,11 @@ test("validateKeyboardMapping detects duplicate keys and empty key strings", () 
     a: "E4",
   });
   assert.equal(emptyKeyResult.isValid, false);
-  assert.ok(emptyKeyResult.errors.some(err => err.includes("Empty or blank key identifier")));
+  assert.ok(
+    emptyKeyResult.errors.some(err =>
+      err.includes("Empty or blank key identifier")
+    )
+  );
 
   const duplicateKeyResult = PianoEngine.validateKeyboardMapping({
     a: "C4",
@@ -585,7 +596,7 @@ test("validateMidiMapping detects out-of-range MIDI numbers and invalid notes", 
   const outOfRange = PianoEngine.validateMidiMapping({
     "-5": "C4",
     128: "D4",
-    "60.5": "E4",
+    60.5: "E4",
     NaN: "F4",
   });
 

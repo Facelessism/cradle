@@ -182,8 +182,7 @@ test("validateAudioBlob accepts genuine audio and rejects non-audio", async () =
     size: 500,
     arrayBuffer: async () =>
       new Uint8Array([
-        0x52, 0x49, 0x46, 0x46, 0x24, 0x00, 0x00, 0x00, 0x57, 0x41, 0x56,
-        0x45,
+        0x52, 0x49, 0x46, 0x46, 0x24, 0x00, 0x00, 0x00, 0x57, 0x41, 0x56, 0x45,
       ]).buffer,
   };
 
@@ -194,10 +193,10 @@ test("validateAudioBlob accepts genuine audio and rejects non-audio", async () =
   const textFileAsAudio = {
     type: "audio/mpeg",
     size: 100,
-    arrayBuffer: async () => new TextEncoder().encode("Not an audio file").buffer,
+    arrayBuffer: async () =>
+      new TextEncoder().encode("Not an audio file").buffer,
   };
 
   const invalidResult = await validateAudioBlob(textFileAsAudio);
   assert.equal(invalidResult.valid, false);
 });
-

@@ -13,3 +13,4 @@ projects/dev-tools/regex-railroad-debugger/
 ├── regexAst.js       # Zero-dependency regex AST tokenizer, backtracking analyzer, and SVG renderer
 ├── script.js         # Live input controller, match highlighter, and capture group inspector
 └── style.css         # Responsive light/dark theme styling using Cradle tokens
+```

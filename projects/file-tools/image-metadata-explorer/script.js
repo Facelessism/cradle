@@ -128,7 +128,8 @@ function validateImageFile(file) {
   if (file.type && !ACCEPTED_FILE_TYPES.has(file.type)) {
     return {
       valid: false,
-      message: "Unsupported image format. Only JPEG, PNG, and WebP are supported.",
+      message:
+        "Unsupported image format. Only JPEG, PNG, and WebP are supported.",
     };
   }
 
@@ -186,7 +187,12 @@ function setMetadataValue(id, value) {
 function renderGPSMap(latitude, longitude) {
   if (!gpsMapCard) return;
 
-  if (latitude === undefined || longitude === undefined || latitude === null || longitude === null) {
+  if (
+    latitude === undefined ||
+    longitude === undefined ||
+    latitude === null ||
+    longitude === null
+  ) {
     gpsMapCard.classList.add("hidden");
     return;
   }
@@ -311,8 +317,13 @@ function renderMetadata(metadata) {
   setMetadataValue("iptcCredit", data.credit);
   setMetadataValue("iptcCopyright", data.copyright);
 
-  const locParts = [data.city, data.provinceOrState, data.country].filter(Boolean);
-  setMetadataValue("iptcLocation", locParts.length > 0 ? locParts.join(", ") : null);
+  const locParts = [data.city, data.provinceOrState, data.country].filter(
+    Boolean
+  );
+  setMetadataValue(
+    "iptcLocation",
+    locParts.length > 0 ? locParts.join(", ") : null
+  );
   setMetadataValue("iptcKeywords", data.keywords);
 
   // XMP & Dates
@@ -549,7 +560,11 @@ async function handleScrubMetadata() {
 
 if (copyCoordsBtn) {
   copyCoordsBtn.addEventListener("click", async () => {
-    if (!currentMetadata || currentMetadata.latitude === undefined || currentMetadata.longitude === undefined) {
+    if (
+      !currentMetadata ||
+      currentMetadata.latitude === undefined ||
+      currentMetadata.longitude === undefined
+    ) {
       return;
     }
 

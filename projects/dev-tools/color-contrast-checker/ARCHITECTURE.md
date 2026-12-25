@@ -48,10 +48,10 @@ graph TD
 
 ## Component Breakdown
 
-| File                | Responsibility                                                                                                                                                                                                         |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| File                | Responsibility                                                                                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `index.html`        | Provides color inputs, dual meters (WCAG 2.1 & APCA), CVD filter tabs, live typography & button preview, SVG filter definitions, status cards, APCA grid, CVD comparison matrix, and suggestions.                    |
-| `style.css`         | Defines the dark dev-tools layout, dual meter cluster, CVD pill tabs, live typography & button component styles, status cards, suggestions, CVD matrix cards, and responsive rules.                                   |
+| `style.css`         | Defines the dark dev-tools layout, dual meter cluster, CVD pill tabs, live typography & button component styles, status cards, suggestions, CVD matrix cards, and responsive rules.                                  |
 | `script.js`         | Connects DOM events to the engine, syncs color picker/hex values, toggles SVG CVD filters, updates dual meters and live typography/button previews, renders WCAG/APCA/CVD cards, and copies CSS variables.           |
 | `contrastEngine.js` | Pure helpers: hex normalization, relative luminance, WCAG 2.1 ratio calculation, W3C WCAG 3.0 APCA lightness contrast calculation ($L_c$), APCA tier evaluation, CVD matrix simulations, and accessible suggestions. |
 

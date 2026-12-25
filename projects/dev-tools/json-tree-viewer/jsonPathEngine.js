@@ -85,7 +85,11 @@
     }
 
     // Slice expression: [start:end]
-    if (trimmed.includes(":") && !trimmed.startsWith("'") && !trimmed.startsWith('"')) {
+    if (
+      trimmed.includes(":") &&
+      !trimmed.startsWith("'") &&
+      !trimmed.startsWith('"')
+    ) {
       const parts = trimmed.split(":");
       const start = parts[0].trim() === "" ? 0 : parseInt(parts[0].trim(), 10);
       const end = parts[1].trim() === "" ? null : parseInt(parts[1].trim(), 10);
@@ -96,11 +100,21 @@
     }
 
     // Union expression: [0, 1] or ['a', 'b']
-    if (trimmed.includes(",") && !trimmed.startsWith("'") && !trimmed.startsWith('"')) {
-      const rawItems = trimmed.split(",").map(s => s.trim()).filter(Boolean);
+    if (
+      trimmed.includes(",") &&
+      !trimmed.startsWith("'") &&
+      !trimmed.startsWith('"')
+    ) {
+      const rawItems = trimmed
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
       const items = rawItems.map(item => {
         if (/^-?\d+$/.test(item)) return parseInt(item, 10);
-        if ((item.startsWith("'") && item.endsWith("'")) || (item.startsWith('"') && item.endsWith('"'))) {
+        if (
+          (item.startsWith("'") && item.endsWith("'")) ||
+          (item.startsWith('"') && item.endsWith('"'))
+        ) {
           return item.slice(1, -1);
         }
         return item;
@@ -158,7 +172,9 @@
     let targetValue = undefined;
     if (operator) {
       if (!rawValue) {
-        throw new SyntaxError(`Incomplete filter expression: missing value after operator "${operator}"`);
+        throw new SyntaxError(
+          `Incomplete filter expression: missing value after operator "${operator}"`
+        );
       }
       if (
         (rawValue.startsWith("'") && rawValue.endsWith("'")) ||
@@ -196,7 +212,12 @@
 
     // Truthiness test if no operator
     if (!filter.operator) {
-      return actualVal !== undefined && actualVal !== null && actualVal !== false && actualVal !== "";
+      return (
+        actualVal !== undefined &&
+        actualVal !== null &&
+        actualVal !== false &&
+        actualVal !== ""
+      );
     }
 
     switch (filter.operator) {
@@ -241,7 +262,11 @@
     // Strip root identifier
     if (rest.startsWith("$")) {
       rest = rest.slice(1);
-    } else if (!rest.startsWith("..") && !rest.startsWith(".") && !rest.startsWith("[")) {
+    } else if (
+      !rest.startsWith("..") &&
+      !rest.startsWith(".") &&
+      !rest.startsWith("[")
+    ) {
       rest = "." + rest;
     }
 
@@ -273,10 +298,15 @@
           // Read identifier
           const match = rest.slice(i).match(/^[a-zA-Z0-9_$-]+/);
           if (!match) {
-            throw new SyntaxError(`Invalid recursive target near "${rest.slice(i, i + 10)}"`);
+            throw new SyntaxError(
+              `Invalid recursive target near "${rest.slice(i, i + 10)}"`
+            );
           }
           const id = match[0];
-          segments.push({ type: "recursive", target: { type: "property", name: id } });
+          segments.push({
+            type: "recursive",
+            target: { type: "property", name: id },
+          });
           i += id.length;
         }
         continue;
@@ -294,7 +324,9 @@
         } else {
           const match = rest.slice(i).match(/^[a-zA-Z0-9_$-]+/);
           if (!match) {
-            throw new SyntaxError(`Expected property name after '.' near "${rest.slice(i, i + 10)}"`);
+            throw new SyntaxError(
+              `Expected property name after '.' near "${rest.slice(i, i + 10)}"`
+            );
           }
           const id = match[0];
           segments.push({ type: "property", name: id });
@@ -317,7 +349,9 @@
       }
 
       // If unexpected character
-      throw new SyntaxError(`Unexpected token "${rest[i]}" at position ${i} in "${query}"`);
+      throw new SyntaxError(
+        `Unexpected token "${rest[i]}" at position ${i} in "${query}"`
+      );
     }
 
     return { isValid: true, error: null, segments, isBlank: false };
@@ -354,7 +388,13 @@
   /**
    * Helper to recursively walk all descendants of an object/array.
    */
-  function walkAllDescendants(data, path, callback, seen = new Set(), depth = 0) {
+  function walkAllDescendants(
+    data,
+    path,
+    callback,
+    seen = new Set(),
+    depth = 0
+  ) {
     if (depth >= MAX_RECURSION_DEPTH) return;
     if (data === null || typeof data !== "object") return;
     if (seen.has(data)) return;
@@ -394,7 +434,13 @@
     }
 
     if (validation.isBlank) {
-      return { isValid: true, error: null, matches: [], count: 0, isBlank: true };
+      return {
+        isValid: true,
+        error: null,
+        matches: [],
+        count: 0,
+        isBlank: true,
+      };
     }
 
     if (data === undefined || data === null) {
@@ -409,7 +455,11 @@
       if (seg.type === "property") {
         for (const node of currentNodes) {
           const val = node.value;
-          if (val && typeof val === "object" && Object.prototype.hasOwnProperty.call(val, seg.name)) {
+          if (
+            val &&
+            typeof val === "object" &&
+            Object.prototype.hasOwnProperty.call(val, seg.name)
+          ) {
             const childPath = /^[a-zA-Z0-9_$]+$/.test(seg.name)
               ? `${node.path}.${seg.name}`
               : `${node.path}['${seg.name}']`;
@@ -420,9 +470,13 @@
         for (const node of currentNodes) {
           const val = node.value;
           if (Array.isArray(val)) {
-            const actualIdx = seg.index < 0 ? val.length + seg.index : seg.index;
+            const actualIdx =
+              seg.index < 0 ? val.length + seg.index : seg.index;
             if (actualIdx >= 0 && actualIdx < val.length) {
-              nextNodes.push({ path: `${node.path}[${actualIdx}]`, value: val[actualIdx] });
+              nextNodes.push({
+                path: `${node.path}[${actualIdx}]`,
+                value: val[actualIdx],
+              });
             }
           }
         }
@@ -446,8 +500,14 @@
         for (const node of currentNodes) {
           const val = node.value;
           if (Array.isArray(val)) {
-            const start = seg.start < 0 ? Math.max(0, val.length + seg.start) : seg.start;
-            const end = seg.end === null ? val.length : (seg.end < 0 ? Math.max(0, val.length + seg.end) : seg.end);
+            const start =
+              seg.start < 0 ? Math.max(0, val.length + seg.start) : seg.start;
+            const end =
+              seg.end === null
+                ? val.length
+                : seg.end < 0
+                  ? Math.max(0, val.length + seg.end)
+                  : seg.end;
             for (let i = start; i < Math.min(end, val.length); i++) {
               nextNodes.push({ path: `${node.path}[${i}]`, value: val[i] });
             }
@@ -461,7 +521,10 @@
               if (typeof item === "number") {
                 const actualIdx = item < 0 ? val.length + item : item;
                 if (actualIdx >= 0 && actualIdx < val.length) {
-                  nextNodes.push({ path: `${node.path}[${actualIdx}]`, value: val[actualIdx] });
+                  nextNodes.push({
+                    path: `${node.path}[${actualIdx}]`,
+                    value: val[actualIdx],
+                  });
                 }
               }
             }
@@ -500,21 +563,29 @@
       } else if (seg.type === "recursive") {
         const target = seg.target;
         for (const node of currentNodes) {
-          walkAllDescendants(node.value, node.path, (childPath, childVal, key) => {
-            if (target.type === "property") {
-              if (String(key) === target.name) {
+          walkAllDescendants(
+            node.value,
+            node.path,
+            (childPath, childVal, key) => {
+              if (target.type === "property") {
+                if (String(key) === target.name) {
+                  nextNodes.push({ path: childPath, value: childVal });
+                }
+              } else if (target.type === "wildcard") {
+                nextNodes.push({ path: childPath, value: childVal });
+              } else if (target.type === "filter") {
+                if (evaluateFilter(target, childVal)) {
+                  nextNodes.push({ path: childPath, value: childVal });
+                }
+              } else if (
+                target.type === "index" &&
+                typeof key === "number" &&
+                key === target.index
+              ) {
                 nextNodes.push({ path: childPath, value: childVal });
               }
-            } else if (target.type === "wildcard") {
-              nextNodes.push({ path: childPath, value: childVal });
-            } else if (target.type === "filter") {
-              if (evaluateFilter(target, childVal)) {
-                nextNodes.push({ path: childPath, value: childVal });
-              }
-            } else if (target.type === "index" && typeof key === "number" && key === target.index) {
-              nextNodes.push({ path: childPath, value: childVal });
             }
-          });
+          );
         }
       }
 
@@ -625,4 +696,3 @@
     getAncestorPaths,
   };
 });
-

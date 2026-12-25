@@ -76,7 +76,8 @@ test("fetchWithTimeout throws timeout error when request exceeds timeout", async
 });
 
 test("parseCurlCommand parses simple GET cURL command with URL and flags", () => {
-  const curl = 'curl "https://api.example.com/users" -H "Accept: application/json"';
+  const curl =
+    'curl "https://api.example.com/users" -H "Accept: application/json"';
   const parsed = APIEngine.parseCurlCommand(curl);
 
   assert.equal(parsed.method, "GET");
@@ -145,7 +146,7 @@ test("generateCurlSnippet creates multi-line formatted cURL command", () => {
   assert.ok(snippet.startsWith("curl -X POST"));
   assert.ok(snippet.includes('"https://api.example.com/items"'));
   assert.ok(snippet.includes('-H "Content-Type: application/json"'));
-  assert.ok(snippet.includes("-d '{\"foo\":\"bar\"}'"));
+  assert.ok(snippet.includes('-d \'{"foo":"bar"}\''));
 });
 
 test("generateFetchSnippet creates idiomatic JavaScript fetch code", () => {
@@ -172,7 +173,7 @@ test("generatePythonSnippet creates idiomatic Python requests code", () => {
 
   assert.ok(snippet.includes("import requests"));
   assert.ok(snippet.includes('url = "https://api.example.com/data"'));
-  assert.ok(snippet.includes('requests.post(url, headers='));
+  assert.ok(snippet.includes("requests.post(url, headers="));
   assert.ok(snippet.includes("print(response.text)"));
 });
 

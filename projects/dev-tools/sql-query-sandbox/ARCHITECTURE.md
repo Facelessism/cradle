@@ -13,3 +13,4 @@ projects/dev-tools/sql-query-sandbox/
 ├── script.js         # Query runner, execution plan renderer, and CSV/JSON download controller
 ├── sqlEngine.js      # Zero-dependency SQL lexer, recursive-descent parser, and relational executor
 └── style.css         # Responsive light/dark theme styling using Cradle tokens
+```

@@ -29,7 +29,9 @@ function assertEqual(actual, expected, msg) {
     passed++;
   } else {
     failed++;
-    console.error(`  ✗ FAIL: ${msg} — expected: ${JSON.stringify(expected)}, got: ${JSON.stringify(actual)}`);
+    console.error(
+      `  ✗ FAIL: ${msg} — expected: ${JSON.stringify(expected)}, got: ${JSON.stringify(actual)}`
+    );
   }
 }
 
@@ -105,7 +107,11 @@ assertEqual(
   "resolves column template with explicit line names interleaved"
 );
 
-const rowNamedLines = ["header-start", "header-end content-start", "content-end"];
+const rowNamedLines = [
+  "header-start",
+  "header-end content-start",
+  "content-end",
+];
 const namedRowTemplate = GridEngine.resolveRowTemplateWithNames(
   2,
   "80px 1fr",
@@ -151,25 +157,59 @@ assert(
 // ── Drag-to-Merge Cell Normalization ──
 heading("mergeCellsToItem");
 
-const mergedForward = GridEngine.mergeCellsToItem(1, 1, 2, 3, "hero", "#3b82f6");
+const mergedForward = GridEngine.mergeCellsToItem(
+  1,
+  1,
+  2,
+  3,
+  "hero",
+  "#3b82f6"
+);
 assertEqual(mergedForward.rowStart, 1, "forward drag rowStart");
 assertEqual(mergedForward.rowEnd, 3, "forward drag rowEnd");
 assertEqual(mergedForward.colStart, 1, "forward drag colStart");
 assertEqual(mergedForward.colEnd, 4, "forward drag colEnd");
 assertEqual(mergedForward.areaName, "hero", "forward drag areaName");
 
-const mergedBackward = GridEngine.mergeCellsToItem(3, 3, 1, 2, "main", "#10b981");
-assertEqual(mergedBackward.rowStart, 1, "backward drag normalizes rowStart to min");
-assertEqual(mergedBackward.rowEnd, 4, "backward drag normalizes rowEnd to max + 1");
-assertEqual(mergedBackward.colStart, 2, "backward drag normalizes colStart to min");
-assertEqual(mergedBackward.colEnd, 4, "backward drag normalizes colEnd to max + 1");
+const mergedBackward = GridEngine.mergeCellsToItem(
+  3,
+  3,
+  1,
+  2,
+  "main",
+  "#10b981"
+);
+assertEqual(
+  mergedBackward.rowStart,
+  1,
+  "backward drag normalizes rowStart to min"
+);
+assertEqual(
+  mergedBackward.rowEnd,
+  4,
+  "backward drag normalizes rowEnd to max + 1"
+);
+assertEqual(
+  mergedBackward.colStart,
+  2,
+  "backward drag normalizes colStart to min"
+);
+assertEqual(
+  mergedBackward.colEnd,
+  4,
+  "backward drag normalizes colEnd to max + 1"
+);
 
 // ── Grid Template Areas ──
 heading("buildTemplateAreas");
 
 const areasString = GridEngine.buildTemplateAreas(3, 3, testItems);
 const expectedAreas = `"header header header"\n    "sidebar main main"\n    "footer footer footer"`;
-assertEqual(areasString, expectedAreas, "builds 2D grid-template-areas matrix string");
+assertEqual(
+  areasString,
+  expectedAreas,
+  "builds 2D grid-template-areas matrix string"
+);
 
 // Empty or unassigned cells
 const partialItems = [
@@ -197,7 +237,10 @@ const config = {
 
 const generatedCss = GridEngine.generateCSS(config, testItems);
 
-assert(generatedCss.includes("display: grid;"), "CSS output includes display: grid");
+assert(
+  generatedCss.includes("display: grid;"),
+  "CSS output includes display: grid"
+);
 assert(
   generatedCss.includes("grid-template-areas:"),
   "CSS output includes grid-template-areas"
@@ -219,11 +262,20 @@ assert(
 heading("generateHTML & generateCode");
 
 const htmlOutput = GridEngine.generateHTML(testItems, true);
-assert(htmlOutput.includes('<div class="grid-container">'), "HTML contains grid-container");
-assert(htmlOutput.includes('<div class="header">header</div>'), "HTML contains semantic area classes");
+assert(
+  htmlOutput.includes('<div class="grid-container">'),
+  "HTML contains grid-container"
+);
+assert(
+  htmlOutput.includes('<div class="header">header</div>'),
+  "HTML contains semantic area classes"
+);
 
 const bothCode = GridEngine.generateCode("both", config, testItems);
-assert(bothCode.includes("<!-- HTML -->") && bothCode.includes("/* CSS */"), "exports both tabs");
+assert(
+  bothCode.includes("<!-- HTML -->") && bothCode.includes("/* CSS */"),
+  "exports both tabs"
+);
 
 // ── Preset Layouts ──
 heading("PRESETS");
@@ -238,4 +290,3 @@ console.log(`\n─────────────────────�
 console.log(`  Results: ${passed} passed, ${failed} failed`);
 console.log(`────────────────────────────────────────\n`);
 process.exit(failed > 0 ? 1 : 0);
-

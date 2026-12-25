@@ -38,6 +38,7 @@ audio-spectrogram-analyzer/
 ## System / Project Architecture Overview
 
 The application is split into specialized modules with clear responsibilities:
+
 - `AudioProcessor` owns the Web Audio graph, source routing, time-domain and frequency data acquisition, and harmonic peak calculations.
 - `scale.js` provides pure mathematical frequency conversions (Linear, Log, Mel), chromatic note mapping, and the YIN pitch detection algorithm.
 - `SpectrogramVisualizer` manages canvas lifecycle, hover cursor interaction, and delegates pixel processing to `visualizer-worker.js` via `transferControlToOffscreen()` (falling back to main-thread Canvas 2D if unsupported).
@@ -66,15 +67,15 @@ graph TD
 
 ## Component Breakdown
 
-| Component                   | Responsibility                                                                                                                                                              |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scale.js`                  | Pure mathematical conversions for Linear/Logarithmic/Mel scales, YIN autocorrelation pitch detection, chromatic 12-TET note conversion, dBFS math, and tick generation.     |
+| Component                   | Responsibility                                                                                                                                                                |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scale.js`                  | Pure mathematical conversions for Linear/Logarithmic/Mel scales, YIN autocorrelation pitch detection, chromatic 12-TET note conversion, dBFS math, and tick generation.       |
 | `AudioProcessor`            | Creates `AudioContext`, routes mic/file audio, manages `AnalyserNode`, extracts time/frequency buffers, runs pitch detection, calculates harmonic peaks, and exposes streams. |
-| `SpectrogramVisualizer`     | Orchestrates visualizer lifecycle, manages mouse/pointer hover coordinates, delegates rendering to `visualizer-worker.js`, and provides main-thread Canvas 2D fallback.     |
-| `SpectrogramWorkerRenderer` | Worker-scope renderer (`visualizer-worker.js`) executing pixel mapping, waterfall scrolling, crosshair rendering, and axes compositing off the main UI thread.             |
-| `recorder.js`               | Binds DOM controls, updates the Chromatic Tuner HUD and hover tooltip, manages `MediaRecorder`, creates download blobs, and cleans up audio on unload.                    |
-| `index.html`                | Provides audio source, FFT size, and Scale selectors, Chromatic Tuner HUD, canvas container with hover tooltip, dBFS legend, and error banner.                            |
-| `style.css`                 | Defines responsive layout, Tuner card & cent meter, glassmorphic hover tooltip, theme palettes, and calibrated legends.                                                     |
+| `SpectrogramVisualizer`     | Orchestrates visualizer lifecycle, manages mouse/pointer hover coordinates, delegates rendering to `visualizer-worker.js`, and provides main-thread Canvas 2D fallback.       |
+| `SpectrogramWorkerRenderer` | Worker-scope renderer (`visualizer-worker.js`) executing pixel mapping, waterfall scrolling, crosshair rendering, and axes compositing off the main UI thread.                |
+| `recorder.js`               | Binds DOM controls, updates the Chromatic Tuner HUD and hover tooltip, manages `MediaRecorder`, creates download blobs, and cleans up audio on unload.                        |
+| `index.html`                | Provides audio source, FFT size, and Scale selectors, Chromatic Tuner HUD, canvas container with hover tooltip, dBFS legend, and error banner.                                |
+| `style.css`                 | Defines responsive layout, Tuner card & cent meter, glassmorphic hover tooltip, theme palettes, and calibrated legends.                                                       |
 
 ## Data Flow / Execution Flow
 
@@ -117,17 +118,17 @@ graph TD
 
 ## File Responsibilities
 
-| File                 | Responsibility                                                                                                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `index.html`         | Declares UI controls, scale selector, Chromatic Tuner HUD, canvas container with hover tooltip, and dBFS legend.                                                        |
-| `style.css`          | Defines styling for control groups, Tuner card and animated cent meter, glassmorphism hover tooltip, and colormaps.                                                        |
-| `scale.js`           | Provides mathematical conversions for Linear/Log/Mel scales, chromatic 12-TET note conversion, YIN pitch detection, and dBFS conversions.                               |
-| `audio-processor.js` | Manages the Web Audio graph, acquires microphone/file streams, exposes time-domain and frequency data, and calculates harmonic peak overtones.                           |
-| `visualizer.js`      | Coordinates visualizer lifecycle, manages canvas hover listeners, delegates to `visualizer-worker.js`, and provides main-thread fallback rendering.                       |
-| `visualizer-worker.js`| Executes off-thread pixel mapping, waterfall scrolling, crosshair guidelines, and frame compositing on an `OffscreenCanvas`.                                             |
-| `recorder.js`        | Connects UI controls to the audio processor and visualizer, handles Tuner HUD and hover tooltip DOM updates, and manages `MediaRecorder`.                              |
-| `thumbnail.svg`      | Preview artwork for the project registry.                                                                                                                                |
-| `ARCHITECTURE.md`    | Comprehensive architecture specification and design documentation.                                                                                                       |
+| File                   | Responsibility                                                                                                                                      |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`           | Declares UI controls, scale selector, Chromatic Tuner HUD, canvas container with hover tooltip, and dBFS legend.                                    |
+| `style.css`            | Defines styling for control groups, Tuner card and animated cent meter, glassmorphism hover tooltip, and colormaps.                                 |
+| `scale.js`             | Provides mathematical conversions for Linear/Log/Mel scales, chromatic 12-TET note conversion, YIN pitch detection, and dBFS conversions.           |
+| `audio-processor.js`   | Manages the Web Audio graph, acquires microphone/file streams, exposes time-domain and frequency data, and calculates harmonic peak overtones.      |
+| `visualizer.js`        | Coordinates visualizer lifecycle, manages canvas hover listeners, delegates to `visualizer-worker.js`, and provides main-thread fallback rendering. |
+| `visualizer-worker.js` | Executes off-thread pixel mapping, waterfall scrolling, crosshair guidelines, and frame compositing on an `OffscreenCanvas`.                        |
+| `recorder.js`          | Connects UI controls to the audio processor and visualizer, handles Tuner HUD and hover tooltip DOM updates, and manages `MediaRecorder`.           |
+| `thumbnail.svg`        | Preview artwork for the project registry.                                                                                                           |
+| `ARCHITECTURE.md`      | Comprehensive architecture specification and design documentation.                                                                                  |
 
 ## Design Decisions
 

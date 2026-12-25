@@ -1,128 +1,180 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Calculate IPv4 and IPv6 CIDR network ranges, netmasks, wildcard masks, bitwise layouts, IP containment checks, and VLSM subnet allocations using BigInt math." />
+    <meta
+      name="description"
+      content="Calculate IPv4 and IPv6 CIDR network ranges, netmasks, wildcard masks, bitwise layouts, IP containment checks, and VLSM subnet allocations using BigInt math."
+    />
     <title>DNS & CIDR Subnet Bitwise Calculator — Cradle</title>
     <link rel="stylesheet" href="style.css" />
-</head>
+    <link rel="canonical" href="https://cradle-zeta.vercel.app/projects/dev-tools/cidr-subnet-calculator/" />
+    <meta property="og:title" content="DNS & CIDR Subnet Bitwise Calculator — Cradle" />
+    <meta property="og:description" content="Calculate IPv4 and IPv6 CIDR network ranges, netmasks, wildcard masks, bitwise layouts, IP containment checks, and VLSM subnet allocations using BigInt math." />
+    <meta property="og:url" content="https://cradle-zeta.vercel.app/projects/dev-tools/cidr-subnet-calculator/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
+  </head>
 
-<body>
+  <body>
     <header class="mini-header">
-        <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
-                ← Back to Home
-            </a>
-        </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
-            title="Toggle light or dark theme">
-            Toggle Theme
-        </button>
+      <nav aria-label="Breadcrumb">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+        >
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
     </header>
 
     <main class="cidr-app">
-        <section class="cidr-hero">
-            <h1>CIDR Subnet & Bitwise Network Calculator</h1>
-            <p>
-                <code>BigInt</code>-backed IPv4 and IPv6 CIDR analyzer computing network
-                boundaries, netmasks, wildcard masks, binary prefix/host bitmaps, IP
-                containment checks, and VLSM subnet splits.
-            </p>
-        </section>
+      <section class="cidr-hero">
+        <h1>CIDR Subnet & Bitwise Network Calculator</h1>
+        <p>
+          <code>BigInt</code>-backed IPv4 and IPv6 CIDR analyzer computing
+          network boundaries, netmasks, wildcard masks, binary prefix/host
+          bitmaps, IP containment checks, and VLSM subnet splits.
+        </p>
+      </section>
 
-        <section class="cidr-card" aria-label="CIDR Block Input">
-            <div class="input-bar">
-                <div class="field-group cidr-field">
-                    <label for="cidr-input">IPv4 or IPv6 CIDR Block</label>
-                    <input id="cidr-input" type="text" value="192.168.10.42/24" spellcheck="false" autocomplete="off" />
-                </div>
+      <section class="cidr-card" aria-label="CIDR Block Input">
+        <div class="input-bar">
+          <div class="field-group cidr-field">
+            <label for="cidr-input">IPv4 or IPv6 CIDR Block</label>
+            <input
+              id="cidr-input"
+              type="text"
+              value="192.168.10.42/24"
+              spellcheck="false"
+              autocomplete="off"
+            />
+          </div>
 
-                <div class="preset-row" role="group" aria-label="Sample CIDR Blocks">
-                    <button type="button" class="chip" data-cidr="192.168.10.42/24">
-                        IPv4 /24
-                    </button>
-                    <button type="button" class="chip" data-cidr="10.24.0.0/20">
-                        IPv4 /20 Supernet
-                    </button>
-                    <button type="button" class="chip" data-cidr="172.16.5.10/31">
-                        IPv4 /31 PtP
-                    </button>
-                    <button type="button" class="chip" data-cidr="2001:db8:85a3::8a2e:370:7334/64">
-                        IPv6 /64
-                    </button>
-                </div>
+          <div class="preset-row" role="group" aria-label="Sample CIDR Blocks">
+            <button type="button" class="chip" data-cidr="192.168.10.42/24">
+              IPv4 /24
+            </button>
+            <button type="button" class="chip" data-cidr="10.24.0.0/20">
+              IPv4 /20 Supernet
+            </button>
+            <button type="button" class="chip" data-cidr="172.16.5.10/31">
+              IPv4 /31 PtP
+            </button>
+            <button
+              type="button"
+              class="chip"
+              data-cidr="2001:db8:85a3::8a2e:370:7334/64"
+            >
+              IPv6 /64
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="cidr-status"
+          class="status-banner"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <dl id="cidr-metrics" class="metrics-grid"></dl>
+
+        <div class="binary-box">
+          <div class="binary-row">
+            <span class="bin-label">Address Bits</span>
+            <code id="bin-address" class="bin-value"></code>
+          </div>
+          <div class="binary-row">
+            <span class="bin-label">Netmask Bits</span>
+            <code id="bin-mask" class="bin-value"></code>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="tools-grid"
+        aria-label="Containment and Subnet Partitioning Tools"
+      >
+        <article class="cidr-card">
+          <h2>IP Containment & Equal Prefix Split</h2>
+
+          <div class="field-group">
+            <label for="check-ip-input">Test IP Address Membership</label>
+            <div class="inline-row">
+              <input
+                id="check-ip-input"
+                type="text"
+                value="192.168.10.200"
+                spellcheck="false"
+              />
+              <span id="membership-badge" class="badge">Inside</span>
             </div>
+          </div>
 
-            <div id="cidr-status" class="status-banner" role="status" aria-live="polite"></div>
-
-            <dl id="cidr-metrics" class="metrics-grid"></dl>
-
-            <div class="binary-box">
-                <div class="binary-row">
-                    <span class="bin-label">Address Bits</span>
-                    <code id="bin-address" class="bin-value"></code>
-                </div>
-                <div class="binary-row">
-                    <span class="bin-label">Netmask Bits</span>
-                    <code id="bin-mask" class="bin-value"></code>
-                </div>
+          <div class="split-section">
+            <div class="inline-row">
+              <div class="field-group">
+                <label for="split-prefix-input"
+                  >Split Into Target Prefix (/)</label
+                >
+                <input
+                  id="split-prefix-input"
+                  type="number"
+                  min="1"
+                  max="128"
+                  value="26"
+                />
+              </div>
+              <button
+                type="button"
+                id="run-split-btn"
+                class="btn-primary align-end"
+              >
+                Split Equal Subnets
+              </button>
             </div>
-        </section>
+            <div id="equal-subnets-wrap" class="table-wrap"></div>
+          </div>
+        </article>
 
-        <section class="tools-grid" aria-label="Containment and Subnet Partitioning Tools">
-            <article class="cidr-card">
-                <h2>IP Containment & Equal Prefix Split</h2>
+        <article class="cidr-card">
+          <h2>VLSM Variable-Length Subnet Allocator (IPv4)</h2>
+          <p class="helper-text">
+            Enter comma-separated host requirements (<code>Name:Hosts</code> or
+            host counts). Blocks are sorted largest-first and aligned on
+            power-of-two boundaries.
+          </p>
 
-                <div class="field-group">
-                    <label for="check-ip-input">Test IP Address Membership</label>
-                    <div class="inline-row">
-                        <input id="check-ip-input" type="text" value="192.168.10.200" spellcheck="false" />
-                        <span id="membership-badge" class="badge">Inside</span>
-                    </div>
-                </div>
+          <div class="field-group">
+            <label for="vlsm-input">Subnet Host Requirements</label>
+            <textarea id="vlsm-input" rows="3" spellcheck="false">
+Engineering: 60, Operations: 28, Staging: 12, Uplinks: 2</textarea>
+          </div>
 
-                <div class="split-section">
-                    <div class="inline-row">
-                        <div class="field-group">
-                            <label for="split-prefix-input">Split Into Target Prefix (/)</label>
-                            <input id="split-prefix-input" type="number" min="1" max="128" value="26" />
-                        </div>
-                        <button type="button" id="run-split-btn" class="btn-primary align-end">
-                            Split Equal Subnets
-                        </button>
-                    </div>
-                    <div id="equal-subnets-wrap" class="table-wrap"></div>
-                </div>
-            </article>
+          <button type="button" id="run-vlsm-btn" class="btn-primary">
+            Allocate VLSM Subnets
+          </button>
 
-            <article class="cidr-card">
-                <h2>VLSM Variable-Length Subnet Allocator (IPv4)</h2>
-                <p class="helper-text">
-                    Enter comma-separated host requirements (<code>Name:Hosts</code> or host
-                    counts). Blocks are sorted largest-first and aligned on power-of-two boundaries.
-                </p>
-
-                <div class="field-group">
-                    <label for="vlsm-input">Subnet Host Requirements</label>
-                    <textarea id="vlsm-input" rows="3"
-                        spellcheck="false">Engineering: 60, Operations: 28, Staging: 12, Uplinks: 2</textarea>
-                </div>
-
-                <button type="button" id="run-vlsm-btn" class="btn-primary">
-                    Allocate VLSM Subnets
-                </button>
-
-                <div id="vlsm-error" class="error-note" hidden></div>
-                <div id="vlsm-table-wrap" class="table-wrap"></div>
-            </article>
-        </section>
+          <div id="vlsm-error" class="error-note" hidden></div>
+          <div id="vlsm-table-wrap" class="table-wrap"></div>
+        </article>
+      </section>
     </main>
 
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-</body>
-
+    <script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
+  </body>
 </html>

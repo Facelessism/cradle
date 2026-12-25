@@ -13,3 +13,4 @@ projects/instruments/adsr-synth-studio/
 ├── script.js         # Polyphonic Web Audio voice manager, SVG updater, and keyboard/pointer handler
 ├── style.css         # Responsive light/dark theme styling using Cradle tokens
 └── synthMath.js      # Pure MIDI-to-frequency converter, parameter validator, and SVG envelope builder
+```

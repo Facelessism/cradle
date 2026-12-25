@@ -13,3 +13,4 @@ projects/aiml/perceptron-boundary-lab/
 ├── mlpEngine.js      # Pure JavaScript MLP forward/backward propagation and dataset generator
 ├── script.js         # Interactive decision boundary heatmap, loss chart, and training loop
 └── style.css         # Responsive light/dark theme styling using Cradle tokens
+```

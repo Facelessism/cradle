@@ -551,7 +551,6 @@ test("Service Worker offline fetch handles bare URL without slash when index.htm
   assert.equal(matched.body, "Snake Game Content");
 });
 
- feat/1313-offline-first-recovery
 // Connection status behavior
 test("Connection status handles offline, recovery, timeout, and cleanup", async () => {
   const source = fs.readFileSync(
@@ -641,6 +640,8 @@ test("Connection status handles offline, recovery, timeout, and cleanup", async 
   } finally {
     global.window = originalWindow;
     global.document = originalDocument;
+  }
+});
 
 test("Service Worker fetch handler serves fresh runtime copy offline, not the stale precached shell (#1335)", async () => {
   const swPath = require.resolve("../sw.js");
@@ -722,7 +723,11 @@ test("Service Worker fetch handler serves fresh runtime copy offline, not the st
 
     const dispatch = async url => {
       let promise;
+      let lifetime;
       listeners.fetch({
+        waitUntil: task => {
+          lifetime = task;
+        },
         request: {
           url,
           method: "GET",
@@ -733,12 +738,13 @@ test("Service Worker fetch handler serves fresh runtime copy offline, not the st
           promise = responsePromise;
         },
       });
-      return (await promise).body;
+      const response = await promise;
+      await lifetime;
+      return response.body;
     };
 
     online = true;
     assert.match(await dispatch(targetUrl), /^NEW:/);
-    await new Promise(resolve => setTimeout(resolve, 10));
 
     online = false;
     assert.match(
@@ -752,6 +758,5 @@ test("Service Worker fetch handler serves fresh runtime copy offline, not the st
     else global.self = previousSelf;
     global.caches = previousCaches;
     global.fetch = previousFetch;
-
   }
 });

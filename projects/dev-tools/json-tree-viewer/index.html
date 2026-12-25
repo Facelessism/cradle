@@ -116,7 +116,9 @@
           <!-- Real-Time JSONPath Filter Bar -->
           <div class="jsonpath-bar" id="jsonPathBar">
             <div class="jsonpath-input-group">
-              <span class="jsonpath-icon" title="JSONPath Query Evaluator">💲</span>
+              <span class="jsonpath-icon" title="JSONPath Query Evaluator"
+                >💲</span
+              >
               <input
                 type="text"
                 id="jsonPathInput"
@@ -140,20 +142,55 @@
                 class="jsonpath-badge badge-idle"
                 role="status"
                 aria-live="polite"
-              >Ready</span>
+                >Ready</span
+              >
               <div id="jsonPathNav" class="jsonpath-nav" hidden>
-                <button id="prevMatchBtn" class="jsonpath-nav-btn" title="Previous match (Shift+Enter)" aria-label="Previous match">▲</button>
-                <span id="matchIndexDisplay" class="jsonpath-match-index">1/1</span>
-                <button id="nextMatchBtn" class="jsonpath-nav-btn" title="Next match (Enter)" aria-label="Next match">▼</button>
+                <button
+                  id="prevMatchBtn"
+                  class="jsonpath-nav-btn"
+                  title="Previous match (Shift+Enter)"
+                  aria-label="Previous match"
+                >
+                  ▲
+                </button>
+                <span id="matchIndexDisplay" class="jsonpath-match-index"
+                  >1/1</span
+                >
+                <button
+                  id="nextMatchBtn"
+                  class="jsonpath-nav-btn"
+                  title="Next match (Enter)"
+                  aria-label="Next match"
+                >
+                  ▼
+                </button>
               </div>
             </div>
             <div class="jsonpath-presets">
               <span class="presets-label">Presets:</span>
-              <button type="button" class="preset-chip" data-query="$.features[*].name">$.features[*].name</button>
-              <button type="button" class="preset-chip" data-query="$..status">$..status</button>
-              <button type="button" class="preset-chip" data-query="$.config.*">$.config.*</button>
-              <button type="button" class="preset-chip" data-query="$..name">$..name</button>
-              <button type="button" class="preset-chip" data-query="$.features[?(@.status == 'active')]">$.features[?(@.status == 'active')]</button>
+              <button
+                type="button"
+                class="preset-chip"
+                data-query="$.features[*].name"
+              >
+                $.features[*].name
+              </button>
+              <button type="button" class="preset-chip" data-query="$..status">
+                $..status
+              </button>
+              <button type="button" class="preset-chip" data-query="$.config.*">
+                $.config.*
+              </button>
+              <button type="button" class="preset-chip" data-query="$..name">
+                $..name
+              </button>
+              <button
+                type="button"
+                class="preset-chip"
+                data-query="$.features[?(@.status == 'active')]"
+              >
+                $.features[?(@.status == 'active')]
+              </button>
             </div>
           </div>
 
@@ -190,19 +227,40 @@
       </div>
 
       <!-- Interactive Hover Tooltip for Real-Time Path & Subtree Copy -->
-      <div id="treeHoverTooltip" class="tree-hover-tooltip" hidden role="tooltip" aria-hidden="true">
+      <div
+        id="treeHoverTooltip"
+        class="tree-hover-tooltip"
+        hidden
+        role="tooltip"
+        aria-hidden="true"
+      >
         <div class="tooltip-header">
           <span class="tooltip-tag">Code Reference</span>
           <code class="tooltip-codepath" id="tooltipCodePath">data</code>
         </div>
         <div class="tooltip-actions">
-          <button type="button" class="tooltip-action-btn" id="tooltipCopyCodeBtn" title="Copy code path (e.g. data.users[0].address.city)">
+          <button
+            type="button"
+            class="tooltip-action-btn"
+            id="tooltipCopyCodeBtn"
+            title="Copy code path (e.g. data.users[0].address.city)"
+          >
             📋 Copy Path
           </button>
-          <button type="button" class="tooltip-action-btn" id="tooltipCopyJsonPathBtn" title="Copy JSONPath (e.g. $.users[0].address.city)">
+          <button
+            type="button"
+            class="tooltip-action-btn"
+            id="tooltipCopyJsonPathBtn"
+            title="Copy JSONPath (e.g. $.users[0].address.city)"
+          >
             💲 JSONPath
           </button>
-          <button type="button" class="tooltip-action-btn" id="tooltipCopySubtreeBtn" title="Copy subtree JSON">
+          <button
+            type="button"
+            class="tooltip-action-btn"
+            id="tooltipCopySubtreeBtn"
+            title="Copy subtree JSON"
+          >
             📦 Copy Subtree
           </button>
         </div>

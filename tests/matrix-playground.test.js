@@ -162,7 +162,9 @@ test("MatrixEngine computes step-by-step Gauss-Jordan row reduction", () => {
   ]);
 
   // Check step annotation and properties
-  const scaleOrElimStep = steps.find(s => s.type === "eliminate" || s.type === "scale");
+  const scaleOrElimStep = steps.find(
+    s => s.type === "eliminate" || s.type === "scale"
+  );
   assert.ok(scaleOrElimStep);
   assert.ok(typeof scaleOrElimStep.annotation === "string");
   assert.ok(Array.isArray(scaleOrElimStep.activeRows));

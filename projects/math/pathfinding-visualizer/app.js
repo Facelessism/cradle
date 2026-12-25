@@ -33,8 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateControlsState() {
     const algo = algorithmSelect.value;
-    const isHeuristicAlgo =
-      algo === "astar" || algo === "bidirectional-astar";
+    const isHeuristicAlgo = algo === "astar" || algo === "bidirectional-astar";
 
     if (heuristicGroup) {
       heuristicGroup.classList.toggle("disabled", !isHeuristicAlgo);

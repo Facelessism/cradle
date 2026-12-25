@@ -16,7 +16,10 @@
   "use strict";
 
   class SampleLoadError extends Error {
-    constructor(message, { type = "UNKNOWN", url = "", status = null, originalError = null } = {}) {
+    constructor(
+      message,
+      { type = "UNKNOWN", url = "", status = null, originalError = null } = {}
+    ) {
       super(message);
       this.name = "SampleLoadError";
       this.type = type; // 'NOT_FOUND' | 'CORS' | 'NETWORK' | 'DECODE' | 'FORBIDDEN' | 'SERVER_ERROR' | 'INVALID_INPUT' | 'ABORTED'
@@ -90,7 +93,8 @@
     const fetchFn =
       options.fetchFn ||
       (typeof fetch === "function" ? fetch : null) ||
-      (typeof globalThis !== "undefined" && typeof globalThis.fetch === "function"
+      (typeof globalThis !== "undefined" &&
+      typeof globalThis.fetch === "function"
         ? globalThis.fetch
         : null);
 
@@ -327,4 +331,3 @@
     loadSampleMap,
   };
 });
-

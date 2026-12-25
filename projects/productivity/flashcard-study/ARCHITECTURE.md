@@ -54,7 +54,7 @@ graph TD
 | File                 | Responsibility                                                                                                                                  |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `index.html`         | Page structure: stats bar, deck grid, study view with flashcard, 3 modals (deck, card, detail), import/export buttons, footer                   |
-| `flashcardEngine.js` | Pure import validation, card duplicate detection, and intelligent deck/card merging for browser and Node.js testing                           |
+| `flashcardEngine.js` | Pure import validation, card duplicate detection, and intelligent deck/card merging for browser and Node.js testing                             |
 | `script.js`          | All application logic: data persistence, deck/card CRUD, study mode with shuffle and scoring, flip animation, import/export, keyboard shortcuts |
 | `style.css`          | Visual design: deck cards with progress bars, 3D flashcard flip, modals, responsive grid, Cradle token usage                                    |
 

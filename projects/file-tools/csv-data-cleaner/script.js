@@ -141,19 +141,23 @@ function renderProfiles(profiles, anomalies = []) {
   // Count anomalies per column
   const anomalyCountPerCol = new Map();
   anomalies.forEach(a => {
-    anomalyCountPerCol.set(a.columnIndex, (anomalyCountPerCol.get(a.columnIndex) || 0) + 1);
+    anomalyCountPerCol.set(
+      a.columnIndex,
+      (anomalyCountPerCol.get(a.columnIndex) || 0) + 1
+    );
   });
 
-  const cardsHtml = profiles.map(profile => {
-    const colIdx = profile.columnIndex;
-    const typeClass = (profile.inferredType || "string").toLowerCase();
-    const anomalyCount = anomalyCountPerCol.get(colIdx) || 0;
-    const fillWidth = Math.max(0, 100 - profile.missingPct);
-    const hasMissingClass = profile.missingCount > 0 ? " has-missing" : "";
+  const cardsHtml = profiles
+    .map(profile => {
+      const colIdx = profile.columnIndex;
+      const typeClass = (profile.inferredType || "string").toLowerCase();
+      const anomalyCount = anomalyCountPerCol.get(colIdx) || 0;
+      const fillWidth = Math.max(0, 100 - profile.missingPct);
+      const hasMissingClass = profile.missingCount > 0 ? " has-missing" : "";
 
-    let statsHtml = "";
-    if (profile.inferredType === "Numeric" && profile.stats) {
-      statsHtml = `
+      let statsHtml = "";
+      if (profile.inferredType === "Numeric" && profile.stats) {
+        statsHtml = `
         <div class="profile-stats-list">
           <span>Min: <strong>${profile.stats.min ?? "—"}</strong></span>
           <span>Max: <strong>${profile.stats.max ?? "—"}</strong></span>
@@ -161,8 +165,8 @@ function renderProfiles(profiles, anomalies = []) {
           <span>Median: <strong>${profile.stats.median ?? "—"}</strong></span>
         </div>
       `;
-    } else {
-      statsHtml = `
+      } else {
+        statsHtml = `
         <div class="profile-stats-list">
           <span>Distinct: <strong>${profile.uniqueCount}</strong></span>
           <span>Non-empty: <strong>${profile.nonBlankCount}</strong></span>
@@ -170,13 +174,14 @@ function renderProfiles(profiles, anomalies = []) {
           <span>Missing: <strong>${profile.missingCount}</strong></span>
         </div>
       `;
-    }
+      }
 
-    const anomalyTag = anomalyCount > 0
-      ? `<span class="profile-anomaly-tag has-anomalies">⚠️ ${anomalyCount} anomaly${anomalyCount > 1 ? "ies" : ""} flagged</span>`
-      : `<span class="profile-anomaly-tag clean">✓ Clean</span>`;
+      const anomalyTag =
+        anomalyCount > 0
+          ? `<span class="profile-anomaly-tag has-anomalies">⚠️ ${anomalyCount} anomaly${anomalyCount > 1 ? "ies" : ""} flagged</span>`
+          : `<span class="profile-anomaly-tag clean">✓ Clean</span>`;
 
-    return `
+      return `
       <article class="profile-card" aria-label="Profile for column ${escapeHtml(profile.header)}">
         <div class="profile-card-header">
           <span class="profile-col-name" title="${escapeHtml(profile.header)}">${escapeHtml(profile.header)}</span>
@@ -200,12 +205,18 @@ function renderProfiles(profiles, anomalies = []) {
         </div>
       </article>
     `;
-  }).join("");
+    })
+    .join("");
 
   columnProfilesWrap.innerHTML = cardsHtml;
 }
 
-function renderTable(dataset, missingValues = [], anomalies = [], profiles = []) {
+function renderTable(
+  dataset,
+  missingValues = [],
+  anomalies = [],
+  profiles = []
+) {
   if (!tableWrap || !previewMeta) return;
 
   if (!dataset || !dataset.headers || !dataset.headers.length) {
@@ -276,12 +287,13 @@ function renderTable(dataset, missingValues = [], anomalies = [], profiles = [])
     </tr>
   `;
 
-  const headersHtml = dataset.headers.map((header, colIdx) => {
-    const prof = profileMap.get(colIdx);
-    const typeLabel = prof ? prof.inferredType : "String";
-    const typeClass = typeLabel.toLowerCase();
+  const headersHtml = dataset.headers
+    .map((header, colIdx) => {
+      const prof = profileMap.get(colIdx);
+      const typeLabel = prof ? prof.inferredType : "String";
+      const typeClass = typeLabel.toLowerCase();
 
-    return `
+      return `
       <th>
         <div class="th-content">
           <span>${escapeHtml(header)}</span>
@@ -289,7 +301,8 @@ function renderTable(dataset, missingValues = [], anomalies = [], profiles = [])
         </div>
       </th>
     `;
-  }).join("");
+    })
+    .join("");
 
   tableWrap.innerHTML = `
     <table>
@@ -368,10 +381,14 @@ function cleanCsv() {
         "success"
       );
     } else {
-      const anomalyNote = result.summary.anomaliesCount > 0
-        ? ` (${result.summary.anomaliesCount} anomalies flagged)`
-        : "";
-      setMessage(`CSV cleaned & profiled successfully${anomalyNote}.`, "success");
+      const anomalyNote =
+        result.summary.anomaliesCount > 0
+          ? ` (${result.summary.anomaliesCount} anomalies flagged)`
+          : "";
+      setMessage(
+        `CSV cleaned & profiled successfully${anomalyNote}.`,
+        "success"
+      );
     }
   } catch (error) {
     cleanedDataset = null;
@@ -390,7 +407,8 @@ function applyImputation() {
   }
   if (!cleanedDataset) return;
 
-  const strategy = (imputeStrategySelect && imputeStrategySelect.value) || "auto";
+  const strategy =
+    (imputeStrategySelect && imputeStrategySelect.value) || "auto";
   const result = CsvCleaner.imputeMissingValues(cleanedDataset, { strategy });
 
   cleanedDataset = result.dataset;
@@ -440,7 +458,10 @@ function applyDeduplication() {
   }
 
   cleanCsv();
-  setMessage(`Deduplicated dataset: removed ${removed} duplicate row(s).`, "success");
+  setMessage(
+    `Deduplicated dataset: removed ${removed} duplicate row(s).`,
+    "success"
+  );
 }
 
 function downloadCleanedCsv() {
@@ -480,7 +501,10 @@ function downloadCleanedJson() {
     }
     if (!cleanedDataset) return;
 
-    const json = CsvCleaner.exportJson(cleanedDataset, { typed: true, indent: 2 });
+    const json = CsvCleaner.exportJson(cleanedDataset, {
+      typed: true,
+      indent: 2,
+    });
     const blob = new Blob([json], {
       type: "application/json;charset=utf-8",
     });
@@ -510,7 +534,10 @@ async function copyCleanedJson() {
     }
     if (!cleanedDataset) return;
 
-    const json = CsvCleaner.exportJson(cleanedDataset, { typed: true, indent: 2 });
+    const json = CsvCleaner.exportJson(cleanedDataset, {
+      typed: true,
+      indent: 2,
+    });
 
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       await navigator.clipboard.writeText(json);
@@ -562,7 +589,8 @@ if (fileInput) {
 
 if (cleanBtn) cleanBtn.addEventListener("click", cleanCsv);
 if (downloadBtn) downloadBtn.addEventListener("click", downloadCleanedCsv);
-if (downloadJsonBtn) downloadJsonBtn.addEventListener("click", downloadCleanedJson);
+if (downloadJsonBtn)
+  downloadJsonBtn.addEventListener("click", downloadCleanedJson);
 if (copyJsonBtn) copyJsonBtn.addEventListener("click", copyCleanedJson);
 if (imputeBtn) imputeBtn.addEventListener("click", applyImputation);
 if (normalizeBtn) normalizeBtn.addEventListener("click", applyNormalization);

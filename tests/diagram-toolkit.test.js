@@ -67,11 +67,17 @@ function createMockEnvironment() {
     mockDocument,
     mockElement,
     getWindowListenerCount: (type = null) =>
-      type ? windowListeners.filter(l => l.type === type).length : windowListeners.length,
+      type
+        ? windowListeners.filter(l => l.type === type).length
+        : windowListeners.length,
     getDocumentListenerCount: (type = null) =>
-      type ? documentListeners.filter(l => l.type === type).length : documentListeners.length,
+      type
+        ? documentListeners.filter(l => l.type === type).length
+        : documentListeners.length,
     getElementListenerCount: (type = null) =>
-      type ? elementListeners.filter(l => l.type === type).length : elementListeners.length,
+      type
+        ? elementListeners.filter(l => l.type === type).length
+        : elementListeners.length,
     windowListeners,
     documentListeners,
     elementListeners,
@@ -108,7 +114,11 @@ describe("DiagramToolkit: Static Syntax Generators", () => {
       { group: "Backend", nodes: [{ id: "api", label: "API Gateway" }] },
     ];
     const connections = [{ from: "ui", to: "api", label: "HTTPS" }];
-    const arch = DiagramToolkit.generateArchitecture("System Architecture", components, connections);
+    const arch = DiagramToolkit.generateArchitecture(
+      "System Architecture",
+      components,
+      connections
+    );
 
     assert.ok(arch.startsWith("graph TB\n    subgraph System Architecture\n"));
     assert.ok(arch.includes('ui["Web UI"]'));
@@ -117,9 +127,7 @@ describe("DiagramToolkit: Static Syntax Generators", () => {
   });
 
   it("generateMindMap formats root and branches", () => {
-    const branches = [
-      { branch: "Planning", subtopics: ["Scope", "Budget"] },
-    ];
+    const branches = [{ branch: "Planning", subtopics: ["Scope", "Budget"] }];
     const mindmap = DiagramToolkit.generateMindMap("Cradle", branches);
 
     assert.ok(mindmap.startsWith('mindmap\n  root(("Cradle"))\n'));
@@ -198,7 +206,10 @@ describe("DiagramToolkit: Lifecycle & Event Listener Cleanup", () => {
     // Listener counts must NOT double
     assert.equal(env.getWindowListenerCount(), initialWindowCount);
     assert.equal(env.getDocumentListenerCount(), initialDocCount);
-    assert.equal(toolkit.getActiveListenerCount(), initialWindowCount + initialDocCount + env.getElementListenerCount());
+    assert.equal(
+      toolkit.getActiveListenerCount(),
+      initialWindowCount + initialDocCount + env.getElementListenerCount()
+    );
 
     toolkit.teardown();
     assert.equal(env.getWindowListenerCount(), 0);
@@ -229,18 +240,30 @@ describe("DiagramToolkit: Lifecycle & Event Listener Cleanup", () => {
     const baseWindowListeners = env.getWindowListenerCount();
 
     // Start drag gesture
-    env.mockElement.dispatchEvent({ type: "pointerdown", clientX: 100, clientY: 100 });
+    env.mockElement.dispatchEvent({
+      type: "pointerdown",
+      clientX: 100,
+      clientY: 100,
+    });
     assert.ok(env.getWindowListenerCount("pointermove") >= 1);
     assert.ok(env.getWindowListenerCount("pointerup") >= 1);
 
     // End drag gesture
-    env.mockWindow.dispatchEvent({ type: "pointerup", clientX: 150, clientY: 150 });
+    env.mockWindow.dispatchEvent({
+      type: "pointerup",
+      clientX: 150,
+      clientY: 150,
+    });
     assert.equal(env.getWindowListenerCount("pointermove"), 0);
     assert.equal(env.getWindowListenerCount("pointerup"), 0);
     assert.equal(env.getWindowListenerCount(), baseWindowListeners);
 
     // Teardown during an active drag cleans up gesture listeners immediately
-    env.mockElement.dispatchEvent({ type: "pointerdown", clientX: 100, clientY: 100 });
+    env.mockElement.dispatchEvent({
+      type: "pointerdown",
+      clientX: 100,
+      clientY: 100,
+    });
     assert.ok(env.getWindowListenerCount("pointermove") >= 1);
 
     toolkit.teardown();
@@ -274,4 +297,3 @@ describe("DiagramToolkit: Lifecycle & Event Listener Cleanup", () => {
     assert.equal(toolkit.getActiveListenerCount(), 0);
   });
 });
-

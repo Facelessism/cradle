@@ -46,9 +46,9 @@ flowchart TD
 
 ## Component Breakdown
 
-| File                 | Role                                                                                                               |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `storageEngine.js`   | Data type detection, byte footprint calculation, IndexedDB inspection, and storage quota estimation.               |
+| File                 | Role                                                                                                              |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `storageEngine.js`   | Data type detection, byte footprint calculation, IndexedDB inspection, and storage quota estimation.              |
 | `storageExporter.js` | Unified multi-store JSON/CSV snapshot serialization, RFC-4180 parsing, import validation, and atomic restoration. |
 | `script.js`          | Main app controller, event routing, quota dashboard updater, IndexedDB manager, and import/export coordination.   |
 | `index.html`         | Dashboard layout, storage quota meter, search & filter toolbar, storage tab sections, input forms.                |

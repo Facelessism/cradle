@@ -71,13 +71,13 @@ graph TD
 
 ## Component Breakdown
 
-| File          | Responsibility                                                                                                                                     |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`  | UI dashboard, preset selectors, layer configurator, hyperparameter controls, diagnostics banner, and the three visualization canvases.              |
-| `script.js`   | State coordinator, canvas rendering engines (decision boundary heatmap, network topology graph, dual-curve loss/acc chart), and event listeners.  |
+| File          | Responsibility                                                                                                                                   |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index.html`  | UI dashboard, preset selectors, layer configurator, hyperparameter controls, diagnostics banner, and the three visualization canvases.           |
+| `script.js`   | State coordinator, canvas rendering engines (decision boundary heatmap, network topology graph, dual-curve loss/acc chart), and event listeners. |
 | `nnEngine.js` | Core mathematical operations: He initialization, forward pass, SGD backpropagation, gradient norm tracking, and L2 regularization.               |
-| `nnWorker.js` | Web Worker running compute-intensive mini-batch SGD and grid prediction off the main thread with state synchronization.                           |
-| `style.css`   | Dark-mode design system, interactive controls, layer buttons, legend indicators, and responsive layouts.                                          |
+| `nnWorker.js` | Web Worker running compute-intensive mini-batch SGD and grid prediction off the main thread with state synchronization.                          |
+| `style.css`   | Dark-mode design system, interactive controls, layer buttons, legend indicators, and responsive layouts.                                         |
 
 ## Data Flow / Execution Flow
 
@@ -156,10 +156,10 @@ graph TD
 
 ## Dependencies
 
-| Dependency    | Version | How loaded       | Purpose                            |
-| ------------- | ------- | ---------------- | ---------------------------------- |
-| Outfit / Inter| Latest  | Google Fonts CDN | Application typography             |
-| Font Awesome  | 6.5.0   | cdnjs CDN        | Control panel and dashboard icons  |
+| Dependency     | Version | How loaded       | Purpose                           |
+| -------------- | ------- | ---------------- | --------------------------------- |
+| Outfit / Inter | Latest  | Google Fonts CDN | Application typography            |
+| Font Awesome   | 6.5.0   | cdnjs CDN        | Control panel and dashboard icons |
 
 No machine learning frameworks (e.g. TensorFlow.js, PyTorch) or external visualization libraries are used; the neural network and rendering engines are implemented from scratch.
 

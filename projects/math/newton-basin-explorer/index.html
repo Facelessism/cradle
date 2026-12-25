@@ -1,105 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Solve complex polynomial equations via Durand-Kerner iteration and visualize Newton's method fractal basins of attraction and convergence orbits." />
-    <title>Polynomial Root Finder & Newton Fractal Basin Explorer — Cradle</title>
+    <meta
+      name="description"
+      content="Solve complex polynomial equations via Durand-Kerner iteration and visualize Newton's method fractal basins of attraction and convergence orbits."
+    />
+    <title>
+      Polynomial Root Finder & Newton Fractal Basin Explorer — Cradle
+    </title>
     <link rel="stylesheet" href="style.css" />
-</head>
+    <link rel="canonical" href="https://cradle-zeta.vercel.app/projects/math/newton-basin-explorer/" />
+    <meta property="og:title" content="Polynomial Root Finder & Newton Fractal Basin Explorer — Cradle" />
+    <meta property="og:description" content="Solve complex polynomial equations via Durand-Kerner iteration and visualize Newton's method fractal basins of attraction and convergence orbits." />
+    <meta property="og:url" content="https://cradle-zeta.vercel.app/projects/math/newton-basin-explorer/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
+  </head>
 
-<body>
+  <body>
     <header class="mini-header">
-        <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
-                ← Back to Home
-            </a>
-        </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
-            title="Toggle light or dark theme">
-            Toggle Theme
-        </button>
+      <nav aria-label="Breadcrumb">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+        >
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
     </header>
 
     <main class="newton-app">
-        <section class="newton-hero">
-            <h1>Polynomial Root Finder & Newton Fractal Basin Explorer</h1>
-            <p>
-                Find all complex roots of <code>P(z) = 0</code> using the simultaneous
-                <strong>Durand-Kerner</strong> solver, explore fractal basins of attraction on
-                the complex plane, and click any point to trace its Newton iteration orbit.
-            </p>
-        </section>
+      <section class="newton-hero">
+        <h1>Polynomial Root Finder & Newton Fractal Basin Explorer</h1>
+        <p>
+          Find all complex roots of <code>P(z) = 0</code> using the simultaneous
+          <strong>Durand-Kerner</strong> solver, explore fractal basins of
+          attraction on the complex plane, and click any point to trace its
+          Newton iteration orbit.
+        </p>
+      </section>
 
-        <section class="newton-layout" aria-label="Basin Viewport and Polynomial Controls">
-            <div class="canvas-card">
-                <div class="canvas-wrap">
-                    <canvas id="basin-canvas" width="540" height="460"
-                        aria-label="Complex plane Newton fractal basin of attraction. Click to trace orbit, scroll to zoom."></canvas>
-                </div>
+      <section
+        class="newton-layout"
+        aria-label="Basin Viewport and Polynomial Controls"
+      >
+        <div class="canvas-card">
+          <div class="canvas-wrap">
+            <canvas
+              id="basin-canvas"
+              width="540"
+              height="460"
+              aria-label="Complex plane Newton fractal basin of attraction. Click to trace orbit, scroll to zoom."
+            ></canvas>
+          </div>
 
-                <div class="telemetry-bar">
-                    <span id="orbit-readout">Click any complex point z₀ to trace Newton's orbit</span>
-                    <span id="zoom-readout">Zoom: 1.00×</span>
-                </div>
-            </div>
+          <div class="telemetry-bar">
+            <span id="orbit-readout"
+              >Click any complex point z₀ to trace Newton's orbit</span
+            >
+            <span id="zoom-readout">Zoom: 1.00×</span>
+          </div>
+        </div>
 
-            <aside class="controls-card" aria-label="Polynomial Equation and Solver Controls">
-                <div class="control-group">
-                    <label for="preset-select">Polynomial Preset</label>
-                    <select id="preset-select">
-                        <option value="cubicUnity" selected>z³ - 1 = 0 (3rd Roots of Unity)</option>
-                        <option value="quarticUnity">z⁴ - 1 = 0 (4th Roots of Unity)</option>
-                        <option value="quinticUnity">z⁵ - 1 = 0 (5th Roots of Unity)</option>
-                        <option value="wilkinsonCubic">z³ - 2z + 2 = 0 (Periodic Cycle Basin)</option>
-                        <option value="sexticSymmetric">z⁶ + z³ - 1 = 0 (Double Ring)</option>
-                    </select>
-                </div>
+        <aside
+          class="controls-card"
+          aria-label="Polynomial Equation and Solver Controls"
+        >
+          <div class="control-group">
+            <label for="preset-select">Polynomial Preset</label>
+            <select id="preset-select">
+              <option value="cubicUnity" selected>
+                z³ - 1 = 0 (3rd Roots of Unity)
+              </option>
+              <option value="quarticUnity">
+                z⁴ - 1 = 0 (4th Roots of Unity)
+              </option>
+              <option value="quinticUnity">
+                z⁵ - 1 = 0 (5th Roots of Unity)
+              </option>
+              <option value="wilkinsonCubic">
+                z³ - 2z + 2 = 0 (Periodic Cycle Basin)
+              </option>
+              <option value="sexticSymmetric">
+                z⁶ + z³ - 1 = 0 (Double Ring)
+              </option>
+            </select>
+          </div>
 
-                <div class="control-group">
-                    <label for="coeffs-input">
-                        Coefficients (a<sub>0</sub>, a<sub>1</sub>, ..., a<sub>n</sub> ascending)
-                    </label>
-                    <input id="coeffs-input" type="text" value="-1, 0, 0, 1" spellcheck="false" />
-                </div>
+          <div class="control-group">
+            <label for="coeffs-input">
+              Coefficients (a<sub>0</sub>, a<sub>1</sub>, ..., a<sub>n</sub>
+              ascending)
+            </label>
+            <input
+              id="coeffs-input"
+              type="text"
+              value="-1, 0, 0, 1"
+              spellcheck="false"
+            />
+          </div>
 
-                <div class="control-group">
-                    <label for="iter-range">
-                        Max Newton Iterations: <strong id="iter-val">40</strong>
-                    </label>
-                    <input id="iter-range" type="range" min="15" max="100" step="5" value="40" />
-                </div>
+          <div class="control-group">
+            <label for="iter-range">
+              Max Newton Iterations: <strong id="iter-val">40</strong>
+            </label>
+            <input
+              id="iter-range"
+              type="range"
+              min="15"
+              max="100"
+              step="5"
+              value="40"
+              aria-label="Max Newton Iterations"
+              aria-valuetext="40"
+              title="Maximum iterations per pixel"
+            />
+          </div>
 
-                <div class="control-group">
-                    <label for="damping-range">
-                        Relaxation Damping (h): <strong id="damping-val">1.00</strong>
-                    </label>
-                    <input id="damping-range" type="range" min="0.4" max="1.6" step="0.05" value="1.0" />
-                </div>
+          <div class="control-group">
+            <label for="damping-range">
+              Relaxation Damping (h): <strong id="damping-val">1.00</strong>
+            </label>
+            <input
+              id="damping-range"
+              type="range"
+              min="0.4"
+              max="1.6"
+              step="0.05"
+              value="1.0"
+              aria-label="Relaxation Damping (h)"
+              aria-valuetext="1.00"
+              title="Step multiplier applied to each Newton update"
+            />
+          </div>
 
-                <div class="button-row">
-                    <button type="button" id="zoom-in-btn" class="btn-primary">
-                        Zoom In (2×)
-                    </button>
-                    <button type="button" id="reset-view-btn" class="btn-secondary">
-                        Reset View
-                    </button>
-                </div>
+          <div class="button-row">
+            <button type="button" id="zoom-in-btn" class="btn-primary">
+              Zoom In (2×)
+            </button>
+            <button type="button" id="reset-view-btn" class="btn-secondary">
+              Reset View
+            </button>
+          </div>
 
-                <div id="solver-status" class="status-banner" role="status" aria-live="polite"></div>
+          <div
+            id="solver-status"
+            class="status-banner"
+            role="status"
+            aria-live="polite"
+          ></div>
 
-                <div class="roots-box">
-                    <h2>Durand-Kerner Roots</h2>
-                    <div id="roots-list" class="roots-list"></div>
-                </div>
-            </aside>
-        </section>
+          <div class="roots-box">
+            <h2>Durand-Kerner Roots</h2>
+            <div id="roots-list" class="roots-list"></div>
+          </div>
+        </aside>
+      </section>
     </main>
 
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-</body>
-
+    <script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
+  </body>
 </html>

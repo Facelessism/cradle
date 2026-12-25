@@ -59,7 +59,8 @@ async function loadModel() {
   try {
     // If libraries not yet loaded or blocked, attempt dynamic load with fallback and integrity checks
     if (
-      (typeof mobilenet === "undefined" || typeof knnClassifier === "undefined") &&
+      (typeof mobilenet === "undefined" ||
+        typeof knnClassifier === "undefined") &&
       typeof window !== "undefined" &&
       window.CradleModelLoader &&
       window.CradleModelLoader.initializeClassifierDependencies

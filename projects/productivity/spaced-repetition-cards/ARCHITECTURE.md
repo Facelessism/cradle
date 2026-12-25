@@ -13,3 +13,4 @@ projects/productivity/spaced-repetition-cards/
 ├── script.js         # Active-recall review loop, keyboard shortcuts, and JSON deck I/O
 ├── sm2Scheduler.js   # Pure SM-2 ease/interval engine, due-queue sorter, and scoped store
 └── style.css         # Responsive light/dark theme styling using Cradle tokens
+```

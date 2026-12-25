@@ -41,7 +41,9 @@ export function hasDangerousKeys(
   seen.add(value);
 
   if (Array.isArray(value)) {
-    return value.some(item => hasDangerousKeys(item, depth + 1, maxDepth, seen));
+    return value.some(item =>
+      hasDangerousKeys(item, depth + 1, maxDepth, seen)
+    );
   }
   for (const key of Reflect.ownKeys(value)) {
     if (typeof key === "string" && DANGEROUS_KEYS.has(key)) return true;
@@ -157,7 +159,12 @@ export function isFilterRequest(payload) {
   return (
     Array.isArray(payload.allProjects) &&
     !payload.allProjects.some(hasDangerousKeys) &&
-    typeof payload.selectedCategory === "string" &&
+    (typeof payload.selectedCategory === "string" ||
+      (Array.isArray(payload.selectedCategory) &&
+        payload.selectedCategory.every(item => typeof item === "string"))) &&
+    (payload.tags === undefined ||
+      (Array.isArray(payload.tags) &&
+        payload.tags.every(item => typeof item === "string"))) &&
     typeof payload.query === "string"
   );
 }

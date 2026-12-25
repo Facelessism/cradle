@@ -2,7 +2,9 @@
 const { OPCODES } =
   typeof require !== "undefined"
     ? require("./emulatorCore")
-    : (typeof window !== "undefined" ? window : { OPCODES: {} });
+    : typeof window !== "undefined"
+      ? window
+      : { OPCODES: {} };
 
 function assembleCode(sourceCode, ramTarget) {
   const rawLines = sourceCode.split("\n");
@@ -20,7 +22,9 @@ function assembleCode(sourceCode, ramTarget) {
     if (!cleanLine) continue;
 
     if (memoryWritePtr >= maxMem) {
-      throw new Error(`Line ${lineNum}: Out of ${maxMem}-byte RAM memory limits.`);
+      throw new Error(
+        `Line ${lineNum}: Out of ${maxMem}-byte RAM memory limits.`
+      );
     }
 
     const currentInstrAddr = memoryWritePtr;

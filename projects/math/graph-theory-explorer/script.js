@@ -50,9 +50,13 @@
   const stepProgressFill = document.getElementById("step-progress-fill");
 
   // Frontier elements
-  const frontierSummaryBadge = document.getElementById("frontier-summary-badge");
+  const frontierSummaryBadge = document.getElementById(
+    "frontier-summary-badge"
+  );
   const frontierOpenTokens = document.getElementById("frontier-open-tokens");
-  const frontierClosedTokens = document.getElementById("frontier-closed-tokens");
+  const frontierClosedTokens = document.getElementById(
+    "frontier-closed-tokens"
+  );
   const frontierTableHead = document.getElementById("frontier-table-head");
   const frontierTableBody = document.getElementById("frontier-table-body");
 
@@ -206,8 +210,7 @@
       e &&
       (directed
         ? e.from === from && e.to === to
-        : (e.from === from && e.to === to) ||
-          (e.from === to && e.to === from));
+        : (e.from === from && e.to === to) || (e.from === to && e.to === from));
 
     // 1. Is this edge actively being explored in the current step?
     if (currentStep && currentStep.edge && isMatch(currentStep.edge)) {
@@ -278,9 +281,7 @@
     const seen = steps.slice(0, stepIndex + 1);
     const isVisited = seen.some(
       s =>
-        (s.type === "visit" ||
-          s.type === "settle" ||
-          s.type === "scc-found") &&
+        (s.type === "visit" || s.type === "settle" || s.type === "scc-found") &&
         (s.node === nodeId || (s.component && s.component.includes(nodeId)))
     );
     if (isVisited) return "visited";
@@ -396,8 +397,7 @@
         } else if (algorithm === "scc" && curStep.stateTable) {
           const disc =
             curStep.stateTable.disc && curStep.stateTable.disc[node.id];
-          const low =
-            curStep.stateTable.low && curStep.stateTable.low[node.id];
+          const low = curStep.stateTable.low && curStep.stateTable.low[node.id];
           if (disc !== undefined && low !== undefined) {
             badgeText = `${disc}/${low}`;
           }
@@ -422,7 +422,11 @@
       if (nodeSelectionCard) nodeSelectionCard.style.display = "block";
       if (startGroup) startGroup.style.display = "flex";
       if (endGroup) endGroup.style.display = "flex";
-    } else if (algorithm === "bfs" || algorithm === "dfs" || algorithm === "mst") {
+    } else if (
+      algorithm === "bfs" ||
+      algorithm === "dfs" ||
+      algorithm === "mst"
+    ) {
       if (nodeSelectionCard) nodeSelectionCard.style.display = "block";
       if (startGroup) startGroup.style.display = "flex";
       if (endGroup) endGroup.style.display = "none";
@@ -555,7 +559,7 @@
   // ===================== PLAYBACK & STEP COMPUTATION =====================
 
   function computeSteps() {
-    const startId = startSelect ? startSelect.value : (nodes[0] && nodes[0].id);
+    const startId = startSelect ? startSelect.value : nodes[0] && nodes[0].id;
     const endId = endSelect ? endSelect.value : null;
     finalResult = null;
 
@@ -649,9 +653,7 @@
         }
       }
       const edgeListStr = seenEdges.length
-        ? seenEdges
-            .map(e => `${e.from}—${e.to} (wt ${e.weight})`)
-            .join(", ")
+        ? seenEdges.map(e => `${e.from}—${e.to} (wt ${e.weight})`).join(", ")
         : "None yet";
 
       if (isFinal && finalResult) {
@@ -678,23 +680,21 @@
         }
       }
       const edgeListStr = seenMst.length
-        ? seenMst
-            .map(e => `${e.from}—${e.to} (wt ${e.weight})`)
-            .join(", ")
+        ? seenMst.map(e => `${e.from}—${e.to} (wt ${e.weight})`).join(", ")
         : "None yet";
 
       if (isFinal && finalResult) {
         resultPanel.textContent = `★ Kruskal's MST Complete!\nTotal Weight: ${finalResult.totalWeight}\nSpanning: ${finalResult.isSpanning ? "Yes (V - 1 edges)" : "No (Disconnected Graph)"}\nTree Edges (${finalResult.mstEdges.length}): ${finalResult.mstEdges
           .map(e => `${e.from}—${e.to} (wt ${e.weight})`)
-          .join(", ")}\nRejected Cycle Edges: ${finalResult.rejectedEdgesCount}`;
+          .join(
+            ", "
+          )}\nRejected Cycle Edges: ${finalResult.rejectedEdgesCount}`;
       } else {
         resultPanel.textContent = `[Step ${stepIndex + 1}/${steps.length}] Kruskal's MST in progress...\nRunning Weight: ${runningWeight}\nAccepted Edges (${seenMst.length}/${Math.max(nodes.length - 1, 0)}): ${edgeListStr}\nRejected Cycle Edges: ${rejected}`;
       }
     } else if (algorithm === "dijkstra") {
       const dists =
-        currentStep.stateTable ||
-        (finalResult && finalResult.distances) ||
-        {};
+        currentStep.stateTable || (finalResult && finalResult.distances) || {};
       const settled = new Set(currentStep.closedSet || []);
       const lines = Object.entries(dists).map(
         ([id, d]) =>
@@ -718,9 +718,7 @@
     } else if (algorithm === "topo") {
       const closed = currentStep.closedSet || [];
       const degs =
-        currentStep.stateTable ||
-        (finalResult && finalResult.inDegrees) ||
-        {};
+        currentStep.stateTable || (finalResult && finalResult.inDegrees) || {};
 
       if (isFinal && finalResult) {
         const topoLine = finalResult.isDAG
@@ -765,7 +763,8 @@
     if (!step) {
       frontierSummaryBadge.textContent = "Awaiting Execution";
       frontierOpenTokens.innerHTML = '<span class="token-empty">(empty)</span>';
-      frontierClosedTokens.innerHTML = '<span class="token-empty">(empty)</span>';
+      frontierClosedTokens.innerHTML =
+        '<span class="token-empty">(empty)</span>';
       if (frontierTableBody) {
         frontierTableBody.innerHTML = `<tr><td colspan="3" class="table-empty">Play or step through an algorithm to inspect live node and frontier states.</td></tr>`;
       }
@@ -789,7 +788,8 @@
         .map(item => `<span class="set-chip chip-closed">${item}</span>`)
         .join("");
     } else {
-      frontierClosedTokens.innerHTML = '<span class="token-empty">(empty)</span>';
+      frontierClosedTokens.innerHTML =
+        '<span class="token-empty">(empty)</span>';
     }
 
     // Dynamic State Table
@@ -799,7 +799,8 @@
       frontierTableHead.innerHTML = `
         <tr><th>Node</th><th>Status</th><th>Shortest Dist (dB)</th></tr>
       `;
-      const dists = step.stateTable || (finalResult && finalResult.distances) || {};
+      const dists =
+        step.stateTable || (finalResult && finalResult.distances) || {};
       const closed = new Set(step.closedSet || []);
       const rows = nodes
         .slice()
@@ -826,7 +827,8 @@
       frontierTableHead.innerHTML = `
         <tr><th>Node</th><th>Status</th><th>In-Degree</th></tr>
       `;
-      const degs = step.stateTable || (finalResult && finalResult.inDegrees) || {};
+      const degs =
+        step.stateTable || (finalResult && finalResult.inDegrees) || {};
       const closed = new Set(step.closedSet || []);
       const open = new Set(step.openSet || []);
       const rows = nodes
@@ -919,7 +921,8 @@
       btnNext.disabled = steps.length === 0 || stepIndex >= steps.length - 1;
 
     const currentStep = steps[stepIndex] || null;
-    if (explanationText) explanationText.textContent = describeStep(currentStep);
+    if (explanationText)
+      explanationText.textContent = describeStep(currentStep);
 
     updateFrontierUI(currentStep);
     render();
@@ -1194,7 +1197,9 @@
       }
 
       // Update nextNodeCharCode
-      const charCodes = nodes.map(n => n.id.charCodeAt(0)).filter(c => !isNaN(c));
+      const charCodes = nodes
+        .map(n => n.id.charCodeAt(0))
+        .filter(c => !isNaN(c));
       nextNodeCharCode = charCodes.length ? Math.max(...charCodes) + 1 : 65;
 
       refreshNodeSelectors();

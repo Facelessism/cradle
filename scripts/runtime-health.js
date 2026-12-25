@@ -10,8 +10,10 @@ const REGISTRY = path.join(ROOT, "data", "projects.json");
 
 function isWithin(parent, target) {
   const relative = path.relative(parent, target);
-  return relative === "" ||
-    (!relative.startsWith("..") && !path.isAbsolute(relative));
+  return (
+    relative === "" ||
+    (!relative.startsWith("..") && !path.isAbsolute(relative))
+  );
 }
 
 function discoverRegisteredProjects() {
@@ -30,7 +32,7 @@ function discoverRegisteredProjects() {
         name: entry.title,
         category: entry.category,
         relPath: entry.path,
-        absPath: projectPath
+        absPath: projectPath,
       };
     });
 }
@@ -43,7 +45,7 @@ function inspectProject(project) {
   if (!fs.existsSync(entryFile)) {
     errors.push({
       type: "missing-entry",
-      message: "Required index.html file is missing"
+      message: "Required index.html file is missing",
     });
 
     return {
@@ -54,21 +56,21 @@ function inspectProject(project) {
       checks: {
         entryFile: false,
         localResources: false,
-        resourcesChecked: 0
+        resourcesChecked: 0,
       },
       errors,
       warnings,
       metrics: {
         loadTimeMs: null,
         domContentLoadedMs: null,
-        loadEventMs: null
+        loadEventMs: null,
       },
       runtime: {
         status: "not-run",
         errors: [],
         warnings: [],
-        failedRequests: []
-      }
+        failedRequests: [],
+      },
     };
   }
 
@@ -96,27 +98,22 @@ function inspectProject(project) {
       const decoded = decodeURIComponent(cleanResource);
 
       resolved = path.resolve(
-        decoded.startsWith("/")
-          ? ROOT
-          : project.absPath,
+        decoded.startsWith("/") ? ROOT : project.absPath,
         decoded.replace(/^[/\\]+/, "").replace(/\//g, path.sep)
       );
     } catch {
       warnings.push({
         type: "invalid-resource",
-        resource
+        resource,
       });
       continue;
     }
 
     // Permit project-local files and shared files inside the repository.
-    if (
-      !isWithin(project.absPath, resolved) &&
-      !isWithin(ROOT, resolved)
-    ) {
+    if (!isWithin(project.absPath, resolved) && !isWithin(ROOT, resolved)) {
       warnings.push({
         type: "external-path",
-        resource
+        resource,
       });
       continue;
     }
@@ -127,7 +124,7 @@ function inspectProject(project) {
       errors.push({
         type: "missing-resource",
         resource,
-        message: `Local resource not found: ${resource}`
+        message: `Local resource not found: ${resource}`,
       });
     }
   }
@@ -140,21 +137,21 @@ function inspectProject(project) {
     checks: {
       entryFile: true,
       localResources: !errors.length,
-      resourcesChecked: resources.length
+      resourcesChecked: resources.length,
     },
     errors,
     warnings,
     metrics: {
       loadTimeMs: null,
       domContentLoadedMs: null,
-      loadEventMs: null
+      loadEventMs: null,
     },
     runtime: {
       status: "pending",
       errors: [],
       warnings: [],
-      failedRequests: []
-    }
+      failedRequests: [],
+    },
   };
 }
 
@@ -200,7 +197,7 @@ function createStaticServer() {
       ".woff2": "font/woff2",
       ".ttf": "font/ttf",
       ".mp3": "audio/mpeg",
-      ".mp4": "video/mp4"
+      ".mp4": "video/mp4",
     };
 
     res.setHeader(
@@ -256,7 +253,7 @@ async function monitorRuntime(projects, results) {
       result.runtime.status = "unavailable";
       result.warnings.push({
         type: "browser-unavailable",
-        message: "Playwright is not installed"
+        message: "Playwright is not installed",
       });
       classifyProject(result, true);
     }
@@ -278,7 +275,7 @@ async function monitorRuntime(projects, results) {
       result.runtime.status = "unavailable";
       result.warnings.push({
         type: "browser-launch-failed",
-        message: error.message
+        message: error.message,
       });
       classifyProject(result, true);
     }
@@ -318,7 +315,7 @@ async function monitorRuntime(projects, results) {
       page.on("pageerror", error => {
         runtimeErrors.push({
           type: "uncaught-exception",
-          message: error.message
+          message: error.message,
         });
       });
 
@@ -328,7 +325,7 @@ async function monitorRuntime(projects, results) {
         if (message.type() === "error") {
           runtimeWarnings.push({
             type: "console-error",
-            message: message.text()
+            message: message.text(),
           });
         }
       });
@@ -339,7 +336,7 @@ async function monitorRuntime(projects, results) {
         const item = {
           url: request.url(),
           error: request.failure()?.errorText || "Request failed",
-          local
+          local,
         };
 
         failedRequests.push(item);
@@ -348,7 +345,7 @@ async function monitorRuntime(projects, results) {
           runtimeWarnings.push({
             type: "external-request-failed",
             message: item.error,
-            url: item.url
+            url: item.url,
           });
         }
       });
@@ -363,7 +360,7 @@ async function monitorRuntime(projects, results) {
           url,
           status: response.status(),
           error: `HTTP ${response.status()}`,
-          local
+          local,
         };
 
         if (local) {
@@ -372,7 +369,7 @@ async function monitorRuntime(projects, results) {
           runtimeWarnings.push({
             type: "external-http-error",
             message: item.error,
-            url
+            url,
           });
         }
       });
@@ -387,12 +384,10 @@ async function monitorRuntime(projects, results) {
 
         await page.goto(projectUrl, {
           waitUntil: "load",
-          timeout: 15000
+          timeout: 15000,
         });
 
-        result.metrics.loadTimeMs = Math.round(
-          performance.now() - started
-        );
+        result.metrics.loadTimeMs = Math.round(performance.now() - started);
 
         const browserMetrics = await page.evaluate(() => {
           const entry = performance.getEntriesByType("navigation")[0];
@@ -401,9 +396,7 @@ async function monitorRuntime(projects, results) {
             domContentLoadedMs: entry
               ? Math.round(entry.domContentLoadedEventEnd)
               : null,
-            loadEventMs: entry
-              ? Math.round(entry.loadEventEnd)
-              : null
+            loadEventMs: entry ? Math.round(entry.loadEventEnd) : null,
           };
         });
 
@@ -411,7 +404,7 @@ async function monitorRuntime(projects, results) {
       } catch (error) {
         runtimeErrors.push({
           type: "navigation-error",
-          message: error.message
+          message: error.message,
         });
       }
 
@@ -419,7 +412,7 @@ async function monitorRuntime(projects, results) {
         status: "completed",
         errors: runtimeErrors,
         warnings: runtimeWarnings,
-        failedRequests
+        failedRequests,
       };
 
       classifyProject(result, true);
@@ -435,31 +428,26 @@ async function monitorRuntime(projects, results) {
 function writeReports(report, output) {
   fs.mkdirSync(path.dirname(output), { recursive: true });
 
-  fs.writeFileSync(
-    output,
-    JSON.stringify(report, null, 2) + "\n"
-  );
+  fs.writeFileSync(output, JSON.stringify(report, null, 2) + "\n");
 
-  const projectDirectory = path.join(
-    path.dirname(output),
-    "projects"
-  );
+  const projectDirectory = path.join(path.dirname(output), "projects");
 
   fs.mkdirSync(projectDirectory, { recursive: true });
 
   for (const project of report.projects) {
-    const slug = project.name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "") || "unnamed-project";
+    const slug =
+      project.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "unnamed-project";
 
     const projectReport = {
       generatedAt: report.generatedAt,
       summary: {
         name: project.name,
-        status: project.status
+        status: project.status,
       },
-      project
+      project,
     };
 
     fs.writeFileSync(
@@ -483,17 +471,13 @@ async function runDiagnostics(options = {}) {
     }
   }
 
-  const healthy = results.filter(
-    result => result.status === "healthy"
-  ).length;
+  const healthy = results.filter(result => result.status === "healthy").length;
 
   const unhealthy = results.filter(
     result => result.status === "unhealthy"
   ).length;
 
-  const unknown = results.filter(
-    result => result.status === "unknown"
-  ).length;
+  const unknown = results.filter(result => result.status === "unknown").length;
 
   const report = {
     generatedAt: new Date().toISOString(),
@@ -505,9 +489,9 @@ async function runDiagnostics(options = {}) {
       unknown,
       healthPercentage: results.length
         ? Math.round((healthy / results.length) * 100)
-        : 100
+        : 100,
     },
-    projects: results
+    projects: results,
   };
 
   const output = path.resolve(
@@ -534,7 +518,7 @@ async function runDiagnostics(options = {}) {
 
 if (require.main === module) {
   runDiagnostics({
-    runtime: !process.argv.includes("--static")
+    runtime: !process.argv.includes("--static"),
   }).catch(error => {
     console.error("Health monitoring failed:", error);
     process.exitCode = 1;
@@ -545,5 +529,5 @@ module.exports = {
   discoverRegisteredProjects,
   inspectProject,
   classifyProject,
-  runDiagnostics
+  runDiagnostics,
 };

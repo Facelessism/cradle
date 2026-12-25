@@ -69,9 +69,11 @@
           !Number.isInteger(card.mastery) ||
           card.mastery < 0 ||
           card.mastery > 5 ||
-          !(card.lastReviewed === null ||
+          !(
+            card.lastReviewed === null ||
             (typeof card.lastReviewed === "number" &&
-              Number.isFinite(card.lastReviewed)))
+              Number.isFinite(card.lastReviewed))
+          )
         ) {
           return {
             valid: false,
@@ -125,7 +127,8 @@
     ) {
       return {
         success: false,
-        error: "Current flashcard data is invalid. Please refresh and try again.",
+        error:
+          "Current flashcard data is invalid. Please refresh and try again.",
         data: current,
       };
     }
@@ -345,8 +348,9 @@
       } else {
         finalDecks.push({
           ...currentDeck,
-          cards: (
-            Array.isArray(currentDeck.cards) ? currentDeck.cards : []
+          cards: (Array.isArray(currentDeck.cards)
+            ? currentDeck.cards
+            : []
           ).map(card => ({ ...card })),
         });
       }

@@ -129,7 +129,8 @@
           const dbName = item.db || "DefaultDB";
           const storeName = item.store || "DefaultStore";
           if (!indexedMap[dbName]) indexedMap[dbName] = {};
-          if (!indexedMap[dbName][storeName]) indexedMap[dbName][storeName] = [];
+          if (!indexedMap[dbName][storeName])
+            indexedMap[dbName][storeName] = [];
           indexedMap[dbName][storeName].push({
             key: item.key,
             value: item.value,
@@ -657,7 +658,10 @@
     const errors = [];
 
     // 1. Restore LocalStorage
-    if (dataStores.localStorage && typeof dataStores.localStorage === "object") {
+    if (
+      dataStores.localStorage &&
+      typeof dataStores.localStorage === "object"
+    ) {
       try {
         const store =
           typeof window !== "undefined" ? window.localStorage : null;

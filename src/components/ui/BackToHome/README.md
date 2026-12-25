@@ -37,7 +37,10 @@ A lightweight, accessible, zero-dependency navigation component that standardize
 Include the script with `defer` inside `<head>` or before `</body>`:
 
 ```html
-<script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
+<script
+  src="../../../src/components/ui/BackToHome/BackToHome.js"
+  defer
+></script>
 ```
 
 When loaded on any mini-project page, it automatically computes the relative path to `index.html`, detects the active category, binds the `Alt+H` shortcut, and mounts a floating pill button.
@@ -52,16 +55,16 @@ Returns an anchor element (`<a>`) or breadcrumb nav (`<nav>` when `variant === '
 
 ```javascript
 const btn = CradleBackToHome.create({
-  to: '/index.html',           // Optional custom URL (default: computed relative root)
-  label: 'Back to Home',       // Button text (default: 'Back to Home')
-  variant: 'pill',             // 'pill' (default) | 'minimal' | 'breadcrumb'
-  category: 'dev-tools',       // Category slug (auto-detected if omitted)
-  projectTitle: 'Regex Tester',// Title text (auto-detected if omitted)
-  retainCategory: true,        // Preserve ?category=... on return
-  showShortcutBadge: true,     // Render <kbd>Alt+H</kbd> badge
-  enableShortcut: true,        // Bind global Alt+H listener (default: true)
-  shortcutKey: 'Alt+H',        // Shortcut key label (default: 'Alt+H')
-  onNavigate: null,            // Custom navigation callback
+  to: "/index.html", // Optional custom URL (default: computed relative root)
+  label: "Back to Home", // Button text (default: 'Back to Home')
+  variant: "pill", // 'pill' (default) | 'minimal' | 'breadcrumb'
+  category: "dev-tools", // Category slug (auto-detected if omitted)
+  projectTitle: "Regex Tester", // Title text (auto-detected if omitted)
+  retainCategory: true, // Preserve ?category=... on return
+  showShortcutBadge: true, // Render <kbd>Alt+H</kbd> badge
+  enableShortcut: true, // Bind global Alt+H listener (default: true)
+  shortcutKey: "Alt+H", // Shortcut key label (default: 'Alt+H')
+  onNavigate: null, // Custom navigation callback
 });
 document.body.appendChild(btn);
 ```
@@ -72,16 +75,16 @@ Creates an accessible breadcrumb navigation bar:
 
 ```javascript
 const breadcrumb = CradleBackToHome.createBreadcrumb({
-  category: 'dev-tools',        // Auto-detected from path if omitted
-  categoryLabel: 'Dev Tools',   // Formatted label (e.g. 'Dev Tools')
-  projectTitle: 'URL Parser',   // Current page title
-  retainCategory: true,         // Category crumb links to /?category=dev-tools
-  showShortcutBadge: false,     // Render <kbd>Alt+H</kbd> on Home crumb
-  enableShortcut: true,         // Bind global Alt+H shortcut
+  category: "dev-tools", // Auto-detected from path if omitted
+  categoryLabel: "Dev Tools", // Formatted label (e.g. 'Dev Tools')
+  projectTitle: "URL Parser", // Current page title
+  retainCategory: true, // Category crumb links to /?category=dev-tools
+  showShortcutBadge: false, // Render <kbd>Alt+H</kbd> on Home crumb
+  enableShortcut: true, // Bind global Alt+H shortcut
 });
 
 // Mount at the top of your page container
-document.querySelector('.container').prepend(breadcrumb);
+document.querySelector(".container").prepend(breadcrumb);
 ```
 
 ### `CradleBackToHome.autoInject(options)`
@@ -90,9 +93,9 @@ Automatically creates and mounts the back button on non-home pages:
 
 ```javascript
 CradleBackToHome.autoInject({
-  breadcrumb: true,             // Also prepends breadcrumb navigation
-  retainCategory: true,         // Preserve category filter
-  showShortcutBadge: true,      // Display Alt+H badge
+  breadcrumb: true, // Also prepends breadcrumb navigation
+  retainCategory: true, // Preserve category filter
+  showShortcutBadge: true, // Display Alt+H badge
 });
 ```
 
@@ -105,6 +108,7 @@ Scans the DOM and upgrades declarative HTML attributes. Safe to run multiple tim
 ## Declarative HTML Usage
 
 ### Floating / Inline Button
+
 ```html
 <a
   data-cradle-back-to-home
@@ -115,6 +119,7 @@ Scans the DOM and upgrades declarative HTML attributes. Safe to run multiple tim
 ```
 
 ### Breadcrumb Navigation
+
 ```html
 <nav
   data-cradle-breadcrumb
@@ -130,7 +135,7 @@ Scans the DOM and upgrades declarative HTML attributes. Safe to run multiple tim
 
 ```javascript
 // Register or update global Alt+H shortcut
-CradleBackToHome.registerGlobalShortcut('/index.html?category=dev-tools');
+CradleBackToHome.registerGlobalShortcut("/index.html?category=dev-tools");
 
 // Remove shortcut listener (e.g., in unit tests or custom cleanup)
 CradleBackToHome.unregisterGlobalShortcut();
@@ -146,4 +151,3 @@ CradleBackToHome.unregisterGlobalShortcut();
 - **Keyboard Navigation**: Home and Category links are reachable via Tab. `Alt+H` triggers navigation directly.
 - **Shortcuts**: Exposed to assistive tech via `aria-keyshortcuts="Alt+H"`.
 - **Interactive Focus**: Clear `:focus-visible` outline rings conforming to WCAG 2.1 AA.
-

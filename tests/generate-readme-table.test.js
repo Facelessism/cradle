@@ -17,7 +17,10 @@ const {
 
 test("escapeTableCell escapes pipe characters and handles null/undefined", () => {
   assert.equal(escapeTableCell("Regular text"), "Regular text");
-  assert.equal(escapeTableCell("With | pipe | chars"), "With \\| pipe \\| chars");
+  assert.equal(
+    escapeTableCell("With | pipe | chars"),
+    "With \\| pipe \\| chars"
+  );
   assert.equal(escapeTableCell(null), "");
   assert.equal(escapeTableCell(undefined), "");
   assert.equal(escapeTableCell(123), "123");
@@ -44,7 +47,10 @@ test("renderProjectsTable generates proper markdown table structure", () => {
   assert.match(lines[0], /^\|\s*Name\s*\|\s*Category\s*\|\s*Link\s*\|$/);
   assert.match(lines[1], /^\|\s*[-]+\s*\|\s*[-]+\s*\|\s*[-]+\s*\|$/);
   assert.match(lines[2], /2048 Game/);
-  assert.match(lines[2], /\[projects\/games\/2048-game\/\]\(projects\/games\/2048-game\/\)/);
+  assert.match(
+    lines[2],
+    /\[projects\/games\/2048-game\/\]\(projects\/games\/2048-game\/\)/
+  );
   assert.match(lines[3], /ASCII Camera/);
 });
 
@@ -68,7 +74,8 @@ test("updateReadmeContent replaces content between existing markers", () => {
     "## Getting started",
   ].join("\n");
 
-  const newTable = "| Name | Category | Link |\n| --- | --- | --- |\n| Test | misc | [link](link) |";
+  const newTable =
+    "| Name | Category | Link |\n| --- | --- | --- |\n| Test | misc | [link](link) |";
   const updated = updateReadmeContent(initial, newTable);
 
   assert.ok(updated.includes(START_MARKER));
@@ -87,14 +94,18 @@ test("updateReadmeContent inserts marked section if markers are not present", ()
     "Steps here...",
   ].join("\n");
 
-  const table = "| Name | Category | Link |\n| --- | --- | --- |\n| Test | misc | [link](link) |";
+  const table =
+    "| Name | Category | Link |\n| --- | --- | --- |\n| Test | misc | [link](link) |";
   const updated = updateReadmeContent(initial, table);
 
   assert.ok(updated.includes("## Available Projects"));
   assert.ok(updated.includes(START_MARKER));
   assert.ok(updated.includes(END_MARKER));
   assert.ok(updated.includes(table));
-  assert.ok(updated.indexOf("## Available Projects") < updated.indexOf("## Getting started"));
+  assert.ok(
+    updated.indexOf("## Available Projects") <
+      updated.indexOf("## Getting started")
+  );
 });
 
 test("updateReadmeContent throws if start marker appears after end marker", () => {
@@ -118,13 +129,19 @@ test("validateReadmeTable verifies synchronization correctly with mock files", (
     },
   ];
 
-  fs.writeFileSync(projectsPath, JSON.stringify(sampleProjects, null, 2), "utf-8");
+  fs.writeFileSync(
+    projectsPath,
+    JSON.stringify(sampleProjects, null, 2),
+    "utf-8"
+  );
   fs.writeFileSync(readmePath, "# Cradle\n\n## Getting started\n", "utf-8");
 
   // Missing markers -> fails
   const res1 = validateReadmeTable({ readmePath, projectsPath });
   assert.equal(res1.inSync, false);
-  assert.ok(res1.issues.some(i => i.includes("missing marked section comments")));
+  assert.ok(
+    res1.issues.some(i => i.includes("missing marked section comments"))
+  );
 
   // Generate table
   generateReadmeTable({ readmePath, projectsPath });
@@ -135,7 +152,9 @@ test("validateReadmeTable verifies synchronization correctly with mock files", (
   assert.equal(res2.issues.length, 0);
 
   // Tamper with README -> fails
-  const tampered = fs.readFileSync(readmePath, "utf-8").replace("Sample App", "Tampered App");
+  const tampered = fs
+    .readFileSync(readmePath, "utf-8")
+    .replace("Sample App", "Tampered App");
   fs.writeFileSync(readmePath, tampered, "utf-8");
 
   const res3 = validateReadmeTable({ readmePath, projectsPath });
@@ -163,7 +182,10 @@ test("live repository README.md is synchronized with data/projects.json", () => 
 });
 
 test("CLI --check exits 0 on valid README and 1 on stale README", () => {
-  const scriptPath = path.resolve(__dirname, "../scripts/generate-readme-table.js");
+  const scriptPath = path.resolve(
+    __dirname,
+    "../scripts/generate-readme-table.js"
+  );
 
   // Valid run on current repo
   const goodRun = spawnSync(process.execPath, [scriptPath, "--check"], {
@@ -180,8 +202,18 @@ test("CLI --check exits 0 on valid README and 1 on stale README", () => {
   const tempProjects = path.join(dataDir, "projects.json");
   const tempReadme = path.join(tempDir, "README.md");
 
-  fs.writeFileSync(tempProjects, JSON.stringify([{ title: "A", category: "misc", path: "projects/misc/a/" }]), "utf-8");
-  fs.writeFileSync(tempReadme, `# Title\n\n${START_MARKER}\nwrong table\n${END_MARKER}\n`, "utf-8");
+  fs.writeFileSync(
+    tempProjects,
+    JSON.stringify([
+      { title: "A", category: "misc", path: "projects/misc/a/" },
+    ]),
+    "utf-8"
+  );
+  fs.writeFileSync(
+    tempReadme,
+    `# Title\n\n${START_MARKER}\nwrong table\n${END_MARKER}\n`,
+    "utf-8"
+  );
 
   // Run script with CRADLE_ROOT set to tempDir
   const badRun = spawnSync(process.execPath, [scriptPath, "--check"], {

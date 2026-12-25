@@ -178,13 +178,26 @@ test("formatExport supports css, tailwind, json, and scss formats", () => {
 });
 
 test("OKLCH Color Math: hexToOklch and oklchToHex roundtrip cleanly", () => {
-  const testColors = ["#ffffff", "#000000", "#38bdf8", "#ef4444", "#10b981", "#8b5cf6"];
+  const testColors = [
+    "#ffffff",
+    "#000000",
+    "#38bdf8",
+    "#ef4444",
+    "#10b981",
+    "#8b5cf6",
+  ];
 
   testColors.forEach(hex => {
     const oklch = hexToOklch(hex);
-    assert.ok(oklch.l >= 0 && oklch.l <= 1, `Lightness should be in [0, 1] for ${hex}`);
+    assert.ok(
+      oklch.l >= 0 && oklch.l <= 1,
+      `Lightness should be in [0, 1] for ${hex}`
+    );
     assert.ok(oklch.c >= 0, `Chroma should be >= 0 for ${hex}`);
-    assert.ok(oklch.h >= 0 && oklch.h < 360, `Hue should be in [0, 360) for ${hex}`);
+    assert.ok(
+      oklch.h >= 0 && oklch.h < 360,
+      `Hue should be in [0, 360) for ${hex}`
+    );
 
     const recoveredHex = oklchToHex(oklch.l, oklch.c, oklch.h).toLowerCase();
     const originalRgb = hexToRgb(hex);
@@ -233,7 +246,11 @@ test("generateOklchPalette generates 5 valid hex colors across all presets", () 
 
   modes.forEach(mode => {
     const palette = generateOklchPalette("#38bdf8", mode);
-    assert.equal(palette.length, 5, `OKLCH mode ${mode} must generate 5 colors`);
+    assert.equal(
+      palette.length,
+      5,
+      `OKLCH mode ${mode} must generate 5 colors`
+    );
     palette.forEach((color, idx) => {
       assert.match(
         color,

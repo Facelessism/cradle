@@ -34,8 +34,7 @@ export const ALLOWED_MODEL_HOSTS = Object.freeze([
  * Regular expression validating Subresource Integrity (SRI) hash syntax.
  * Compliant with W3C SRI specifications: <algorithm>-<base64-digest>.
  */
-export const SRI_HASH_PATTERN =
-  /^(sha256|sha384|sha512)-[A-Za-z0-9+/]+={0,2}$/;
+export const SRI_HASH_PATTERN = /^(sha256|sha384|sha512)-[A-Za-z0-9+/]+={0,2}$/;
 
 /**
  * Default timeout in milliseconds for dynamic script loading before aborting.
@@ -102,20 +101,21 @@ export const KNOWN_MODEL_FALLBACKS = Object.freeze({
   "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs": Object.freeze([
     "https://unpkg.com/@tensorflow/tfjs",
   ]),
-  "https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1": Object.freeze([
-    "https://unpkg.com/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js",
-    "https://unpkg.com/@tensorflow-models/mobilenet@2.1.1",
-  ]),
+  "https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1":
+    Object.freeze([
+      "https://unpkg.com/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js",
+      "https://unpkg.com/@tensorflow-models/mobilenet@2.1.1",
+    ]),
   "https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet": Object.freeze([
     "https://unpkg.com/@tensorflow-models/mobilenet",
   ]),
-  "https://cdn.jsdelivr.net/npm/@tensorflow-models/knn-classifier@1.2.6": Object.freeze([
-    "https://unpkg.com/@tensorflow-models/knn-classifier@1.2.6/dist/knn-classifier.min.js",
-    "https://unpkg.com/@tensorflow-models/knn-classifier@1.2.6",
-  ]),
-  "https://cdn.jsdelivr.net/npm/@tensorflow-models/knn-classifier": Object.freeze([
-    "https://unpkg.com/@tensorflow-models/knn-classifier",
-  ]),
+  "https://cdn.jsdelivr.net/npm/@tensorflow-models/knn-classifier@1.2.6":
+    Object.freeze([
+      "https://unpkg.com/@tensorflow-models/knn-classifier@1.2.6/dist/knn-classifier.min.js",
+      "https://unpkg.com/@tensorflow-models/knn-classifier@1.2.6",
+    ]),
+  "https://cdn.jsdelivr.net/npm/@tensorflow-models/knn-classifier":
+    Object.freeze(["https://unpkg.com/@tensorflow-models/knn-classifier"]),
 });
 
 /**
@@ -551,12 +551,11 @@ export function loadScriptAsync(src, options = {}) {
  * @param {Object} [sharedOptions={}] - Shared options applied to each load.
  * @returns {Promise<Array<{src: string, integrity: string|null}>>}
  */
-export async function loadScriptsSequentially(
-  scriptList,
-  sharedOptions = {}
-) {
+export async function loadScriptsSequentially(scriptList, sharedOptions = {}) {
   if (!Array.isArray(scriptList)) {
-    throw new TypeError("scriptList must be an array of script URLs or config objects.");
+    throw new TypeError(
+      "scriptList must be an array of script URLs or config objects."
+    );
   }
 
   const results = [];
@@ -564,7 +563,11 @@ export async function loadScriptsSequentially(
     if (typeof item === "string") {
       const res = await loadScriptAsync(item, sharedOptions);
       results.push(res);
-    } else if (item && typeof item === "object" && typeof item.src === "string") {
+    } else if (
+      item &&
+      typeof item === "object" &&
+      typeof item.src === "string"
+    ) {
       const mergedOptions = { ...sharedOptions, ...item };
       const res = await loadScriptAsync(item.src, mergedOptions);
       results.push(res);
@@ -593,7 +596,9 @@ export async function loadScriptsSequentially(
  */
 export function createSandboxedExecutionFrame(options = {}) {
   if (typeof document === "undefined" || !document.createElement) {
-    throw new Error("createSandboxedExecutionFrame requires a browser DOM environment.");
+    throw new Error(
+      "createSandboxedExecutionFrame requires a browser DOM environment."
+    );
   }
 
   const iframe = document.createElement("iframe");
@@ -684,7 +689,9 @@ export function loadScriptIsolated(src, options = {}) {
       script.onerror = () => {
         sandbox.destroy();
         reject(
-          new Error(`Failed to load isolated script "${parsedUrl.href}" in sandbox.`)
+          new Error(
+            `Failed to load isolated script "${parsedUrl.href}" in sandbox.`
+          )
         );
       };
 
@@ -783,13 +790,10 @@ export async function initializeClassifierDependencies(options = {}) {
   }
 
   try {
-    await loadScriptsSequentially(
-      scriptSequence,
-      {
-        timeoutMs: options.timeoutMs ?? DEFAULT_SCRIPT_TIMEOUT_MS,
-        ...options,
-      }
-    );
+    await loadScriptsSequentially(scriptSequence, {
+      timeoutMs: options.timeoutMs ?? DEFAULT_SCRIPT_TIMEOUT_MS,
+      ...options,
+    });
 
     console.log(
       "TensorFlow and MobileNet models loaded successfully via verified secure injection."

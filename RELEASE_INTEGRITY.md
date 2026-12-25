@@ -10,10 +10,10 @@ This guide outlines how to generate, distribute, and verify release asset checks
 
 Every official release includes:
 
-| File | Purpose | Standard Format |
-|---|---|---|
-| `SHA256SUMS` | GNU coreutils-compatible SHA-256 checksums | `<hex-hash>  <filename>` |
-| `SHA512SUMS` | High-security SHA-512 checksums | `<hex-hash>  <filename>` |
+| File                     | Purpose                                                                            | Standard Format          |
+| ------------------------ | ---------------------------------------------------------------------------------- | ------------------------ |
+| `SHA256SUMS`             | GNU coreutils-compatible SHA-256 checksums                                         | `<hex-hash>  <filename>` |
+| `SHA512SUMS`             | High-security SHA-512 checksums                                                    | `<hex-hash>  <filename>` |
 | `release-integrity.json` | Machine-readable manifest with multi-algorithm digests, byte sizes, and timestamps | Structured JSON manifest |
 
 ---
@@ -37,6 +37,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 ```
 
 Expected output:
+
 ```text
 cradle-1.0.0.tar.gz: OK
 cradle-1.0.0.zip: OK
@@ -51,6 +52,7 @@ shasum -a 256 -c SHA256SUMS
 ```
 
 For SHA-512:
+
 ```bash
 shasum -a 512 -c SHA512SUMS
 ```
@@ -107,6 +109,7 @@ node scripts/release-integrity.js --generate cradle-1.0.0.tar.gz cradle-1.0.0.zi
 ### Step 3: Publish to GitHub Releases
 
 Upload the following assets together to the GitHub Release:
+
 1. Release packages (`cradle-1.0.0.tar.gz`, `cradle-1.0.0.zip`)
 2. `SHA256SUMS`
 3. `SHA512SUMS`

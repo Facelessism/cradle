@@ -165,7 +165,11 @@ function readLatin1(view, start, length) {
 
 function readUtf8(view, start, length) {
   const end = Math.min(start + length, view.byteLength);
-  const bytes = new Uint8Array(view.buffer, view.byteOffset + start, end - start);
+  const bytes = new Uint8Array(
+    view.buffer,
+    view.byteOffset + start,
+    end - start
+  );
   try {
     return new TextDecoder("utf-8").decode(bytes);
   } catch {
@@ -522,20 +526,28 @@ function parseXMP(xmpString) {
   }
 
   // Dublin Core
-  const title = getFirstMatch(/<dc:title[^>]*>[\s\S]*?<rdf:li[^>]*>([\s\S]*?)<\/rdf:li>/i) ||
-    getFirstMatch(/<dc:title[^>]*>([\s\S]*?)<\/dc:title>/i);
+  const title =
+    getFirstMatch(
+      /<dc:title[^>]*>[\s\S]*?<rdf:li[^>]*>([\s\S]*?)<\/rdf:li>/i
+    ) || getFirstMatch(/<dc:title[^>]*>([\s\S]*?)<\/dc:title>/i);
   if (title) metadata.title = title;
 
-  const description = getFirstMatch(/<dc:description[^>]*>[\s\S]*?<rdf:li[^>]*>([\s\S]*?)<\/rdf:li>/i) ||
-    getFirstMatch(/<dc:description[^>]*>([\s\S]*?)<\/dc:description>/i);
+  const description =
+    getFirstMatch(
+      /<dc:description[^>]*>[\s\S]*?<rdf:li[^>]*>([\s\S]*?)<\/rdf:li>/i
+    ) || getFirstMatch(/<dc:description[^>]*>([\s\S]*?)<\/dc:description>/i);
   if (description) metadata.caption = description;
 
-  const creator = getFirstMatch(/<dc:creator[^>]*>[\s\S]*?<rdf:li[^>]*>([\s\S]*?)<\/rdf:li>/i) ||
-    getFirstMatch(/<dc:creator[^>]*>([\s\S]*?)<\/dc:creator>/i);
+  const creator =
+    getFirstMatch(
+      /<dc:creator[^>]*>[\s\S]*?<rdf:li[^>]*>([\s\S]*?)<\/rdf:li>/i
+    ) || getFirstMatch(/<dc:creator[^>]*>([\s\S]*?)<\/dc:creator>/i);
   if (creator) metadata.creator = creator;
 
-  const rights = getFirstMatch(/<dc:rights[^>]*>[\s\S]*?<rdf:li[^>]*>([\s\S]*?)<\/rdf:li>/i) ||
-    getFirstMatch(/<dc:rights[^>]*>([\s\S]*?)<\/dc:rights>/i);
+  const rights =
+    getFirstMatch(
+      /<dc:rights[^>]*>[\s\S]*?<rdf:li[^>]*>([\s\S]*?)<\/rdf:li>/i
+    ) || getFirstMatch(/<dc:rights[^>]*>([\s\S]*?)<\/dc:rights>/i);
   if (rights) metadata.copyright = rights;
 
   const keywords = getAllListMatches("dc:subject");
@@ -544,45 +556,58 @@ function parseXMP(xmpString) {
   }
 
   // Photoshop XMP
-  const headline = getFirstMatch(/<photoshop:Headline>([\s\S]*?)<\/photoshop:Headline>/i) ||
+  const headline =
+    getFirstMatch(/<photoshop:Headline>([\s\S]*?)<\/photoshop:Headline>/i) ||
     getFirstMatch(/photoshop:Headline="([^"]+)"/i);
   if (headline) metadata.headline = headline;
 
-  const credit = getFirstMatch(/<photoshop:Credit>([\s\S]*?)<\/photoshop:Credit>/i) ||
+  const credit =
+    getFirstMatch(/<photoshop:Credit>([\s\S]*?)<\/photoshop:Credit>/i) ||
     getFirstMatch(/photoshop:Credit="([^"]+)"/i);
   if (credit) metadata.credit = credit;
 
-  const city = getFirstMatch(/<photoshop:City>([\s\S]*?)<\/photoshop:City>/i) ||
+  const city =
+    getFirstMatch(/<photoshop:City>([\s\S]*?)<\/photoshop:City>/i) ||
     getFirstMatch(/photoshop:City="([^"]+)"/i);
   if (city) metadata.city = city;
 
-  const state = getFirstMatch(/<photoshop:State>([\s\S]*?)<\/photoshop:State>/i) ||
+  const state =
+    getFirstMatch(/<photoshop:State>([\s\S]*?)<\/photoshop:State>/i) ||
     getFirstMatch(/photoshop:State="([^"]+)"/i);
   if (state) metadata.provinceOrState = state;
 
-  const country = getFirstMatch(/<photoshop:Country>([\s\S]*?)<\/photoshop:Country>/i) ||
+  const country =
+    getFirstMatch(/<photoshop:Country>([\s\S]*?)<\/photoshop:Country>/i) ||
     getFirstMatch(/photoshop:Country="([^"]+)"/i);
   if (country) metadata.country = country;
 
   // XMP General & Camera Specs
-  const createDate = getFirstMatch(/<xmp:CreateDate>([\s\S]*?)<\/xmp:CreateDate>/i) ||
+  const createDate =
+    getFirstMatch(/<xmp:CreateDate>([\s\S]*?)<\/xmp:CreateDate>/i) ||
     getFirstMatch(/xmp:CreateDate="([^"]+)"/i);
   if (createDate) metadata.xmpCreateDate = createDate;
 
-  const creatorTool = getFirstMatch(/<xmp:CreatorTool>([\s\S]*?)<\/xmp:CreatorTool>/i) ||
+  const creatorTool =
+    getFirstMatch(/<xmp:CreatorTool>([\s\S]*?)<\/xmp:CreatorTool>/i) ||
     getFirstMatch(/xmp:CreatorTool="([^"]+)"/i);
   if (creatorTool) metadata.creatorTool = creatorTool;
 
-  const lensModel = getFirstMatch(/<(?:exif|aux):Lens(?:Model)?>([\s\S]*?)<\/(?:exif|aux):Lens(?:Model)?>/i) ||
-    getFirstMatch(/(?:exif|aux):Lens(?:Model)?="([^"]+)"/i);
+  const lensModel =
+    getFirstMatch(
+      /<(?:exif|aux):Lens(?:Model)?>([\s\S]*?)<\/(?:exif|aux):Lens(?:Model)?>/i
+    ) || getFirstMatch(/(?:exif|aux):Lens(?:Model)?="([^"]+)"/i);
   if (lensModel) metadata.lensModel = lensModel;
 
-  const lensSerialNumber = getFirstMatch(/<aux:LensSerialNumber>([\s\S]*?)<\/aux:LensSerialNumber>/i) ||
-    getFirstMatch(/aux:LensSerialNumber="([^"]+)"/i);
+  const lensSerialNumber =
+    getFirstMatch(
+      /<aux:LensSerialNumber>([\s\S]*?)<\/aux:LensSerialNumber>/i
+    ) || getFirstMatch(/aux:LensSerialNumber="([^"]+)"/i);
   if (lensSerialNumber) metadata.lensSerialNumber = lensSerialNumber;
 
-  const serialNumber = getFirstMatch(/<(?:exif|aux):SerialNumber>([\s\S]*?)<\/(?:exif|aux):SerialNumber>/i) ||
-    getFirstMatch(/(?:exif|aux):SerialNumber="([^"]+)"/i);
+  const serialNumber =
+    getFirstMatch(
+      /<(?:exif|aux):SerialNumber>([\s\S]*?)<\/(?:exif|aux):SerialNumber>/i
+    ) || getFirstMatch(/(?:exif|aux):SerialNumber="([^"]+)"/i);
   if (serialNumber) metadata.bodySerialNumber = serialNumber;
 
   metadata.xmp = "Present";
@@ -669,7 +694,11 @@ function scanJpegSegments(view) {
         if (dataLength >= sigLen) {
           const headerStr = readLatin1(view, dataStart, sigLen);
           if (headerStr.startsWith("http://ns.adobe.com/xap/1.0/")) {
-            const xmpContent = readUtf8(view, dataStart + sigLen, dataLength - sigLen);
+            const xmpContent = readUtf8(
+              view,
+              dataStart + sigLen,
+              dataLength - sigLen
+            );
             result.xmpStrings.push(xmpContent);
           }
         }
@@ -682,7 +711,11 @@ function scanJpegSegments(view) {
       if (dataLength >= iccSig.length) {
         const headerStr = readLatin1(view, dataStart, iccSig.length);
         if (headerStr.startsWith("ICC_PROFILE")) {
-          result.iccProfile = parseICCProfile(view, dataStart + 14, dataLength - 14);
+          result.iccProfile = parseICCProfile(
+            view,
+            dataStart + 14,
+            dataLength - 14
+          );
         }
       }
     }
@@ -869,7 +902,11 @@ function readPNGiTXt(view, start, length) {
 
   if (!keyword) return null;
 
-  return { key: mapPNGKeyword(keyword), value: cleanString(text), rawKeyword: keyword };
+  return {
+    key: mapPNGKeyword(keyword),
+    value: cleanString(text),
+    rawKeyword: keyword,
+  };
 }
 
 function parsePNG(view) {
@@ -1075,7 +1112,9 @@ function normalizeMetadata(raw) {
   const lensMake = cleanString(raw.lensMake);
   const lensModel = cleanString(raw.lensModel);
   const lensSerialNumber = cleanString(raw.lensSerialNumber);
-  const bodySerialNumber = cleanString(raw.bodySerialNumber || raw.serialNumber);
+  const bodySerialNumber = cleanString(
+    raw.bodySerialNumber || raw.serialNumber
+  );
   const software = cleanString(raw.software);
 
   if (make) metadata.make = make;
@@ -1196,7 +1235,8 @@ function normalizeMetadata(raw) {
   };
 
   if (raw.colorSpace !== undefined) {
-    const colorSpace = colorSpaceNames[raw.colorSpace] || String(raw.colorSpace);
+    const colorSpace =
+      colorSpaceNames[raw.colorSpace] || String(raw.colorSpace);
     if (colorSpace) metadata.colorSpace = colorSpace;
   }
 
@@ -1297,12 +1337,7 @@ function getMetadataGroups(metadata) {
     "whiteBalance",
   ];
 
-  const locationKeys = [
-    "latitude",
-    "longitude",
-    "altitude",
-    "gpsCoordinates",
-  ];
+  const locationKeys = ["latitude", "longitude", "altitude", "gpsCoordinates"];
 
   const iptcKeys = [
     "title",
@@ -1477,10 +1512,7 @@ function scrubPng(buffer) {
 
     // Drop metadata chunks
     const isMetadataChunk =
-      type === "eXIf" ||
-      type === "tEXt" ||
-      type === "iTXt" ||
-      type === "zTXt";
+      type === "eXIf" || type === "tEXt" || type === "iTXt" || type === "zTXt";
 
     if (!isMetadataChunk) {
       for (let i = offset; i < offset + chunkTotalLength; i++) {
@@ -1622,7 +1654,9 @@ function classifyReadError(err) {
   }
 
   return new FileReadError(
-    msg ? `Failed to read file: ${msg}` : "Unreadable file: Unable to read file data.",
+    msg
+      ? `Failed to read file: ${msg}`
+      : "Unreadable file: Unable to read file data.",
     "UNREADABLE_FILE",
     err
   );
@@ -1667,9 +1701,7 @@ function readFileBuffer(file) {
         reader.onload = () => {
           const result = reader.result;
           if (!result || result.byteLength === 0) {
-            reject(
-              new FileReadError("The image file is empty.", "EMPTY_FILE")
-            );
+            reject(new FileReadError("The image file is empty.", "EMPTY_FILE"));
             return;
           }
           resolve(result);
@@ -1703,9 +1735,7 @@ function readFileBuffer(file) {
         .arrayBuffer()
         .then(buffer => {
           if (!buffer || buffer.byteLength === 0) {
-            reject(
-              new FileReadError("The image file is empty.", "EMPTY_FILE")
-            );
+            reject(new FileReadError("The image file is empty.", "EMPTY_FILE"));
             return;
           }
           resolve(buffer);
@@ -1758,12 +1788,17 @@ async function parse(file) {
       }
 
       if (segments.iptcOffset !== -1 && segments.iptcLength > 0) {
-        const iptcData = parseIPTC(view, segments.iptcOffset, segments.iptcLength);
+        const iptcData = parseIPTC(
+          view,
+          segments.iptcOffset,
+          segments.iptcLength
+        );
         Object.assign(rawMetadata, iptcData);
       }
 
       if (segments.iccProfile) {
-        rawMetadata.colorSpace = segments.iccProfile.colorSpace || rawMetadata.colorSpace;
+        rawMetadata.colorSpace =
+          segments.iccProfile.colorSpace || rawMetadata.colorSpace;
       }
     } catch (err) {
       throw new FileReadError(

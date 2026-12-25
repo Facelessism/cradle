@@ -295,10 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
       colCount,
       config.colSize
     );
-    const rowTemplate = GridEngine.resolveRowTemplate(
-      rowCount,
-      config.rowSize
-    );
+    const rowTemplate = GridEngine.resolveRowTemplate(rowCount, config.rowSize);
 
     const colValues = parseTrackValues(colTemplate, colCount);
     let xOffset = 0;
@@ -370,7 +367,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const input = document.createElement("input");
         input.type = "text";
         input.className = "named-line-input";
-        input.placeholder = i === 0 ? "e.g. main-start" : i === config.columns ? "e.g. main-end" : "";
+        input.placeholder =
+          i === 0
+            ? "e.g. main-start"
+            : i === config.columns
+              ? "e.g. main-end"
+              : "";
         input.value = namedColLines[i] || "";
         input.dataset.lineIndex = i;
 
@@ -398,7 +400,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const input = document.createElement("input");
         input.type = "text";
         input.className = "named-line-input";
-        input.placeholder = i === 0 ? "e.g. header-start" : i === config.rows ? "e.g. footer-end" : "";
+        input.placeholder =
+          i === 0
+            ? "e.g. header-start"
+            : i === config.rows
+              ? "e.g. footer-end"
+              : "";
         input.value = namedRowLines[i] || "";
         input.dataset.lineIndex = i;
 
@@ -456,7 +463,10 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .replace(/(&lt;\/?)([\w-]+)/g, '$1<span style="color:#7ee787">$2</span>')
       .replace(/(\.[\w-]+)(\s*\{)/g, '<span style="color:#ffa657">$1</span>$2')
-      .replace(/(\[[^\]]+\])/g, '<span style="color:#38bdf8;font-weight:700">$1</span>')
+      .replace(
+        /(\[[^\]]+\])/g,
+        '<span style="color:#38bdf8;font-weight:700">$1</span>'
+      )
       .replace(/"([^"]+)"/g, '"<span style="color:#a5d6ff">$1</span>"');
 
     codeContent.innerHTML = highlighted;
@@ -679,11 +689,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   );
 
-  [showLines, showAreas, enableNamedLines, includeResponsiveCSS].forEach(
-    el => {
-      el?.addEventListener("change", render);
-    }
-  );
+  [showLines, showAreas, enableNamedLines, includeResponsiveCSS].forEach(el => {
+    el?.addEventListener("change", render);
+  });
 
   // Stepper buttons
   stepperButtons.forEach(btn => {

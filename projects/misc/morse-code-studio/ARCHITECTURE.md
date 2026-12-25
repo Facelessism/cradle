@@ -63,6 +63,7 @@ projects/misc/morse-code-studio/
 ```
 
 The system cleanly bifurcates pure translation and signal processing math from DOM wiring and audio graph management:
+
 1. `morseEngine.js` provides pure, testable algorithmic components:
    - Morse lookup dictionary (`MORSE_MAP`, `REVERSE_MORSE_MAP`).
    - Standard Paris speed calculation ($t_{\text{dit}} = 1200 / \text{WPM}$).
@@ -76,16 +77,17 @@ The system cleanly bifurcates pure translation and signal processing math from D
 
 ## Component Breakdown
 
-| File             | Responsibility                                                                                                                                           |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`     | Two-pane editor layout, toolbar, audio synthesis & Farnsworth controls, live audio decoder panel, canvas visualizer, and streaming decoded feed        |
-| `morseEngine.js` | Morse dictionary, text encode/decode, Paris & Farnsworth timing math, audio sequence generation, pulse/gap classification, and Morse stream decoder      |
+| File             | Responsibility                                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`     | Two-pane editor layout, toolbar, audio synthesis & Farnsworth controls, live audio decoder panel, canvas visualizer, and streaming decoded feed         |
+| `morseEngine.js` | Morse dictionary, text encode/decode, Paris & Farnsworth timing math, audio sequence generation, pulse/gap classification, and Morse stream decoder     |
 | `script.js`      | UI binding, encode/decode handlers, Web Audio playback synth, microphone stream capture, AnalyserNode FFT processing, spectrum visualizer, and teardown |
 | `style.css`      | Dark theme styling, responsive layouts, CW carrier LED indicator, visualizer styling, and status badges                                                 |
 
 ## Data Flow / Execution Flow
 
 ### Audio Synthesis & Transmission
+
 ```text
 User enters text/Morse → Sets Character WPM, Pitch (300-1000 Hz), and Farnsworth WPM
         ↓
@@ -100,6 +102,7 @@ Audio automatically suspends or closes on navigation, pagehide, or tab visibilit
 ```
 
 ### Live Audio Demodulation & Decoding
+
 ```text
 User clicks "🎤 Start Listening"
         ↓

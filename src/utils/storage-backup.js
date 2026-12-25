@@ -31,7 +31,6 @@
     return `cradle_${normalizeProjectId(projectId).replace(/-/g, "_")}_`;
   }
 
-
   function belongsToProject(key, projectId) {
     let identify = null;
 
@@ -159,7 +158,6 @@
       return { valid: false, error: "Backup entries must be an array." };
     }
 
-
     const seen = new Set();
 
     for (const entry of backup.entries) {
@@ -172,7 +170,10 @@
         return { valid: false, error: "Malformed backup entry." };
       }
 
-      if (!belongsToProject(entry.key, projectId) || SENSITIVE_KEY.test(entry.key)) {
+      if (
+        !belongsToProject(entry.key, projectId) ||
+        SENSITIVE_KEY.test(entry.key)
+      ) {
         return {
           valid: false,
           error: "Backup contains an invalid or restricted storage key.",
@@ -245,14 +246,16 @@
       return { success: false, restored: 0, error: error.message };
     }
 
-
     const snapshot = new Map();
 
     try {
       for (let index = 0; index < storage.length; index++) {
         const key = storage.key(index);
 
-        if (typeof key === "string" && belongsToProject(key, requestedProject)) {
+        if (
+          typeof key === "string" &&
+          belongsToProject(key, requestedProject)
+        ) {
           snapshot.set(key, storage.getItem(key));
         }
       }
@@ -280,7 +283,10 @@
       try {
         for (let index = storage.length - 1; index >= 0; index--) {
           const key = storage.key(index);
-          if (typeof key === "string" && belongsToProject(key, requestedProject)) {
+          if (
+            typeof key === "string" &&
+            belongsToProject(key, requestedProject)
+          ) {
             storage.removeItem(key);
           }
         }
@@ -368,4 +374,3 @@
     parseBackup,
   };
 });
-

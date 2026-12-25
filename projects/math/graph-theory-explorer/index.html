@@ -146,7 +146,10 @@
             <label class="toggle-switch-label" for="toggle-directed">
               <input type="checkbox" id="toggle-directed" />
               <span class="toggle-slider"></span>
-              <span class="toggle-text"><i class="fa-solid fa-arrow-right-long"></i> Directed Graph</span>
+              <span class="toggle-text"
+                ><i class="fa-solid fa-arrow-right-long"></i> Directed
+                Graph</span
+              >
             </label>
           </div>
         </section>
@@ -198,10 +201,18 @@
             </button>
           </div>
           <div class="btn-grid io-buttons-row">
-            <button type="button" id="btn-import-open" class="btn btn-secondary">
+            <button
+              type="button"
+              id="btn-import-open"
+              class="btn btn-secondary"
+            >
               <i class="fa-solid fa-file-import"></i> Import...
             </button>
-            <button type="button" id="btn-export-open" class="btn btn-secondary">
+            <button
+              type="button"
+              id="btn-export-open"
+              class="btn btn-secondary"
+            >
               <i class="fa-solid fa-file-export"></i> Export...
             </button>
           </div>
@@ -254,7 +265,10 @@
             </button>
           </div>
 
-          <span class="player-keyboard-hint"><kbd>Space</kbd> Play/Pause · <kbd>←</kbd> <kbd>→</kbd> Step · <kbd>R</kbd> Reset</span>
+          <span class="player-keyboard-hint"
+            ><kbd>Space</kbd> Play/Pause · <kbd>←</kbd> <kbd>→</kbd> Step ·
+            <kbd>R</kbd> Reset</span
+          >
 
           <div class="speed-control">
             <div class="speed-label-row">
@@ -335,22 +349,36 @@
         </div>
 
         <!-- Open/Closed Frontier Table Inspection View -->
-        <div class="card frontier-card" id="frontier-panel" aria-label="Frontier and State Inspection">
+        <div
+          class="card frontier-card"
+          id="frontier-panel"
+          aria-label="Frontier and State Inspection"
+        >
           <div class="frontier-header">
             <h3 class="card-title text-accent">
               <i class="fa-solid fa-table-list"></i> Frontier & State Inspection
             </h3>
-            <span class="frontier-badge-indicator" id="frontier-summary-badge">Algorithm Ready</span>
+            <span class="frontier-badge-indicator" id="frontier-summary-badge"
+              >Algorithm Ready</span
+            >
           </div>
 
           <div class="frontier-sets-row">
             <div class="frontier-set-box open-set">
-              <div class="set-title"><i class="fa-solid fa-door-open"></i> Open Set / Frontier:</div>
-              <div class="set-tokens" id="frontier-open-tokens"><span class="token-empty">(empty)</span></div>
+              <div class="set-title">
+                <i class="fa-solid fa-door-open"></i> Open Set / Frontier:
+              </div>
+              <div class="set-tokens" id="frontier-open-tokens">
+                <span class="token-empty">(empty)</span>
+              </div>
             </div>
             <div class="frontier-set-box closed-set">
-              <div class="set-title"><i class="fa-solid fa-circle-check"></i> Closed Set / Settled:</div>
-              <div class="set-tokens" id="frontier-closed-tokens"><span class="token-empty">(empty)</span></div>
+              <div class="set-title">
+                <i class="fa-solid fa-circle-check"></i> Closed Set / Settled:
+              </div>
+              <div class="set-tokens" id="frontier-closed-tokens">
+                <span class="token-empty">(empty)</span>
+              </div>
             </div>
           </div>
 
@@ -365,7 +393,10 @@
               </thead>
               <tbody id="frontier-table-body">
                 <tr>
-                  <td colspan="3" class="table-empty">Play or step through an algorithm to inspect live node and frontier states.</td>
+                  <td colspan="3" class="table-empty">
+                    Play or step through an algorithm to inspect live node and
+                    frontier states.
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -376,30 +407,67 @@
 
     <!-- ===================== IMPORT / EXPORT MODAL ===================== -->
     <div id="io-modal" class="modal-backdrop" hidden>
-      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="io-modal-title">
+      <div
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="io-modal-title"
+      >
         <div class="modal-header">
           <h2 id="io-modal-title" class="modal-title">
-            <i class="fa-solid fa-arrow-right-arrow-left"></i> Import / Export Graph
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> Import / Export
+            Graph
           </h2>
-          <button type="button" id="btn-io-close" class="btn-close" aria-label="Close dialog">
+          <button
+            type="button"
+            id="btn-io-close"
+            class="btn-close"
+            aria-label="Close dialog"
+          >
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
         <div class="modal-body">
           <div class="format-tabs" role="tablist">
-            <button type="button" class="format-tab active" data-format="matrix" role="tab" aria-selected="true">
+            <button
+              type="button"
+              class="format-tab active"
+              data-format="matrix"
+              role="tab"
+              aria-selected="true"
+            >
               <i class="fa-solid fa-border-all"></i> Adjacency Matrix
             </button>
-            <button type="button" class="format-tab" data-format="edgelist" role="tab" aria-selected="false">
+            <button
+              type="button"
+              class="format-tab"
+              data-format="edgelist"
+              role="tab"
+              aria-selected="false"
+            >
               <i class="fa-solid fa-list-ol"></i> Edge List
             </button>
-            <button type="button" class="format-tab" data-format="json" role="tab" aria-selected="false">
+            <button
+              type="button"
+              class="format-tab"
+              data-format="json"
+              role="tab"
+              aria-selected="false"
+            >
               <i class="fa-solid fa-code"></i> JSON
             </button>
           </div>
           <div class="io-editor-wrapper">
-            <label for="io-textarea" class="visually-hidden">Graph format code</label>
-            <textarea id="io-textarea" class="io-textarea font-mono" rows="12" spellcheck="false" placeholder="Graph data format..."></textarea>
+            <label for="io-textarea" class="visually-hidden"
+              >Graph format code</label
+            >
+            <textarea
+              id="io-textarea"
+              class="io-textarea font-mono"
+              rows="12"
+              spellcheck="false"
+              placeholder="Graph data format..."
+            ></textarea>
           </div>
           <div id="io-feedback" class="io-feedback" hidden></div>
         </div>

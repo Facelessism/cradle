@@ -110,7 +110,12 @@
     const len = bytes.length;
 
     // JPEG: FF D8 FF
-    if (len >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    if (
+      len >= 3 &&
+      bytes[0] === 0xff &&
+      bytes[1] === 0xd8 &&
+      bytes[2] === 0xff
+    ) {
       return { mimeType: "image/jpeg", extension: "jpg", category: "image" };
     }
 
@@ -187,7 +192,12 @@
     }
 
     // MP3 ID3 header: 49 44 33
-    if (len >= 3 && bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) {
+    if (
+      len >= 3 &&
+      bytes[0] === 0x49 &&
+      bytes[1] === 0x44 &&
+      bytes[2] === 0x33
+    ) {
       return { mimeType: "audio/mpeg", extension: "mp3", category: "audio" };
     }
 
@@ -446,8 +456,7 @@
           valid: false,
           detectedMime: null,
           declaredMime,
-          error:
-            "File signature does not match any supported media format.",
+          error: "File signature does not match any supported media format.",
         };
       }
       return {
@@ -458,7 +467,10 @@
     }
 
     // Check if detected signature matches declared MIME type
-    if (declaredMime && !isSignatureMatchingMime(detected.mimeType, declaredMime)) {
+    if (
+      declaredMime &&
+      !isSignatureMatchingMime(detected.mimeType, declaredMime)
+    ) {
       return {
         valid: false,
         detectedMime: detected.mimeType,
@@ -526,4 +538,3 @@
     validateAudioBlob,
   };
 });
-

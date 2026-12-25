@@ -295,7 +295,11 @@
               <i aria-hidden="true" class="fas fa-project-diagram"></i>
               MLP Architecture
             </h2>
-            <span id="paramCountBadge" class="badge-params" title="Trainable weights + biases">
+            <span
+              id="paramCountBadge"
+              class="badge-params"
+              title="Trainable weights + biases"
+            >
               51 params
             </span>
           </div>
@@ -417,7 +421,10 @@
           </div>
           <div class="form-row">
             <label for="regularization">L2 Regularization (&lambda;)</label>
-            <select id="regularization" aria-label="L2 Regularization Weight Decay">
+            <select
+              id="regularization"
+              aria-label="L2 Regularization Weight Decay"
+            >
               <option value="0" selected>None (0)</option>
               <option value="0.0001">0.0001 (Light)</option>
               <option value="0.001">0.001 (Medium)</option>
@@ -510,9 +517,15 @@
               <canvas id="networkCanvas" width="500" height="400"></canvas>
             </div>
             <div class="network-legend" aria-hidden="true">
-              <span class="net-item"><span class="dot dot-pos"></span> Positive Weight</span>
-              <span class="net-item"><span class="dot dot-neg"></span> Negative Weight</span>
-              <span class="net-item"><span class="dot dot-pulse"></span> Backpropagation Flow</span>
+              <span class="net-item"
+                ><span class="dot dot-pos"></span> Positive Weight</span
+              >
+              <span class="net-item"
+                ><span class="dot dot-neg"></span> Negative Weight</span
+              >
+              <span class="net-item"
+                ><span class="dot dot-pulse"></span> Backpropagation Flow</span
+              >
             </div>
           </div>
         </div>
@@ -521,14 +534,17 @@
         <div class="viz-card viz-card-wide" id="lossCard">
           <div class="viz-card-header">
             <h2>
-              <i aria-hidden="true" class="fas fa-chart-line"></i> Real-Time Training Curves (Loss &amp; Accuracy)
+              <i aria-hidden="true" class="fas fa-chart-line"></i> Real-Time
+              Training Curves (Loss &amp; Accuracy)
             </h2>
             <div class="chart-dual-legend">
               <span class="legend-badge legend-loss">
-                <span class="dot-loss"></span> Loss: <strong id="chartLossVal">—</strong>
+                <span class="dot-loss"></span> Loss:
+                <strong id="chartLossVal">—</strong>
               </span>
               <span class="legend-badge legend-acc">
-                <span class="dot-acc"></span> Accuracy: <strong id="chartAccVal">—</strong>
+                <span class="dot-acc"></span> Accuracy:
+                <strong id="chartAccVal">—</strong>
               </span>
             </div>
           </div>
@@ -546,18 +562,28 @@
           <div class="diagnostics-grid">
             <div class="diagnostic-box" id="boxGradients">
               <span class="diag-label">Vanishing Gradient Status</span>
-              <span class="diag-val" id="diagGradientVal">Flow: Optimal (Gradients active)</span>
-              <span class="diag-hint">Monitors error propagation through hidden layers.</span>
+              <span class="diag-val" id="diagGradientVal"
+                >Flow: Optimal (Gradients active)</span
+              >
+              <span class="diag-hint"
+                >Monitors error propagation through hidden layers.</span
+              >
             </div>
             <div class="diagnostic-box" id="boxCapacity">
               <span class="diag-label">Model Capacity &amp; Fit</span>
               <span class="diag-val" id="diagCapacityVal">Balanced</span>
-              <span class="diag-hint">Assesses overfitting/underfitting dynamics.</span>
+              <span class="diag-hint"
+                >Assesses overfitting/underfitting dynamics.</span
+              >
             </div>
             <div class="diagnostic-box" id="boxActivation">
               <span class="diag-label">Non-Linearity &amp; Curvature</span>
-              <span class="diag-val" id="diagActivationVal">ReLU Activation</span>
-              <span class="diag-hint">Shapes decision boundary contours to separate data.</span>
+              <span class="diag-val" id="diagActivationVal"
+                >ReLU Activation</span
+              >
+              <span class="diag-hint"
+                >Shapes decision boundary contours to separate data.</span
+              >
             </div>
           </div>
         </div>
@@ -576,7 +602,8 @@
     <!-- Footer -->
     <footer class="app-footer">
       <span>
-        Neural Network Playground &mdash; Built with vanilla JavaScript, HTML5 Canvas &amp; Web Workers
+        Neural Network Playground &mdash; Built with vanilla JavaScript, HTML5
+        Canvas &amp; Web Workers
       </span>
     </footer>
     <script

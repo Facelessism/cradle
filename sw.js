@@ -39,6 +39,7 @@ const SHELL_ASSETS = [
   "./src/utils/assetUrl.js",
   "./src/utils/cradleDb.js",
   "./src/utils/filterWorker.js",
+  "./src/utils/galleryUrlState.js",
   "./src/utils/projectSanitizer.js",
   "./src/utils/messageValidation.js",
   "./src/utils/workerLogger.js",
@@ -214,6 +215,23 @@ function getUrlVariants(urlString) {
   }
 }
 
+async function persistResponse(request, response) {
+  if (!isCacheableResponse(response)) return;
+  const targets = [RUNTIME_CACHE];
+  if (isShellAsset(request.url)) targets.push(SHELL_CACHE);
+  await Promise.all(
+    targets.map(async name => {
+      try {
+        const copy = response.clone();
+        const cache = await caches.open(name);
+        await cache.put(request, copy);
+      } catch (error) {
+        console.warn("[SW] Cache write failed:", name, error);
+      }
+    })
+  );
+}
+
 function isShellAsset(url) {
   try {
     const path = new URL(url).pathname.replace(/^\//, "");
@@ -238,7 +256,14 @@ if (typeof swScope.addEventListener === "function") {
         await Promise.all(
           SHELL_ASSETS.map(assetUrl =>
             cache.add(assetUrl).catch(err => {
-              // Log warning but continue precaching remaining assets
+              // Keep the previous worker active if the new gallery cannot start.
+              if (
+                assetUrl.endsWith(".js") ||
+                assetUrl === "./index.html" ||
+                assetUrl === "./data/projects.json"
+              ) {
+                throw err;
+              }
               console.warn(
                 "[SW] Precache skipped for:",
                 assetUrl,
@@ -286,61 +311,51 @@ if (typeof swScope.addEventListener === "function") {
       return;
     }
 
+    const network = fetch(request);
+    // Register synchronously and clone before the browser consumes the response.
+    event.waitUntil(
+      network.then(
+        response => persistResponse(request, response),
+        () => {} // The offline response below handles network failures.
+      )
+    );
+
     event.respondWith(
-      (async () => {
-        // 1. Try network first to keep content fresh when online
-        try {
-          const networkResponse = await fetch(request);
-
-          // Dynamically cache opened minis, shared assets, and navigation pages
-          if (isCacheableResponse(networkResponse)) {
-            const cache = await caches.open(RUNTIME_CACHE);
-            cache.put(request, networkResponse.clone());
-            // Refresh precached shell entries in place; otherwise the
-            // install-time copy shadows this fresher response offline.
-            if (isShellAsset(request.url)) {
-              const shellCache = await caches.open(SHELL_CACHE);
-              shellCache.put(request, networkResponse.clone());
-            }
-          }
-
-          return networkResponse;
-        } catch (networkError) {
-          // 2. Network unavailable (offline) -> Serve from cache.
-          // Check the runtime cache first: caches.match() without a
-          // cacheName searches in creation order, so the older shell
-          // cache would otherwise shadow fresher runtime copies.
-          const cachedResponse =
-            (await caches.match(request, { cacheName: RUNTIME_CACHE })) ||
-            (await caches.match(request));
-          if (cachedResponse) {
-            return cachedResponse;
-          }
-
-          // Handle directory vs index.html URL variants
-          const variants = getUrlVariants(request.url);
-          for (const variant of variants) {
-            const match =
-              (await caches.match(variant, { cacheName: RUNTIME_CACHE })) ||
-              (await caches.match(variant));
-            if (match) return match;
-          }
-
-          // If navigation request fails completely, fallback to cached landing page shell
-          if (request.mode === "navigate") {
-            const shellMatch =
-              (await caches.match("./index.html")) ||
-              (await caches.match("./")) ||
-              (await caches.match("/index.html")) ||
-              (await caches.match("/"));
-            if (shellMatch) {
-              return shellMatch;
-            }
-          }
-
-          throw networkError;
+      network.catch(async networkError => {
+        // Network unavailable (offline) -> Serve from cache.
+        // Check the runtime cache first: caches.match() without a
+        // cacheName searches in creation order, so the older shell
+        // cache would otherwise shadow fresher runtime copies.
+        const cachedResponse =
+          (await caches.match(request, { cacheName: RUNTIME_CACHE })) ||
+          (await caches.match(request));
+        if (cachedResponse) {
+          return cachedResponse;
         }
-      })()
+
+        // Handle directory vs index.html URL variants
+        const variants = getUrlVariants(request.url);
+        for (const variant of variants) {
+          const match =
+            (await caches.match(variant, { cacheName: RUNTIME_CACHE })) ||
+            (await caches.match(variant));
+          if (match) return match;
+        }
+
+        // If navigation request fails completely, fallback to cached landing page shell
+        if (request.mode === "navigate") {
+          const shellMatch =
+            (await caches.match("./index.html")) ||
+            (await caches.match("./")) ||
+            (await caches.match("/index.html")) ||
+            (await caches.match("/"));
+          if (shellMatch) {
+            return shellMatch;
+          }
+        }
+
+        throw networkError;
+      })
     );
   });
 }

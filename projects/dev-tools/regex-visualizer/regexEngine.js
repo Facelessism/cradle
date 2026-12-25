@@ -530,7 +530,10 @@ func main() {
         let rustLit;
         if (!rustPattern.includes('"')) {
           rustLit = `r"${rustPattern}"`;
-        } else if (!rustPattern.includes('r#"') && !rustPattern.includes('"#')) {
+        } else if (
+          !rustPattern.includes('r#"') &&
+          !rustPattern.includes('"#')
+        ) {
           rustLit = `r#"${rustPattern}"#`;
         } else {
           rustLit = `r##"${rustPattern}"##`;

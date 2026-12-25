@@ -1,112 +1,169 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Play Sokoban warehouse logic puzzles with infinite undo/redo history, move/push par counters, static corner-deadlock detection, and custom ASCII map loading." />
+    <meta
+      name="description"
+      content="Play Sokoban warehouse logic puzzles with infinite undo/redo history, move/push par counters, static corner-deadlock detection, and custom ASCII map loading."
+    />
     <title>Sokoban Warehouse Logic Puzzle & Deadlock Detector — Cradle</title>
     <link rel="stylesheet" href="style.css" />
-</head>
+    <link rel="canonical" href="https://cradle-zeta.vercel.app/projects/games/sokoban-warehouse/" />
+    <meta property="og:title" content="Sokoban Warehouse Logic Puzzle & Deadlock Detector — Cradle" />
+    <meta property="og:description" content="Play Sokoban warehouse logic puzzles with infinite undo/redo history, move/push par counters, static corner-deadlock detection, and custom ASCII map loading." />
+    <meta property="og:url" content="https://cradle-zeta.vercel.app/projects/games/sokoban-warehouse/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
+  </head>
 
-<body>
+  <body>
     <header class="mini-header">
-        <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
-                ← Back to Home
-            </a>
-        </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
-            title="Toggle light or dark theme">
-            Toggle Theme
-        </button>
+      <nav aria-label="Breadcrumb">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+        >
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
     </header>
 
     <main class="soko-app">
-        <section class="soko-hero">
-            <h1>Sokoban Warehouse Logic Puzzle & Deadlock Detector</h1>
-            <p>
-                Push all crates onto target docks using <code>WASD</code>,
-                <code>Arrow Keys</code>, or the directional pad. Automatic corner-deadlock
-                analysis warns immediately if a crate is wedged against two perpendicular
-                walls off a dock.
+      <section class="soko-hero">
+        <h1>Sokoban Warehouse Logic Puzzle & Deadlock Detector</h1>
+        <p>
+          Push all crates onto target docks using <code>WASD</code>,
+          <code>Arrow Keys</code>, or the directional pad. Automatic
+          corner-deadlock analysis warns immediately if a crate is wedged
+          against two perpendicular walls off a dock.
+        </p>
+      </section>
+
+      <section class="soko-layout" aria-label="Warehouse Board and Controls">
+        <article class="soko-card board-card">
+          <div class="board-header">
+            <div class="level-picker">
+              <label for="level-select" class="sr-only">Select Level</label>
+              <select id="level-select"></select>
+              <span id="solved-badge" class="badge">In Progress</span>
+            </div>
+
+            <div class="stats-strip">
+              <span>Moves: <strong id="moves-count">0</strong></span>
+              <span>Pushes: <strong id="pushes-count">0</strong></span>
+              <span>Par: <strong id="par-count">12</strong></span>
+            </div>
+          </div>
+
+          <div
+            id="status-banner"
+            class="status-banner"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <div class="board-stage">
+            <div
+              id="warehouse-grid"
+              class="warehouse-grid"
+              role="grid"
+              aria-label="Sokoban warehouse floor grid"
+            ></div>
+          </div>
+
+          <div class="legend-strip">
+            <span><i class="tile-key key-player"></i> Worker (@)</span>
+            <span><i class="tile-key key-box"></i> Crate ($)</span>
+            <span><i class="tile-key key-goal"></i> Target Dock (.)</span>
+            <span><i class="tile-key key-deadlock"></i> Corner Deadlock</span>
+          </div>
+        </article>
+
+        <aside
+          class="soko-card controls-card"
+          aria-label="Controls and Custom ASCII Map"
+        >
+          <h2>Movement & History</h2>
+          <div class="history-bar">
+            <button type="button" id="undo-btn" class="chip">Undo (Z)</button>
+            <button type="button" id="redo-btn" class="chip">Redo (Y)</button>
+            <button type="button" id="restart-btn" class="chip">
+              Restart (R)
+            </button>
+          </div>
+
+          <div class="dpad" role="group" aria-label="Directional Controls">
+            <div></div>
+            <button
+              type="button"
+              class="dpad-btn"
+              data-dir="UP"
+              aria-label="Move Up"
+            >
+              ↑
+            </button>
+            <div></div>
+            <button
+              type="button"
+              class="dpad-btn"
+              data-dir="LEFT"
+              aria-label="Move Left"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              class="dpad-btn"
+              data-dir="DOWN"
+              aria-label="Move Down"
+            >
+              ↓
+            </button>
+            <button
+              type="button"
+              class="dpad-btn"
+              data-dir="RIGHT"
+              aria-label="Move Right"
+            >
+              →
+            </button>
+          </div>
+
+          <div class="custom-map-box">
+            <h2>Custom ASCII Level Loader</h2>
+            <p class="helper-note">
+              Legend: <code>#</code> wall, <code>@</code> worker,
+              <code>$</code> crate, <code>.</code> dock, <code>*</code> crate on
+              dock, <code>+</code> worker on dock.
             </p>
-        </section>
-
-        <section class="soko-layout" aria-label="Warehouse Board and Controls">
-            <article class="soko-card board-card">
-                <div class="board-header">
-                    <div class="level-picker">
-                        <label for="level-select" class="sr-only">Select Level</label>
-                        <select id="level-select"></select>
-                        <span id="solved-badge" class="badge">In Progress</span>
-                    </div>
-
-                    <div class="stats-strip">
-                        <span>Moves: <strong id="moves-count">0</strong></span>
-                        <span>Pushes: <strong id="pushes-count">0</strong></span>
-                        <span>Par: <strong id="par-count">12</strong></span>
-                    </div>
-                </div>
-
-                <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
-
-                <div class="board-stage">
-                    <div id="warehouse-grid" class="warehouse-grid" role="grid"
-                        aria-label="Sokoban warehouse floor grid"></div>
-                </div>
-
-                <div class="legend-strip">
-                    <span><i class="tile-key key-player"></i> Worker (@)</span>
-                    <span><i class="tile-key key-box"></i> Crate ($)</span>
-                    <span><i class="tile-key key-goal"></i> Target Dock (.)</span>
-                    <span><i class="tile-key key-deadlock"></i> Corner Deadlock</span>
-                </div>
-            </article>
-
-            <aside class="soko-card controls-card" aria-label="Controls and Custom ASCII Map">
-                <h2>Movement & History</h2>
-                <div class="history-bar">
-                    <button type="button" id="undo-btn" class="chip">Undo (Z)</button>
-                    <button type="button" id="redo-btn" class="chip">Redo (Y)</button>
-                    <button type="button" id="restart-btn" class="chip">Restart (R)</button>
-                </div>
-
-                <div class="dpad" role="group" aria-label="Directional Controls">
-                    <div></div>
-                    <button type="button" class="dpad-btn" data-dir="UP" aria-label="Move Up">
-                        ↑
-                    </button>
-                    <div></div>
-                    <button type="button" class="dpad-btn" data-dir="LEFT" aria-label="Move Left">
-                        ←
-                    </button>
-                    <button type="button" class="dpad-btn" data-dir="DOWN" aria-label="Move Down">
-                        ↓
-                    </button>
-                    <button type="button" class="dpad-btn" data-dir="RIGHT" aria-label="Move Right">
-                        →
-                    </button>
-                </div>
-
-                <div class="custom-map-box">
-                    <h2>Custom ASCII Level Loader</h2>
-                    <p class="helper-note">
-                        Legend: <code>#</code> wall, <code>@</code> worker, <code>$</code> crate,
-                        <code>.</code> dock, <code>*</code> crate on dock, <code>+</code> worker on dock.
-                    </p>
-                    <textarea id="ascii-input" rows="7" spellcheck="false"></textarea>
-                    <button type="button" id="load-ascii-btn" class="btn-primary full-btn">
-                        Parse & Play ASCII Map
-                    </button>
-                </div>
-            </aside>
-        </section>
+            <textarea id="ascii-input" rows="7" spellcheck="false"></textarea>
+            <button
+              type="button"
+              id="load-ascii-btn"
+              class="btn-primary full-btn"
+            >
+              Parse & Play ASCII Map
+            </button>
+          </div>
+        </aside>
+      </section>
     </main>
 
+    <script src="../../../src/components/ui/storage.js"></script>
+    <script src="../../../src/components/ui/Keybindings/Keybindings.js"></script>
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-</body>
-
+    <script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
+  </body>
 </html>

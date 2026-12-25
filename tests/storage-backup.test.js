@@ -201,7 +201,7 @@ test("exports 2048 project keys using CradleStorage identification", () => {
   const result = backup.exportBackup("2048-game", storage);
 
   assert.equal(result.entries.length, 2);
-  assert.ok(result.entries.every(entry =>
-    entry.key.startsWith("cradle_2048_")
-  ));
+  assert.ok(
+    result.entries.every(entry => entry.key.startsWith("cradle_2048_"))
+  );
 });

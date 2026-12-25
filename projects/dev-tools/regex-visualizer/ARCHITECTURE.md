@@ -63,13 +63,13 @@ projects/dev-tools/regex-visualizer/
 
 ## Component Breakdown
 
-| File                             | Responsibility                                                                                                                                                 |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`                     | Page shell: pattern input, flag toggles, ReDoS meter card, multi-language code generator tabs, explanation, and dual-view match/group inspector table.       |
-| `regexEngine.js`                 | Pure engine: `sanitizeFlags`, `compileRegex`, `analyzeReDoS`, `detectCatastrophicPattern`, `generateCodeSnippet`, `generateAllCodeSnippets`, group tree logic.|
-| `script.js`                      | DOM wiring: `runRegexProcessor`, `renderReDoSMeter`, `renderCodeSnippets`, copy snippet/payload to clipboard, interactive group selection, overlay highlighting.|
-| `style.css`                      | Dark theme, ReDoS risk gauge bars (`fill-safe`..`fill-critical`), language tab bar, code block container, 6-tier group pill palette (`--group-highlight-1..6`).|
-| `tests/regex-visualizer.test.js` | Unit test suite covering compilation, flags, token breakdown, ReDoS complexity analysis, multi-language snippet generation, and group tree rendering.         |
+| File                             | Responsibility                                                                                                                                                   |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`                     | Page shell: pattern input, flag toggles, ReDoS meter card, multi-language code generator tabs, explanation, and dual-view match/group inspector table.           |
+| `regexEngine.js`                 | Pure engine: `sanitizeFlags`, `compileRegex`, `analyzeReDoS`, `detectCatastrophicPattern`, `generateCodeSnippet`, `generateAllCodeSnippets`, group tree logic.   |
+| `script.js`                      | DOM wiring: `runRegexProcessor`, `renderReDoSMeter`, `renderCodeSnippets`, copy snippet/payload to clipboard, interactive group selection, overlay highlighting. |
+| `style.css`                      | Dark theme, ReDoS risk gauge bars (`fill-safe`..`fill-critical`), language tab bar, code block container, 6-tier group pill palette (`--group-highlight-1..6`).  |
+| `tests/regex-visualizer.test.js` | Unit test suite covering compilation, flags, token breakdown, ReDoS complexity analysis, multi-language snippet generation, and group tree rendering.            |
 
 ---
 
@@ -125,14 +125,14 @@ If pattern is safe:
 
 ## Technologies Used
 
-| Technology                              | Purpose                                                          |
-| --------------------------------------- | ---------------------------------------------------------------- |
-| HTML5                                   | Page structure, semantic tabs, accessible tables, and code tags  |
-| CSS3 (Flexbox, Grid, Custom Properties) | Workspace layout, ReDoS gauge, pill badges, and code container   |
-| Vanilla JavaScript (ES6+)               | Engine, ReDoS complexity estimator, code generation, DOM logic   |
-| RegExp API (with `d` flag support)      | Pattern compilation, match execution, and group ranges           |
-| UMD/AMD wrapper in `regexEngine.js`     | Browser global + Node.js module for headless testing             |
-| Outfit & Fira Code (Google Fonts)       | UI typography and monospace code display                         |
+| Technology                              | Purpose                                                         |
+| --------------------------------------- | --------------------------------------------------------------- |
+| HTML5                                   | Page structure, semantic tabs, accessible tables, and code tags |
+| CSS3 (Flexbox, Grid, Custom Properties) | Workspace layout, ReDoS gauge, pill badges, and code container  |
+| Vanilla JavaScript (ES6+)               | Engine, ReDoS complexity estimator, code generation, DOM logic  |
+| RegExp API (with `d` flag support)      | Pattern compilation, match execution, and group ranges          |
+| UMD/AMD wrapper in `regexEngine.js`     | Browser global + Node.js module for headless testing            |
+| Outfit & Fira Code (Google Fonts)       | UI typography and monospace code display                        |
 
 ---
 

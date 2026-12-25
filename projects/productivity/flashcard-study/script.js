@@ -275,9 +275,9 @@ $cardForm.addEventListener("submit", e => {
 
   saveData();
   closeCardModal();
-  openDeckDetail(deckId,true); // refresh the detail view
+  openDeckDetail(deckId, true); // refresh the detail view
   renderDashboard();
-  document.getElementById("btn-add-card").focus({focusVisible: true});
+  document.getElementById("btn-add-card").focus({ focusVisible: true });
 });
 
 function deleteCard(deckId, cardId) {
@@ -333,7 +333,7 @@ function openDeckDetail(deckId, scrollToLatest = false) {
 
   $detailModal.classList.remove("hidden");
 
-  document.getElementById("btn-add-card").focus({focusVisible: true});
+  document.getElementById("btn-add-card").focus({ focusVisible: true });
 
   if (scrollToLatest) {
     requestAnimationFrame(() => {
@@ -408,8 +408,10 @@ function markKnown() {
   card.mastery = Math.min(card.mastery + 1, 5);
   card.lastReviewed = Date.now();
   studyState.known.push(card.id);
-  document.getElementById("scoreKnown").textContent = `${studyState.known.length} ✓`;
-  document.getElementById("scoreUnknown").textContent = `${studyState.unknown.length} ✗`;
+  document.getElementById("scoreKnown").textContent =
+    `${studyState.known.length} ✓`;
+  document.getElementById("scoreUnknown").textContent =
+    `${studyState.unknown.length} ✗`;
   advanceStudy();
 }
 

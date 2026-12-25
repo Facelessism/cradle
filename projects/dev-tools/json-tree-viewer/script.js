@@ -27,7 +27,9 @@ const presetChips = document.querySelectorAll(".preset-chip");
 const treeHoverTooltip = document.getElementById("treeHoverTooltip");
 const tooltipCodePath = document.getElementById("tooltipCodePath");
 const tooltipCopyCodeBtn = document.getElementById("tooltipCopyCodeBtn");
-const tooltipCopyJsonPathBtn = document.getElementById("tooltipCopyJsonPathBtn");
+const tooltipCopyJsonPathBtn = document.getElementById(
+  "tooltipCopyJsonPathBtn"
+);
 const tooltipCopySubtreeBtn = document.getElementById("tooltipCopySubtreeBtn");
 
 const statType = document.getElementById("statType");
@@ -189,7 +191,12 @@ function clearStats() {
 
 const MAX_TREE_DEPTH = 100;
 
-function countKeys(obj, depth = 0, maxDepth = MAX_TREE_DEPTH, seen = new Set()) {
+function countKeys(
+  obj,
+  depth = 0,
+  maxDepth = MAX_TREE_DEPTH,
+  seen = new Set()
+) {
   if (depth >= maxDepth) return 0;
   if (obj === null || typeof obj !== "object") return 0;
   if (seen.has(obj)) return 0;
@@ -380,7 +387,16 @@ function renderNode(
   if (!isCollapsed) {
     for (const [k, v] of entries) {
       const childPath = isArray ? `${path}[${k}]` : `${path}.${k}`;
-      renderNode(container, v, k, childPath, isArray, depth + 1, maxDepth, seen);
+      renderNode(
+        container,
+        v,
+        k,
+        childPath,
+        isArray,
+        depth + 1,
+        maxDepth,
+        seen
+      );
     }
 
     const closeLine = document.createElement("div");

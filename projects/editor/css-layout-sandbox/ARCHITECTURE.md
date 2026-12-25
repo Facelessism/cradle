@@ -13,3 +13,4 @@ projects/editor/css-layout-sandbox/
 ├── layoutSerializer.js   # Pure CSS rule serializer, shorthand optimizer, and vendor fallback expander
 ├── script.js             # Live Flexbox/Grid preview stage and child item inspector
 └── style.css             # Responsive light/dark theme styling using Cradle tokens
+```

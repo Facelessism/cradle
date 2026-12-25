@@ -355,7 +355,9 @@ function hasDangerousKeys(
   seen.add(value);
 
   if (Array.isArray(value)) {
-    return value.some(item => hasDangerousKeys(item, depth + 1, maxDepth, seen));
+    return value.some(item =>
+      hasDangerousKeys(item, depth + 1, maxDepth, seen)
+    );
   }
   for (const key of Reflect.ownKeys(value)) {
     if (

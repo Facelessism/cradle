@@ -28,9 +28,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const redosSeverityBadge = document.getElementById("redosSeverityBadge");
   const redosMeterFill = document.getElementById("redosMeterFill");
   const redosDiagnosis = document.getElementById("redosDiagnosis");
-  const redosRecommendationsContainer = document.getElementById("redosRecommendationsContainer");
-  const redosRecommendationsList = document.getElementById("redosRecommendationsList");
-  const redosPayloadContainer = document.getElementById("redosPayloadContainer");
+  const redosRecommendationsContainer = document.getElementById(
+    "redosRecommendationsContainer"
+  );
+  const redosRecommendationsList = document.getElementById(
+    "redosRecommendationsList"
+  );
+  const redosPayloadContainer = document.getElementById(
+    "redosPayloadContainer"
+  );
   const redosPayloadCode = document.getElementById("redosPayloadCode");
   const copyPayloadBtn = document.getElementById("copyPayloadBtn");
 
@@ -247,8 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
     codeSnippetOutput.textContent = snippet;
   }
 
-
-// Reusable, language-specific regex snippet library
+  // Reusable, language-specific regex snippet library
   const snippetLibrary = [
     {
       name: "Email Address",
@@ -256,13 +261,30 @@ document.addEventListener("DOMContentLoaded", () => {
       description: "A practical basic email format check.",
       pattern: "^[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$",
       examples: {
-        javascript: 'const regex = /^[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;' + "`n" + 'const valid = regex.test(email);',
-        python: 'import re' + "`n" + 'regex = r"^[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"' + "`n" + 'valid = re.fullmatch(regex, email) is not None',
-        go: 'pattern := `^[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$`' + "`n" + 'valid, err := regexp.MatchString(pattern, email)',
-        rust: 'let regex = Regex::new(r"^[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")?;' + "`n" + 'let valid = regex.is_match(email);',
-        java: 'Pattern pattern = Pattern.compile("^[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");' + "`n" + 'boolean valid = pattern.matcher(email).matches();'
+        javascript:
+          "const regex = /^[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;" +
+          "`n" +
+          "const valid = regex.test(email);",
+        python:
+          "import re" +
+          "`n" +
+          'regex = r"^[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"' +
+          "`n" +
+          "valid = re.fullmatch(regex, email) is not None",
+        go:
+          "pattern := `^[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$`" +
+          "`n" +
+          "valid, err := regexp.MatchString(pattern, email)",
+        rust:
+          'let regex = Regex::new(r"^[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")?;' +
+          "`n" +
+          "let valid = regex.is_match(email);",
+        java:
+          'Pattern pattern = Pattern.compile("^[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");' +
+          "`n" +
+          "boolean valid = pattern.matcher(email).matches();",
       },
-      note: "Basic ASCII email format validation only; it does not verify whether an address exists."
+      note: "Basic ASCII email format validation only; it does not verify whether an address exists.",
     },
     {
       name: "URL",
@@ -270,13 +292,30 @@ document.addEventListener("DOMContentLoaded", () => {
       description: "Matches a basic HTTP or HTTPS URL.",
       pattern: "^https?://\\S+$",
       examples: {
-        javascript: 'const regex = /^https?:\\/\\/\\S+$/;' + "`n" + 'const valid = regex.test(url);',
-        python: 'import re' + "`n" + 'regex = r"^https?://\\S+$"' + "`n" + 'valid = re.fullmatch(regex, url) is not None',
-        go: 'pattern := `^https?://\\S+$`' + "`n" + 'valid, err := regexp.MatchString(pattern, url)',
-        rust: 'let regex = Regex::new(r"^https?://\\S+$")?;' + "`n" + 'let valid = regex.is_match(url);',
-        java: 'Pattern pattern = Pattern.compile("^https?://\\\\S+$");' + "`n" + 'boolean valid = pattern.matcher(url).matches();'
+        javascript:
+          "const regex = /^https?:\\/\\/\\S+$/;" +
+          "`n" +
+          "const valid = regex.test(url);",
+        python:
+          "import re" +
+          "`n" +
+          'regex = r"^https?://\\S+$"' +
+          "`n" +
+          "valid = re.fullmatch(regex, url) is not None",
+        go:
+          "pattern := `^https?://\\S+$`" +
+          "`n" +
+          "valid, err := regexp.MatchString(pattern, url)",
+        rust:
+          'let regex = Regex::new(r"^https?://\\S+$")?;' +
+          "`n" +
+          "let valid = regex.is_match(url);",
+        java:
+          'Pattern pattern = Pattern.compile("^https?://\\\\S+$");' +
+          "`n" +
+          "boolean valid = pattern.matcher(url).matches();",
       },
-      note: "Checks the HTTP/HTTPS prefix and absence of whitespace only. It is not a complete URL validator."
+      note: "Checks the HTTP/HTTPS prefix and absence of whitespace only. It is not a complete URL validator.",
     },
     {
       name: "Date (YYYY-MM-DD)",
@@ -284,13 +323,30 @@ document.addEventListener("DOMContentLoaded", () => {
       description: "Matches the YYYY-MM-DD date shape.",
       pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
       examples: {
-        javascript: 'const regex = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;' + "`n" + 'const valid = regex.test(date);',
-        python: 'import re' + "`n" + 'regex = r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"' + "`n" + 'valid = re.fullmatch(regex, date) is not None',
-        go: 'pattern := `^[0-9]{4}-[0-9]{2}-[0-9]{2}$`' + "`n" + 'valid, err := regexp.MatchString(pattern, date)',
-        rust: 'let regex = Regex::new(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")?;' + "`n" + 'let valid = regex.is_match(date);',
-        java: 'Pattern pattern = Pattern.compile("^[0-9]{4}-[0-9]{2}-[0-9]{2}$");' + "`n" + 'boolean valid = pattern.matcher(date).matches();'
+        javascript:
+          "const regex = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;" +
+          "`n" +
+          "const valid = regex.test(date);",
+        python:
+          "import re" +
+          "`n" +
+          'regex = r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"' +
+          "`n" +
+          "valid = re.fullmatch(regex, date) is not None",
+        go:
+          "pattern := `^[0-9]{4}-[0-9]{2}-[0-9]{2}$`" +
+          "`n" +
+          "valid, err := regexp.MatchString(pattern, date)",
+        rust:
+          'let regex = Regex::new(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")?;' +
+          "`n" +
+          "let valid = regex.is_match(date);",
+        java:
+          'Pattern pattern = Pattern.compile("^[0-9]{4}-[0-9]{2}-[0-9]{2}$");' +
+          "`n" +
+          "boolean valid = pattern.matcher(date).matches();",
       },
-      note: "Checks the date format only, not calendar validity (for example, February 31)."
+      note: "Checks the date format only, not calendar validity (for example, February 31).",
     },
     {
       name: "Digits Only",
@@ -298,26 +354,49 @@ document.addEventListener("DOMContentLoaded", () => {
       description: "Matches a string containing one or more ASCII digits.",
       pattern: "^[0-9]+$",
       examples: {
-        javascript: 'const regex = /^[0-9]+$/;' + "`n" + 'const valid = regex.test(value);',
-        python: 'import re' + "`n" + 'regex = r"^[0-9]+$"' + "`n" + 'valid = re.fullmatch(regex, value) is not None',
-        go: 'pattern := `^[0-9]+$`' + "`n" + 'valid, err := regexp.MatchString(pattern, value)',
-        rust: 'let regex = Regex::new(r"^[0-9]+$")?;' + "`n" + 'let valid = regex.is_match(value);',
-        java: 'Pattern pattern = Pattern.compile("^[0-9]+$");' + "`n" + 'boolean valid = pattern.matcher(value).matches();'
+        javascript:
+          "const regex = /^[0-9]+$/;" +
+          "`n" +
+          "const valid = regex.test(value);",
+        python:
+          "import re" +
+          "`n" +
+          'regex = r"^[0-9]+$"' +
+          "`n" +
+          "valid = re.fullmatch(regex, value) is not None",
+        go:
+          "pattern := `^[0-9]+$`" +
+          "`n" +
+          "valid, err := regexp.MatchString(pattern, value)",
+        rust:
+          'let regex = Regex::new(r"^[0-9]+$")?;' +
+          "`n" +
+          "let valid = regex.is_match(value);",
+        java:
+          'Pattern pattern = Pattern.compile("^[0-9]+$");' +
+          "`n" +
+          "boolean valid = pattern.matcher(value).matches();",
       },
-      note: "Matches one or more ASCII digits."
-    }
+      note: "Matches one or more ASCII digits.",
+    },
   ];
-  const snippetLibraryContainer = document.getElementById("regexSnippetLibrary");
+  const snippetLibraryContainer = document.getElementById(
+    "regexSnippetLibrary"
+  );
   let snippetLibraryLanguage = "javascript";
 
   function escapeLibraryHtml(value) {
-    return String(value).replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
+    return String(value).replace(
+      /[&<>"']/g,
+      char =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[char]
+    );
   }
 
   function renderSnippetLibrary() {
@@ -329,22 +408,28 @@ document.addEventListener("DOMContentLoaded", () => {
       python: "Python",
       go: "Go",
       rust: "Rust",
-      java: "Java"
+      java: "Java",
     };
 
     snippetLibraryContainer.innerHTML = `
       <div class="snippet-language-filters" role="group" aria-label="Filter snippets by language">
-        ${languages.map((language) => `
+        ${languages
+          .map(
+            language => `
           <button type="button"
             class="lang-tab ${snippetLibraryLanguage === language ? "active" : ""}"
             data-library-lang="${language}"
             aria-pressed="${snippetLibraryLanguage === language}">
             ${languageLabels[language]}
           </button>
-        `).join("")}
+        `
+          )
+          .join("")}
       </div>
       <div class="snippet-cards">
-        ${snippetLibrary.map((snippet, index) => `
+        ${snippetLibrary
+          .map(
+            (snippet, index) => `
           <article class="snippet-library-item">
             <div class="snippet-library-heading">
               <div>
@@ -359,13 +444,15 @@ document.addEventListener("DOMContentLoaded", () => {
             <pre class="codegen-pre"><code>${escapeLibraryHtml(snippet.examples[snippetLibraryLanguage])}</code></pre>
             <p class="snippet-engine-note"><strong>Note:</strong> ${escapeLibraryHtml(snippet.note)}</p>
           </article>
-        `).join("")}
+        `
+          )
+          .join("")}
       </div>
     `;
   }
 
   if (snippetLibraryContainer) {
-    snippetLibraryContainer.addEventListener("click", async (event) => {
+    snippetLibraryContainer.addEventListener("click", async event => {
       const languageButton = event.target.closest("[data-library-lang]");
       if (languageButton) {
         snippetLibraryLanguage = languageButton.dataset.libraryLang;
@@ -379,7 +466,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!snippet) return;
 
         try {
-          await navigator.clipboard.writeText(snippet.examples[snippetLibraryLanguage]);
+          await navigator.clipboard.writeText(
+            snippet.examples[snippetLibraryLanguage]
+          );
           const originalText = copyButton.textContent;
           copyButton.textContent = "Copied!";
           copyButton.classList.add("btn-copied");

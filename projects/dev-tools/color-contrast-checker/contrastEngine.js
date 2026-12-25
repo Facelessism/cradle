@@ -286,7 +286,8 @@ const ContrastEngine = (() => {
     const ytxt =
       txtY >= APCA_CONSTANTS.blkThrs
         ? txtY
-        : txtY + Math.pow(APCA_CONSTANTS.blkThrs - txtY, APCA_CONSTANTS.blkClmp);
+        : txtY +
+          Math.pow(APCA_CONSTANTS.blkThrs - txtY, APCA_CONSTANTS.blkClmp);
     const ybg =
       bgY >= APCA_CONSTANTS.blkThrs
         ? bgY
@@ -336,10 +337,12 @@ const ContrastEngine = (() => {
       detail = "Ideal for fluent body reading (300-400 weight, 14-16px)";
     } else if (abs >= APCA_THRESHOLDS.bodyText) {
       rating = "Minimum Body";
-      detail = "Minimum for standard body copy (400 weight 16px, or 700 bold 14px)";
+      detail =
+        "Minimum for standard body copy (400 weight 16px, or 700 bold 14px)";
     } else if (abs >= APCA_THRESHOLDS.largeText) {
       rating = "Content Text";
-      detail = "Acceptable for large content (400 weight 24px, or 700 bold 18px)";
+      detail =
+        "Acceptable for large content (400 weight 24px, or 700 bold 18px)";
     } else if (abs >= APCA_THRESHOLDS.headlineText) {
       rating = "Headings Only";
       detail = "Large display headlines (400 weight 36px, or 700 bold 24px)";

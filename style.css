@@ -271,6 +271,8 @@ html.light-theme .hero h1 {
 }
 
 .search-suggestions {
+  max-height: 45vh;
+  overflow-y: auto;
   position: absolute;
   top: calc(100% + 0.55rem);
   left: 0;
@@ -377,6 +379,7 @@ html.light-theme .hero h1 {
   border-color: var(--accent-hover);
 }
 
+.search-suggestion.is-active,
 .search-suggestion:focus-visible {
   outline: 2px solid var(--accent-hover);
   outline-offset: 2px;
@@ -406,6 +409,40 @@ main {
   gap: 0.75rem;
 
   margin-bottom: 2rem;
+}
+
+.discovery-controls,
+#active-filters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.discovery-controls {
+  margin: -1rem auto 1.5rem;
+  padding: 0 1rem;
+}
+
+#tag-picker,
+#active-filters button {
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.discovery-controls :is(button, select):is(:hover, :focus-visible) {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 2px;
 }
 
 .section-header {
@@ -525,7 +562,6 @@ html.light-theme .recent-project-card::before {
 }
 
 @media (max-width: 480px) {
-
   .projects-grid,
   #projects-grid {
     grid-template-columns: 1fr;
@@ -628,6 +664,21 @@ html.light-theme .footer-link:hover {
     align-items: stretch;
     gap: 1rem;
     margin-bottom: 1.25rem;
+  }
+
+  .search-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search-icon,
+  .search-kbd-hint {
+    grid-area: 1 / 1;
+  }
+
+  .search-suggestions {
+    position: static;
+    margin-top: 0.55rem;
   }
 
   #clear-filters {
@@ -1264,8 +1315,6 @@ html.high-contrast {
 html.high-contrast.light-theme {
   --border: #0f172a;
 }
-
-
 
 /* ==========================================
    ACCESSIBLE KEYBOARD FOCUS INDICATORS

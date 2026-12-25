@@ -1,152 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Active-recall spaced-repetition flashcard studio powered by the SuperMemo-2 (SM-2) interval scheduler, due-queue sorting, and JSON deck import/export." />
+    <meta
+      name="description"
+      content="Active-recall spaced-repetition flashcard studio powered by the SuperMemo-2 (SM-2) interval scheduler, due-queue sorting, and JSON deck import/export."
+    />
     <title>Spaced-Repetition (SM-2) Flashcard Deck Studio — Cradle</title>
     <link rel="stylesheet" href="style.css" />
-</head>
+    <link rel="canonical" href="https://cradle-zeta.vercel.app/projects/productivity/spaced-repetition-cards/" />
+    <meta property="og:title" content="Spaced-Repetition (SM-2) Flashcard Deck Studio — Cradle" />
+    <meta property="og:description" content="Active-recall spaced-repetition flashcard studio powered by the SuperMemo-2 (SM-2) interval scheduler, due-queue sorting, and JSON deck import/export." />
+    <meta property="og:url" content="https://cradle-zeta.vercel.app/projects/productivity/spaced-repetition-cards/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
+  </head>
 
-<body>
+  <body>
     <header class="mini-header">
-        <nav aria-label="Breadcrumb">
-            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
-                ← Back to Home
-            </a>
-        </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
-            title="Toggle light or dark theme">
-            Toggle Theme
-        </button>
+      <nav aria-label="Breadcrumb">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+        >
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
     </header>
 
     <main class="sr-app">
-        <section class="sr-hero">
-            <h1>Spaced-Repetition (SM-2) Flashcard Deck Studio</h1>
-            <p>
-                Active-recall flashcard trainer implementing the <strong>SuperMemo-2</strong>
-                ease-factor and interval progression scheduler, priority due-queue sorting,
-                and portable JSON deck backup under <code>cradle:spaced-repetition-cards:state</code>.
-            </p>
-        </section>
+      <section class="sr-hero">
+        <h1>Spaced-Repetition (SM-2) Flashcard Deck Studio</h1>
+        <p>
+          Active-recall flashcard trainer implementing the
+          <strong>SuperMemo-2</strong> ease-factor and interval progression
+          scheduler, priority due-queue sorting, and portable JSON deck backup
+          under <code>cradle:spaced-repetition-cards:state</code>.
+        </p>
+      </section>
 
-        <section class="kpi-strip" aria-label="Deck Statistics">
-            <div class="kpi-card">
-                <span>Due Now</span>
-                <strong id="stat-due">0</strong>
+      <section class="kpi-strip" aria-label="Deck Statistics">
+        <div class="kpi-card">
+          <span>Due Now</span>
+          <strong id="stat-due">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Total Cards</span>
+          <strong id="stat-total">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Mastered (≥21d)</span>
+          <strong id="stat-mastered">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Mean Ease Factor</span>
+          <strong id="stat-ease">2.50</strong>
+        </div>
+      </section>
+
+      <section class="sr-layout" aria-label="Review Stage and Deck Manager">
+        <article class="sr-card review-card">
+          <div class="card-header">
+            <div class="deck-filter">
+              <label for="deck-select" class="sr-only">Filter Deck</label>
+              <select id="deck-select"></select>
+              <span id="card-meta-badge" class="badge">EF 2.50 • 0d</span>
             </div>
-            <div class="kpi-card">
-                <span>Total Cards</span>
-                <strong id="stat-total">0</strong>
+
+            <button type="button" id="study-ahead-btn" class="chip">
+              Review Next Scheduled
+            </button>
+          </div>
+
+          <div id="flashcard-stage" class="flashcard-stage">
+            <div id="card-deck-tag" class="card-deck-tag">Computer Science</div>
+            <div id="card-front-text" class="card-prompt"></div>
+
+            <div id="card-answer-box" class="card-answer-box" hidden>
+              <hr />
+              <div id="card-back-text" class="card-answer"></div>
             </div>
-            <div class="kpi-card">
-                <span>Mastered (≥21d)</span>
-                <strong id="stat-mastered">0</strong>
+          </div>
+
+          <div class="review-actions">
+            <button type="button" id="reveal-btn" class="btn-primary full-btn">
+              Show Answer (Space)
+            </button>
+
+            <div id="rating-buttons" class="rating-grid" hidden>
+              <button
+                type="button"
+                class="rate-btn rate-again"
+                data-rating="again"
+              >
+                <strong>Again</strong>
+                <span id="prev-again">1d</span>
+              </button>
+              <button
+                type="button"
+                class="rate-btn rate-hard"
+                data-rating="hard"
+              >
+                <strong>Hard</strong>
+                <span id="prev-hard">1d</span>
+              </button>
+              <button
+                type="button"
+                class="rate-btn rate-good"
+                data-rating="good"
+              >
+                <strong>Good</strong>
+                <span id="prev-good">1d</span>
+              </button>
+              <button
+                type="button"
+                class="rate-btn rate-easy"
+                data-rating="easy"
+              >
+                <strong>Easy</strong>
+                <span id="prev-easy">4d</span>
+              </button>
             </div>
-            <div class="kpi-card">
-                <span>Mean Ease Factor</span>
-                <strong id="stat-ease">2.50</strong>
+          </div>
+        </article>
+
+        <aside
+          class="sr-card manager-card"
+          aria-label="Add Cards and Manage Decks"
+        >
+          <h2>Add New Flashcard</h2>
+          <form id="add-card-form" class="card-form">
+            <div class="field-group">
+              <label for="new-deck-input">Deck Name</label>
+              <input
+                id="new-deck-input"
+                type="text"
+                value="Computer Science"
+                required
+              />
             </div>
-        </section>
 
-        <section class="sr-layout" aria-label="Review Stage and Deck Manager">
-            <article class="sr-card review-card">
-                <div class="card-header">
-                    <div class="deck-filter">
-                        <label for="deck-select" class="sr-only">Filter Deck</label>
-                        <select id="deck-select"></select>
-                        <span id="card-meta-badge" class="badge">EF 2.50 • 0d</span>
-                    </div>
+            <div class="field-group">
+              <label for="new-front-input">Front (Prompt / Question)</label>
+              <textarea id="new-front-input" rows="2" required></textarea>
+            </div>
 
-                    <button type="button" id="study-ahead-btn" class="chip">
-                        Review Next Scheduled
-                    </button>
-                </div>
+            <div class="field-group">
+              <label for="new-back-input">Back (Answer / Explanation)</label>
+              <textarea id="new-back-input" rows="2" required></textarea>
+            </div>
 
-                <div id="flashcard-stage" class="flashcard-stage">
-                    <div id="card-deck-tag" class="card-deck-tag">Computer Science</div>
-                    <div id="card-front-text" class="card-prompt"></div>
+            <button type="submit" class="btn-primary full-btn">
+              Add to Deck
+            </button>
+          </form>
 
-                    <div id="card-answer-box" class="card-answer-box" hidden>
-                        <hr />
-                        <div id="card-back-text" class="card-answer"></div>
-                    </div>
-                </div>
+          <div class="io-section">
+            <h2>Deck Import / Export</h2>
+            <div class="io-buttons">
+              <button type="button" id="export-deck-btn" class="chip">
+                Export JSON
+              </button>
+              <button type="button" id="import-deck-btn" class="chip">
+                Import JSON
+              </button>
+              <input
+                type="file"
+                id="import-file-input"
+                accept=".json,application/json"
+                hidden
+              />
+            </div>
+            <div
+              id="io-status"
+              class="status-note"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
 
-                <div class="review-actions">
-                    <button type="button" id="reveal-btn" class="btn-primary full-btn">
-                        Show Answer (Space)
-                    </button>
-
-                    <div id="rating-buttons" class="rating-grid" hidden>
-                        <button type="button" class="rate-btn rate-again" data-rating="again">
-                            <strong>Again</strong>
-                            <span id="prev-again">1d</span>
-                        </button>
-                        <button type="button" class="rate-btn rate-hard" data-rating="hard">
-                            <strong>Hard</strong>
-                            <span id="prev-hard">1d</span>
-                        </button>
-                        <button type="button" class="rate-btn rate-good" data-rating="good">
-                            <strong>Good</strong>
-                            <span id="prev-good">1d</span>
-                        </button>
-                        <button type="button" class="rate-btn rate-easy" data-rating="easy">
-                            <strong>Easy</strong>
-                            <span id="prev-easy">4d</span>
-                        </button>
-                    </div>
-                </div>
-            </article>
-
-            <aside class="sr-card manager-card" aria-label="Add Cards and Manage Decks">
-                <h2>Add New Flashcard</h2>
-                <form id="add-card-form" class="card-form">
-                    <div class="field-group">
-                        <label for="new-deck-input">Deck Name</label>
-                        <input id="new-deck-input" type="text" value="Computer Science" required />
-                    </div>
-
-                    <div class="field-group">
-                        <label for="new-front-input">Front (Prompt / Question)</label>
-                        <textarea id="new-front-input" rows="2" required></textarea>
-                    </div>
-
-                    <div class="field-group">
-                        <label for="new-back-input">Back (Answer / Explanation)</label>
-                        <textarea id="new-back-input" rows="2" required></textarea>
-                    </div>
-
-                    <button type="submit" class="btn-primary full-btn">Add to Deck</button>
-                </form>
-
-                <div class="io-section">
-                    <h2>Deck Import / Export</h2>
-                    <div class="io-buttons">
-                        <button type="button" id="export-deck-btn" class="chip">
-                            Export JSON
-                        </button>
-                        <button type="button" id="import-deck-btn" class="chip">
-                            Import JSON
-                        </button>
-                        <input type="file" id="import-file-input" accept=".json,application/json" hidden />
-                    </div>
-                    <div id="io-status" class="status-note" role="status" aria-live="polite"></div>
-                </div>
-
-                <div class="deck-list-box">
-                    <h2>Deck Browser</h2>
-                    <div id="deck-cards-list" class="deck-cards-list"></div>
-                </div>
-            </aside>
-        </section>
+          <div class="deck-list-box">
+            <h2>Deck Browser</h2>
+            <div id="deck-cards-list" class="deck-cards-list"></div>
+          </div>
+        </aside>
+      </section>
     </main>
 
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-</body>
-
+    <script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
+  </body>
 </html>

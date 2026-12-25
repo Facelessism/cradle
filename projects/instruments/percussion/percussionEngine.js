@@ -33,7 +33,10 @@
   );
 
   class SampleLoadError extends Error {
-    constructor(message, { type = "UNKNOWN", url = "", status = null, originalError = null } = {}) {
+    constructor(
+      message,
+      { type = "UNKNOWN", url = "", status = null, originalError = null } = {}
+    ) {
       super(message);
       this.name = "SampleLoadError";
       this.type = type; // 'NOT_FOUND' | 'CORS' | 'NETWORK' | 'DECODE' | 'FORBIDDEN' | 'SERVER_ERROR' | 'INVALID_INPUT' | 'ABORTED'
@@ -90,8 +93,10 @@
     }
 
     const AudioContext =
-      (typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext)) ||
-      (typeof globalThis !== "undefined" && (globalThis.AudioContext || globalThis.webkitAudioContext));
+      (typeof window !== "undefined" &&
+        (window.AudioContext || window.webkitAudioContext)) ||
+      (typeof globalThis !== "undefined" &&
+        (globalThis.AudioContext || globalThis.webkitAudioContext));
 
     if (!AudioContext) {
       return null;
@@ -322,7 +327,14 @@
       sampleLoadErrors.set(padId, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, padId, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        padId,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     const context = getAudioContext();
@@ -334,14 +346,22 @@
       sampleLoadErrors.set(padId, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, padId, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        padId,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     // Use shared loader if available, or execute inline logic
     const fetchFn =
       options.fetchFn ||
       (typeof fetch === "function" ? fetch : null) ||
-      (typeof globalThis !== "undefined" && typeof globalThis.fetch === "function"
+      (typeof globalThis !== "undefined" &&
+      typeof globalThis.fetch === "function"
         ? globalThis.fetch
         : null);
 
@@ -353,7 +373,14 @@
       sampleLoadErrors.set(padId, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, padId, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        padId,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     if (!url || typeof url !== "string" || !url.trim()) {
@@ -364,7 +391,14 @@
       sampleLoadErrors.set(padId, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, padId, error: err.message, errorDetails: err, type: err.type, url };
+      return {
+        success: false,
+        padId,
+        error: err.message,
+        errorDetails: err,
+        type: err.type,
+        url,
+      };
     }
 
     const trimmedUrl = url.trim();
@@ -379,7 +413,8 @@
     } catch (fetchErr) {
       const isAborted = fetchErr.name === "AbortError";
       const msg = fetchErr.message || "";
-      const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+      const isOffline =
+        typeof navigator !== "undefined" && navigator.onLine === false;
       const isCors =
         !isOffline &&
         (fetchErr.name === "SecurityError" ||
@@ -406,7 +441,14 @@
       if (typeof options.onError === "function") options.onError(err);
       if (!options.silent) console.error(`[PercussionEngine] ${errMsg}`);
       if (options.throwOnError) throw err;
-      return { success: false, padId, error: errMsg, errorDetails: err, type: errType, url: trimmedUrl };
+      return {
+        success: false,
+        padId,
+        error: errMsg,
+        errorDetails: err,
+        type: errType,
+        url: trimmedUrl,
+      };
     }
 
     if (!response.ok) {
@@ -440,7 +482,15 @@
       if (typeof options.onError === "function") options.onError(err);
       if (!options.silent) console.error(`[PercussionEngine] ${errMsg}`);
       if (options.throwOnError) throw err;
-      return { success: false, padId, error: errMsg, errorDetails: err, type: errType, url: trimmedUrl, status };
+      return {
+        success: false,
+        padId,
+        error: errMsg,
+        errorDetails: err,
+        type: errType,
+        url: trimmedUrl,
+        status,
+      };
     }
 
     let arrayBuffer;
@@ -454,7 +504,14 @@
         sampleLoadErrors.set(padId, err);
         emitSampleError(err);
         if (options.throwOnError) throw err;
-        return { success: false, padId, error: err.message, errorDetails: err, type: "DECODE", url: trimmedUrl };
+        return {
+          success: false,
+          padId,
+          error: err.message,
+          errorDetails: err,
+          type: "DECODE",
+          url: trimmedUrl,
+        };
       }
     } catch (readErr) {
       const err = new SampleLoadError(
@@ -464,7 +521,14 @@
       sampleLoadErrors.set(padId, err);
       emitSampleError(err);
       if (options.throwOnError) throw err;
-      return { success: false, padId, error: err.message, errorDetails: err, type: "NETWORK", url: trimmedUrl };
+      return {
+        success: false,
+        padId,
+        error: err.message,
+        errorDetails: err,
+        type: "NETWORK",
+        url: trimmedUrl,
+      };
     }
 
     return new Promise((resolve, reject) => {
@@ -578,7 +642,10 @@
         source.start(time);
         return true;
       } catch (err) {
-        console.warn(`Failed to play sample buffer for pad "${padId}", falling back to synthesis:`, err);
+        console.warn(
+          `Failed to play sample buffer for pad "${padId}", falling back to synthesis:`,
+          err
+        );
       }
     }
 

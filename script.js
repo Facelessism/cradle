@@ -4,12 +4,7 @@ import {
 } from "./src/components/ui/utils/categoryFilter.js";
 import { filterProjects } from "./src/utils/projectSearch.js";
 import { getThumbnailUrl } from "./src/utils/assetUrl.js";
-import {
-  openDB,
-  getCachedProjects,
-  fetchAndCacheProjects as fetchAndCacheProjectsDB,
-  subscribeToSync,
-} from "./src/utils/cradleDb.js";
+import { loadProjects, subscribeToSync } from "./src/utils/cradleDb.js";
 import {
   createFilterWorker,
   DEFAULT_WORKER_RETRY_CONFIG,
@@ -24,8 +19,7 @@ import {
   computePageTitle,
   parseFilterStateFromUrl,
   buildFilterUrl,
-  SEARCH_QUERY_PARAM,
-  CATEGORY_QUERY_PARAM,
+  formatCategoryTitle,
 } from "./src/utils/galleryUrlState.js";
 
 const projectsGrid = document.getElementById("projects-grid");
@@ -63,7 +57,7 @@ if (clearSearch) {
     updateClearSearchButton();
 
     if (hadQuery) {
-      applyFilters();
+      applyFilters(true);
     }
 
     if (typeof hideSearchSuggestions === "function") {
@@ -77,7 +71,11 @@ if (clearSearch) {
 updateClearSearchButton();
 
 let allProjects = [];
-let selectedCategory = "all";
+let initialLoadPending = true;
+let selectedCategories = [];
+let selectedTags = [];
+const tagPicker = document.getElementById("tag-picker");
+const activeFilters = document.getElementById("active-filters");
 let activeSuggestionIndex = -1;
 let currentSuggestions = [];
 let activeCardIndex = -1;
@@ -91,7 +89,8 @@ function clearActiveCard() {
       card.setAttribute("aria-selected", "false");
     });
   }
-  if (searchInput) {
+  if (searchInput && !currentSuggestions.length) {
+    searchInput.setAttribute("aria-expanded", "false");
     searchInput.removeAttribute("aria-activedescendant");
   }
 }
@@ -120,6 +119,7 @@ function updateActiveCard(index) {
 
   const activeCard = cards[activeCardIndex];
   if (activeCard && searchInput) {
+    searchInput.setAttribute("aria-expanded", "true");
     searchInput.setAttribute("aria-activedescendant", activeCard.id);
     if (typeof activeCard.scrollIntoView === "function") {
       activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -144,36 +144,27 @@ function updatePageTitle() {
   const query = searchInput ? searchInput.value : "";
   document.title = computePageTitle({
     query,
-    selectedCategory,
+    categories: selectedCategories,
+    tags: selectedTags,
   });
 }
 
 function restoreFiltersFromUrl() {
   if (typeof window === "undefined" || !window.location) return;
-  const { query, category } = parseFilterStateFromUrl(window.location.search);
+  const { query, category, categories, tags } = parseFilterStateFromUrl(
+    window.location.search
+  );
 
   if (searchInput) {
     searchInput.value = query;
     updateClearSearchButton();
   }
 
-  selectedCategory = category;
+  selectedCategories = categories ?? (category === "all" ? [] : [category]);
+  selectedTags = tags ?? [];
 }
 
-const URL_UPDATE_DEBOUNCE_DELAY = 250;
-let urlUpdateTimer;
-
-function debouncedUpdateUrlFilterState() {
-  if (typeof window === "undefined") return;
-
-  window.clearTimeout(urlUpdateTimer);
-
-  urlUpdateTimer = window.setTimeout(() => {
-    updateUrlFilterState();
-  }, URL_UPDATE_DEBOUNCE_DELAY);
-}
-
-function updateUrlFilterState() {
+function updateUrlFilterState(push = false) {
   if (typeof window === "undefined" || !window.location || !window.history) {
     return;
   }
@@ -184,7 +175,7 @@ function updateUrlFilterState() {
     window.location.pathname,
     window.location.search,
     window.location.hash,
-    { query, selectedCategory }
+    { query, categories: selectedCategories, tags: selectedTags }
   );
 
   const currentUrl = `${window.location.pathname}${window.location.search}${
@@ -195,7 +186,11 @@ function updateUrlFilterState() {
     nextUrl !== currentUrl &&
     typeof window.history.replaceState === "function"
   ) {
-    window.history.replaceState(null, "", nextUrl);
+    if (push && window.history.pushState) {
+      window.history.pushState(null, "", nextUrl);
+    } else {
+      window.history.replaceState(null, "", nextUrl);
+    }
   }
 }
 
@@ -204,36 +199,41 @@ if (
   typeof window.addEventListener === "function"
 ) {
   window.addEventListener("popstate", () => {
+    window.clearTimeout(filterDebounceTimer);
     restoreFiltersFromUrl();
-    validateSelectedCategory();
-    renderCategories();
-    applyFilters();
+    renderGallery();
     hideSearchSuggestions();
     clearActiveCard();
-    updatePageTitle();
   });
 }
 
-function validateSelectedCategory() {
-  if (!Array.isArray(allProjects) || allProjects.length === 0) return;
+function renderGallery() {
+  // Cached metadata can predate filters supplied by a shared link.
+  if (!initialLoadPending) {
+    const available = new Set(allProjects.map(project => project.category));
+    const tags = new Set(allProjects.flatMap(project => project.tags ?? []));
+    selectedCategories = selectedCategories.filter(value =>
+      available.has(value)
+    );
+    selectedTags = selectedTags.filter(value => tags.has(value));
+  }
 
-  const categories = new Set(
-    allProjects
-      .map(project =>
-        project && typeof project.category === "string"
-          ? project.category.toLowerCase().trim()
-          : ""
-      )
-      .filter(Boolean)
-  );
+  renderCategories();
+  applyFilters();
+}
 
-  if (
-    selectedCategory !== "all" &&
-    !categories.has(selectedCategory.toLowerCase().trim())
-  ) {
-    selectedCategory = "all";
+function projectCountLabel(count) {
+  return count === 1 ? "1 project" : `${count} projects`;
+}
+
+function displayProjects(projects) {
+  allProjects = projects;
+  renderGallery();
+  if (loadStatus) {
+    loadStatus.textContent = `${projectCountLabel(allProjects.length)} loaded.`;
   }
 }
+
 const copyStatus = document.getElementById("copy-status");
 const RECENT_PROJECTS_KEY = "cradle:recent-projects";
 const RECENT_PROJECTS_COLLAPSED_KEY = "cradle:recent-projects-collapsed";
@@ -262,7 +262,7 @@ function debouncedApplyFilters() {
   window.clearTimeout(filterDebounceTimer);
 
   filterDebounceTimer = window.setTimeout(() => {
-    applyFilters();
+    applyFilters(true);
   }, FILTER_DEBOUNCE_DELAY);
 }
 
@@ -382,54 +382,32 @@ function sortProjectList(projects) {
   }
 }
 
-async function fetchAndCacheProjects(db) {
-  const data = await fetchAndCacheProjectsDB(db);
-  allProjects = data;
-  return data;
-}
-
-async function loadProjects() {
+async function refreshGallery(syncEvent = null) {
+  if (!syncEvent && loadStatus)
+    loadStatus.textContent = "Loading projects\u2026";
+  let result;
   try {
-    if (loadStatus) loadStatus.textContent = "Loading projects\u2026";
-    let db;
-
-    try {
-      db = await openDB();
-
-      const cachedProjects = await getCachedProjects(db);
-
-      if (cachedProjects && cachedProjects.length > 0) {
-        allProjects = sanitizeProjectList(cachedProjects);
-
-        validateSelectedCategory();
-        renderCategories();
-        applyFilters();
-        if (loadStatus)
-          loadStatus.textContent = `${allProjects.length} projects loaded.`;
-
-        fetchAndCacheProjects(db)
-          .then(() => {
-            validateSelectedCategory();
-            renderCategories();
-            applyFilters();
-          })
-          .catch(console.error);
-
-        return;
-      }
-    } catch (e) {
-      console.warn("IndexedDB error:", e);
-    }
-
-    await fetchAndCacheProjects(db);
-
-    validateSelectedCategory();
-    renderCategories();
-    applyFilters();
-    if (loadStatus)
-      loadStatus.textContent = `${allProjects.length} projects loaded.`;
+    result = await loadProjects({
+      syncEvent,
+      onCached: syncEvent ? null : displayProjects,
+      keepOpen: false,
+    });
   } catch (error) {
-    console.error(error);
+    console.warn("Project refresh failed:", error);
+  }
+
+  if (!syncEvent) initialLoadPending = false;
+  if (result && !result.refreshError) {
+    displayProjects(result.projects);
+  } else if (syncEvent) {
+    // An unrelated or invalid message must not replace the current gallery.
+    return;
+  } else if (allProjects.length) {
+    renderGallery();
+    if (loadStatus) {
+      loadStatus.textContent = `Refresh failed. Showing cached results (${projectCountLabel(allProjects.length)}).`;
+    }
+  } else {
     projectsGrid.innerHTML = "<p>Failed to load projects.</p>";
     if (loadStatus) loadStatus.textContent = "Failed to load projects.";
   }
@@ -444,7 +422,10 @@ function renderCategories() {
   categoriesContainer.innerHTML = "";
 
   categories.forEach(category => {
-    const isActive = category === selectedCategory;
+    const isActive =
+      category === "all"
+        ? !selectedCategories.length
+        : selectedCategories.includes(category);
     const label = formatCategoryLabel(category);
     const btn = CradleButton.create({
       variant: isActive ? "primary" : "ghost",
@@ -452,11 +433,17 @@ function renderCategories() {
       children: label,
       ariaLabel: `${label} projects`,
       onClick: () => {
-        if (selectedCategory === category) return;
-        selectedCategory = category;
-        applyFilters();
-        renderCategories();
-        searchInput.focus();
+        selectedCategories = selectedCategories.filter(item =>
+          categories.includes(item)
+        );
+        if (category === "all") selectedCategories = [];
+        else if (isActive)
+          selectedCategories = selectedCategories.filter(
+            item => item !== category
+          );
+        else selectedCategories.push(category);
+        commitFilters();
+        categoriesContainer.children[categories.indexOf(category)]?.focus?.();
       },
     });
 
@@ -464,6 +451,62 @@ function renderCategories() {
 
     categoriesContainer.appendChild(btn);
   });
+
+  if (!tagPicker) return;
+  const tags = new Set(allProjects.flatMap(project => project.tags ?? []));
+  tagPicker.replaceChildren(new Option("Add a tag…", ""));
+  for (const tag of [...tags].sort()) {
+    if (!selectedTags.includes(tag)) tagPicker.add(new Option(tag, tag));
+  }
+  tagPicker.hidden = !tags.size;
+  tagPicker.disabled = tagPicker.options.length === 1;
+}
+
+function commitFilters() {
+  window.clearTimeout(filterDebounceTimer);
+  hideSearchSuggestions();
+  renderCategories();
+  applyFilters(true);
+}
+
+tagPicker?.addEventListener("change", () => {
+  if (!tagPicker.value || selectedTags.includes(tagPicker.value)) return;
+  selectedTags.push(tagPicker.value);
+  commitFilters();
+  if (tagPicker.disabled) activeFilters.lastElementChild?.focus();
+});
+
+function renderFilterChips() {
+  if (!activeFilters) return;
+  activeFilters.replaceChildren();
+  function chip(label, remove) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label + " ×";
+    button.setAttribute("aria-label", "Remove " + label);
+    button.addEventListener("click", () => {
+      remove();
+      commitFilters();
+      (activeFilters.firstElementChild ?? searchInput).focus();
+    });
+    activeFilters.appendChild(button);
+  }
+  if (searchInput?.value.trim()) {
+    chip("Search: " + searchInput.value.trim(), () => {
+      searchInput.value = "";
+      updateClearSearchButton();
+    });
+  }
+  for (const category of selectedCategories) {
+    chip(formatCategoryTitle(category), () => {
+      selectedCategories = selectedCategories.filter(item => item !== category);
+    });
+  }
+  for (const tag of selectedTags) {
+    chip("#" + tag, () => {
+      selectedTags = selectedTags.filter(item => item !== tag);
+    });
+  }
 }
 
 function isNewProject(dateAdded) {
@@ -640,14 +683,10 @@ function toggleRecentProjects() {
 }
 
 function renderProjects(projects) {
-  projectCount.textContent = `${projects.length} projects`;
+  projectCount.textContent = projectCountLabel(projects.length);
 
   if (!projects.length) {
     projectsGrid.innerHTML = "<p>No projects found.</p>";
-    if (searchInput) {
-      searchInput.setAttribute("aria-expanded", "false");
-      searchInput.removeAttribute("aria-activedescendant");
-    }
     clearActiveCard();
     return;
   }
@@ -667,25 +706,23 @@ function renderProjects(projects) {
     }
     projectsGrid.appendChild(card);
   });
-
-  if (searchInput) {
-    searchInput.setAttribute("aria-expanded", "true");
-    searchInput.setAttribute("aria-controls", "projects-grid");
-  }
 }
 
 function getSearchSuggestions(query) {
   const normalizedQuery = query.toLowerCase().trim();
   if (!normalizedQuery) return [];
 
-  const availableCategories =
-    selectedCategory === "all"
-      ? [...new Set(allProjects.map(project => project.category))]
-      : [selectedCategory];
+  const availableCategories = selectedCategories.length
+    ? []
+    : [
+        ...new Set(
+          filterProjects(allProjects, "all", "", selectedTags).map(
+            project => project.category
+          )
+        ),
+      ];
 
-  const categorySuggestions = (
-    selectedCategory === "all" ? availableCategories : []
-  )
+  const categorySuggestions = availableCategories
     .filter(category =>
       getSearchableCategory(category).includes(normalizedQuery)
     )
@@ -697,18 +734,12 @@ function getSearchSuggestions(query) {
       category,
     }));
 
-  const availableProjects =
-    selectedCategory === "all"
-      ? allProjects
-      : allProjects.filter(project => project.category === selectedCategory);
-
-  const projectSuggestions = availableProjects
-    .filter(
-      project =>
-        project.title.toLowerCase().includes(normalizedQuery) ||
-        (project.description &&
-          project.description.toLowerCase().includes(normalizedQuery))
-    )
+  const projectSuggestions = filterProjects(
+    allProjects,
+    selectedCategories,
+    normalizedQuery,
+    selectedTags
+  )
     .slice(0, 6)
     .map(project => ({
       type: "project",
@@ -730,6 +761,7 @@ function hideSearchSuggestions() {
   }
 
   if (searchInput) {
+    searchInput.setAttribute("aria-controls", "projects-grid");
     searchInput.setAttribute("aria-expanded", "false");
     searchInput.removeAttribute("aria-activedescendant");
   }
@@ -753,6 +785,7 @@ function updateSuggestionActiveState() {
       "aria-activedescendant",
       options[activeSuggestionIndex].id
     );
+    options[activeSuggestionIndex].scrollIntoView?.({ block: "nearest" });
   } else {
     searchInput.removeAttribute("aria-activedescendant");
   }
@@ -770,11 +803,13 @@ function renderSearchSuggestions() {
     return;
   }
 
+  clearActiveCard();
   searchSuggestions.innerHTML = "";
 
   currentSuggestions.forEach((suggestion, index) => {
     const option = document.createElement("button");
     option.type = "button";
+    option.tabIndex = -1;
     option.id = `search-suggestion-${index}`;
     option.className = "search-suggestion";
     option.setAttribute("role", "option");
@@ -796,27 +831,28 @@ function renderSearchSuggestions() {
   });
 
   searchSuggestions.hidden = false;
+  searchInput.setAttribute("aria-controls", "search-suggestions");
+  searchInput.removeAttribute("aria-activedescendant");
   searchInput.setAttribute("aria-expanded", "true");
 }
 
 function selectSearchSuggestion(index) {
   const suggestion = currentSuggestions[index];
   if (!suggestion) return;
+  window.clearTimeout(filterDebounceTimer);
 
   if (suggestion.type === "category") {
-    selectedCategory = suggestion.category;
+    selectedCategories = [suggestion.category];
   } else {
     if (suggestion.project && suggestion.project.category) {
-      if (selectedCategory === "all") {
-        selectedCategory = suggestion.project.category;
+      if (!selectedCategories.length) {
+        selectedCategories = [suggestion.project.category];
       }
     }
     searchInput.value = suggestion.label;
   }
 
-  renderCategories();
-  applyFilters();
-  hideSearchSuggestions();
+  commitFilters();
   updateClearSearchButton();
   searchInput.focus();
 }
@@ -882,28 +918,32 @@ async function copyProjectUrl(rawProject, button) {
   }
 }
 
-function applyFilters() {
-  const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
-
-  if (filterWorker) {
-    if (filterWorker.postMessage({ allProjects, selectedCategory, query })) {
-      updateClearButtonVisibility(query);
-      debouncedUpdateUrlFilterState();
-      updatePageTitle();
-      return;
-    }
+function applyFilters(push = false) {
+  const query = searchInput?.value.toLowerCase().trim() ?? "";
+  const request = {
+    allProjects,
+    selectedCategory: selectedCategories,
+    tags: selectedTags,
+    query,
+  };
+  if (!filterWorker?.postMessage(request)) {
+    const filtered = filterProjects(
+      allProjects,
+      selectedCategories,
+      query,
+      selectedTags
+    );
+    renderProjects(sortProjectList(filtered));
   }
-
-  const filtered = filterProjects(allProjects, selectedCategory, query);
-
-  renderProjects(sortProjectList(filtered));
   updateClearButtonVisibility(query);
-  debouncedUpdateUrlFilterState();
+  renderFilterChips();
+  updateUrlFilterState(push === true);
   updatePageTitle();
 }
 
 function updateClearButtonVisibility(query) {
-  const hasActiveFilters = query !== "" || selectedCategory !== "all";
+  const hasActiveFilters =
+    query || selectedCategories.length || selectedTags.length;
 
   if (clearFiltersBtn) {
     clearFiltersBtn.hidden = !hasActiveFilters;
@@ -911,15 +951,18 @@ function updateClearButtonVisibility(query) {
 }
 
 function clearFilters() {
-  searchInput.value = "";
-  selectedCategory = "all";
+  if (searchInput) {
+    searchInput.value = "";
+  }
+  selectedCategories = [];
+  selectedTags = [];
 
   clearActiveCard();
-  applyFilters();
-  renderCategories();
-  hideSearchSuggestions();
+  commitFilters();
   updateClearSearchButton();
-  searchInput.focus();
+  if (searchInput) {
+    searchInput.focus();
+  }
 }
 
 searchInput.addEventListener("input", () => {
@@ -928,74 +971,74 @@ searchInput.addEventListener("input", () => {
   renderSearchSuggestions();
 });
 
-searchInput.addEventListener("focus", renderSearchSuggestions);
+let suggestionBlurTimer;
+searchInput.addEventListener("focus", () => {
+  window.clearTimeout(suggestionBlurTimer);
+  renderSearchSuggestions();
+});
 
 searchInput.addEventListener("blur", () => {
-  window.setTimeout(() => {
+  suggestionBlurTimer = window.setTimeout(() => {
     hideSearchSuggestions();
     clearActiveCard();
   }, 150);
 });
 
 searchInput.addEventListener("keydown", event => {
-  const cards = Array.from(
-    projectsGrid ? projectsGrid.querySelectorAll(".cradle-card") : []
-  );
+  if (event.isComposing) return;
 
-  if (event.key === "ArrowDown") {
-    if (cards.length > 0) {
+  const direction =
+    event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
+  if (currentSuggestions.length) {
+    if (direction) {
       event.preventDefault();
-      hideSearchSuggestions();
-      const nextIndex =
-        activeCardIndex + 1 >= cards.length ? 0 : activeCardIndex + 1;
-      updateActiveCard(nextIndex);
-      return;
-    }
-  }
-
-  if (event.key === "ArrowUp") {
-    if (cards.length > 0) {
-      event.preventDefault();
-      hideSearchSuggestions();
-      const prevIndex =
-        activeCardIndex <= 0 ? cards.length - 1 : activeCardIndex - 1;
-      updateActiveCard(prevIndex);
-      return;
-    }
-  }
-
-  if (event.key === "Enter") {
-    if (activeCardIndex >= 0 && cards[activeCardIndex]) {
-      event.preventDefault();
-      openHighlightedProject(cards[activeCardIndex]);
+      const count = currentSuggestions.length;
+      const start =
+        activeSuggestionIndex < 0 && direction < 0 ? 0 : activeSuggestionIndex;
+      activeSuggestionIndex = (start + direction + count) % count;
+      updateSuggestionActiveState();
       return;
     }
 
-    if (!searchSuggestions?.hidden && activeSuggestionIndex >= 0) {
+    if (event.key === "Enter" && activeSuggestionIndex >= 0) {
       event.preventDefault();
       selectSearchSuggestion(activeSuggestionIndex);
       return;
     }
 
-    // Apply the current query immediately when Enter is pressed
-    window.clearTimeout(filterDebounceTimer);
-    applyFilters();
-    hideSearchSuggestions();
-  }
-
-  if (event.key === "Escape") {
-    if (activeCardIndex >= 0) {
+    if (event.key === "Escape") {
       event.preventDefault();
-      event.stopPropagation();
-      clearActiveCard();
-      return;
-    }
-
-    if (!searchSuggestions?.hidden) {
       event.stopPropagation();
       hideSearchSuggestions();
       return;
     }
+  }
+
+  if (direction && projectsGrid?.querySelectorAll(".cradle-card").length) {
+    event.preventDefault();
+    updateActiveCard(activeCardIndex + direction);
+    return;
+  }
+
+  if (event.key === "Enter") {
+    const card =
+      projectsGrid?.querySelectorAll(".cradle-card")[activeCardIndex];
+    if (card) {
+      event.preventDefault();
+      openHighlightedProject(card);
+      return;
+    }
+
+    // Apply the current query immediately when Enter is pressed
+    window.clearTimeout(filterDebounceTimer);
+    applyFilters(true);
+    hideSearchSuggestions();
+  }
+
+  if (event.key === "Escape" && activeCardIndex >= 0) {
+    event.preventDefault();
+    event.stopPropagation();
+    clearActiveCard();
   }
 });
 
@@ -1402,41 +1445,9 @@ document.addEventListener("DOMContentLoaded", () => {
   restoreFiltersFromUrl();
   updatePageTitle();
   renderRecentProjects();
-  loadProjects();
+  refreshGallery();
   registerServiceWorker();
-
-  // Cross-tab synchronization via BroadcastChannel
-  subscribeToSync(async syncEvent => {
-    try {
-      if (!syncEvent || !syncEvent.type) return;
-      let db = null;
-      try {
-        db = await openDB();
-      } catch (e) {
-        console.warn("IndexedDB error during cross-tab sync:", e);
-      }
-
-      if (syncEvent.type === "update" && Array.isArray(syncEvent.data)) {
-        allProjects = sanitizeProjectList(syncEvent.data);
-      } else {
-        const cached = await getCachedProjects(db);
-        if (cached && cached.length > 0) {
-          allProjects = sanitizeProjectList(cached);
-        } else {
-          allProjects = await fetchAndCacheProjects(db);
-        }
-      }
-
-      validateSelectedCategory();
-      renderCategories();
-      applyFilters();
-      if (loadStatus) {
-        loadStatus.textContent = `${allProjects.length} projects loaded.`;
-      }
-    } catch (err) {
-      console.warn("Failed to synchronize state from cross-tab event:", err);
-    }
-  });
+  subscribeToSync(refreshGallery);
 
   if (document.documentElement?.addEventListener) {
     document.documentElement.addEventListener("cradle:themechange", e => {

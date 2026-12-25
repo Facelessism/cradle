@@ -33,7 +33,6 @@
     "B",
   ];
 
-  
   class SampleLoadError extends Error {
     constructor(
       message,
@@ -77,8 +76,10 @@
       }
 
       const AudioContext =
-        (typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext)) ||
-        (typeof globalThis !== "undefined" && (globalThis.AudioContext || globalThis.webkitAudioContext));
+        (typeof window !== "undefined" &&
+          (window.AudioContext || window.webkitAudioContext)) ||
+        (typeof globalThis !== "undefined" &&
+          (globalThis.AudioContext || globalThis.webkitAudioContext));
 
       if (!AudioContext) {
         throw new Error("Web Audio API is not supported in this browser.");
@@ -203,7 +204,10 @@
           source.start(this.audioContext.currentTime);
           return;
         } catch (err) {
-          console.warn(`Failed to play sample for string ${stringIndex}, falling back to synthesis:`, err);
+          console.warn(
+            `Failed to play sample for string ${stringIndex}, falling back to synthesis:`,
+            err
+          );
         }
       }
 
@@ -428,7 +432,6 @@
       }
     }
 
-  
     onSampleError(callback) {
       if (typeof callback === "function") {
         this.sampleErrorListeners.push(callback);
@@ -450,7 +453,11 @@
     }
 
     async loadSample(stringIndex, url, options = {}) {
-      if (!Number.isInteger(stringIndex) || stringIndex < 0 || stringIndex >= STANDARD_TUNING.length) {
+      if (
+        !Number.isInteger(stringIndex) ||
+        stringIndex < 0 ||
+        stringIndex >= STANDARD_TUNING.length
+      ) {
         const err = new SampleLoadError(
           `Invalid guitar string index "${stringIndex}". Must be an integer between 0 and ${STANDARD_TUNING.length - 1}.`,
           { type: "INVALID_INPUT", url }
@@ -458,7 +465,14 @@
         this.sampleLoadErrors.set(stringIndex, err);
         this.emitSampleError(err);
         if (options.throwOnError) throw err;
-        return { success: false, stringIndex, error: err.message, errorDetails: err, type: err.type, url };
+        return {
+          success: false,
+          stringIndex,
+          error: err.message,
+          errorDetails: err,
+          type: err.type,
+          url,
+        };
       }
 
       let context;
@@ -472,13 +486,21 @@
         this.sampleLoadErrors.set(stringIndex, err);
         this.emitSampleError(err);
         if (options.throwOnError) throw err;
-        return { success: false, stringIndex, error: err.message, errorDetails: err, type: err.type, url };
+        return {
+          success: false,
+          stringIndex,
+          error: err.message,
+          errorDetails: err,
+          type: err.type,
+          url,
+        };
       }
 
       const fetchFn =
         options.fetchFn ||
         (typeof fetch === "function" ? fetch : null) ||
-        (typeof globalThis !== "undefined" && typeof globalThis.fetch === "function"
+        (typeof globalThis !== "undefined" &&
+        typeof globalThis.fetch === "function"
           ? globalThis.fetch
           : null);
 
@@ -490,7 +512,14 @@
         this.sampleLoadErrors.set(stringIndex, err);
         this.emitSampleError(err);
         if (options.throwOnError) throw err;
-        return { success: false, stringIndex, error: err.message, errorDetails: err, type: err.type, url };
+        return {
+          success: false,
+          stringIndex,
+          error: err.message,
+          errorDetails: err,
+          type: err.type,
+          url,
+        };
       }
 
       if (!url || typeof url !== "string" || !url.trim()) {
@@ -501,7 +530,14 @@
         this.sampleLoadErrors.set(stringIndex, err);
         this.emitSampleError(err);
         if (options.throwOnError) throw err;
-        return { success: false, stringIndex, error: err.message, errorDetails: err, type: err.type, url };
+        return {
+          success: false,
+          stringIndex,
+          error: err.message,
+          errorDetails: err,
+          type: err.type,
+          url,
+        };
       }
 
       const trimmedUrl = url.trim();
@@ -516,7 +552,8 @@
       } catch (fetchErr) {
         const isAborted = fetchErr.name === "AbortError";
         const msg = fetchErr.message || "";
-        const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+        const isOffline =
+          typeof navigator !== "undefined" && navigator.onLine === false;
         const isCors =
           !isOffline &&
           (fetchErr.name === "SecurityError" ||
@@ -543,7 +580,14 @@
         if (typeof options.onError === "function") options.onError(err);
         if (!options.silent) console.error(`[GuitarEngine] ${errMsg}`);
         if (options.throwOnError) throw err;
-        return { success: false, stringIndex, error: errMsg, errorDetails: err, type: errType, url: trimmedUrl };
+        return {
+          success: false,
+          stringIndex,
+          error: errMsg,
+          errorDetails: err,
+          type: errType,
+          url: trimmedUrl,
+        };
       }
 
       if (!response.ok) {
@@ -577,7 +621,15 @@
         if (typeof options.onError === "function") options.onError(err);
         if (!options.silent) console.error(`[GuitarEngine] ${errMsg}`);
         if (options.throwOnError) throw err;
-        return { success: false, stringIndex, error: errMsg, errorDetails: err, type: errType, url: trimmedUrl, status };
+        return {
+          success: false,
+          stringIndex,
+          error: errMsg,
+          errorDetails: err,
+          type: errType,
+          url: trimmedUrl,
+          status,
+        };
       }
 
       let arrayBuffer;
@@ -591,7 +643,14 @@
           this.sampleLoadErrors.set(stringIndex, err);
           this.emitSampleError(err);
           if (options.throwOnError) throw err;
-          return { success: false, stringIndex, error: err.message, errorDetails: err, type: "DECODE", url: trimmedUrl };
+          return {
+            success: false,
+            stringIndex,
+            error: err.message,
+            errorDetails: err,
+            type: "DECODE",
+            url: trimmedUrl,
+          };
         }
       } catch (readErr) {
         const err = new SampleLoadError(
@@ -601,7 +660,14 @@
         this.sampleLoadErrors.set(stringIndex, err);
         this.emitSampleError(err);
         if (options.throwOnError) throw err;
-        return { success: false, stringIndex, error: err.message, errorDetails: err, type: "NETWORK", url: trimmedUrl };
+        return {
+          success: false,
+          stringIndex,
+          error: err.message,
+          errorDetails: err,
+          type: "NETWORK",
+          url: trimmedUrl,
+        };
       }
 
       return new Promise((resolve, reject) => {

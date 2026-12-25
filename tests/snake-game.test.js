@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 
 const SnakeEngine = require("../projects/games/snake-game/snakeEngine.js");
 
@@ -163,22 +164,13 @@ test("Issue #1195 - valid custom boards remain playable and bounded", () => {
   });
   assert.equal(fullLength.snake.length, 200);
   fullLength.snake.forEach(segment => {
-    assert.equal(
-      SnakeEngine.checkWallCollision(segment, 200),
-      false
-    );
+    assert.equal(SnakeEngine.checkWallCollision(segment, 200), false);
   });
 });
 
 test("Issue #1195 - maze layout rejects invalid custom dimensions", () => {
-  assert.throws(
-    () => SnakeEngine.createMazeObstacles(0),
-    RangeError
-  );
-  assert.throws(
-    () => SnakeEngine.createMazeObstacles("20"),
-    TypeError
-  );
+  assert.throws(() => SnakeEngine.createMazeObstacles(0), RangeError);
+  assert.throws(() => SnakeEngine.createMazeObstacles("20"), TypeError);
 });
 test("isValidDirectionChange prevents 180-degree suicidal reversal", () => {
   const { UP, DOWN, LEFT, RIGHT } = SnakeEngine.DIRECTIONS;
@@ -439,4 +431,61 @@ test("Food eaten in Maze mode respawns outside obstacles", () => {
       false
     );
   }
+});
+
+test("Issue #1163 - requestDirection ignores input before Start, while paused, and after game over", () => {
+  const scriptPath = path.resolve(
+    __dirname,
+    "../projects/games/snake-game/script.js"
+  );
+  const source = fs.readFileSync(scriptPath, "utf8");
+  const match = source.match(
+    /function requestDirection\(newDir, playerId = "player1"\) \{[\s\S]*?\n  \}/
+  );
+  assert.ok(match, "Must find requestDirection in snake-game/script.js");
+
+  const sounds = [];
+  const context = {
+    SnakeEngine,
+    isRunning: false,
+    gameState: {
+      isPaused: false,
+      isGameOver: false,
+      playerMode: SnakeEngine.PLAYER_MODES.SOLO,
+      direction: SnakeEngine.DIRECTIONS.RIGHT,
+    },
+    inputQueue: [],
+    playerInputQueues: { player1: [], player2: [] },
+    playSound(name) {
+      sounds.push(name);
+    },
+  };
+
+  vm.createContext(context);
+  vm.runInContext(match[0], context);
+
+  // Before Start (!isRunning)
+  context.requestDirection(SnakeEngine.DIRECTIONS.UP);
+  assert.deepEqual(context.inputQueue, []);
+  assert.deepEqual(sounds, []);
+
+  // While paused (gameState.isPaused)
+  context.isRunning = true;
+  context.gameState.isPaused = true;
+  context.requestDirection(SnakeEngine.DIRECTIONS.UP);
+  assert.deepEqual(context.inputQueue, []);
+  assert.deepEqual(sounds, []);
+
+  // After game over (gameState.isGameOver)
+  context.gameState.isPaused = false;
+  context.gameState.isGameOver = true;
+  context.requestDirection(SnakeEngine.DIRECTIONS.UP);
+  assert.deepEqual(context.inputQueue, []);
+  assert.deepEqual(sounds, []);
+
+  // Active gameplay accepts valid turn and plays turn sound
+  context.gameState.isGameOver = false;
+  context.requestDirection(SnakeEngine.DIRECTIONS.UP);
+  assert.deepEqual(context.inputQueue, [SnakeEngine.DIRECTIONS.UP]);
+  assert.deepEqual(sounds, ["turn"]);
 });

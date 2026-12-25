@@ -201,8 +201,14 @@ test("buildConfigPayload configures linear and radial gradient fills", () => {
     linearPayload.dotsOptions.gradient.rotation.toFixed(4),
     ((45 * Math.PI) / 180).toFixed(4)
   );
-  assert.equal(linearPayload.dotsOptions.gradient.colorStops[0].color, "#10B981");
-  assert.equal(linearPayload.dotsOptions.gradient.colorStops[1].color, "#3B82F6");
+  assert.equal(
+    linearPayload.dotsOptions.gradient.colorStops[0].color,
+    "#10B981"
+  );
+  assert.equal(
+    linearPayload.dotsOptions.gradient.colorStops[1].color,
+    "#3B82F6"
+  );
 
   // Radial gradient
   const radialPayload = QREngine.buildConfigPayload({
@@ -217,12 +223,16 @@ test("buildConfigPayload configures linear and radial gradient fills", () => {
 
 test("getDownloadFilename supports vector EPS extension", () => {
   assert.equal(QREngine.getDownloadFilename("my-qr", "eps"), "my-qr.eps");
-  assert.equal(QREngine.getDownloadFilename("vector-code.eps", "eps"), "vector-code.eps");
+  assert.equal(
+    QREngine.getDownloadFilename("vector-code.eps", "eps"),
+    "vector-code.eps"
+  );
   assert.equal(QREngine.getDownloadFilename("", "eps"), "qr-code.eps");
 });
 
 test("applyDiamondGeometry transforms circular SVG dots into vector polygons", () => {
-  const sampleSvg = '<svg viewBox="0 0 100 100"><circle cx="20" cy="30" r="5" fill="#2B2D42"/></svg>';
+  const sampleSvg =
+    '<svg viewBox="0 0 100 100"><circle cx="20" cy="30" r="5" fill="#2B2D42"/></svg>';
   const resultSvg = QREngine.applyDiamondGeometry(sampleSvg);
 
   assert.ok(resultSvg.includes("<polygon"), "Must convert circle into polygon");
@@ -247,7 +257,10 @@ test("svgToEps generates valid Encapsulated PostScript (EPSF-3.0) with drawing c
 
   const eps = QREngine.svgToEps(svg);
 
-  assert.ok(eps.startsWith("%!PS-Adobe-3.0 EPSF-3.0"), "Must start with EPS header");
+  assert.ok(
+    eps.startsWith("%!PS-Adobe-3.0 EPSF-3.0"),
+    "Must start with EPS header"
+  );
   assert.ok(eps.includes("%%BoundingBox: 0 0 300 300"));
   assert.ok(eps.includes("0 300.000 translate"));
   assert.ok(eps.includes("1 -1 scale"));

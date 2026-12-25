@@ -56,15 +56,15 @@ graph TD
 
 ## Component Breakdown
 
-| Component        | Responsibility                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `StorageManager` | Opens IndexedDB, manages the `notes` object store, and exposes unified async CRUD methods (`saveNote`, `getAllNotes`, `getNote`, `deleteNote`) with an in-memory fallback.                                   |
-| `GraphParser`    | Parses Obsidian-compatible wikilinks with alias and header support, extracts YAML frontmatter, identifies inline hashtags, maintains bidirectional backlink indices, and runs Louvain community detection.    |
-| `parser.js` helpers | Provides `parseFrontmatter`, `formatFrontmatter`, `extractHashtags`, `detectCommunities`, `crc32`, `generateZipArchive`, `exportNoteMarkdown`, and `createVaultZip`.                                        |
-| `layout.js`      | Provides `placeNodes` to preserve positions, velocities, and pin states across reloads, `getCenteredTransform` for viewport calculations, and `computeArrowhead` for edge geometry.                           |
-| `GraphEngine`    | Manages the canvas physics loop, Louvain cluster coloring, full-text search with node dimming, smooth camera focal centering, interactive note inspection, drag-and-drop vault import, and PKZIP vault export. |
-| `index.html`     | Provides the split-pane layout with search bar, cluster toggle, note title/body editor, Backlinks & Tags inspector, note list with badges, and canvas drop zone.                                            |
-| `style.css`      | Styles the responsive interface, tag chips, backlink buttons, search bar, cluster toggle active states, drop zone overlay, and dark/light color schemes.                                                      |
+| Component           | Responsibility                                                                                                                                                                                                 |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `StorageManager`    | Opens IndexedDB, manages the `notes` object store, and exposes unified async CRUD methods (`saveNote`, `getAllNotes`, `getNote`, `deleteNote`) with an in-memory fallback.                                     |
+| `GraphParser`       | Parses Obsidian-compatible wikilinks with alias and header support, extracts YAML frontmatter, identifies inline hashtags, maintains bidirectional backlink indices, and runs Louvain community detection.     |
+| `parser.js` helpers | Provides `parseFrontmatter`, `formatFrontmatter`, `extractHashtags`, `detectCommunities`, `crc32`, `generateZipArchive`, `exportNoteMarkdown`, and `createVaultZip`.                                           |
+| `layout.js`         | Provides `placeNodes` to preserve positions, velocities, and pin states across reloads, `getCenteredTransform` for viewport calculations, and `computeArrowhead` for edge geometry.                            |
+| `GraphEngine`       | Manages the canvas physics loop, Louvain cluster coloring, full-text search with node dimming, smooth camera focal centering, interactive note inspection, drag-and-drop vault import, and PKZIP vault export. |
+| `index.html`        | Provides the split-pane layout with search bar, cluster toggle, note title/body editor, Backlinks & Tags inspector, note list with badges, and canvas drop zone.                                               |
+| `style.css`         | Styles the responsive interface, tag chips, backlink buttons, search bar, cluster toggle active states, drop zone overlay, and dark/light color schemes.                                                       |
 
 ## Data Flow / Execution Flow
 

@@ -14,7 +14,10 @@
       href="https://facelessism.github.io/cradle/projects/file-tools/image-metadata-explorer/"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Image Metadata Explorer & Privacy Scrubber" />
+    <meta
+      property="og:title"
+      content="Image Metadata Explorer & Privacy Scrubber"
+    />
     <meta
       property="og:description"
       content="Deep binary inspection of EXIF, IPTC, and XMP image metadata, GPS geolocation map preview, camera telemetry, and one-click privacy scrubber."
@@ -52,9 +55,10 @@
           </h1>
 
           <p>
-            Perform deep binary parsing of EXIF, IPTC, and XMP payloads — extracting camera telemetry,
-            lens serials, exposure optics, and GPS coordinates with interactive map previews.
-            Sanitize sensitive personal data before sharing with the one-click Privacy Scrubber.
+            Perform deep binary parsing of EXIF, IPTC, and XMP payloads —
+            extracting camera telemetry, lens serials, exposure optics, and GPS
+            coordinates with interactive map previews. Sanitize sensitive
+            personal data before sharing with the one-click Privacy Scrubber.
           </p>
         </div>
       </section>
@@ -101,22 +105,42 @@
           </div>
 
           <div class="actions">
-            <button class="btn btn-secondary" id="newImageBtn" type="button" aria-label="Choose another image">
+            <button
+              class="btn btn-secondary"
+              id="newImageBtn"
+              type="button"
+              aria-label="Choose another image"
+            >
               Choose Another
             </button>
 
-            <button class="btn btn-scrub" id="scrubBtn" type="button" aria-label="Scrub all metadata and download sanitized image">
+            <button
+              class="btn btn-scrub"
+              id="scrubBtn"
+              type="button"
+              aria-label="Scrub all metadata and download sanitized image"
+            >
               🧹 Scrub Metadata
             </button>
 
-            <button class="btn btn-accent" id="exportBtn" type="button" aria-label="Export metadata as JSON file">
+            <button
+              class="btn btn-accent"
+              id="exportBtn"
+              type="button"
+              aria-label="Export metadata as JSON file"
+            >
               Export JSON
             </button>
           </div>
         </div>
 
         <!-- NOTIFICATION BANNER -->
-        <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
+        <div
+          id="statusBanner"
+          class="status-banner hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
 
         <!-- CONTENT GRID -->
         <div class="content-grid">
@@ -161,14 +185,17 @@
                   <span class="section-label">GEOLOCATION</span>
                   <h3>📍 GPS Map Preview</h3>
                 </div>
-                <button class="btn-copy-coords" id="copyCoordsBtn" type="button" aria-label="Copy GPS coordinates to clipboard">
+                <button
+                  class="btn-copy-coords"
+                  id="copyCoordsBtn"
+                  type="button"
+                  aria-label="Copy GPS coordinates to clipboard"
+                >
                   📋 Copy Coords
                 </button>
               </div>
 
-              <div class="gps-coords-badge" id="gpsCoordinatesBadge">
-                —
-              </div>
+              <div class="gps-coords-badge" id="gpsCoordinatesBadge">—</div>
 
               <div class="map-viewport" id="mapViewport">
                 <iframe
@@ -177,14 +204,34 @@
                   title="OpenStreetMap geolocation preview"
                   loading="lazy"
                 ></iframe>
-                <canvas id="radarMapCanvas" class="radar-map-canvas" width="400" height="240" aria-label="Radar geolocation compass visualizer"></canvas>
+                <canvas
+                  id="radarMapCanvas"
+                  class="radar-map-canvas"
+                  width="400"
+                  height="240"
+                  aria-label="Radar geolocation compass visualizer"
+                ></canvas>
               </div>
 
               <div class="map-actions">
-                <a id="osmLink" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open location in OpenStreetMap">
+                <a
+                  id="osmLink"
+                  class="btn btn-secondary btn-sm"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open location in OpenStreetMap"
+                >
                   OpenStreetMap ↗
                 </a>
-                <a id="gmapsLink" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open location in Google Maps">
+                <a
+                  id="gmapsLink"
+                  class="btn btn-secondary btn-sm"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open location in Google Maps"
+                >
                   Google Maps ↗
                 </a>
               </div>
@@ -374,9 +421,12 @@
             <div class="empty-state hidden" id="emptyMetadata">
               <div class="empty-icon">🔍</div>
               <h3>No Embedded Metadata Found</h3>
-              <p>This image is clean or its metadata was previously scrubbed.</p>
+              <p>
+                This image is clean or its metadata was previously scrubbed.
+              </p>
               <small>
-                Photos taken directly with digital cameras or smartphones typically carry rich EXIF, IPTC, and GPS data.
+                Photos taken directly with digital cameras or smartphones
+                typically carry rich EXIF, IPTC, and GPS data.
               </small>
             </div>
           </div>
@@ -389,27 +439,36 @@
           <span class="section-label">ABOUT</span>
           <h2>Deep Inspection. Complete Privacy. Zero Uploads.</h2>
           <p>
-            Explore deep binary structures of digital photographs right inside your browser.
-            Sanitize telemetry, location markers, and device serials with a single click.
+            Explore deep binary structures of digital photographs right inside
+            your browser. Sanitize telemetry, location markers, and device
+            serials with a single click.
           </p>
 
           <div class="feature-grid">
             <div class="feature-card">
               <span>🔒</span>
               <h3>100% Local</h3>
-              <p>Images never leave your machine — completely offline-capable.</p>
+              <p>
+                Images never leave your machine — completely offline-capable.
+              </p>
             </div>
 
             <div class="feature-card">
               <span>🧹</span>
               <h3>One-Click Scrubber</h3>
-              <p>Removes all EXIF, GPS, camera serials, and IPTC/XMP tags before sharing.</p>
+              <p>
+                Removes all EXIF, GPS, camera serials, and IPTC/XMP tags before
+                sharing.
+              </p>
             </div>
 
             <div class="feature-card">
               <span>📍</span>
               <h3>GPS Radar Map</h3>
-              <p>Visual map preview and direct OpenStreetMap/Google Maps navigation.</p>
+              <p>
+                Visual map preview and direct OpenStreetMap/Google Maps
+                navigation.
+              </p>
             </div>
           </div>
         </div>

@@ -13,3 +13,4 @@ projects/games/cellular-automata-lab/
 ├── index.html        # Semantic HTML UI with theme toggle, Back to Home link, and RLE controls
 ├── script.js         # Canvas lattice renderer, pointer drawing, and population sparkline
 └── style.css         # Responsive light/dark theme styling using Cradle tokens
+```

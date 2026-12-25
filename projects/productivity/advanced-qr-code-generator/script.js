@@ -78,7 +78,8 @@ export function generateQrMatrix(text) {
       for (let offset = 0; offset < 2; offset += 1) {
         const x = col - offset;
         if (reserved[row][x]) continue;
-        const bit = bitIdx < bits.length ? bits[bitIdx] : (row + x) % 3 === 0 ? 1 : 0;
+        const bit =
+          bitIdx < bits.length ? bits[bitIdx] : (row + x) % 3 === 0 ? 1 : 0;
         bitIdx += 1;
         // Apply mask pattern (row + x) % 2 === 0
         grid[row][x] = bit ^ ((row + x) % 2 === 0 ? 1 : 0);
@@ -144,7 +145,7 @@ if (typeof document !== "undefined" && previewStageEl) {
     bgColorEl,
     exportSizeEl,
     transparentBgEl,
-  ].forEach((el) => {
+  ].forEach(el => {
     el?.addEventListener("input", updatePreview);
     el?.addEventListener("change", updatePreview);
   });
@@ -178,7 +179,9 @@ if (typeof document !== "undefined" && previewStageEl) {
       link.click();
       document.body.removeChild(link);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setStatus(`Exported ${exportSize}×${exportSize}px PNG from vector source.`);
+      setStatus(
+        `Exported ${exportSize}×${exportSize}px PNG from vector source.`
+      );
     } catch (err) {
       setStatus(`PNG export failed: ${err.message}`);
     }

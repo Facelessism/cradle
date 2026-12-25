@@ -170,13 +170,24 @@
               <div class="redos-header">
                 <h2>🛡️ ReDoS Heuristic Check</h2>
                 <div class="redos-badges">
-                  <span id="redosComplexityBadge" class="badge badge-complexity">Not detected</span>
-                  <span id="redosSeverityBadge" class="badge badge-safe">Not Detected</span>
+                  <span id="redosComplexityBadge" class="badge badge-complexity"
+                    >Not detected</span
+                  >
+                  <span id="redosSeverityBadge" class="badge badge-safe"
+                    >Not Detected</span
+                  >
                 </div>
               </div>
-              <div class="redos-meter-wrapper" aria-label="Heuristic ReDoS risk estimate">
+              <div
+                class="redos-meter-wrapper"
+                aria-label="Heuristic ReDoS risk estimate"
+              >
                 <div class="redos-meter-track">
-                  <div id="redosMeterFill" class="redos-meter-fill fill-safe" style="width: 10%;"></div>
+                  <div
+                    id="redosMeterFill"
+                    class="redos-meter-fill fill-safe"
+                    style="width: 10%"
+                  ></div>
                 </div>
                 <div class="redos-meter-labels">
                   <span>Not detected</span>
@@ -190,16 +201,34 @@
                   No common ReDoS patterns detected.
                 </p>
                 <p class="redos-heuristic-note">
-                  This is a heuristic check for common backtracking patterns, not a guarantee of runtime safety. Risk depends on the regex engine and input.
+                  This is a heuristic check for common backtracking patterns,
+                  not a guarantee of runtime safety. Risk depends on the regex
+                  engine and input.
                 </p>
-                <div id="redosRecommendationsContainer" class="redos-recommendations-box hidden">
+                <div
+                  id="redosRecommendationsContainer"
+                  class="redos-recommendations-box hidden"
+                >
                   <h3>Remediation Recommendations</h3>
-                  <ul id="redosRecommendationsList" class="recommendations-list"></ul>
+                  <ul
+                    id="redosRecommendationsList"
+                    class="recommendations-list"
+                  ></ul>
                 </div>
-                <div id="redosPayloadContainer" class="redos-payload-box hidden">
+                <div
+                  id="redosPayloadContainer"
+                  class="redos-payload-box hidden"
+                >
                   <div class="payload-header">
                     <span>Example Backtracking Attack Payload:</span>
-                    <button id="copyPayloadBtn" class="btn btn-small" type="button" aria-label="Copy attack payload to clipboard">📋 Copy</button>
+                    <button
+                      id="copyPayloadBtn"
+                      class="btn btn-small"
+                      type="button"
+                      aria-label="Copy attack payload to clipboard"
+                    >
+                      📋 Copy
+                    </button>
                   </div>
                   <code id="redosPayloadCode" class="payload-code"></code>
                 </div>
@@ -315,35 +344,93 @@
               <div class="codegen-header">
                 <h2>💻 Multi-Language Code Generation</h2>
                 <div class="codegen-actions">
-                  <button id="copySnippetBtn" class="btn btn-small btn-copy" type="button" aria-label="Copy generated code snippet to clipboard">
+                  <button
+                    id="copySnippetBtn"
+                    class="btn btn-small btn-copy"
+                    type="button"
+                    aria-label="Copy generated code snippet to clipboard"
+                  >
                     📋 Copy Snippet
                   </button>
                 </div>
               </div>
-              <div class="lang-tabs-bar" role="tablist" aria-label="Target programming language for regex code snippet">
-                <button class="lang-tab active" data-lang="javascript" role="tab" aria-selected="true" type="button">JavaScript</button>
-                <button class="lang-tab" data-lang="python" role="tab" aria-selected="false" type="button">Python</button>
-                <button class="lang-tab" data-lang="go" role="tab" aria-selected="false" type="button">Go</button>
-                <button class="lang-tab" data-lang="rust" role="tab" aria-selected="false" type="button">Rust</button>
-                <button class="lang-tab" data-lang="java" role="tab" aria-selected="false" type="button">Java</button>
+              <div
+                class="lang-tabs-bar"
+                role="tablist"
+                aria-label="Target programming language for regex code snippet"
+              >
+                <button
+                  class="lang-tab active"
+                  data-lang="javascript"
+                  role="tab"
+                  aria-selected="true"
+                  type="button"
+                >
+                  JavaScript
+                </button>
+                <button
+                  class="lang-tab"
+                  data-lang="python"
+                  role="tab"
+                  aria-selected="false"
+                  type="button"
+                >
+                  Python
+                </button>
+                <button
+                  class="lang-tab"
+                  data-lang="go"
+                  role="tab"
+                  aria-selected="false"
+                  type="button"
+                >
+                  Go
+                </button>
+                <button
+                  class="lang-tab"
+                  data-lang="rust"
+                  role="tab"
+                  aria-selected="false"
+                  type="button"
+                >
+                  Rust
+                </button>
+                <button
+                  class="lang-tab"
+                  data-lang="java"
+                  role="tab"
+                  aria-selected="false"
+                  type="button"
+                >
+                  Java
+                </button>
               </div>
               <div class="codegen-snippet-container">
-                <pre class="codegen-pre"><code id="codeSnippetOutput" class="code-font"></code></pre>
+                <pre
+                  class="codegen-pre"
+                ><code id="codeSnippetOutput" class="code-font"></code></pre>
               </div>
             </div>
             <!-- Reusable Regex Snippet Library -->
             <div class="card regex-library-card">
               <div class="codegen-header">
                 <h2>📚 Regex Snippet Library</h2>
-                <span class="library-subtitle">Reusable patterns by use case and language</span>
+                <span class="library-subtitle"
+                  >Reusable patterns by use case and language</span
+                >
               </div>
               <p class="library-compatibility">
-                <strong>Compatibility:</strong> These examples use a shared regex subset.
-                JavaScript, Python, Go, Rust and Java have different APIs and engine behavior.
-                Go (RE2) and Rust regex do not support look-around or backreferences.
-                Always test patterns with your target engine.
+                <strong>Compatibility:</strong> These examples use a shared
+                regex subset. JavaScript, Python, Go, Rust and Java have
+                different APIs and engine behavior. Go (RE2) and Rust regex do
+                not support look-around or backreferences. Always test patterns
+                with your target engine.
               </p>
-              <div id="regexSnippetLibrary" class="regex-library-grid" aria-live="polite"></div>
+              <div
+                id="regexSnippetLibrary"
+                class="regex-library-grid"
+                aria-live="polite"
+              ></div>
             </div>
           </section>
         </div>

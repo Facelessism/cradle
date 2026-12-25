@@ -193,7 +193,9 @@ textarea {
   font-family: "Fira Code", "SFMono-Regular", Consolas, monospace;
   font-size: 0.88rem;
   line-height: 1.55;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 textarea:focus {
@@ -215,7 +217,9 @@ button {
   padding: 0 14px;
   font-weight: 800;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.1s ease;
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease;
 }
 
 button:hover {

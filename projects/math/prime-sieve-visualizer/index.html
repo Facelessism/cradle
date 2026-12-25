@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -9,12 +9,24 @@
     />
     <title>Prime Factorization & Sieve Visualizer — Cradle</title>
     <link rel="stylesheet" href="style.css" />
-      <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
-</head>
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
+    <link rel="canonical" href="https://cradle-zeta.vercel.app/projects/math/prime-sieve-visualizer/" />
+    <meta property="og:title" content="Prime Factorization & Sieve Visualizer — Cradle" />
+    <meta property="og:description" content="Animate the Sieve of Eratosthenes step-by-step, compute canonical prime factorizations, Euler's totient phi(n), Miller-Rabin primality, and GCD/LCM." />
+    <meta property="og:url" content="https://cradle-zeta.vercel.app/projects/math/prime-sieve-visualizer/" />
+    <meta property="og:type" content="website" />
+  </head>
   <body>
     <header class="mini-header">
       <nav aria-label="Breadcrumb">
-        <a href="../../../index.html" class="back-home-link" aria-label="Back to Home" data-cradle-back-to-home data-variant="minimal" data-retain-category="true">
+        <a
+          href="../../../index.html"
+          class="back-home-link"
+          aria-label="Back to Home"
+          data-cradle-back-to-home
+          data-variant="minimal"
+          data-retain-category="true"
+        >
           ← Back to Home
         </a>
       </nav>
@@ -34,8 +46,8 @@
         <h1>Prime Factorization & Sieve Visualizer</h1>
         <p>
           Step through the Sieve of Eratosthenes on an interactive number grid,
-          click any integer to inspect its canonical prime factorization and Euler's
-          totient <code>φ(n)</code>, and compute GCD/LCM pairs.
+          click any integer to inspect its canonical prime factorization and
+          Euler's totient <code>φ(n)</code>, and compute GCD/LCM pairs.
         </p>
       </section>
 
@@ -45,11 +57,27 @@
             <label for="limit-range">
               Upper Bound N: <strong id="limit-value">100</strong>
             </label>
-            <input id="limit-range" type="range" min="10" max="250" step="10" value="100" />
+            <input
+              id="limit-range"
+              type="range"
+              min="10"
+              max="250"
+              step="10"
+              value="100"
+              aria-label="Upper Bound N"
+              aria-valuetext="100"
+              title="Largest number included in the sieve"
+            />
           </div>
 
-          <div class="transport-group" role="group" aria-label="Sieve Step Controls">
-            <button type="button" id="play-btn" class="btn-primary">Auto Play</button>
+          <div
+            class="transport-group"
+            role="group"
+            aria-label="Sieve Step Controls"
+          >
+            <button type="button" id="play-btn" class="btn-primary">
+              Auto Play
+            </button>
             <button type="button" id="prev-step-btn" class="btn-secondary">
               ← Prev
             </button>
@@ -59,11 +87,18 @@
             <button type="button" id="complete-btn" class="btn-secondary">
               Finish Sieve
             </button>
-            <button type="button" id="reset-btn" class="btn-secondary">Reset</button>
+            <button type="button" id="reset-btn" class="btn-secondary">
+              Reset
+            </button>
           </div>
         </div>
 
-        <div id="step-status" class="status-banner" role="status" aria-live="polite"></div>
+        <div
+          id="step-status"
+          class="status-banner"
+          role="status"
+          aria-live="polite"
+        ></div>
 
         <div class="legend-strip">
           <span><i class="swatch sw-unvisited"></i> Unmarked</span>
@@ -85,7 +120,13 @@
           <h2>Prime Factorization & Euler's Totient φ(n)</h2>
           <div class="inline-input">
             <label for="factor-input">Integer n</label>
-            <input id="factor-input" type="number" min="1" max="1000000000" value="360" />
+            <input
+              id="factor-input"
+              type="number"
+              min="1"
+              max="1000000000"
+              value="360"
+            />
           </div>
           <dl id="factor-metrics" class="metrics-list"></dl>
         </article>
@@ -95,11 +136,23 @@
           <div class="pair-inputs">
             <div class="inline-input">
               <label for="gcd-a">Integer a</label>
-              <input id="gcd-a" type="number" min="1" max="1000000000" value="84" />
+              <input
+                id="gcd-a"
+                type="number"
+                min="1"
+                max="1000000000"
+                value="84"
+              />
             </div>
             <div class="inline-input">
               <label for="gcd-b">Integer b</label>
-              <input id="gcd-b" type="number" min="1" max="1000000000" value="126" />
+              <input
+                id="gcd-b"
+                type="number"
+                min="1"
+                max="1000000000"
+                value="126"
+              />
             </div>
           </div>
           <dl id="gcd-metrics" class="metrics-list"></dl>
@@ -109,6 +162,9 @@
 
     <script type="module" src="../../../scripts/theme.js"></script>
     <script type="module" src="script.js"></script>
-      <script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
-</body>
+    <script
+      src="../../../src/components/ui/BackToHome/BackToHome.js"
+      defer
+    ></script>
+  </body>
 </html>

@@ -118,8 +118,7 @@ function updateStats(epoch, loss, acc) {
       typeof acc === "number" ? (acc * 100).toFixed(1) + "%" : acc;
   }
   if (chartLossEl) {
-    chartLossEl.textContent =
-      typeof loss === "number" ? loss.toFixed(4) : loss;
+    chartLossEl.textContent = typeof loss === "number" ? loss.toFixed(4) : loss;
   }
   if (chartAccEl) {
     chartAccEl.textContent =
@@ -160,11 +159,7 @@ function updateStats(epoch, loss, acc) {
   // Model Capacity & Overfitting/Underfitting Dynamics
   const diagCap = $("diagCapacityVal");
   if (diagCap) {
-    const totalParams = computeTotalParameters([
-      2,
-      ...state.hiddenLayers,
-      1,
-    ]);
+    const totalParams = computeTotalParameters([2, ...state.hiddenLayers, 1]);
     if (
       typeof acc === "number" &&
       acc > 0.98 &&
@@ -376,8 +371,7 @@ function drawNetwork() {
 
           if (state.training && gradMag > 0.1) {
             // Backprop pulse effect along connections
-            const pulse =
-              (Math.sin(state.backpropPulse + l * 0.8) + 1) * 0.5;
+            const pulse = (Math.sin(state.backpropPulse + l * 0.8) + 1) * 0.5;
             ctx.strokeStyle =
               v > 0
                 ? `rgba(79, 195, 247, ${0.15 + absV * 0.6 + pulse * 0.25})`
@@ -504,8 +498,7 @@ function drawLossChart() {
   ctx.moveTo(pad.left, pad.top + plotH);
   for (let i = 0; i < hist.length; i++) {
     const x = pad.left + (i / (hist.length - 1)) * plotW;
-    const y =
-      pad.top + (1 - (hist[i] - minLoss) / (maxLoss - minLoss)) * plotH;
+    const y = pad.top + (1 - (hist[i] - minLoss) / (maxLoss - minLoss)) * plotH;
     ctx.lineTo(x, y);
   }
   ctx.lineTo(pad.left + plotW, pad.top + plotH);
@@ -516,8 +509,7 @@ function drawLossChart() {
   ctx.beginPath();
   for (let i = 0; i < hist.length; i++) {
     const x = pad.left + (i / (hist.length - 1)) * plotW;
-    const y =
-      pad.top + (1 - (hist[i] - minLoss) / (maxLoss - minLoss)) * plotH;
+    const y = pad.top + (1 - (hist[i] - minLoss) / (maxLoss - minLoss)) * plotH;
     i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
   }
   ctx.strokeStyle = "#f59e0b";
@@ -576,7 +568,10 @@ function announceTrainingStatus(message) {
   const el = document.getElementById("training-status");
   if (!el) return;
   el.textContent = "";
-  if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
+  if (
+    typeof window !== "undefined" &&
+    typeof window.setTimeout === "function"
+  ) {
     window.setTimeout(() => {
       el.textContent = message;
     }, 50);

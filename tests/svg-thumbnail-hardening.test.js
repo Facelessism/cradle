@@ -29,7 +29,8 @@ test("SVG Validator: allows safe, valid SVG thumbnail content", () => {
 });
 
 test("SVG Validator: flags script execution attempts (<script> tag)", () => {
-  const malicious = '<svg viewBox="0 0 100 100"><script>alert("pwned")</script></svg>';
+  const malicious =
+    '<svg viewBox="0 0 100 100"><script>alert("pwned")</script></svg>';
   assert.equal(isSvgSafe(malicious), false);
   const result = validateSvgThumbnail(malicious);
   assert.equal(result.safe, false);
@@ -37,9 +38,12 @@ test("SVG Validator: flags script execution attempts (<script> tag)", () => {
 });
 
 test("SVG Validator: flags inline DOM event handlers", () => {
-  const withOnLoad = '<svg viewBox="0 0 100 100" onload="alert(1)"><rect width="10" height="10"/></svg>';
-  const withOnClick = '<svg viewBox="0 0 100 100"><circle r="10" onclick="alert(document.cookie)"/></svg>';
-  const withOnMouse = '<svg viewBox="0 0 100 100"><path d="M0 0" onmouseover="malicious()"/></svg>';
+  const withOnLoad =
+    '<svg viewBox="0 0 100 100" onload="alert(1)"><rect width="10" height="10"/></svg>';
+  const withOnClick =
+    '<svg viewBox="0 0 100 100"><circle r="10" onclick="alert(document.cookie)"/></svg>';
+  const withOnMouse =
+    '<svg viewBox="0 0 100 100"><path d="M0 0" onmouseover="malicious()"/></svg>';
 
   assert.equal(isSvgSafe(withOnLoad), false);
   assert.equal(isSvgSafe(withOnClick), false);
@@ -50,8 +54,10 @@ test("SVG Validator: flags inline DOM event handlers", () => {
 });
 
 test("SVG Validator: flags SMIL animation event handlers", () => {
-  const withOnBegin = '<svg viewBox="0 0 100 100"><animate attributeName="opacity" dur="1s" onbegin="alert(1)"/></svg>';
-  const withOnEnd = '<svg viewBox="0 0 100 100"><set attributeName="visibility" to="visible" onend="alert(2)"/></svg>';
+  const withOnBegin =
+    '<svg viewBox="0 0 100 100"><animate attributeName="opacity" dur="1s" onbegin="alert(1)"/></svg>';
+  const withOnEnd =
+    '<svg viewBox="0 0 100 100"><set attributeName="visibility" to="visible" onend="alert(2)"/></svg>';
 
   assert.equal(isSvgSafe(withOnBegin), false);
   assert.equal(isSvgSafe(withOnEnd), false);
@@ -72,8 +78,10 @@ test("SVG Validator: flags <foreignObject> embedding arbitrary HTML", () => {
 });
 
 test("SVG Validator: flags dangerous pseudo-protocols (javascript:, data:)", () => {
-  const withJsHref = '<svg viewBox="0 0 100 100"><a href="javascript:alert(1)"><text>Click</text></a></svg>';
-  const withXlink = '<svg viewBox="0 0 100 100"><a xlink:href="javascript:evil()"><circle r="5"/></a></svg>';
+  const withJsHref =
+    '<svg viewBox="0 0 100 100"><a href="javascript:alert(1)"><text>Click</text></a></svg>';
+  const withXlink =
+    '<svg viewBox="0 0 100 100"><a xlink:href="javascript:evil()"><circle r="5"/></a></svg>';
 
   assert.equal(isSvgSafe(withJsHref), false);
   assert.equal(isSvgSafe(withXlink), false);
@@ -82,9 +90,12 @@ test("SVG Validator: flags dangerous pseudo-protocols (javascript:, data:)", () 
 });
 
 test("SVG Validator: flags external network references (<use>, <image>, <feImage>)", () => {
-  const extUse = '<svg viewBox="0 0 100 100"><use href="https://evil.com/icon.svg#sym"/></svg>';
-  const extImage = '<svg viewBox="0 0 100 100"><image href="https://evil.com/tracker.png" width="1" height="1"/></svg>';
-  const extFeImage = '<svg viewBox="0 0 100 100"><filter id="f"><feImage href="http://evil.com/filter.png"/></filter></svg>';
+  const extUse =
+    '<svg viewBox="0 0 100 100"><use href="https://evil.com/icon.svg#sym"/></svg>';
+  const extImage =
+    '<svg viewBox="0 0 100 100"><image href="https://evil.com/tracker.png" width="1" height="1"/></svg>';
+  const extFeImage =
+    '<svg viewBox="0 0 100 100"><filter id="f"><feImage href="http://evil.com/filter.png"/></filter></svg>';
 
   assert.equal(isSvgSafe(extUse), false);
   assert.equal(isSvgSafe(extImage), false);
@@ -142,7 +153,8 @@ test("SVG Sanitizer: strips scripts and preserves safe vector paths", () => {
 });
 
 test("SVG Sanitizer: strips event handlers while keeping geometry and style attributes", () => {
-  const dirty = '<svg viewBox="0 0 100 100" onload="evil()"><rect x="10" y="10" width="50" height="50" fill="green" onclick="hack()"/></svg>';
+  const dirty =
+    '<svg viewBox="0 0 100 100" onload="evil()"><rect x="10" y="10" width="50" height="50" fill="green" onclick="hack()"/></svg>';
   const clean = sanitizeSvg(dirty);
 
   assert.ok(!clean.includes("onload="));

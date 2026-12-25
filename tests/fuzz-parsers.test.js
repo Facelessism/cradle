@@ -139,7 +139,13 @@ test("CSV Fuzz — CsvCleaner.analyzeCsv and cleanDataset handle adversarial dat
     { headers: [], rows: [] },
     { headers: ["a", "b"], rows: [["1"], ["2", "3", "4"]] }, // Ragged columns
     { headers: ["a"], rows: [[null], [undefined], [123], [{}]] }, // Exotic cell types
-    { headers: ["", "  ", "\t"], rows: [["", ""], ["  ", "\t"]] }, // Blank headers and cells
+    {
+      headers: ["", "  ", "\t"],
+      rows: [
+        ["", ""],
+        ["  ", "\t"],
+      ],
+    }, // Blank headers and cells
     { headers: null, rows: null }, // Null dataset
     {}, // Empty object dataset
   ];
@@ -228,7 +234,9 @@ test("JSON Fuzz — parseJSON handles malformed, mutated, and adversarial syntax
 
     if (!res.valid) {
       assert.ok(res.error && typeof res.error === "object");
-      assert.ok(typeof res.error.message === "string" && res.error.message.length > 0);
+      assert.ok(
+        typeof res.error.message === "string" && res.error.message.length > 0
+      );
       assert.ok(typeof res.error.line === "number" && res.error.line >= 1);
       assert.ok(typeof res.error.column === "number" && res.error.column >= 1);
     }
@@ -243,7 +251,8 @@ test("JSON Fuzz — parseJSON handles malformed, mutated, and adversarial syntax
   }
 
   // 100 random mutations of valid JSON
-  const validSeed = '{"name":"Alice","age":30,"items":[1,2,{"active":true}],"note":"hello"}';
+  const validSeed =
+    '{"name":"Alice","age":30,"items":[1,2,{"active":true}],"note":"hello"}';
   for (let i = 0; i < 100; i++) {
     const mutated = mutateString(validSeed);
     const res = jsonLogic.parseJSON(mutated);
@@ -283,15 +292,26 @@ test("JSON Fuzz — toYaml, toCsv, and toXml survive adversarial, circular, and 
     "key with 'single' and \"double\" quotes": "quotes",
     "key with\nnewlines\rand\ttabs": "control",
     "<xml>&injection;</test>": "xml chars",
-    "null": null,
-    "undefined": undefined,
-    "nan": NaN,
-    "inf": Infinity,
-    "bool_true": true,
-    "bool_false": false,
+    null: null,
+    undefined: undefined,
+    nan: NaN,
+    inf: Infinity,
+    bool_true: true,
+    bool_false: false,
   };
 
-  const testObjects = [deepObj, circularObj, weirdObj, null, undefined, "plain string", 12345, true, [], {}];
+  const testObjects = [
+    deepObj,
+    circularObj,
+    weirdObj,
+    null,
+    undefined,
+    "plain string",
+    12345,
+    true,
+    [],
+    {},
+  ];
 
   for (const obj of testObjects) {
     // toYaml must never throw or infinite loop
@@ -402,7 +422,10 @@ test("Regex Fuzz — compileRegex and sanitizeFlags handle malformed patterns an
 
   // 100 randomized mutated patterns
   for (let i = 0; i < 100; i++) {
-    const randPattern = randomString(randomInt(1, 30), CHAR_POOLS.regexMeta + CHAR_POOLS.ascii);
+    const randPattern = randomString(
+      randomInt(1, 30),
+      CHAR_POOLS.regexMeta + CHAR_POOLS.ascii
+    );
     const randFlags = randomString(randomInt(0, 5), "gimsuyxyz123");
     const res = RegexEngine.compileRegex(randPattern, randFlags);
     assert.ok(res && typeof res === "object");
@@ -501,7 +524,10 @@ test("Performance Fuzz — Parsers handle large inputs without hanging", () => {
   const parsedCsv = CsvCleaner.parseCsv(largeCsv);
   const elapsedCsv = Date.now() - startCsv;
   assert.equal(parsedCsv.rows.length, 1000);
-  assert.ok(elapsedCsv < 3000, `CSV parse took ${elapsedCsv}ms (expected < 3000ms)`);
+  assert.ok(
+    elapsedCsv < 3000,
+    `CSV parse took ${elapsedCsv}ms (expected < 3000ms)`
+  );
 
   // JSON with 1,000 elements
   const largeJsonArray = [];
@@ -515,7 +541,10 @@ test("Performance Fuzz — Parsers handle large inputs without hanging", () => {
   const elapsedJson = Date.now() - startJson;
   assert.equal(parsedJson.valid, true);
   assert.equal(parsedJson.value.length, 1000);
-  assert.ok(elapsedJson < 2000, `JSON parse took ${elapsedJson}ms (expected < 2000ms)`);
+  assert.ok(
+    elapsedJson < 2000,
+    `JSON parse took ${elapsedJson}ms (expected < 2000ms)`
+  );
 
   // Regex pattern tokenizing a 1,000 character pattern
   const longPattern = "^" + "\\d+".repeat(200) + "$";
@@ -523,5 +552,8 @@ test("Performance Fuzz — Parsers handle large inputs without hanging", () => {
   const tokens = RegexEngine.parsePatternTokens(longPattern);
   const elapsedRegex = Date.now() - startRegex;
   assert.ok(tokens.length > 200);
-  assert.ok(elapsedRegex < 1000, `Regex tokenize took ${elapsedRegex}ms (expected < 1000ms)`);
+  assert.ok(
+    elapsedRegex < 1000,
+    `Regex tokenize took ${elapsedRegex}ms (expected < 1000ms)`
+  );
 });

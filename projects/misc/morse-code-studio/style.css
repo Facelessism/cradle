@@ -232,9 +232,15 @@ button:disabled {
 }
 
 @keyframes pulse-border {
-  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
-  70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(220, 38, 38, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
 }
 
 /* Grids for synthesis and tuning */
@@ -406,13 +412,17 @@ input[type="range"] {
   border-radius: 50%;
   background: #374151;
   border: 1px solid #4b5563;
-  transition: background-color 0.08s ease, box-shadow 0.08s ease;
+  transition:
+    background-color 0.08s ease,
+    box-shadow 0.08s ease;
 }
 
 .signal-led.active {
   background: #10b981;
   border-color: #34d399;
-  box-shadow: 0 0 10px #10b981, 0 0 18px rgba(16, 185, 129, 0.7);
+  box-shadow:
+    0 0 10px #10b981,
+    0 0 18px rgba(16, 185, 129, 0.7);
 }
 
 .morse-buffer-pill {

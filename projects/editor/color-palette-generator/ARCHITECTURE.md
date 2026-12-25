@@ -37,6 +37,7 @@ color-palette-generator/
 ## System / Project Architecture Overview
 
 The project follows a clean separation of concerns:
+
 - `index.html` provides the accessible page structure, color engine selector, harmony controls, palette display, $N \times N$ matrix grid, and export tabs.
 - `style.css` handles the design system, frosted-glass card containers, responsive matrix scrolling, WCAG compliance badges (`AAA`, `AA`, `AA Large`, `Fail`), and focus states.
 - `script.js` encapsulates pure mathematical transformations (sRGB $\leftrightarrow$ linear sRGB $\leftrightarrow$ LMS $\leftrightarrow$ Oklab $\leftrightarrow$ OKLCH), harmonic preset calculations, $N \times N$ matrix evaluation, export serialization, and stale-closure-immune DOM controllers.
@@ -122,13 +123,13 @@ updateExport() updates Tailwind, Figma DTCG Tokens, CSS, JSON, and SCSS code dis
 
 ## Technologies Used
 
-| Technology               | Purpose                                    |
-| ------------------------ | ------------------------------------------ |
-| HTML5                    | Semantic structure and accessible markup   |
-| CSS3 (Grid, Flexbox)     | Responsive layout, matrix styling, badges  |
-| Vanilla JavaScript (ES6) | OKLCH color math, matrix calculations, UI  |
-| Google Fonts (Outfit)    | UI typography                              |
-| Google Fonts (Fira Code) | Monospace code, hex, and OKLCH displays    |
+| Technology               | Purpose                                   |
+| ------------------------ | ----------------------------------------- |
+| HTML5                    | Semantic structure and accessible markup  |
+| CSS3 (Grid, Flexbox)     | Responsive layout, matrix styling, badges |
+| Vanilla JavaScript (ES6) | OKLCH color math, matrix calculations, UI |
+| Google Fonts (Outfit)    | UI typography                             |
+| Google Fonts (Fira Code) | Monospace code, hex, and OKLCH displays   |
 
 ---
 

@@ -50,18 +50,18 @@ The script is intentionally loaded at the end of the body, so the element lookup
 
 ## Component Breakdown
 
-| Component              | Responsibility                                                                                                                          |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Input editor           | Accepts pasted or typed JSON. The `input` event schedules parsing and updates the byte counter.                                         |
-| Parser                 | Calls `JSON.parse` inside a try/catch, reports the error position, and stores the result in `parsedData`.                               |
-| JSONPath Engine        | Pure helpers: tokenizes queries, parses expressions, validates syntax in real-time (`validateJsonPath`), evaluates matches (`$..price`, `$.store.book[*].author`), formats code paths. |
-| JSONPath Filter Bar    | Real-time query input with inline syntax validation, visual valid/error distinction, execution prevention for invalid queries, match navigation (`▲`/`▼`), and one-click preset chips. |
-| Tree renderer          | Walks the parsed value recursively and appends DOM nodes to a `DocumentFragment` before a single replacement of `treeContainer`.        |
-| Search                 | Performs a case-insensitive substring walk over keys and leaf values, then expands the ancestors of the first match.                    |
-| Interactive Hover Tooltip | Floating glassmorphic tooltip on row hover displaying exact code paths (`data.users[0].address.city`) and 1-click copy buttons.       |
-| Quick Row Actions      | Hover icons directly on tree rows allowing instant code path and subtree JSON copying to clipboard.                                    |
-| Stats bar              | Reports the root type, key count, depth, byte size, and the currently selected path.                                                    |
-| Path selection         | Stores the path of the clicked line, highlights it, and copies it through `navigator.clipboard` with a `document.execCommand` fallback. |
+| Component                 | Responsibility                                                                                                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Input editor              | Accepts pasted or typed JSON. The `input` event schedules parsing and updates the byte counter.                                                                                        |
+| Parser                    | Calls `JSON.parse` inside a try/catch, reports the error position, and stores the result in `parsedData`.                                                                              |
+| JSONPath Engine           | Pure helpers: tokenizes queries, parses expressions, validates syntax in real-time (`validateJsonPath`), evaluates matches (`$..price`, `$.store.book[*].author`), formats code paths. |
+| JSONPath Filter Bar       | Real-time query input with inline syntax validation, visual valid/error distinction, execution prevention for invalid queries, match navigation (`▲`/`▼`), and one-click preset chips. |
+| Tree renderer             | Walks the parsed value recursively and appends DOM nodes to a `DocumentFragment` before a single replacement of `treeContainer`.                                                       |
+| Search                    | Performs a case-insensitive substring walk over keys and leaf values, then expands the ancestors of the first match.                                                                   |
+| Interactive Hover Tooltip | Floating glassmorphic tooltip on row hover displaying exact code paths (`data.users[0].address.city`) and 1-click copy buttons.                                                        |
+| Quick Row Actions         | Hover icons directly on tree rows allowing instant code path and subtree JSON copying to clipboard.                                                                                    |
+| Stats bar                 | Reports the root type, key count, depth, byte size, and the currently selected path.                                                                                                   |
+| Path selection            | Stores the path of the clicked line, highlights it, and copies it through `navigator.clipboard` with a `document.execCommand` fallback.                                                |
 
 ## Data Flow / Execution Flow
 
@@ -82,21 +82,21 @@ The script is intentionally loaded at the end of the body, so the element lookup
 
 ## Key Features
 
-| Feature                 | Description                                                                                                    |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------- |
-| JSONPath Query Engine   | Supports expressions like `$.store.book[*].author`, `$..price`, `$.config.*`, and filters `[?(@.price < 10)]`. |
+| Feature                 | Description                                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| JSONPath Query Engine   | Supports expressions like `$.store.book[*].author`, `$..price`, `$.config.*`, and filters `[?(@.price < 10)]`.                  |
 | Inline Syntax Validator | Real-time feedback badge and input styling distinguishing valid from malformed expressions, preventing invalid query execution. |
-| Query Result Highlights | Visual highlight accents on all matching tree lines, with sequential navigation and auto-expansion of parents. |
-| Preset Query Chips      | Quick one-click chips for common exploratory patterns (`$.features[*].name`, `$..status`, `$.config.*`, etc.). |
-| Hover Path Tooltip      | Floating hover tooltip displaying exact code reference path (`data.users[0].address.city`) and copy actions.   |
-| Subtree JSON Copy       | One-click extraction and clipboard copying of full subtrees for any hovered or selected node.                  |
-| Collapsible tree        | Click a node to expand or collapse it. The toolbar can expand or collapse every node at once.                  |
-| Syntax highlighting     | Keys are cyan, strings green, numbers amber, booleans purple, and null red.                                    |
-| Real-time parsing       | Input is parsed after a 300 ms debounce to avoid re-rendering on every keystroke.                              |
-| Search                  | Case-insensitive matching across keys and values, with match highlighting and ancestor expansion.              |
-| Format and minify       | Pretty-print the current document or compress it to a single line.                                             |
-| Stats bar               | Shows root type, key count, depth, byte size, and the selected path.                                           |
-| Keyboard shortcuts      | Ctrl+F focuses search, Ctrl+J focuses JSONPath filter, Enter/Shift+Enter navigates matches, Escape clears.      |
+| Query Result Highlights | Visual highlight accents on all matching tree lines, with sequential navigation and auto-expansion of parents.                  |
+| Preset Query Chips      | Quick one-click chips for common exploratory patterns (`$.features[*].name`, `$..status`, `$.config.*`, etc.).                  |
+| Hover Path Tooltip      | Floating hover tooltip displaying exact code reference path (`data.users[0].address.city`) and copy actions.                    |
+| Subtree JSON Copy       | One-click extraction and clipboard copying of full subtrees for any hovered or selected node.                                   |
+| Collapsible tree        | Click a node to expand or collapse it. The toolbar can expand or collapse every node at once.                                   |
+| Syntax highlighting     | Keys are cyan, strings green, numbers amber, booleans purple, and null red.                                                     |
+| Real-time parsing       | Input is parsed after a 300 ms debounce to avoid re-rendering on every keystroke.                                               |
+| Search                  | Case-insensitive matching across keys and values, with match highlighting and ancestor expansion.                               |
+| Format and minify       | Pretty-print the current document or compress it to a single line.                                                              |
+| Stats bar               | Shows root type, key count, depth, byte size, and the selected path.                                                            |
+| Keyboard shortcuts      | Ctrl+F focuses search, Ctrl+J focuses JSONPath filter, Enter/Shift+Enter navigates matches, Escape clears.                      |
 
 ## Technologies Used
 

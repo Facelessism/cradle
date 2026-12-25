@@ -13,3 +13,4 @@ projects/math/finite-automaton-builder/
 ├── index.html          # Accessible UI with theme toggle, Back to Home link, and 5-tuple editor
 ├── script.js           # SVG state diagram renderer, trace stepper, and preset controller
 └── style.css           # Responsive light/dark theme styling using Cradle tokens
+```

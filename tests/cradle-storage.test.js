@@ -145,7 +145,10 @@ test("validateBoundedNumber validates min, max, and integer bounds", () => {
     storage.validateBoundedNumber(10, { min: 0, max: 20, integer: true }),
     true
   );
-  assert.equal(storage.validateBoundedNumber("NaN", { min: 0, max: 20 }), false);
+  assert.equal(
+    storage.validateBoundedNumber("NaN", { min: 0, max: 20 }),
+    false
+  );
   assert.equal(
     storage.validateBoundedNumber(Number.MAX_SAFE_INTEGER + 1000, {
       max: Number.MAX_SAFE_INTEGER,

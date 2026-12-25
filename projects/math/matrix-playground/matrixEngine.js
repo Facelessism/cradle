@@ -842,10 +842,7 @@
         const sign = firstNonZero < 0 ? -1 : 1;
         v = [v[0] * sign, v[1] * sign];
 
-        const normalized = [
-          cleanNumber(v[0] / norm),
-          cleanNumber(v[1] / norm),
-        ];
+        const normalized = [cleanNumber(v[0] / norm), cleanNumber(v[1] / norm)];
 
         vectorResults.push({
           eigenvalue: ev,
@@ -889,9 +886,15 @@
       const c02 = cross(M[0], M[2]);
       const c12 = cross(M[1], M[2]);
 
-      const norm01 = Math.sqrt(c01[0] * c01[0] + c01[1] * c01[1] + c01[2] * c01[2]);
-      const norm02 = Math.sqrt(c02[0] * c02[0] + c02[1] * c02[1] + c02[2] * c02[2]);
-      const norm12 = Math.sqrt(c12[0] * c12[0] + c12[1] * c12[1] + c12[2] * c12[2]);
+      const norm01 = Math.sqrt(
+        c01[0] * c01[0] + c01[1] * c01[1] + c01[2] * c01[2]
+      );
+      const norm02 = Math.sqrt(
+        c02[0] * c02[0] + c02[1] * c02[1] + c02[2] * c02[2]
+      );
+      const norm12 = Math.sqrt(
+        c12[0] * c12[0] + c12[1] * c12[1] + c12[2] * c12[2]
+      );
 
       let bestV = c01;
       let maxNorm = norm01;
@@ -942,12 +945,21 @@
         } else {
           const r = nonZeroRow;
           let vCandidate;
-          if (Math.abs(r[0]) >= Math.abs(r[1]) && Math.abs(r[0]) >= Math.abs(r[2])) {
-            vCandidate = i % 2 === 0 ? [-r[1] / r[0], 1, 0] : [-r[2] / r[0], 0, 1];
-          } else if (Math.abs(r[1]) >= Math.abs(r[0]) && Math.abs(r[1]) >= Math.abs(r[2])) {
-            vCandidate = i % 2 === 0 ? [1, -r[0] / r[1], 0] : [0, -r[2] / r[1], 1];
+          if (
+            Math.abs(r[0]) >= Math.abs(r[1]) &&
+            Math.abs(r[0]) >= Math.abs(r[2])
+          ) {
+            vCandidate =
+              i % 2 === 0 ? [-r[1] / r[0], 1, 0] : [-r[2] / r[0], 0, 1];
+          } else if (
+            Math.abs(r[1]) >= Math.abs(r[0]) &&
+            Math.abs(r[1]) >= Math.abs(r[2])
+          ) {
+            vCandidate =
+              i % 2 === 0 ? [1, -r[0] / r[1], 0] : [0, -r[2] / r[1], 1];
           } else {
-            vCandidate = i % 2 === 0 ? [1, 0, -r[0] / r[2]] : [0, 1, -r[1] / r[2]];
+            vCandidate =
+              i % 2 === 0 ? [1, 0, -r[0] / r[2]] : [0, 1, -r[1] / r[2]];
           }
 
           const cNorm = Math.sqrt(

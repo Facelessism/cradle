@@ -175,9 +175,9 @@ Provides the project's thumbnail/preview graphic where required by the repositor
 - **Sub-Word Character-Level Highlighting**: Detailed character-by-character change visualization for typos, numerical adjustments, and syntax tweaks.
 - **Word-Level Highlighting**: Word tokenization preserving whitespace for natural prose and source code diffs.
 - **Configurable Ignore Rules**:
-  - *Ignore Whitespace*: Disregards differences in indentation and whitespace padding.
-  - *Ignore Case*: Performs case-insensitive character comparisons.
-  - *Trim Line Endings*: Strips carriage return (`\r`) differences between Unix and Windows line endings.
+  - _Ignore Whitespace_: Disregards differences in indentation and whitespace padding.
+  - _Ignore Case_: Performs case-insensitive character comparisons.
+  - _Trim Line Endings_: Strips carriage return (`\r`) differences between Unix and Windows line endings.
 - **Collapsible Unchanged Context Blocks**: Collapses large runs of unchanged lines with one-click expansion.
 - **Standard Git Unified Patch Export**: One-click clipboard copying and `.patch` file download compatible with `git apply`.
 - **Real-Time Statistics**: Additions count, deletions count, modifications count, and diff hunk tally.
@@ -199,14 +199,14 @@ No framework, package manager, backend service, or external runtime dependency i
 
 ## File Responsibilities
 
-| File              | Responsibility                                                    |
-| ----------------- | ----------------------------------------------------------------- |
-| `index.html`      | Defines application markup and UI structure                       |
-| `style.css`       | Handles layout, styling, highlighting, and responsiveness         |
-| `script.js`       | Handles application state, events, diff rendering, and statistics |
+| File              | Responsibility                                                                                              |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| `index.html`      | Defines application markup and UI structure                                                                 |
+| `style.css`       | Handles layout, styling, highlighting, and responsiveness                                                   |
+| `script.js`       | Handles application state, events, diff rendering, and statistics                                           |
 | `diffEngine.js`   | Provides Myers diff algorithm, character/word-level diffing, ignore rules, and git unified patch generation |
-| `thumbnail.svg`   | Provides project thumbnail/preview artwork                        |
-| `ARCHITECTURE.md` | Documents project architecture and implementation decisions       |
+| `thumbnail.svg`   | Provides project thumbnail/preview artwork                                                                  |
+| `ARCHITECTURE.md` | Documents project architecture and implementation decisions                                                 |
 
 ## Design Decisions
 
@@ -310,7 +310,7 @@ https://github.com/Facelessism/cradle/issues/138
 
 - Cradle repository: https://github.com/Facelessism/cradle
 - Issue #138: https://github.com/Facelessism/cradle/issues/138
-- Eugene W. Myers — *An O(ND) Difference Algorithm and Its Variations* (1986): http://www.xmailserver.org/diff2.pdf
+- Eugene W. Myers — _An O(ND) Difference Algorithm and Its Variations_ (1986): http://www.xmailserver.org/diff2.pdf
 - Git Unified Diff Format: https://git-scm.com/docs/diff-format
 - MDN Web Docs — DOM APIs: https://developer.mozilla.org/en-US/docs/Web/API
 - MDN Web Docs — Clipboard API: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API

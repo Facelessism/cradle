@@ -585,3 +585,4 @@ If you like Cradle, please consider leaving a star. It really helps! ⭐
 | Wordle Clone                  | games        | [projects/games/wordle-clone/](projects/games/wordle-clone/)                                               |
 
 <!-- projects-table-end -->
+

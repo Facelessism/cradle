@@ -48,6 +48,7 @@ graph TD
 ```
 
 The system separates pure data science and transformation algorithms from DOM rendering:
+
 1. `csvCleaner.js` operates as an independent engine with no DOM dependencies:
    - `parseCsv`: handles RFC 4180 parsing, quoted newlines, escaped quotes, and row normalization.
    - `profileColumns`: infers column types (`DateTime`, `Numeric`, `Boolean`, `Categorical`, `String`) and calculates distribution statistics (mean, median, IQR, unique values, missing percentages).
@@ -64,11 +65,11 @@ The system separates pure data science and transformation algorithms from DOM re
 
 ## Component Breakdown
 
-| File            | Responsibility                                                                                                                                   |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `index.html`    | Provides the raw CSV text area, file uploader, batch transformation toolbar, summary metrics, column profiling dashboard, and preview table.     |
+| File            | Responsibility                                                                                                                                  |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`    | Provides the raw CSV text area, file uploader, batch transformation toolbar, summary metrics, column profiling dashboard, and preview table.    |
 | `style.css`     | Defines the dark file-tools theme, column type badges, metric cards, anomaly cell highlighting (missing, outlier, whitespace, mixed), and grid. |
-| `script.js`     | Wires UI controls, triggers cleaning/profiling, updates summary stats, renders column cards and table preview, and handles CSV/JSON downloads.   |
+| `script.js`     | Wires UI controls, triggers cleaning/profiling, updates summary stats, renders column cards and table preview, and handles CSV/JSON downloads.  |
 | `csvCleaner.js` | Pure engine: CSV parsing, column type profiling, IQR anomaly detection, whitespace/format anomaly detection, imputation, and CSV/JSON export.   |
 
 ---
@@ -133,7 +134,7 @@ User exports cleaned dataset:
 | ------------------- | ---------------------------------------------------------------------- |
 | HTML5               | Semantic structure, file input, accessible ARIA labels, and controls.  |
 | CSS3                | Responsive grid layouts, dark mode design tokens, and anomaly styling. |
-| Vanilla JavaScript  | Core parsing, statistical profiling, anomaly detection, and export.   |
+| Vanilla JavaScript  | Core parsing, statistical profiling, anomaly detection, and export.    |
 | File API            | Reads uploaded CSV files directly in the browser.                      |
 | Blob & URL APIs     | Generates instant client-side downloads for CSV and JSON files.        |
 | Clipboard API       | Copies cleaned JSON directly to user clipboard.                        |

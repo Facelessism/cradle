@@ -271,15 +271,28 @@ const R_CIRCLE = 50;
 const circlePoints = [];
 for (let i = 0; i < N_CIRCLE; i++) {
   const theta = (2 * Math.PI * i) / N_CIRCLE;
-  circlePoints.push({ x: R_CIRCLE * Math.cos(theta), y: R_CIRCLE * Math.sin(theta) });
+  circlePoints.push({
+    x: R_CIRCLE * Math.cos(theta),
+    y: R_CIRCLE * Math.sin(theta),
+  });
 }
 const circleDft = dft1DComplex(circlePoints, true);
 assert(circleDft.length === N_CIRCLE, "circle DFT has N components");
 // Top component must have frequency 1 with amplitude close to R_CIRCLE
 assert(circleDft[0].freq === 1, "top circle harmonic has freq = 1");
-assertClose(circleDft[0].amp, R_CIRCLE, 1e-8, "top circle harmonic amplitude is R");
+assertClose(
+  circleDft[0].amp,
+  R_CIRCLE,
+  1e-8,
+  "top circle harmonic amplitude is R"
+);
 // Second largest component should be essentially zero
-assertClose(circleDft[1].amp, 0, 1e-8, "second harmonic on pure circle is near 0");
+assertClose(
+  circleDft[1].amp,
+  0,
+  1e-8,
+  "second harmonic on pure circle is near 0"
+);
 
 // Monotonic sorting by amplitude
 let sortedDesc = true;
@@ -306,23 +319,54 @@ for (const comp of shapeDft) {
   reconstructedX += comp.re;
   reconstructedY += comp.im;
 }
-assertClose(reconstructedX, testShape[0].x, 1e-8, "DFT inverse reconstruction matches x_0");
-assertClose(reconstructedY, testShape[0].y, 1e-8, "DFT inverse reconstruction matches y_0");
+assertClose(
+  reconstructedX,
+  testShape[0].x,
+  1e-8,
+  "DFT inverse reconstruction matches x_0"
+);
+assertClose(
+  reconstructedY,
+  testShape[0].y,
+  1e-8,
+  "DFT inverse reconstruction matches y_0"
+);
 
 // ── sampleEpicycles ──
 heading("sampleEpicycles");
 
 const epicycleResult = sampleEpicycles(circleDft, 0, 10, { x: 100, y: 100 });
 assert(epicycleResult.circles.length === 10, "samples exactly 10 epicycles");
-assertClose(epicycleResult.circles[0].prevX, 100, 1e-10, "first epicycle starts at origin.x");
-assertClose(epicycleResult.circles[0].prevY, 100, 1e-10, "first epicycle starts at origin.y");
-assertClose(epicycleResult.tip.x, 100 + R_CIRCLE, 1e-8, "epicycle tip at t=0 on circle");
+assertClose(
+  epicycleResult.circles[0].prevX,
+  100,
+  1e-10,
+  "first epicycle starts at origin.x"
+);
+assertClose(
+  epicycleResult.circles[0].prevY,
+  100,
+  1e-10,
+  "first epicycle starts at origin.y"
+);
+assertClose(
+  epicycleResult.tip.x,
+  100 + R_CIRCLE,
+  1e-8,
+  "epicycle tip at t=0 on circle"
+);
 assertClose(epicycleResult.tip.y, 100, 1e-8, "epicycle tip y at t=0 on circle");
 
 // Empty components fallback
 const emptyEpicycles = sampleEpicycles([], 0, 5, { x: 50, y: 50 });
-assert(emptyEpicycles.circles.length === 0, "empty components returns empty circles");
-assert(emptyEpicycles.tip.x === 50 && emptyEpicycles.tip.y === 50, "empty components tip is origin");
+assert(
+  emptyEpicycles.circles.length === 0,
+  "empty components returns empty circles"
+);
+assert(
+  emptyEpicycles.tip.x === 50 && emptyEpicycles.tip.y === 50,
+  "empty components tip is origin"
+);
 
 // ── resamplePoints ──
 heading("resamplePoints");
@@ -345,7 +389,10 @@ assertClose(stepDist, 25, 1e-8, "uniform arc length between points is 25");
 // Edge case: single point
 const singleResample = resamplePoints([{ x: 42, y: 99 }], 5);
 assert(singleResample.length === 5, "resampling single point returns length 5");
-assert(singleResample[0].x === 42 && singleResample[0].y === 99, "resampled single point coordinates preserved");
+assert(
+  singleResample[0].x === 42 && singleResample[0].y === 99,
+  "resampled single point coordinates preserved"
+);
 
 // ── centerAndScalePoints ──
 heading("centerAndScalePoints");
@@ -356,7 +403,13 @@ const offCenterPoints = [
   { x: 400, y: 500 },
   { x: 200, y: 500 },
 ];
-const scaledZeroCentered = centerAndScalePoints(offCenterPoints, 600, 400, 40, true);
+const scaledZeroCentered = centerAndScalePoints(
+  offCenterPoints,
+  600,
+  400,
+  40,
+  true
+);
 let avgX = 0;
 let avgY = 0;
 for (const p of scaledZeroCentered) {
@@ -372,18 +425,36 @@ assertClose(avgY, 0, 1e-8, "zeroCenter centers centroid around y=0");
 heading("computeDftEnergy");
 
 const energyAll = computeDftEnergy(circleDft, circleDft.length);
-assertClose(energyAll.ratio, 1.0, 1e-8, "energy ratio is 1.0 when all harmonics are used");
-assertClose(energyAll.percentage, 100.0, 1e-8, "energy percentage is 100% when all harmonics are used");
+assertClose(
+  energyAll.ratio,
+  1.0,
+  1e-8,
+  "energy ratio is 1.0 when all harmonics are used"
+);
+assertClose(
+  energyAll.percentage,
+  100.0,
+  1e-8,
+  "energy percentage is 100% when all harmonics are used"
+);
 
 const energyOne = computeDftEnergy(circleDft, 1);
-assertClose(energyOne.percentage, 100.0, 1e-4, "first harmonic contains ~100% energy of pure circle");
+assertClose(
+  energyOne.percentage,
+  100.0,
+  1e-4,
+  "first harmonic contains ~100% energy of pure circle"
+);
 
 // ── parseSvgPathToPoints & fallbackParseSvgCoordinates ──
 heading("parseSvgPathToPoints & fallbackParseSvgCoordinates");
 
 const sampleSvgPath = "M 10 20 L 50 20 L 50 60 L 10 60 Z";
 const parsedFromCoords = fallbackParseSvgCoordinates(sampleSvgPath, 20);
-assert(parsedFromCoords.length === 20, "fallbackParseSvgCoordinates extracts 20 points");
+assert(
+  parsedFromCoords.length === 20,
+  "fallbackParseSvgCoordinates extracts 20 points"
+);
 
 const parsedPath = parseSvgPathToPoints(sampleSvgPath, 20);
 assert(parsedPath.length === 20, "parseSvgPathToPoints returns 20 points");

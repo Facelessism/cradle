@@ -244,13 +244,7 @@ test("ranks exact title match > prefix match > tag match > description fuzzy mat
   assert.equal(results.length, 5);
   assert.deepEqual(
     results.map(p => p.id),
-    [
-      "exact-match",
-      "prefix-match",
-      "tag-match",
-      "desc-match",
-      "fuzzy-desc",
-    ]
+    ["exact-match", "prefix-match", "tag-match", "desc-match", "fuzzy-desc"]
   );
 });
 

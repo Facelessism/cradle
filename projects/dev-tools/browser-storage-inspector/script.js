@@ -186,7 +186,8 @@ async function updateQuotaDashboard() {
         pct >= 90 ? "Critical" : pct >= 70 ? "Elevated" : "Optimal";
     }
     if (q.usedVal) q.usedVal.textContent = estimate.formattedUsage;
-    if (q.remainingVal) q.remainingVal.textContent = estimate.formattedRemaining;
+    if (q.remainingVal)
+      q.remainingVal.textContent = estimate.formattedRemaining;
     if (q.totalVal) q.totalVal.textContent = estimate.formattedQuota;
 
     if (q.healthVal) {
@@ -683,7 +684,11 @@ function exportActiveJSON() {
 
   try {
     const payload = exporter.exportToJSON(items, storeType);
-    downloadFile(`storage-export-${storeType}.json`, payload, "application/json");
+    downloadFile(
+      `storage-export-${storeType}.json`,
+      payload,
+      "application/json"
+    );
     setStatus(`Exported JSON for ${storeType}.`);
   } catch (error) {
     setStatus(`Export failed: ${error.message}`);

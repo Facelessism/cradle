@@ -44,21 +44,15 @@ test("storage.validateBoundedNumber correctly validates integer and bounds rules
   assert.equal(storage.validateBoundedNumber(0), true);
   assert.equal(storage.validateBoundedNumber(Number.MAX_SAFE_INTEGER), true);
   assert.equal(storage.validateBoundedNumber(-1), false);
-  assert.equal(storage.validateBoundedNumber(Number.MAX_SAFE_INTEGER + 100), false);
+  assert.equal(
+    storage.validateBoundedNumber(Number.MAX_SAFE_INTEGER + 100),
+    false
+  );
 
   // Explicit min and max
-  assert.equal(
-    storage.validateBoundedNumber(5, { min: 1, max: 10 }),
-    true
-  );
-  assert.equal(
-    storage.validateBoundedNumber(0, { min: 1, max: 10 }),
-    false
-  );
-  assert.equal(
-    storage.validateBoundedNumber(11, { min: 1, max: 10 }),
-    false
-  );
+  assert.equal(storage.validateBoundedNumber(5, { min: 1, max: 10 }), true);
+  assert.equal(storage.validateBoundedNumber(0, { min: 1, max: 10 }), false);
+  assert.equal(storage.validateBoundedNumber(11, { min: 1, max: 10 }), false);
 
   // Integer requirement
   assert.equal(
@@ -76,7 +70,10 @@ test("storage.validateBoundedNumber correctly validates integer and bounds rules
 
   // Strings and invalid values
   assert.equal(storage.validateBoundedNumber("10", { min: 0, max: 20 }), true);
-  assert.equal(storage.validateBoundedNumber("abc", { min: 0, max: 20 }), false);
+  assert.equal(
+    storage.validateBoundedNumber("abc", { min: 0, max: 20 }),
+    false
+  );
   assert.equal(storage.validateBoundedNumber(null, { min: 0, max: 20 }), false);
   assert.equal(storage.validateBoundedNumber(NaN, { min: 0, max: 20 }), false);
 });

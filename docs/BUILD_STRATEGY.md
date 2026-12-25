@@ -7,6 +7,7 @@ This document defines the build, compilation, and bundling model for mini-projec
 ## 1. Executive Summary & Core Principles
 
 Cradle is home to 70+ standalone experiments, tools, and games. Historically, the repository operated on an absolute zero-build philosophy. As minis grow in sophistication—leveraging TypeScript, WebAssembly, Web Workers, and multi-file architectures—uncoordinated tooling poses significant risks:
+
 - **Toolchain Fragmentation**: Disparate build tools (Vite, Webpack, Parcel, Rollup, esbuild) scattered across mini directories with conflicting version requirements.
 - **Dependency Duplication**: Redundant, unpinned copies of common libraries (such as Chart.js, Three.js, Lucide, MathJS) vendored multiple times or committed into local `node_modules`.
 - **Broken Discoverability & Local Serving**: Minis failing to run when opening `index.html` or serving static files because an undocumented build step was omitted.
@@ -45,7 +46,7 @@ Every mini in Cradle belongs to one of three standardized tiers:
 
 ---
 
-### Tier 1: Static (Zero-Build) — *Default & Strongly Preferred*
+### Tier 1: Static (Zero-Build) — _Default & Strongly Preferred_
 
 Tier 1 projects require no compilation, transpilation, or bundling step whatsoever. They represent the standard and ideal architecture for Cradle experiments.
 
@@ -71,7 +72,7 @@ Tier 1 projects require no compilation, transpilation, or bundling step whatsoev
 
 ---
 
-### Tier 2: Centrally Bundled — *Root-Managed Compilation*
+### Tier 2: Centrally Bundled — _Root-Managed Compilation_
 
 When a mini legitimately requires language transpilation (TypeScript, JSX) or complex dependency tree-shaking from npm, it is built through the **central root build orchestrator** (`scripts/build-minis.js`).
 
@@ -105,7 +106,7 @@ When a mini legitimately requires language transpilation (TypeScript, JSX) or co
 
 ---
 
-### Tier 3: Individually Bundled (Isolated Pre-Build) — *Specialized Pipelines*
+### Tier 3: Individually Bundled (Isolated Pre-Build) — _Specialized Pipelines_
 
 Tier 3 is reserved exclusively for projects with specialized or non-JavaScript compilation pipelines that cannot be standardized across the repo (e.g., Rust to WebAssembly via `wasm-pack`, C/C++ via Emscripten, or offline AI weight quantization).
 
@@ -125,14 +126,14 @@ Tier 3 is reserved exclusively for projects with specialized or non-JavaScript c
 
 To determine the correct tier for any new or existing mini, follow this decision matrix:
 
-| Criterion | Tier 1: Static (Zero-Build) | Tier 2: Centrally Bundled | Tier 3: Individually Bundled |
-| :--- | :--- | :--- | :--- |
-| **Primary Language** | Standard JavaScript (ES6+), HTML, CSS | TypeScript, JSX, Modern JS | Rust, C/C++, WebAssembly, Python |
-| **Tooling Location** | None (browser native) | Repository Root (`scripts/`) | Dedicated pre-build recipe |
-| **Per-Mini Config** | Forbidden | Forbidden (registered in root) | Local build script (e.g. `build.sh`) |
-| **Output In Git** | Source is runtime code | Compiled bundle committed | Compiled Wasm/JS committed |
-| **External Packages** | CDN with SRI or vendored asset | Root `devDependencies` | Toolchain dependencies (Wasm/Cargo) |
-| **Maintenance Burden** | Very Low | Low | Medium |
+| Criterion              | Tier 1: Static (Zero-Build)           | Tier 2: Centrally Bundled      | Tier 3: Individually Bundled         |
+| :--------------------- | :------------------------------------ | :----------------------------- | :----------------------------------- |
+| **Primary Language**   | Standard JavaScript (ES6+), HTML, CSS | TypeScript, JSX, Modern JS     | Rust, C/C++, WebAssembly, Python     |
+| **Tooling Location**   | None (browser native)                 | Repository Root (`scripts/`)   | Dedicated pre-build recipe           |
+| **Per-Mini Config**    | Forbidden                             | Forbidden (registered in root) | Local build script (e.g. `build.sh`) |
+| **Output In Git**      | Source is runtime code                | Compiled bundle committed      | Compiled Wasm/JS committed           |
+| **External Packages**  | CDN with SRI or vendored asset        | Root `devDependencies`         | Toolchain dependencies (Wasm/Cargo)  |
+| **Maintenance Burden** | Very Low                              | Low                            | Medium                               |
 
 ### Decision Flowchart
 
@@ -152,28 +153,34 @@ flowchart TD
 To keep the repository clean and maintainable, the following anti-patterns are strictly prohibited:
 
 ### ❌ Anti-Pattern 1: Rogue Per-Mini Bundler Configurations
+
 ```text
 # FORBIDDEN:
 projects/games/my-game/vite.config.js
 projects/games/my-game/webpack.config.js
 projects/games/my-game/tsconfig.json
 ```
+
 **Remedy**: Minis requiring bundling must register with the root orchestrator (`scripts/build-minis.js`) rather than introducing idiosyncratic build configs.
 
 ### ❌ Anti-Pattern 2: Per-Mini `package.json` and `node_modules`
+
 ```text
 # FORBIDDEN:
 projects/aiml/my-model/package.json
 projects/aiml/my-model/node_modules/
 ```
+
 **Remedy**: Add shared dependencies to the repository root's `package.json`. Per-mini package trees break dependency audits, duplicate versions, and create nested lockfiles.
 
 ### ❌ Anti-Pattern 3: Committing Unbuilt Source Without Artifacts
+
 ```text
 # FORBIDDEN:
 projects/misc/my-tool/index.html   <-- References "main.tsx"
 projects/misc/my-tool/main.tsx     <-- Uncompiled TypeScript
 ```
+
 **Remedy**: Browsers cannot execute raw `.ts` or `.jsx`. All projects must provide a runnable static entrypoint (`index.html` loading built `.js`).
 
 ---
@@ -198,14 +205,14 @@ Dependency sprawl is a primary source of repository bloat and security risk. Cra
 
 When multiple minis need identical capabilities, authors must not vendor divergent versions. The repository standardizes on approved libraries:
 
-| Capability | Approved Solution | Delivery Method |
-| :--- | :--- | :--- |
-| **UI Components & Themes** | Cradle UI (`src/components/ui/`) | Monorepo source / barrel export |
-| **Safe Storage** | `CradleStorage` (`storage.js`) | Monorepo utility |
-| **HTML/SVG Sanitization** | `CradleSanitize` (`sanitizeHtml.js`, `sanitizeSvg.js`) | Monorepo utility |
-| **Charts & Graphs** | `Chart.js` | Approved CDN with SRI |
-| **Diagrams & Flowcharts** | `DiagramToolkit` / `Mermaid.js` | Monorepo utility / CDN with SRI |
-| **Math & Algorithms** | Native ES6 modules or `mathjs` | CDN with SRI or root devDep |
+| Capability                 | Approved Solution                                      | Delivery Method                 |
+| :------------------------- | :----------------------------------------------------- | :------------------------------ |
+| **UI Components & Themes** | Cradle UI (`src/components/ui/`)                       | Monorepo source / barrel export |
+| **Safe Storage**           | `CradleStorage` (`storage.js`)                         | Monorepo utility                |
+| **HTML/SVG Sanitization**  | `CradleSanitize` (`sanitizeHtml.js`, `sanitizeSvg.js`) | Monorepo utility                |
+| **Charts & Graphs**        | `Chart.js`                                             | Approved CDN with SRI           |
+| **Diagrams & Flowcharts**  | `DiagramToolkit` / `Mermaid.js`                        | Monorepo utility / CDN with SRI |
+| **Math & Algorithms**      | Native ES6 modules or `mathjs`                         | CDN with SRI or root devDep     |
 
 Duplicate JavaScript implementations across projects are automatically flagged by `npm run detect:duplicates`.
 
@@ -245,7 +252,7 @@ const BUILD_REGISTRY = {
       entry: "src/main.js",
       output: "dist/bundle.js",
       format: "iife", // iife | esm
-    }
+    },
   ],
   // Tier 3: Individually Bundled (pre-built specialized artifacts)
   individual: [
@@ -253,8 +260,8 @@ const BUILD_REGISTRY = {
       slug: "projects/category/wasm-project/",
       artifacts: ["assets/engine.wasm", "assets/engine.js"],
       docSection: "## Build & Tooling",
-    }
-  ]
+    },
+  ],
 };
 ```
 
@@ -278,4 +285,3 @@ const BUILD_REGISTRY = {
    node scripts/build-minis.js --check
    npm run validate:mini-contract
    ```
-

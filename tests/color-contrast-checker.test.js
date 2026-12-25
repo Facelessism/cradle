@@ -114,10 +114,7 @@ test("getApcaStatus classifies readability tiers and contrast polarity", () => {
 });
 
 test("simulateCvd simulates color vision deficiencies accurately", () => {
-  assert.equal(
-    ContrastEngine.simulateCvd("#ff0000", "normal"),
-    "#ff0000"
-  );
+  assert.equal(ContrastEngine.simulateCvd("#ff0000", "normal"), "#ff0000");
 
   const protan = ContrastEngine.simulateCvd("#ff0000", "protanopia");
   assert.ok(ContrastEngine.isValidHexColor(protan));

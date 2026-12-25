@@ -170,7 +170,11 @@ function checkMetadata(project, html) {
       );
     } else if (!titleMatch[1].trim()) {
       issues.push(
-        issue("warning", "missing-title", "index.html has no non-empty <title>.")
+        issue(
+          "warning",
+          "missing-title",
+          "index.html has no non-empty <title>."
+        )
       );
     } else if (
       /^(document|untitled|index|mini|project|app|default|test|placeholder)$/i.test(

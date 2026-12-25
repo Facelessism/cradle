@@ -395,7 +395,11 @@
 
     if (strategy === "bfs") {
       const queue = [
-        { node: normalizedStart, depth: 0, pathSet: new Set([normalizedStart]) },
+        {
+          node: normalizedStart,
+          depth: 0,
+          pathSet: new Set([normalizedStart]),
+        },
       ];
       visited.add(normalizedStart);
       visitedOrder.push(normalizedStart);

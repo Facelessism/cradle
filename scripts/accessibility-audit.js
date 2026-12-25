@@ -25,7 +25,7 @@ function discoverProjects() {
         name: p.title,
         category: p.category || "uncategorized",
         path: p.path,
-        absPath
+        absPath,
       };
     });
 }
@@ -42,8 +42,8 @@ function normalizeViolation(violation) {
       target: node.target,
       html: node.html,
       failureSummary: node.failureSummary,
-      impact: node.impact
-    }))
+      impact: node.impact,
+    })),
   };
 }
 
@@ -53,18 +53,23 @@ function buildReport(results) {
     passed: results.filter(p => p.status === "passed").length,
     failed: results.filter(p => p.status === "failed").length,
     errors: results.filter(p => p.status === "error").length,
-    violations: results.reduce(
-      (sum, p) => sum + p.violations.length, 0
-    )
+    violations: results.reduce((sum, p) => sum + p.violations.length, 0),
   };
 
   return {
     tool: "Cradle Accessibility Regression Auditor",
     version: 1,
     generatedAt: new Date().toISOString(),
-    standard: ["WCAG 2.0 A", "WCAG 2.0 AA", "WCAG 2.1 A", "WCAG 2.1 AA", "WCAG 2.2 A", "WCAG 2.2 AA"],
+    standard: [
+      "WCAG 2.0 A",
+      "WCAG 2.0 AA",
+      "WCAG 2.1 A",
+      "WCAG 2.1 AA",
+      "WCAG 2.2 A",
+      "WCAG 2.2 AA",
+    ],
     summary,
-    projects: results
+    projects: results,
   };
 }
 
@@ -73,10 +78,7 @@ function writeReports(report, output = OUTPUT) {
 
   const reportPath = path.join(output, "accessibility-report.json");
 
-  fs.writeFileSync(
-    reportPath,
-    JSON.stringify(report, null, 2) + "\n"
-  );
+  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
 
   for (const project of report.projects) {
     const safeName = project.name
@@ -96,7 +98,7 @@ function writeReports(report, output = OUTPUT) {
 function parseArgs(args) {
   const options = {
     project: null,
-    baseUrl: process.env.A11Y_BASE_URL || null
+    baseUrl: process.env.A11Y_BASE_URL || null,
   };
 
   for (let i = 0; i < args.length; i++) {
@@ -117,7 +119,7 @@ async function auditProject(browser, project, axeSource, baseUrl) {
       path: project.path,
       status: "error",
       error: "Project index.html does not exist",
-      violations: []
+      violations: [],
     };
   }
 
@@ -128,14 +130,13 @@ async function auditProject(browser, project, axeSource, baseUrl) {
 
   try {
     const url = baseUrl
-      ? new URL(project.path, baseUrl.endsWith("/")
-          ? baseUrl
-          : baseUrl + "/").href
+      ? new URL(project.path, baseUrl.endsWith("/") ? baseUrl : baseUrl + "/")
+          .href
       : pathToFileURL(entry).href;
 
     await page.goto(url, {
       waitUntil: "domcontentloaded",
-      timeout: 30000
+      timeout: 30000,
     });
 
     await page.addScriptTag({ content: axeSource });
@@ -150,9 +151,9 @@ async function auditProject(browser, project, axeSource, baseUrl) {
             "wcag21a",
             "wcag21aa",
             "wcag22a",
-            "wcag22aa"
-          ]
-        }
+            "wcag22aa",
+          ],
+        },
       });
     });
 
@@ -169,10 +170,10 @@ async function auditProject(browser, project, axeSource, baseUrl) {
         passes: results.passes.length,
         incomplete: results.incomplete.length,
         inapplicable: results.inapplicable.length,
-        pageErrors: pageErrors.length
+        pageErrors: pageErrors.length,
       },
       pageErrors,
-      violations
+      violations,
     };
   } catch (error) {
     return {
@@ -182,7 +183,7 @@ async function auditProject(browser, project, axeSource, baseUrl) {
       status: "error",
       error: error.message,
       pageErrors,
-      violations: []
+      violations: [],
     };
   } finally {
     await page.close();
@@ -194,8 +195,8 @@ async function main() {
   let projects = discoverProjects();
 
   if (options.project) {
-    projects = projects.filter(p =>
-      p.name.toLowerCase() === options.project.toLowerCase()
+    projects = projects.filter(
+      p => p.name.toLowerCase() === options.project.toLowerCase()
     );
 
     if (!projects.length) {
@@ -243,7 +244,7 @@ module.exports = {
   buildReport,
   writeReports,
   parseArgs,
-  auditProject
+  auditProject,
 };
 
 if (require.main === module) {

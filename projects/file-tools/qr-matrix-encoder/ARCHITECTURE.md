@@ -13,3 +13,4 @@ projects/file-tools/qr-matrix-encoder/
 ├── qrEncoder.js      # Pure GF(256) math, Reed-Solomon ECC encoder, matrix builder, and SVG exporter
 ├── script.js         # Interactive Canvas renderer, module role overlay, and SVG/PNG downloaders
 └── style.css         # Responsive light/dark theme styling using Cradle tokens
+```

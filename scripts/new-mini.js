@@ -10,15 +10,15 @@ const __dirname = path.dirname(__filename);
 const DEFAULT_ROOT = path.resolve(__dirname, "..");
 
 export const VALID_CATEGORIES = new Set([
-    "aiml",
-    "dev-tools",
-    "editor",
-    "file-tools",
-    "games",
-    "instruments",
-    "math",
-    "misc",
-    "productivity",
+  "aiml",
+  "dev-tools",
+  "editor",
+  "file-tools",
+  "games",
+  "instruments",
+  "math",
+  "misc",
+  "productivity",
 ]);
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -29,25 +29,27 @@ const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * @returns {string}
  */
 export function slugToTitle(slug) {
-    const acronyms = new Map([
-        ["ai", "AI"],
-        ["api", "API"],
-        ["ascii", "ASCII"],
-        ["cpu", "CPU"],
-        ["css", "CSS"],
-        ["csv", "CSV"],
-        ["html", "HTML"],
-        ["json", "JSON"],
-        ["qr", "QR"],
-        ["svg", "SVG"],
-        ["ui", "UI"],
-        ["url", "URL"],
-    ]);
+  const acronyms = new Map([
+    ["ai", "AI"],
+    ["api", "API"],
+    ["ascii", "ASCII"],
+    ["cpu", "CPU"],
+    ["css", "CSS"],
+    ["csv", "CSV"],
+    ["html", "HTML"],
+    ["json", "JSON"],
+    ["qr", "QR"],
+    ["svg", "SVG"],
+    ["ui", "UI"],
+    ["url", "URL"],
+  ]);
 
-    return slug
-        .split("-")
-        .map((word) => acronyms.get(word) || word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
+  return slug
+    .split("-")
+    .map(
+      word => acronyms.get(word) || word.charAt(0).toUpperCase() + word.slice(1)
+    )
+    .join(" ");
 }
 
 /**
@@ -57,52 +59,52 @@ export function slugToTitle(slug) {
  * @returns {{ category: string, name: string, title?: string, description?: string }}
  */
 export function parseCliArgs(argv) {
-    const positional = [];
-    let category = "";
-    let name = "";
-    let title;
-    let description;
+  const positional = [];
+  let category = "";
+  let name = "";
+  let title;
+  let description;
 
-    for (let i = 0; i < argv.length; i += 1) {
-        const arg = argv[i];
-        if (arg === "--category" || arg === "-c") {
-            category = argv[i + 1] || "";
-            i += 1;
-        } else if (arg.startsWith("--category=")) {
-            category = arg.slice("--category=".length);
-        } else if (arg === "--name" || arg === "-n") {
-            name = argv[i + 1] || "";
-            i += 1;
-        } else if (arg.startsWith("--name=")) {
-            name = arg.slice("--name=".length);
-        } else if (arg === "--title" || arg === "-t") {
-            title = argv[i + 1] || "";
-            i += 1;
-        } else if (arg.startsWith("--title=")) {
-            title = arg.slice("--title=".length);
-        } else if (arg === "--description" || arg === "-d") {
-            description = argv[i + 1] || "";
-            i += 1;
-        } else if (arg.startsWith("--description=")) {
-            description = arg.slice("--description=".length);
-        } else if (!arg.startsWith("-")) {
-            positional.push(arg);
-        }
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--category" || arg === "-c") {
+      category = argv[i + 1] || "";
+      i += 1;
+    } else if (arg.startsWith("--category=")) {
+      category = arg.slice("--category=".length);
+    } else if (arg === "--name" || arg === "-n") {
+      name = argv[i + 1] || "";
+      i += 1;
+    } else if (arg.startsWith("--name=")) {
+      name = arg.slice("--name=".length);
+    } else if (arg === "--title" || arg === "-t") {
+      title = argv[i + 1] || "";
+      i += 1;
+    } else if (arg.startsWith("--title=")) {
+      title = arg.slice("--title=".length);
+    } else if (arg === "--description" || arg === "-d") {
+      description = argv[i + 1] || "";
+      i += 1;
+    } else if (arg.startsWith("--description=")) {
+      description = arg.slice("--description=".length);
+    } else if (!arg.startsWith("-")) {
+      positional.push(arg);
     }
+  }
 
-    if (!category && positional.length >= 1) {
-        category = positional[0];
-    }
-    if (!name && positional.length >= 2) {
-        name = positional[1];
-    }
+  if (!category && positional.length >= 1) {
+    category = positional[0];
+  }
+  if (!name && positional.length >= 2) {
+    name = positional[1];
+  }
 
-    return {
-        category: category.trim().toLowerCase(),
-        name: name.trim(),
-        title: title ? title.trim() : undefined,
-        description: description ? description.trim() : undefined,
-    };
+  return {
+    category: category.trim().toLowerCase(),
+    name: name.trim(),
+    title: title ? title.trim() : undefined,
+    description: description ? description.trim() : undefined,
+  };
 }
 
 /**
@@ -111,27 +113,27 @@ export function parseCliArgs(argv) {
  * @param {string} name
  */
 export function validateInputs(category, name) {
-    if (!category || !name) {
-        throw new Error(
-            "Usage: npm run new-mini -- <category> <name> (or --category <category> --name <name>)"
-        );
-    }
+  if (!category || !name) {
+    throw new Error(
+      "Usage: npm run new-mini -- <category> <name> (or --category <category> --name <name>)"
+    );
+  }
 
-    if (!VALID_CATEGORIES.has(category)) {
-        throw new Error(
-            `Invalid category "${category}". Allowed categories: ${[...VALID_CATEGORIES].join(", ")}`
-        );
-    }
+  if (!VALID_CATEGORIES.has(category)) {
+    throw new Error(
+      `Invalid category "${category}". Allowed categories: ${[...VALID_CATEGORIES].join(", ")}`
+    );
+  }
 
-    if (!SLUG_REGEX.test(name) || name.length > 64) {
-        throw new Error(
-            `Invalid slug "${name}". Use lowercase alphanumeric words separated by single hyphens (e.g., "json-formatter").`
-        );
-    }
+  if (!SLUG_REGEX.test(name) || name.length > 64) {
+    throw new Error(
+      `Invalid slug "${name}". Use lowercase alphanumeric words separated by single hyphens (e.g., "json-formatter").`
+    );
+  }
 }
 
 function buildIndexHtml(displayTitle, description) {
-    return `<!DOCTYPE html>
+  return `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -177,7 +179,7 @@ function buildIndexHtml(displayTitle, description) {
 }
 
 function buildStyleCss() {
-    return `:root {
+  return `:root {
   --bg-surface: #05070d;
   --bg-elevated: #0f1629;
   --border-color: rgba(148, 163, 184, 0.22);
@@ -275,7 +277,7 @@ body {
 }
 
 function buildScriptJs(slug, displayTitle) {
-    return `const STORAGE_KEY = "cradle:${slug}:state";
+  return `const STORAGE_KEY = "cradle:${slug}:state";
 
 function init() {
   const app = document.getElementById("app");
@@ -293,18 +295,24 @@ export { STORAGE_KEY, init };
 `;
 }
 
-function buildArchitectureMd(rootDir, category, slug, displayTitle, description) {
-    const templatePath = path.join(rootDir, "ARCHITECTURE_TEMPLATE.md");
-    if (fs.existsSync(templatePath)) {
-        const template = fs.readFileSync(templatePath, "utf8");
-        return template
-            .replace(/\[Project Name\]/gi, displayTitle)
-            .replace(/<project-name>/gi, slug)
-            .replace(/<category>/gi, category)
-            .replace(/\[Brief description.*?\]/gi, description);
-    }
+function buildArchitectureMd(
+  rootDir,
+  category,
+  slug,
+  displayTitle,
+  description
+) {
+  const templatePath = path.join(rootDir, "ARCHITECTURE_TEMPLATE.md");
+  if (fs.existsSync(templatePath)) {
+    const template = fs.readFileSync(templatePath, "utf8");
+    return template
+      .replace(/\[Project Name\]/gi, displayTitle)
+      .replace(/<project-name>/gi, slug)
+      .replace(/<category>/gi, category)
+      .replace(/\[Brief description.*?\]/gi, description);
+  }
 
-    return `# ${displayTitle} — Architecture
+  return `# ${displayTitle} — Architecture
 
 ## Overview
 
@@ -327,47 +335,51 @@ ${description}
  * Rejects duplicates by slug, path, or title.
  */
 function registerProjectEntry(rootDir, entry) {
-    const projectsJsonPath = path.join(rootDir, "data", "projects.json");
-    let data = { projects: [] };
-    let isTopLevelArray = false;
+  const projectsJsonPath = path.join(rootDir, "data", "projects.json");
+  let data = { projects: [] };
+  let isTopLevelArray = false;
 
-    if (fs.existsSync(projectsJsonPath)) {
-        const parsed = JSON.parse(fs.readFileSync(projectsJsonPath, "utf8"));
-        if (Array.isArray(parsed)) {
-            isTopLevelArray = true;
-            data = { projects: parsed };
-        } else if (parsed && Array.isArray(parsed.projects)) {
-            data = parsed;
-        } else {
-            throw new Error("Unsupported structure in data/projects.json");
-        }
+  if (fs.existsSync(projectsJsonPath)) {
+    const parsed = JSON.parse(fs.readFileSync(projectsJsonPath, "utf8"));
+    if (Array.isArray(parsed)) {
+      isTopLevelArray = true;
+      data = { projects: parsed };
+    } else if (parsed && Array.isArray(parsed.projects)) {
+      data = parsed;
     } else {
-        fs.mkdirSync(path.dirname(projectsJsonPath), { recursive: true });
+      throw new Error("Unsupported structure in data/projects.json");
     }
+  } else {
+    fs.mkdirSync(path.dirname(projectsJsonPath), { recursive: true });
+  }
 
-    const duplicate = data.projects.find(
-        (item) =>
-            item.slug === entry.slug ||
-            item.id === entry.slug ||
-            item.path === entry.path ||
-            item.link === entry.path ||
-            (typeof item.name === "string" &&
-                item.name.toLowerCase() === entry.name.toLowerCase())
+  const duplicate = data.projects.find(
+    item =>
+      item.slug === entry.slug ||
+      item.id === entry.slug ||
+      item.path === entry.path ||
+      item.link === entry.path ||
+      (typeof item.name === "string" &&
+        item.name.toLowerCase() === entry.name.toLowerCase())
+  );
+
+  if (duplicate) {
+    throw new Error(
+      `Project "${entry.slug}" already exists in data/projects.json (${duplicate.name || duplicate.slug}).`
     );
+  }
 
-    if (duplicate) {
-        throw new Error(
-            `Project "${entry.slug}" already exists in data/projects.json (${duplicate.name || duplicate.slug}).`
-        );
-    }
+  data.projects.push(entry);
+  data.projects.sort((a, b) =>
+    String(a.name || a.slug).localeCompare(String(b.name || b.slug))
+  );
 
-    data.projects.push(entry);
-    data.projects.sort((a, b) =>
-        String(a.name || a.slug).localeCompare(String(b.name || b.slug))
-    );
-
-    const output = isTopLevelArray ? data.projects : data;
-    fs.writeFileSync(projectsJsonPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
+  const output = isTopLevelArray ? data.projects : data;
+  fs.writeFileSync(
+    projectsJsonPath,
+    `${JSON.stringify(output, null, 2)}\n`,
+    "utf8"
+  );
 }
 
 /**
@@ -375,83 +387,87 @@ function registerProjectEntry(rootDir, entry) {
  * @param {{ category: string, name: string, title?: string, description?: string, rootDir?: string }} options
  */
 export function scaffoldNewMini(options) {
-    const rootDir = options.rootDir || DEFAULT_ROOT;
-    const category = (options.category || "").trim().toLowerCase();
-    const slug = (options.name || "").trim();
+  const rootDir = options.rootDir || DEFAULT_ROOT;
+  const category = (options.category || "").trim().toLowerCase();
+  const slug = (options.name || "").trim();
 
-    validateInputs(category, slug);
+  validateInputs(category, slug);
 
-    const targetDir = path.join(rootDir, "projects", category, slug);
-    if (fs.existsSync(targetDir)) {
+  const targetDir = path.join(rootDir, "projects", category, slug);
+  if (fs.existsSync(targetDir)) {
+    throw new Error(
+      `Target directory already exists: projects/${category}/${slug}/`
+    );
+  }
+
+  // Also check if another category already uses this project slug
+  const projectsRoot = path.join(rootDir, "projects");
+  if (fs.existsSync(projectsRoot)) {
+    for (const existingCategory of fs.readdirSync(projectsRoot)) {
+      const candidate = path.join(projectsRoot, existingCategory, slug);
+      if (fs.existsSync(candidate)) {
         throw new Error(
-            `Target directory already exists: projects/${category}/${slug}/`
+          `A mini named "${slug}" already exists under projects/${existingCategory}/${slug}/`
         );
+      }
     }
+  }
 
-    // Also check if another category already uses this project slug
-    const projectsRoot = path.join(rootDir, "projects");
-    if (fs.existsSync(projectsRoot)) {
-        for (const existingCategory of fs.readdirSync(projectsRoot)) {
-            const candidate = path.join(projectsRoot, existingCategory, slug);
-            if (fs.existsSync(candidate)) {
-                throw new Error(
-                    `A mini named "${slug}" already exists under projects/${existingCategory}/${slug}/`
-                );
-            }
-        }
-    }
+  const displayTitle = options.title || slugToTitle(slug);
+  const description =
+    options.description ||
+    `Interactive ${displayTitle} browser utility built for Cradle.`;
+  const relativePath = `projects/${category}/${slug}/`;
 
-    const displayTitle = options.title || slugToTitle(slug);
-    const description =
-        options.description ||
-        `Interactive ${displayTitle} browser utility built for Cradle.`;
-    const relativePath = `projects/${category}/${slug}/`;
+  const registryEntry = {
+    name: displayTitle,
+    slug,
+    category,
+    path: relativePath,
+    description,
+  };
 
-    const registryEntry = {
-        name: displayTitle,
-        slug,
-        category,
-        path: relativePath,
-        description,
-    };
+  // Validate and update data/projects.json first so duplicate registry entries abort cleanly
+  registerProjectEntry(rootDir, registryEntry);
 
-    // Validate and update data/projects.json first so duplicate registry entries abort cleanly
-    registerProjectEntry(rootDir, registryEntry);
+  fs.mkdirSync(targetDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(targetDir, "index.html"),
+    buildIndexHtml(displayTitle, description),
+    "utf8"
+  );
+  fs.writeFileSync(path.join(targetDir, "style.css"), buildStyleCss(), "utf8");
+  fs.writeFileSync(
+    path.join(targetDir, "script.js"),
+    buildScriptJs(slug, displayTitle),
+    "utf8"
+  );
+  fs.writeFileSync(
+    path.join(targetDir, "ARCHITECTURE.md"),
+    buildArchitectureMd(rootDir, category, slug, displayTitle, description),
+    "utf8"
+  );
 
-    fs.mkdirSync(targetDir, { recursive: true });
-    fs.writeFileSync(
-        path.join(targetDir, "index.html"),
-        buildIndexHtml(displayTitle, description),
-        "utf8"
-    );
-    fs.writeFileSync(path.join(targetDir, "style.css"), buildStyleCss(), "utf8");
-    fs.writeFileSync(
-        path.join(targetDir, "script.js"),
-        buildScriptJs(slug, displayTitle),
-        "utf8"
-    );
-    fs.writeFileSync(
-        path.join(targetDir, "ARCHITECTURE.md"),
-        buildArchitectureMd(rootDir, category, slug, displayTitle, description),
-        "utf8"
-    );
-
-    return {
-        targetDir,
-        relativePath,
-        entry: registryEntry,
-    };
+  return {
+    targetDir,
+    relativePath,
+    entry: registryEntry,
+  };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
-    try {
-        const parsed = parseCliArgs(process.argv.slice(2));
-        const result = scaffoldNewMini(parsed);
-        console.log(`Created mini "${result.entry.name}" at ${result.relativePath}`);
-        console.log("Registered entry in data/projects.json");
-        console.log("Tip: Run `npm run generate-projects` if updating README.md table.");
-    } catch (err) {
-        console.error(`Error: ${err.message}`);
-        process.exit(1);
-    }
+  try {
+    const parsed = parseCliArgs(process.argv.slice(2));
+    const result = scaffoldNewMini(parsed);
+    console.log(
+      `Created mini "${result.entry.name}" at ${result.relativePath}`
+    );
+    console.log("Registered entry in data/projects.json");
+    console.log(
+      "Tip: Run `npm run generate-projects` if updating README.md table."
+    );
+  } catch (err) {
+    console.error(`Error: ${err.message}`);
+    process.exit(1);
+  }
 }

@@ -31,8 +31,9 @@
         <p class="eyebrow">File Tools</p>
         <h1>CSV Data Cleaner</h1>
         <p>
-          Automated column type profiling (DateTime, Numeric, Boolean, Categorical, String),
-          anomaly detection, one-click missing value imputation, text normalization, and export to CSV or JSON.
+          Automated column type profiling (DateTime, Numeric, Boolean,
+          Categorical, String), anomaly detection, one-click missing value
+          imputation, text normalization, and export to CSV or JSON.
         </p>
       </header>
 
@@ -43,7 +44,12 @@
             <h2>Source CSV</h2>
             <label class="file-button" for="fileInput">
               Upload CSV
-              <input id="fileInput" type="file" accept=".csv,text/csv" aria-label="Upload CSV file" />
+              <input
+                id="fileInput"
+                type="file"
+                accept=".csv,text/csv"
+                aria-label="Upload CSV file"
+              />
             </label>
           </div>
 
@@ -56,45 +62,93 @@
 
           <!-- Primary Actions -->
           <div class="actions" aria-label="CSV Action Controls">
-            <button id="loadSampleBtn" type="button" class="secondary-button" aria-label="Load rich sample dataset">
+            <button
+              id="loadSampleBtn"
+              type="button"
+              class="secondary-button"
+              aria-label="Load rich sample dataset"
+            >
               Load Sample
             </button>
-            <button id="cleanBtn" type="button" class="primary-button" aria-label="Analyze and clean CSV data">
+            <button
+              id="cleanBtn"
+              type="button"
+              class="primary-button"
+              aria-label="Analyze and clean CSV data"
+            >
               Clean CSV
             </button>
-            <button id="downloadBtn" type="button" class="secondary-button" aria-label="Download cleaned data as CSV">
+            <button
+              id="downloadBtn"
+              type="button"
+              class="secondary-button"
+              aria-label="Download cleaned data as CSV"
+            >
               Download CSV
             </button>
-            <button id="downloadJsonBtn" type="button" class="secondary-button" aria-label="Download cleaned data as JSON">
+            <button
+              id="downloadJsonBtn"
+              type="button"
+              class="secondary-button"
+              aria-label="Download cleaned data as JSON"
+            >
               Download JSON
             </button>
-            <button id="copyJsonBtn" type="button" class="secondary-button" aria-label="Copy cleaned dataset as JSON">
+            <button
+              id="copyJsonBtn"
+              type="button"
+              class="secondary-button"
+              aria-label="Copy cleaned dataset as JSON"
+            >
               Copy JSON
             </button>
           </div>
 
           <!-- One-Click Batch Transformations Toolbar -->
-          <div class="transform-toolbar" aria-label="Batch Transformation Controls">
+          <div
+            class="transform-toolbar"
+            aria-label="Batch Transformation Controls"
+          >
             <span class="toolbar-label">One-Click Transformations:</span>
             <div class="transform-actions">
               <div class="impute-control-group">
-                <label for="imputeStrategySelect" class="sr-only">Imputation Strategy</label>
-                <select id="imputeStrategySelect" aria-label="Select missing value imputation strategy">
+                <label for="imputeStrategySelect" class="sr-only"
+                  >Imputation Strategy</label
+                >
+                <select
+                  id="imputeStrategySelect"
+                  aria-label="Select missing value imputation strategy"
+                >
                   <option value="auto">Auto (Mean/Mode)</option>
                   <option value="mean">Numeric Mean</option>
                   <option value="median">Numeric Median</option>
                   <option value="mode">Category Mode</option>
                 </select>
-                <button id="imputeBtn" type="button" class="transform-btn" aria-label="Apply one-click imputation to missing values">
+                <button
+                  id="imputeBtn"
+                  type="button"
+                  class="transform-btn"
+                  aria-label="Apply one-click imputation to missing values"
+                >
                   ✨ Impute Missing
                 </button>
               </div>
 
-              <button id="normalizeBtn" type="button" class="transform-btn" aria-label="Normalize whitespace and clean text">
+              <button
+                id="normalizeBtn"
+                type="button"
+                class="transform-btn"
+                aria-label="Normalize whitespace and clean text"
+              >
                 🔤 Normalize Text
               </button>
 
-              <button id="dedupeBtn" type="button" class="transform-btn" aria-label="Deduplicate repeated rows">
+              <button
+                id="dedupeBtn"
+                type="button"
+                class="transform-btn"
+                aria-label="Deduplicate repeated rows"
+              >
                 🔁 Deduplicate Rows
               </button>
             </div>
@@ -139,8 +193,13 @@
       <section class="profiling-section" aria-labelledby="profiling-heading">
         <div class="section-heading">
           <div>
-            <h2 id="profiling-heading">📊 Column Type Profiling & Anomaly Overview</h2>
-            <p class="section-desc">Automated schema inference, missing value rates, and statistical boundaries.</p>
+            <h2 id="profiling-heading">
+              📊 Column Type Profiling & Anomaly Overview
+            </h2>
+            <p class="section-desc">
+              Automated schema inference, missing value rates, and statistical
+              boundaries.
+            </p>
           </div>
         </div>
 

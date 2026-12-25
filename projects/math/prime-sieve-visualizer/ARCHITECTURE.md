@@ -13,3 +13,4 @@ projects/math/prime-sieve-visualizer/
 ├── numberTheory.js   # Pure sieve snapshot builder, factorization, totient, Miller-Rabin, and GCD/LCM
 ├── script.js         # Interactive sieve grid controller and calculator bindings
 └── style.css         # Responsive light/dark theme styling using Cradle tokens
+```
