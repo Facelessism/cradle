@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Train a Laplace-smoothed Multinomial Naive Bayes text classifier locally, inspect per-token log-likelihood ratios, and classify custom sentences in real time."
+    />
+    <title>Naive Bayes Spam & Sentiment Text Classifier Lab — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="mini-header">
+      <nav aria-label="Breadcrumb">
+        <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
+    </header>
+
+    <main class="nb-app">
+      <section class="nb-hero">
+        <h1>Naive Bayes Spam & Sentiment Text Classifier Lab</h1>
+        <p>
+          Train a deterministic, Laplace-smoothed <strong>Multinomial Naive Bayes</strong>
+          model on labeled text snippets, inspect top discriminative n-grams per class,
+          and evaluate real-time posterior probabilities with <code>log-sum-exp</code>
+          normalization.
+        </p>
+      </section>
+
+      <section class="nb-card" aria-label="Dataset Presets and Hyperparameters">
+        <div class="toolbar-row">
+          <div class="preset-group" role="group" aria-label="Preset Text Datasets">
+            <button type="button" class="chip" data-preset="spam">
+              Spam vs. Ham
+            </button>
+            <button type="button" class="chip" data-preset="sentiment">
+              Product Sentiment
+            </button>
+          </div>
+
+          <div class="param-controls">
+            <label for="alpha-range">
+              Laplace α: <strong id="alpha-val">1.0</strong>
+            </label>
+            <input id="alpha-range" type="range" min="0.1" max="3.0" step="0.1" value="1.0" />
+
+            <label for="ngram-select">Max N-Gram</label>
+            <select id="ngram-select">
+              <option value="1">Unigrams (1)</option>
+              <option value="2" selected>Unigrams + Bigrams (2)</option>
+              <option value="3">Up to Trigrams (3)</option>
+            </select>
+
+            <label class="checkbox-inline">
+              <input type="checkbox" id="stopwords-toggle" checked />
+              Remove Stop Words
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="nb-grid" aria-label="Live Inference and Discriminative Features">
+        <article class="nb-card">
+          <h2>1. Live Sentence Classification</h2>
+          <div class="field-group">
+            <label for="test-input">Test Message / Review</label>
+            <textarea
+              id="test-input"
+              rows="3"
+              spellcheck="false"
+            >Urgent free prize claim your bank account reward now</textarea>
+          </div>
+
+          <div id="verdict-banner" class="verdict-banner" role="status" aria-live="polite"></div>
+          <div id="prob-bars" class="prob-bars"></div>
+
+          <h3>Token & N-Gram Log-Likelihood Breakdown</h3>
+          <div id="token-table-wrap" class="table-wrap"></div>
+        </article>
+
+        <article class="nb-card">
+          <h2>2. Training Corpus (<code>label | text</code>)</h2>
+          <div class="field-group">
+            <label for="corpus-input">Labeled Documents (one per line)</label>
+            <textarea id="corpus-input" rows="8" spellcheck="false"></textarea>
+          </div>
+
+          <div id="model-stats" class="stats-pill"></div>
+
+          <h3>Top Discriminative Features per Class</h3>
+          <div id="features-grid" class="features-grid"></div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
