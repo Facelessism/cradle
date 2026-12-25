@@ -578,6 +578,7 @@ If you like Cradle, please consider leaving a star. It really helps! ⭐
 | Typing Speed Test             | misc         | [projects/misc/typing-speed-test/](projects/misc/typing-speed-test/)                                       |
 | Unit Circle Explorer          | math         | [projects/math/unit-circle-explorer/](projects/math/unit-circle-explorer/)                                 |
 | Unit Converter                | productivity | [projects/productivity/unit-converter/](projects/productivity/unit-converter/)                             |
+| Urban Microclimate Sim        | misc         | [projects/misc/urban-microclimate-sim/](projects/misc/urban-microclimate-sim/)                             |
 | URL Parser                    | dev-tools    | [projects/dev-tools/url-parser/](projects/dev-tools/url-parser/)                                           |
 | Violin                        | instruments  | [projects/instruments/violin/](projects/instruments/violin/)                                               |
 | Weather                       | productivity | [projects/productivity/weather/](projects/productivity/weather/)                                           |
