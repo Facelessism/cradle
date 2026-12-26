@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Explore keys on an interactive SVG Circle of Fifths wheel, build diatonic chord progressions with voice-leading inversion, and audition polyphonic chords via Web Audio." />
+    <title>Chord Progression & Circle of Fifths Studio — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="cof-app">
+        <section class="cof-hero">
+            <h1>Chord Progression & Circle of Fifths Studio</h1>
+            <p>
+                Select any key on the interactive <strong>Circle of Fifths</strong> wheel to
+                inspect diatonic major/minor chords, build Roman-numeral progressions, and
+                audition smooth <strong>voice-led inversions</strong> via the Web Audio API.
+            </p>
+        </section>
+
+        <section class="cof-layout" aria-label="Circle of Fifths Wheel and Progression Builder">
+            <article class="cof-card wheel-card">
+                <div class="card-header">
+                    <h2 id="active-key-title">Key of C Major</h2>
+                    <span id="key-sig-badge" class="badge">0 sharps / flats</span>
+                </div>
+
+                <div class="wheel-wrap">
+                    <svg id="circle-svg" viewBox="0 0 360 360" width="340" height="340" role="img"
+                        aria-label="Interactive Circle of Fifths wheel"></svg>
+                </div>
+
+                <div class="mode-controls">
+                    <button type="button" class="chip is-active" data-mode="major">Major Key</button>
+                    <button type="button" class="chip" data-mode="minor">Relative Minor</button>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="sevenths-toggle" />
+                        7th Chords
+                    </label>
+                </div>
+            </article>
+
+            <aside class="cof-card builder-card" aria-label="Diatonic Chords and Progression">
+                <div class="card-header">
+                    <h2>Diatonic Chords (Click to Add & Play)</h2>
+                </div>
+
+                <div id="diatonic-grid" class="diatonic-grid"></div>
+
+                <div class="progression-section">
+                    <div class="card-header">
+                        <h2>Progression Timeline</h2>
+                        <div class="action-group">
+                            <button type="button" id="play-prog-btn" class="btn-primary">
+                                Play Progression
+                            </button>
+                            <button type="button" id="clear-prog-btn" class="chip">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="preset-row" role="group" aria-label="Preset Progressions">
+                        <button type="button" class="chip" data-preset="pop">I–V–vi–IV</button>
+                        <button type="button" class="chip" data-preset="jazz">ii–V–I–vi</button>
+                        <button type="button" class="chip" data-preset="fifties">I–vi–IV–V</button>
+                        <button type="button" class="chip" data-preset="andalusian">i–VII–VI–v</button>
+                    </div>
+
+                    <div class="voicing-controls">
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="voice-leading-toggle" checked />
+                            Auto voice-leading inversions
+                        </label>
+                        <label for="bpm-range">
+                            BPM: <strong id="bpm-val">108</strong>
+                        </label>
+                        <input id="bpm-range" type="range" min="60" max="160" value="108" />
+                    </div>
+
+                    <div id="progression-strip" class="progression-strip"></div>
+                    <div id="voicing-status" class="status-banner" role="status" aria-live="polite">
+                        Click any diatonic chord or load a preset to audition voicings.
+                    </div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
