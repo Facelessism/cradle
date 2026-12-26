@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Visually compose Content-Security-Policy headers, deduplicate directive sources, audit risky tokens like unsafe-inline and wildcards, and export HTTP header or meta tag snippets." />
+    <title>HTTP Header & CSP Policy Builder — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="csp-app">
+        <section class="csp-hero">
+            <h1>CSP Policy Builder & Risk Auditor</h1>
+            <p>
+                Parse, compose, deduplicate, and security-audit
+                <code>Content-Security-Policy</code> headers locally. Flags risky tokens such as
+                <code>'unsafe-inline'</code>, <code>'unsafe-eval'</code>, wildcards
+                (<code>*</code>), and missing fallback directives.
+            </p>
+        </section>
+
+        <section class="csp-card" aria-label="Raw CSP Input and Presets">
+            <div class="toolbar-row">
+                <div class="preset-group" role="group" aria-label="Preset CSP Policies">
+                    <button type="button" class="chip" data-preset="strict">
+                        Strict Zero-Trust
+                    </button>
+                    <button type="button" class="chip" data-preset="nonceApi">
+                        Nonce + API
+                    </button>
+                    <button type="button" class="chip" data-preset="permissive">
+                        Risky Legacy (Demo)
+                    </button>
+                </div>
+                <span id="score-badge" class="badge">Score: 100/100 (A)</span>
+            </div>
+
+            <div class="field-group raw-field">
+                <label for="raw-csp-input">Raw Content-Security-Policy Header</label>
+                <textarea id="raw-csp-input" rows="3" spellcheck="false"></textarea>
+            </div>
+
+            <div id="parse-status" class="status-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="csp-layout" aria-label="Directive Composer and Security Audit">
+            <article class="csp-card">
+                <div class="card-header">
+                    <h2>Directive Composer</h2>
+                    <button type="button" id="dedupe-btn" class="chip">Deduplicate & Normalize</button>
+                </div>
+
+                <div class="add-dir-bar">
+                    <label for="new-dir-select" class="sr-only">Add Directive</label>
+                    <select id="new-dir-select"></select>
+                    <input id="new-source-input" type="text"
+                        placeholder="Source token (e.g., 'self', https://api.example.com)" spellcheck="false" />
+                    <button type="button" id="add-dir-btn" class="btn-primary">Add</button>
+                </div>
+
+                <div id="directives-list" class="directives-list"></div>
+            </article>
+
+            <aside class="csp-card" aria-label="Security Audit and Export Snippets">
+                <h2>Security Risk Audit</h2>
+                <div id="audit-summary" class="audit-summary"></div>
+                <div id="findings-list" class="findings-list"></div>
+
+                <div class="export-section">
+                    <div class="export-header">
+                        <h3>HTTP Header Snippet</h3>
+                        <button type="button" id="copy-header-btn" class="chip">Copy Header</button>
+                    </div>
+                    <pre id="header-output" class="code-box"></pre>
+
+                    <div class="export-header">
+                        <h3>HTML
+                            <meta> Tag Snippet
+                        </h3>
+                        <button type="button" id="copy-meta-btn" class="chip">Copy Meta</button>
+                    </div>
+                    <pre id="meta-output" class="code-box"></pre>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
