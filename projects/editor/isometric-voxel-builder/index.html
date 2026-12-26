@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Build 3D-style isometric voxel dioramas with painter's-algorithm depth sorting, directional face shading, 90-degree camera rotation, and SVG/PNG export."
+    />
+    <title>Isometric Voxel & Tile Diorama Builder — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="mini-header">
+      <nav aria-label="Breadcrumb">
+        <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
+    </header>
+
+    <main class="voxel-app">
+      <section class="voxel-hero">
+        <h1>Isometric Voxel & Tile Diorama Builder</h1>
+        <p>
+          Place, paint, and erase blocks on an isometric grid rendered with pure
+          <strong>painter's-algorithm</strong> depth sorting and directional face
+          shading. Rotate the camera in 90° increments and export crisp SVG or PNG
+          dioramas.
+        </p>
+      </section>
+
+      <section class="voxel-layout" aria-label="Isometric Canvas and Builder Controls">
+        <article class="voxel-card stage-card">
+          <div class="card-header">
+            <h2>Isometric Diorama Stage</h2>
+            <span id="voxel-count-badge" class="badge">0 voxels</span>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas
+              id="voxel-canvas"
+              width="680"
+              height="500"
+              aria-label="Interactive isometric voxel grid. Click to place or erase voxels."
+            ></canvas>
+          </div>
+
+          <div id="stage-status" class="status-banner" role="status" aria-live="polite">
+            Click any ground tile to place or modify a voxel on the active layer.
+          </div>
+        </article>
+
+        <aside class="voxel-card controls-card" aria-label="Tools, Palette, and Rotation">
+          <h2>Tools & Elevation</h2>
+          <div class="tool-grid" role="group" aria-label="Active Voxel Tool">
+            <button type="button" class="tool-btn is-active" data-tool="place">
+              Place
+            </button>
+            <button type="button" class="tool-btn" data-tool="paint">
+              Paint
+            </button>
+            <button type="button" class="tool-btn" data-tool="erase">
+              Erase
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label for="layer-range">
+              Active Z-Layer: <strong id="layer-val">0</strong>
+            </label>
+            <input id="layer-range" type="range" min="0" max="9" value="0" />
+          </div>
+
+          <div class="section-block">
+            <h2>Camera Rotation (90°)</h2>
+            <div class="btn-pair">
+              <button type="button" id="rotate-ccw-btn" class="chip">Rotate CCW</button>
+              <button type="button" id="rotate-cw-btn" class="chip">Rotate CW</button>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="palette-header">
+              <h2>Block Palette</h2>
+              <input
+                type="color"
+                id="custom-color-input"
+                value="#38bdf8"
+                aria-label="Custom voxel color"
+              />
+            </div>
+            <div id="palette-grid" class="palette-grid"></div>
+          </div>
+
+          <div class="section-block">
+            <h2>Presets & Scene</h2>
+            <div class="btn-pair">
+              <button type="button" id="preset-cottage-btn" class="chip">Cottage</button>
+              <button type="button" id="preset-island-btn" class="chip">Island</button>
+            </div>
+            <button type="button" id="clear-scene-btn" class="chip full-btn">
+              Clear All Voxels
+            </button>
+          </div>
+
+          <div class="section-block">
+            <h2>Export Diorama</h2>
+            <div class="btn-pair">
+              <button type="button" id="export-svg-btn" class="btn-primary">
+                Export SVG
+              </button>
+              <button type="button" id="export-png-btn" class="btn-secondary">
+                Export PNG
+              </button>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
