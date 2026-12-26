@@ -9,32 +9,31 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DEFAULT_ROOT = path.resolve(__dirname, "..");
 
-const ALLOWED_GLOBAL_STORAGE_KEYS = new Set([
-  "theme",
-  "cradle-theme",
-  "cradle:theme",
+export const REQUIRED_FILES = Object.freeze([
+  "index.html",
+  "style.css",
+  "script.js",
+  "ARCHITECTURE.md",
 ]);
 
-function collectFilesRecursive(dirPath, extensions) {
-  const results = [];
-  if (!fs.existsSync(dirPath)) return results;
+export const EXPECTED_HOME_LINK = "../../../index.html";
+export const EXPECTED_THEME_SCRIPT = "../../../scripts/theme.js";
 
-  const entries = fs.readdirSync(dirPath, { withFileTypes: true });
-  for (const entry of entries) {
-    const fullPath = path.join(dirPath, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...collectFilesRecursive(fullPath, extensions));
-    } else if (entry.isFile()) {
-      const ext = path.extname(entry.name).toLowerCase();
-      if (extensions.has(ext)) {
-        results.push(fullPath);
-      }
-    }
-  }
-  return results;
+function stripHtmlComments(html) {
+  return String(html || "").replace(/<!--[\s\S]*?-->/g, "");
 }
 
-export function discoverMinis(rootDir = DEFAULT_ROOT) {
+function getLineNumber(source, index) {
+  let line = 1;
+  for (let i = 0; i < index && i < source.length; i += 1) {
+    if (source.charCodeAt(i) === 10) {
+      line += 1;
+    }
+  }
+  return line;
+}
+
+export function discoverMiniDirectories(rootDir = DEFAULT_ROOT) {
   const projectsDir = path.join(rootDir, "projects");
   if (!fs.existsSync(projectsDir)) {
     return [];
@@ -43,24 +42,24 @@ export function discoverMinis(rootDir = DEFAULT_ROOT) {
   const minis = [];
   const categories = fs
     .readdirSync(projectsDir, { withFileTypes: true })
-    .filter(d => d.isDirectory())
-    .map(d => d.name)
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
     .sort();
 
   for (const category of categories) {
-    const categoryPath = path.join(projectsDir, category);
+    const categoryDir = path.join(projectsDir, category);
     const slugs = fs
-      .readdirSync(categoryPath, { withFileTypes: true })
-      .filter(d => d.isDirectory())
-      .map(d => d.name)
+      .readdirSync(categoryDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
       .sort();
 
     for (const slug of slugs) {
       minis.push({
         category,
         slug,
-        relativePath: `projects/${category}/${slug}`,
-        fullPath: path.join(categoryPath, slug),
+        miniPath: `projects/${category}/${slug}`,
+        absoluteDir: path.join(categoryDir, slug),
       });
     }
   }
@@ -68,178 +67,237 @@ export function discoverMinis(rootDir = DEFAULT_ROOT) {
   return minis;
 }
 
-function findUnnamespacedStorageKeys(jsContent, slug) {
-  const violations = [];
-  const expectedPrefix = `cradle:${slug}:`;
+export function parseMarkdownSections(markdown) {
+  const lines = String(markdown || "").replace(/\r\n/g, "\n").split("\n");
+  const sections = [];
+  let current = null;
 
-  const resolvedVars = new Map();
-  const constPattern =
-    /\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(["'`])([^"'`$]+)\2/g;
-  let varMatch;
-  while ((varMatch = constPattern.exec(jsContent)) !== null) {
-    resolvedVars.set(varMatch[1], varMatch[3]);
-  }
-
-  const templateConstPattern =
-    /\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*`([^`]+)`/g;
-  let tplMatch;
-  while ((tplMatch = templateConstPattern.exec(jsContent)) !== null) {
-    const varName = tplMatch[1];
-    const rawTpl = tplMatch[2];
-    const interpolated = rawTpl.replace(
-      /\$\{([A-Za-z_$][\w$]*)\}/g,
-      (_, ref) => (resolvedVars.has(ref) ? resolvedVars.get(ref) : `\${${ref}}`)
-    );
-    resolvedVars.set(varName, interpolated);
-  }
-
-  const setItemPattern =
-    /\b(?:window\.)?localStorage\.setItem\s*\(\s*(?:(["'])([^"']+)\1|`([^`$]+)`|([A-Za-z_$][\w$]*))/g;
-
-  let callMatch;
-  while ((callMatch = setItemPattern.exec(jsContent)) !== null) {
-    const literalKey = callMatch[2] ?? callMatch[3] ?? null;
-    const identifierName = callMatch[4] ?? null;
-
-    if (literalKey !== null) {
-      if (
-        !literalKey.startsWith(expectedPrefix) &&
-        !ALLOWED_GLOBAL_STORAGE_KEYS.has(literalKey)
-      ) {
-        violations.push(
-          `Un-namespaced localStorage.setItem("${literalKey}"): expected key prefixed with "${expectedPrefix}".`
-        );
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    const headingMatch = /^(#{1,6})\s+(.+?)\s*$/.exec(line);
+    if (headingMatch) {
+      if (current) {
+        sections.push(current);
       }
-      continue;
+      current = {
+        level: headingMatch[1].length,
+        title: headingMatch[2],
+        line: i + 1,
+        bodyLines: [],
+      };
+    } else if (current) {
+      current.bodyLines.push(line);
     }
+  }
 
-    if (identifierName !== null && resolvedVars.has(identifierName)) {
-      const resolvedKey = resolvedVars.get(identifierName);
-      if (
-        !resolvedKey.startsWith(expectedPrefix) &&
-        !ALLOWED_GLOBAL_STORAGE_KEYS.has(resolvedKey)
-      ) {
-        violations.push(
-          `Un-namespaced localStorage.setItem(${identifierName} -> "${resolvedKey}"): expected key prefixed with "${expectedPrefix}".`
-        );
-      }
+  if (current) {
+    sections.push(current);
+  }
+
+  return sections.map((sec) => ({
+    ...sec,
+    content: sec.bodyLines.join("\n").trim(),
+  }));
+}
+
+export function auditArchitectureMarkdown(markdown, relativeFile) {
+  const violations = [];
+  const trimmed = String(markdown || "").trim();
+
+  if (!trimmed) {
+    violations.push({
+      rule: "empty-architecture-doc",
+      file: relativeFile,
+      line: 1,
+      message: `"${relativeFile}" is empty.`,
+    });
+    return violations;
+  }
+
+  const sections = parseMarkdownSections(trimmed);
+  if (sections.length === 0) {
+    violations.push({
+      rule: "missing-architecture-headings",
+      file: relativeFile,
+      line: 1,
+      message: `"${relativeFile}" must contain at least one Markdown heading section.`,
+    });
+    return violations;
+  }
+
+  const hasSubsections = sections.some((s) => s.level >= 2);
+  if (!hasSubsections) {
+    violations.push({
+      rule: "missing-architecture-sections",
+      file: relativeFile,
+      line: 1,
+      message: `"${relativeFile}" must include at least one "##" section describing goals, structure, or design.`,
+    });
+  }
+
+  for (const sec of sections) {
+    if (sec.level >= 2 && sec.content.length === 0) {
+      violations.push({
+        rule: "empty-architecture-section",
+        file: relativeFile,
+        line: sec.line,
+        message: `Section "## ${sec.title}" in "${relativeFile}" is empty.`,
+      });
     }
   }
 
   return violations;
 }
 
-export function auditSingleMini(mini) {
-  const errors = [];
-  const warnings = [];
+export function auditMiniHtmlContract(html, relativeFile) {
+  const violations = [];
+  const cleaned = stripHtmlComments(html);
 
-  const indexPath = path.join(mini.fullPath, "index.html");
-  const archPath = path.join(mini.fullPath, "ARCHITECTURE.md");
+  const homeLinkRegex = /<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>/gi;
+  let foundHomeLink = false;
+  let homeMatch;
+  while ((homeMatch = homeLinkRegex.exec(cleaned)) !== null) {
+    const href = (homeMatch[1] ?? homeMatch[2] ?? "").trim();
+    if (href === EXPECTED_HOME_LINK) {
+      foundHomeLink = true;
+      break;
+    }
+  }
 
-  if (!fs.existsSync(indexPath)) {
-    errors.push("Missing required entrypoint file: index.html");
-  } else {
+  if (!foundHomeLink) {
+    violations.push({
+      rule: "missing-home-link",
+      file: relativeFile,
+      line: 1,
+      message: `Missing relative Back to Home link (<a href="${EXPECTED_HOME_LINK}">) in "${relativeFile}".`,
+    });
+  }
+
+  const scriptRegex = /<script\b[^>]*\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>/gi;
+  let foundThemeScript = false;
+  let themeLine = 1;
+  let scriptMatch;
+  while ((scriptMatch = scriptRegex.exec(cleaned)) !== null) {
+    const src = (scriptMatch[1] ?? scriptMatch[2] ?? "").trim();
+    if (src === EXPECTED_THEME_SCRIPT) {
+      foundThemeScript = true;
+      themeLine = getLineNumber(cleaned, scriptMatch.index);
+      break;
+    }
+  }
+
+  if (!foundThemeScript) {
+    violations.push({
+      rule: "missing-theme-script",
+      file: relativeFile,
+      line: themeLine,
+      message: `Missing shared theme script inclusion (<script src="${EXPECTED_THEME_SCRIPT}">) in "${relativeFile}".`,
+    });
+  }
+
+  return violations;
+}
+
+export function auditMiniContract(miniEntry) {
+  const violations = [];
+  const presentFiles = [];
+  const missingFiles = [];
+
+  for (const fileName of REQUIRED_FILES) {
+    const absPath = path.join(miniEntry.absoluteDir, fileName);
+    const relPath = `${miniEntry.miniPath}/${fileName}`;
+    if (!fs.existsSync(absPath) || !fs.statSync(absPath).isFile()) {
+      missingFiles.push(fileName);
+      violations.push({
+        rule: "missing-required-file",
+        file: relPath,
+        line: 1,
+        message: `Required contract file "${fileName}" is missing from "${miniEntry.miniPath}".`,
+      });
+    } else {
+      presentFiles.push(fileName);
+    }
+  }
+
+  const indexPath = path.join(miniEntry.absoluteDir, "index.html");
+  if (fs.existsSync(indexPath) && fs.statSync(indexPath).isFile()) {
     const html = fs.readFileSync(indexPath, "utf8");
-    if (!/<html[^>]*\blang\s*=/i.test(html)) {
-      warnings.push("index.html is missing a lang attribute on <html>.");
-    }
-    if (!/<title>[\s\S]*?<\/title>/i.test(html)) {
-      errors.push("index.html is missing a <title> element.");
-    }
-    if (!/href\s*=\s*["'](?:\.\.\/){3}index\.html["']/i.test(html)) {
-      errors.push(
-        'index.html is missing a relative Back-to-Home link (href="../../../index.html").'
-      );
-    }
+    violations.push(
+      ...auditMiniHtmlContract(html, `${miniEntry.miniPath}/index.html`)
+    );
   }
 
-  if (!fs.existsSync(archPath)) {
-    errors.push("Missing required documentation file: ARCHITECTURE.md");
-  } else {
-    const archContent = fs.readFileSync(archPath, "utf8").trim();
-    if (archContent.length < 40) {
-      errors.push(
-        "ARCHITECTURE.md is empty or too brief to document the mini."
-      );
-    }
-  }
-
-  const jsFiles = collectFilesRecursive(
-    mini.fullPath,
-    new Set([".js", ".mjs"])
-  );
-  for (const jsFile of jsFiles) {
-    const content = fs.readFileSync(jsFile, "utf8");
-    const relJs = path.relative(mini.fullPath, jsFile);
-    const storageIssues = findUnnamespacedStorageKeys(content, mini.slug);
-    for (const issue of storageIssues) {
-      errors.push(`${relJs}: ${issue}`);
-    }
+  const archPath = path.join(miniEntry.absoluteDir, "ARCHITECTURE.md");
+  if (fs.existsSync(archPath) && fs.statSync(archPath).isFile()) {
+    const markdown = fs.readFileSync(archPath, "utf8");
+    violations.push(
+      ...auditArchitectureMarkdown(markdown, `${miniEntry.miniPath}/ARCHITECTURE.md`)
+    );
   }
 
   return {
-    category: mini.category,
-    slug: mini.slug,
-    relativePath: mini.relativePath,
-    compliant: errors.length === 0,
-    errors,
-    warnings,
+    category: miniEntry.category,
+    slug: miniEntry.slug,
+    miniPath: miniEntry.miniPath,
+    presentFiles,
+    missingFiles,
+    passed: violations.length === 0,
+    violationCount: violations.length,
+    violations,
   };
 }
 
-export function runMiniContractAudit(options = {}) {
+export function auditProjectsMiniContract(options = {}) {
   const rootDir = options.rootDir || DEFAULT_ROOT;
-  const minis = discoverMinis(rootDir);
-  const reports = minis.map(mini => auditSingleMini(mini));
+  const minis = discoverMiniDirectories(rootDir);
+  const reports = [];
+  let totalViolations = 0;
 
-  const passedCount = reports.filter(r => r.compliant).length;
-  const failedCount = reports.length - passedCount;
+  for (const mini of minis) {
+    const report = auditMiniContract(mini);
+    totalViolations += report.violationCount;
+    reports.push(report);
+  }
 
   return {
     rootDir,
-    totalMinis: reports.length,
-    passedCount,
-    failedCount,
-    passed: failedCount === 0,
+    passed: totalViolations === 0,
+    minisAudited: reports.length,
+    totalViolations,
     reports,
   };
 }
 
-export function formatAuditReport(summary) {
+export function formatMiniContractReport(summary) {
   const lines = [];
-  lines.push(
-    `Cradle Mini-Contract & Storage Audit (${summary.totalMinis} mini(s) scanned)`
-  );
-  lines.push("=".repeat(64));
+  lines.push("Cradle Mini-Project Contract & Architecture Audit");
+  lines.push("=".repeat(58));
+  lines.push(`Minis audited    : ${summary.minisAudited}`);
+  lines.push(`Total violations : ${summary.totalViolations}`);
+  lines.push("-".repeat(58));
 
-  for (const report of summary.reports) {
-    const statusTag = report.compliant ? "[PASS]" : "[FAIL]";
-    lines.push(`${statusTag} ${report.relativePath}`);
-
-    for (const err of report.errors) {
-      lines.push(`  - ERROR: ${err}`);
-    }
-    for (const warn of report.warnings) {
-      lines.push(`  - WARN:  ${warn}`);
+  for (const rep of summary.reports) {
+    if (rep.passed) {
+      lines.push(`[PASS] ${rep.miniPath}`);
+    } else {
+      lines.push(`[FAIL] ${rep.miniPath} (${rep.violationCount} violation(s))`);
+      for (const v of rep.violations) {
+        lines.push(`  - ${v.file}:${v.line} [${v.rule}]: ${v.message}`);
+      }
     }
   }
-
-  lines.push("-".repeat(64));
-  lines.push(
-    `Summary: ${summary.passedCount} passed, ${summary.failedCount} failed out of ${summary.totalMinis}.`
-  );
 
   return lines.join("\n");
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
-  const jsonFlag = process.argv.includes("--json");
-  const summary = runMiniContractAudit({ rootDir: DEFAULT_ROOT });
+  const jsonMode = process.argv.includes("--json");
+  const summary = auditProjectsMiniContract({ rootDir: DEFAULT_ROOT });
 
-  if (jsonFlag) {
+  if (jsonMode) {
     console.log(JSON.stringify(summary, null, 2));
   } else {
-    console.log(formatAuditReport(summary));
+    console.log(formatMiniContractReport(summary));
   }
 
   if (!summary.passed) {
