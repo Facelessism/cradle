@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Parse raw SVG path d strings into structured commands, convert relative to absolute coordinates, inspect Bezier control handles, compute bounding boxes, and compact coordinates." />
+    <title>SVG Path Command Inspector & Optimizer — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="svg-app">
+        <section class="svg-hero">
+            <h1>SVG Path Command Inspector & Optimizer</h1>
+            <p>
+                Tokenize raw SVG <code>d="..."</code> strings, normalize relative commands
+                (<code>m/l/h/v/c/s/q/t</code>) to absolute coordinates, visualize live
+                anchor points and Bezier handles, and round/compact path output.
+            </p>
+        </section>
+
+        <section class="svg-layout" aria-label="SVG Path Preview and Editor">
+            <article class="svg-card">
+                <div class="card-header">
+                    <h2>Live Vector Preview</h2>
+                    <span id="bbox-badge" class="badge">0 × 0 px</span>
+                </div>
+
+                <div class="stage-wrap">
+                    <svg id="preview-svg" viewBox="0 0 260 240" width="260" height="240" role="img"
+                        aria-label="SVG path rendering with bounding box and Bezier control handles">
+                        <rect id="bbox-rect" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-dasharray="4 3"
+                            stroke-width="1" />
+                        <path id="rendered-path" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2.4" />
+                        <g id="handles-layer"></g>
+                        <g id="anchors-layer"></g>
+                    </svg>
+                </div>
+
+                <div class="toggle-strip">
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="show-bbox-toggle" checked />
+                        Bounding Box
+                    </label>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="show-handles-toggle" checked />
+                        Control Handles
+                    </label>
+                </div>
+
+                <dl id="path-metrics" class="metrics-grid"></dl>
+            </article>
+
+            <aside class="svg-card" aria-label="Path Input and Optimizer Controls">
+                <div class="card-header">
+                    <h2>Path Data & Optimization</h2>
+                    <div class="preset-group">
+                        <button type="button" class="chip" data-preset="heart">Heart</button>
+                        <button type="button" class="chip" data-preset="wave">Wave</button>
+                        <button type="button" class="chip" data-preset="badge">Shield</button>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="path-input">Raw SVG <code>d</code> Attribute</label>
+                    <textarea id="path-input" rows="4" spellcheck="false"></textarea>
+                </div>
+
+                <div class="opt-row">
+                    <label for="precision-range">
+                        Coordinate Precision: <strong id="precision-val">1</strong> decimal(s)
+                    </label>
+                    <input id="precision-range" type="range" min="0" max="4" value="1" />
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="compact-toggle" checked />
+                        Compact Whitespace
+                    </label>
+                </div>
+
+                <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+                <div class="field-group">
+                    <label for="optimized-output">Normalized & Optimized Output</label>
+                    <textarea id="optimized-output" rows="3" readonly spellcheck="false"></textarea>
+                </div>
+
+                <h3>Parsed Absolute Commands</h3>
+                <div id="commands-table-wrap" class="table-wrap"></div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
