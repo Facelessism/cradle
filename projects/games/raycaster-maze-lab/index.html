@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Explore a software-rendered 2D-to-3D DDA raycasting maze with fish-eye distance correction, distance-attenuated shading, minimap ray overlays, and live wall editing." />
+    <title>Raycasting 2D-to-3D Maze & Lighting Explorer — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="ray-app">
+        <section class="ray-hero">
+            <h1>Raycasting 2D-to-3D Maze & Lighting Explorer</h1>
+            <p>
+                Software-rendered first-person corridor view driven by pure
+                <strong>DDA ray-grid intersection</strong>, cosine fish-eye correction, and
+                distance-attenuated wall shading. Move with <code>WASD</code> or
+                <code>Arrow Keys</code> and click minimap cells to toggle walls.
+            </p>
+        </section>
+
+        <section class="ray-layout" aria-label="3D Viewport and Minimap">
+            <article class="ray-card viewport-card">
+                <div class="card-header">
+                    <h2>First-Person 3D Projection</h2>
+                    <span id="telemetry-badge" class="badge">x: 1.50 • y: 1.50 • 14°</span>
+                </div>
+
+                <div class="canvas-wrap">
+                    <canvas id="viewport-canvas" width="640" height="380"
+                        aria-label="Real-time 3D raycasted corridor viewport"></canvas>
+                </div>
+
+                <div class="dpad-row" role="group" aria-label="Touch Movement Controls">
+                    <button type="button" class="chip" data-action="left">← Turn L</button>
+                    <button type="button" class="chip" data-action="forward">↑ Forward</button>
+                    <button type="button" class="chip" data-action="back">↓ Back</button>
+                    <button type="button" class="chip" data-action="right">Turn R →</button>
+                </div>
+            </article>
+
+            <aside class="ray-card side-card" aria-label="Minimap and Raycaster Parameters">
+                <div class="card-header">
+                    <h2>2D Minimap & DDA Rays</h2>
+                    <select id="map-select" aria-label="Select Preset Map">
+                        <option value="corridor" selected>Central Vault</option>
+                        <option value="pillars">Symmetry Pillars</option>
+                    </select>
+                </div>
+
+                <div class="canvas-wrap minimap-wrap">
+                    <canvas id="minimap-canvas" width="260" height="260"
+                        aria-label="Interactive 2D maze minimap showing cast rays. Click interior tiles to toggle walls."></canvas>
+                </div>
+
+                <div class="control-group">
+                    <label for="fov-range">
+                        Field of View (FOV): <strong id="fov-val">60°</strong>
+                    </label>
+                    <input id="fov-range" type="range" min="35" max="100" value="60" />
+                </div>
+
+                <div class="control-group">
+                    <label for="fog-range">
+                        Lighting Falloff Distance: <strong id="fog-val">10.0</strong>
+                    </label>
+                    <input id="fog-range" type="range" min="4" max="18" step="0.5" value="10" />
+                </div>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="fisheye-toggle" checked />
+                    Apply cosine fish-eye distance correction
+                </label>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="rays-toggle" checked />
+                    Overlay cast rays on 2D minimap
+                </label>
+
+                <button type="button" id="reset-btn" class="btn-secondary full-btn">
+                    Reset Player & Map
+                </button>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
