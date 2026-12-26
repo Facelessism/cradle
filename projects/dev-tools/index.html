@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Parse SemVer 2.0.0 versions, compare precedence with prerelease and build metadata, and evaluate caret, tilde, hyphen, and OR range expressions." />
+    <title>SemVer 2.0.0 Range & Resolver Lab — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="semver-app">
+        <section class="semver-hero">
+            <h1>SemVer 2.0.0 Range & Resolver Lab</h1>
+            <p>
+                Parse strict SemVer 2.0.0 strings, evaluate dependency ranges
+                (<code>^</code>, <code>~</code>, <code>>=</code>, <code><</code>,
+                <code>||</code>, hyphen ranges), and inspect exact precedence ordering across
+                candidate releases.
+            </p>
+        </section>
+
+        <section class="semver-card" aria-label="Range Expression Input">
+            <div class="input-bar">
+                <div class="field-group range-field">
+                    <label for="range-input">Version Range Expression</label>
+                    <input id="range-input" type="text" value="^1.2.3" spellcheck="false" autocomplete="off" />
+                </div>
+
+                <div class="preset-row" role="group" aria-label="Preset Ranges">
+                    <button type="button" class="chip" data-range="^1.2.3">^1.2.3</button>
+                    <button type="button" class="chip" data-range="~1.2.3">~1.2.3</button>
+                    <button type="button" class="chip" data-range=">=1.2.0 <2.0.0">
+                        >=1.2.0 <2.0.0 </button>
+                            <button type="button" class="chip" data-range="1.0.0 - 2.1.x">
+                                1.0.0 - 2.1.x
+                            </button>
+                            <button type="button" class="chip" data-range="^0.2.3 || >=2.0.0">
+                                ^0.2.3 || >=2.0.0
+                            </button>
+                </div>
+            </div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="include-pre-toggle" />
+                Include prerelease versions in range matching
+            </label>
+
+            <div id="range-status" class="status-banner" role="status" aria-live="polite"></div>
+
+            <div class="expanded-box">
+                <span class="box-label">Expanded Comparators</span>
+                <div id="expanded-clauses" class="clauses-list"></div>
+            </div>
+        </section>
+
+        <section class="tools-grid" aria-label="Candidate Resolver and Precedence Comparator">
+            <article class="semver-card">
+                <div class="card-header">
+                    <h2>Candidate Version Resolver</h2>
+                    <span id="highest-badge" class="badge">Highest: —</span>
+                </div>
+
+                <div class="field-group">
+                    <label for="candidates-input">Candidate Versions (one per line)</label>
+                    <textarea id="candidates-input" rows="8" spellcheck="false">0.2.5
+1.2.2
+1.2.3
+1.2.4-alpha.1
+1.2.4+build.42
+1.3.0
+1.9.9
+2.0.0-rc.1
+2.0.0
+2.1.0</textarea>
+                </div>
+
+                <div id="results-table-wrap" class="table-wrap"></div>
+            </article>
+
+            <article class="semver-card">
+                <h2>Direct Precedence Comparator</h2>
+                <div class="pair-grid">
+                    <div class="field-group">
+                        <label for="cmp-a-input">Version A</label>
+                        <input id="cmp-a-input" type="text" value="1.0.0-alpha.1" spellcheck="false" />
+                    </div>
+                    <div class="field-group">
+                        <label for="cmp-b-input">Version B</label>
+                        <input id="cmp-b-input" type="text" value="1.0.0-alpha.beta" spellcheck="false" />
+                    </div>
+                </div>
+
+                <div id="cmp-verdict" class="verdict-pill"></div>
+
+                <dl id="cmp-details" class="metrics-list"></dl>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
