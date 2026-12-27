@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Play 2048 with keyboard or swipe controls, immutable 4x4 slide-and-merge state transitions, single-level undo, best-score tracking, and deadlock detection." />
+    <title>2048 Sliding Tile Mechanics & Undo Engine — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="tile-app">
+        <section class="tile-hero">
+            <h1>2048 Sliding Tile Merge</h1>
+            <p>
+                Join matching numbers using <code>Arrow Keys</code>, <code>WASD</code>, or
+                touch swipes to reach the <strong>2048</strong> tile. Progress is saved locally
+                under <code>cradle:tile-merge-2048:state</code>.
+            </p>
+        </section>
+
+        <section class="game-shell" aria-label="2048 Game Board and Scoreboard">
+            <div class="top-bar">
+                <div class="scores-row">
+                    <div class="score-pill">
+                        <span>Score</span>
+                        <strong id="score-val">0</strong>
+                    </div>
+                    <div class="score-pill">
+                        <span>Best</span>
+                        <strong id="best-val">0</strong>
+                    </div>
+                    <div class="score-pill">
+                        <span>Moves</span>
+                        <strong id="moves-val">0</strong>
+                    </div>
+                </div>
+
+                <div class="action-btns">
+                    <button type="button" id="undo-btn" class="chip" disabled>Undo</button>
+                    <button type="button" id="new-game-btn" class="btn-primary">New Game</button>
+                </div>
+            </div>
+
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+                Slide tiles to merge equal values.
+            </div>
+
+            <div class="board-wrap">
+                <div id="board-grid" class="board-grid" role="grid" aria-label="4 by 4 sliding tile board"></div>
+            </div>
+
+            <div class="dpad" role="group" aria-label="On-screen Directional Controls">
+                <div></div>
+                <button type="button" class="dpad-btn" data-dir="up" aria-label="Slide Up">
+                    ↑
+                </button>
+                <div></div>
+                <button type="button" class="dpad-btn" data-dir="left" aria-label="Slide Left">
+                    ←
+                </button>
+                <button type="button" class="dpad-btn" data-dir="down" aria-label="Slide Down">
+                    ↓
+                </button>
+                <button type="button" class="dpad-btn" data-dir="right" aria-label="Slide Right">
+                    →
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
