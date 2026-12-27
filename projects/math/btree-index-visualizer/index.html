@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Interactive B-Tree and B+ Tree balanced database index visualizer with configurable order, split-propagation snapshots, linked-leaf range scans, and SVG rendering." />
+    <title>B-Tree & B+ Tree Balanced Index Visualizer — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="btree-app">
+        <section class="btree-hero">
+            <h1>B-Tree & B+ Tree Balanced Index Visualizer</h1>
+            <p>
+                Explore database index internals with configurable-order
+                <strong>B-Trees</strong> and <strong>B+ Trees</strong> (with linked leaf
+                chains). Step through node splits, median promotions, point searches, and
+                range scans rendered as crisp SVG diagrams.
+            </p>
+        </section>
+
+        <section class="btree-card" aria-label="Tree Controls">
+            <div class="controls-bar">
+                <div class="control-group">
+                    <label for="variant-select">Variant</label>
+                    <select id="variant-select">
+                        <option value="bplus" selected>B+ Tree (Linked Leaves)</option>
+                        <option value="btree">B-Tree (Classic)</option>
+                    </select>
+
+                    <label for="order-select">Order (m)</label>
+                    <select id="order-select">
+                        <option value="3" selected>3 (max 2 keys)</option>
+                        <option value="4">4 (max 3 keys)</option>
+                        <option value="5">5 (max 4 keys)</option>
+                    </select>
+                </div>
+
+                <div class="preset-group" role="group" aria-label="Preset Insert Sequences">
+                    <button type="button" class="chip" data-preset="sequential">
+                        Sequential 10..90
+                    </button>
+                    <button type="button" class="chip" data-preset="balanced">
+                        Balanced Set
+                    </button>
+                    <button type="button" class="chip" data-preset="splits">
+                        Split Cascade
+                    </button>
+                    <button type="button" id="reset-btn" class="chip">Clear Tree</button>
+                </div>
+            </div>
+
+            <div class="ops-row">
+                <form id="insert-form" class="inline-form">
+                    <label for="insert-input" class="sr-only">Key to Insert</label>
+                    <input id="insert-input" type="number" placeholder="Key (e.g., 42)" required />
+                    <button type="submit" class="btn-primary">Insert Key</button>
+                </form>
+
+                <form id="search-form" class="inline-form">
+                    <label for="search-input" class="sr-only">Key to Search</label>
+                    <input id="search-input" type="number" placeholder="Find key" required />
+                    <button type="submit" class="chip">Search</button>
+                </form>
+
+                <form id="range-form" class="inline-form">
+                    <label for="range-min" class="sr-only">Range Min</label>
+                    <input id="range-min" type="number" value="20" class="num-sm" />
+                    <span>to</span>
+                    <label for="range-max" class="sr-only">Range Max</label>
+                    <input id="range-max" type="number" value="65" class="num-sm" />
+                    <button type="submit" class="chip">Range Scan</button>
+                </form>
+            </div>
+
+            <div class="step-bar">
+                <span id="status-banner" class="status-text" role="status" aria-live="polite">
+                    Insert a key or load a preset to inspect node splits and promotions.
+                </span>
+                <div class="step-btns">
+                    <button type="button" id="prev-step-btn" class="chip" disabled>← Prev Step</button>
+                    <span id="step-indicator" class="step-badge">0 / 0</span>
+                    <button type="button" id="next-step-btn" class="chip" disabled>Next Step →</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="btree-card stage-card" aria-label="SVG Tree Diagram">
+            <div class="card-header">
+                <h2>Balanced Index Topology</h2>
+                <div id="metrics-strip" class="metrics-strip"></div>
+            </div>
+
+            <div class="svg-scroll">
+                <svg id="btree-svg" viewBox="0 0 640 280" width="640" height="280" role="img"
+                    aria-label="Interactive B-Tree and B+ Tree node diagram"></svg>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
