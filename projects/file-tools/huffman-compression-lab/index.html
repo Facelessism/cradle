@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Compute character frequency histograms, construct optimal prefix-free Huffman trees, compare Shannon entropy bounds against actual bit lengths, and encode/decode bitstrings interactively." />
+    <title>Huffman Coding & Shannon Entropy Compression Lab — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="huff-app">
+        <section class="huff-hero">
+            <h1>Huffman Coding & Shannon Entropy Compression Lab</h1>
+            <p>
+                Build optimal prefix-free <strong>Huffman binary trees</strong> with a
+                min-priority queue, generate canonical codebooks, compare theoretical
+                <strong>Shannon entropy</strong> bounds against actual bit lengths, and verify
+                lossless round-trip encoding and decoding.
+            </p>
+        </section>
+
+        <section class="kpi-strip" aria-label="Compression Metrics">
+            <div class="kpi-card">
+                <span>Shannon Entropy (H)</span>
+                <strong id="stat-entropy">0.000 b/sym</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Avg Code Length</span>
+                <strong id="stat-avg-len">0.000 b/sym</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Compressed / Raw</span>
+                <strong id="stat-bits">0 / 0 b</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Size Savings</span>
+                <strong id="stat-savings">0.0%</strong>
+            </div>
+        </section>
+
+        <section class="huff-card" aria-label="Input Text and Encoding Options">
+            <div class="toolbar-row">
+                <div class="preset-group" role="group" aria-label="Preset Text Samples">
+                    <button type="button" class="chip" data-preset="english">
+                        Information Theory
+                    </button>
+                    <button type="button" class="chip" data-preset="repetitive">
+                        Redundant Signal
+                    </button>
+                    <button type="button" class="chip" data-preset="code">
+                        Source Code
+                    </button>
+                </div>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="canonical-toggle" checked />
+                    Use Canonical Huffman Codebook
+                </label>
+            </div>
+
+            <div class="field-group input-block">
+                <label for="source-input">Input Text to Compress</label>
+                <textarea id="source-input" rows="4" spellcheck="false"></textarea>
+            </div>
+
+            <div id="verify-banner" class="status-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="huff-grid" aria-label="Codebook Table and Bitstring Inspector">
+            <article class="huff-card">
+                <h2>Prefix-Free Codebook & Frequency Histogram</h2>
+                <div id="codebook-table-wrap" class="table-wrap"></div>
+            </article>
+
+            <article class="huff-card">
+                <h2>Encoded Bitstring & Lossless Round-Trip</h2>
+                <div class="field-group">
+                    <label for="bitstring-output">Encoded Binary Output</label>
+                    <textarea id="bitstring-output" rows="5" spellcheck="false"></textarea>
+                </div>
+
+                <div class="field-group decoded-block">
+                    <label for="decoded-output">Decoded Verification Output</label>
+                    <textarea id="decoded-output" rows="4" readonly spellcheck="false"></textarea>
+                </div>
+                <div id="decode-status" class="status-banner" role="status" aria-live="polite"></div>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
