@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Track daily habits with a 52-week contribution heatmap, current and longest streak stats, 30-day completion rates, and JSON backup stored under cradle:habit-heatmap-tracker:state." />
+    <title>Habit Streak & Year Heatmap Tracker — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="habit-app">
+        <section class="habit-hero">
+            <h1>Habit Streak & Year Heatmap Tracker</h1>
+            <p>
+                Build daily consistency with one-click check-ins, a rolling
+                <strong>52-week contribution heatmap</strong>, streak counters, and portable
+                JSON backup under <code>cradle:habit-heatmap-tracker:state</code>.
+            </p>
+        </section>
+
+        <section class="kpi-strip" aria-label="Habit Summary Statistics">
+            <div class="kpi-card">
+                <span>Current Streak</span>
+                <strong id="stat-current-streak">0d</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Longest Streak</span>
+                <strong id="stat-longest-streak">0d</strong>
+            </div>
+            <div class="kpi-card">
+                <span>30-Day Rate</span>
+                <strong id="stat-rate">0%</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Total Check-Ins</span>
+                <strong id="stat-total">0</strong>
+            </div>
+        </section>
+
+        <section class="habit-card heatmap-card" aria-label="52-Week Contribution Heatmap">
+            <div class="card-header">
+                <div class="filter-row">
+                    <h2>52-Week Activity Heatmap</h2>
+                    <select id="habit-filter-select" aria-label="Filter heatmap by habit"></select>
+                </div>
+                <span id="hover-date-badge" class="badge">Hover a day cell</span>
+            </div>
+
+            <div class="heatmap-scroll">
+                <div id="heatmap-grid" class="heatmap-grid" role="grid" aria-label="Rolling 52-week habit heatmap">
+                </div>
+            </div>
+
+            <div class="heatmap-legend">
+                <span>Less</span>
+                <i class="lg-cell lvl-0"></i>
+                <i class="lg-cell lvl-1"></i>
+                <i class="lg-cell lvl-2"></i>
+                <i class="lg-cell lvl-3"></i>
+                <i class="lg-cell lvl-4"></i>
+                <span>More</span>
+            </div>
+        </section>
+
+        <section class="bottom-grid" aria-label="Daily Check-In and Habit Management">
+            <article class="habit-card">
+                <div class="card-header">
+                    <h2>Today's Check-Ins (<span id="today-label"></span>)</h2>
+                </div>
+                <div id="habits-list" class="habits-list"></div>
+            </article>
+
+            <aside class="habit-card">
+                <h2>Add Habit & Backup</h2>
+                <form id="add-habit-form" class="habit-form">
+                    <div class="field-group">
+                        <label for="habit-name-input">Habit Name</label>
+                        <input id="habit-name-input" type="text" placeholder="e.g., Practice algorithms 30m" required />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="habit-color-select">Accent Color</label>
+                        <select id="habit-color-select">
+                            <option value="#10b981">Emerald</option>
+                            <option value="#38bdf8">Sky Blue</option>
+                            <option value="#a855f7">Violet</option>
+                            <option value="#f59e0b">Amber</option>
+                            <option value="#f43f5e">Rose</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-btn">Add Habit</button>
+                </form>
+
+                <div class="io-section">
+                    <div class="io-buttons">
+                        <button type="button" id="export-json-btn" class="chip">Export JSON</button>
+                        <button type="button" id="import-json-btn" class="chip">Import JSON</button>
+                        <input type="file" id="import-file-input" accept=".json,application/json" hidden />
+                    </div>
+                    <div id="io-status" class="status-note" role="status" aria-live="polite"></div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
