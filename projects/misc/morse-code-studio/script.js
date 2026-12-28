@@ -42,6 +42,14 @@ const decoderThresholdValue = doc
   : null;
 const decoderWpmSlider = doc ? doc.getElementById("decoderWpmSlider") : null;
 const decoderWpmValue = doc ? doc.getElementById("decoderWpmValue") : null;
+const decoderDeviceSelect = doc
+  ? doc.getElementById("decoderDeviceSelect")
+  : null;
+const decoderGainSlider = doc ? doc.getElementById("decoderGainSlider") : null;
+const decoderGainValue = doc ? doc.getElementById("decoderGainValue") : null;
+const decoderAutoWpmToggle = doc
+  ? doc.getElementById("decoderAutoWpmToggle")
+  : null;
 const decodedFeed = doc ? doc.getElementById("decodedFeed") : null;
 const copyDecodedBtn = doc ? doc.getElementById("copyDecodedBtn") : null;
 const clearDecodedBtn = doc ? doc.getElementById("clearDecodedBtn") : null;
@@ -67,6 +75,7 @@ let resolveActiveWait = null;
 // Live decoder audio state
 let decoderStream = null;
 let decoderSourceNode = null;
+let decoderGainNode = null;
 let decoderFilterNode = null;
 let decoderAnalyserNode = null;
 let decoderRafId = null;
@@ -186,6 +195,71 @@ function updateDecoderWpm() {
   }
   if (streamDecoder) {
     streamDecoder.setWpm(wpm);
+  }
+}
+
+function getDecoderGain() {
+  if (!decoderGainSlider) return 1.0;
+  const value = Number(decoderGainSlider.value);
+  return Math.max(0.5, Math.min(3.0, value || 1.0));
+}
+
+function updateDecoderGain() {
+  const gain = getDecoderGain();
+  if (decoderGainValue) {
+    decoderGainValue.textContent = `${Math.round(gain * 100)}%`;
+  }
+  if (decoderGainNode && audioContext && audioContext.state !== "closed") {
+    try {
+      decoderGainNode.gain.setValueAtTime(gain, audioContext.currentTime);
+    } catch {
+      // Ignored if audio context state unavailable
+    }
+  }
+}
+
+function getDecoderAutoWpm() {
+  return decoderAutoWpmToggle ? Boolean(decoderAutoWpmToggle.checked) : false;
+}
+
+function updateDecoderAutoWpm() {
+  if (streamDecoder && typeof streamDecoder.setAdaptiveWpm === "function") {
+    streamDecoder.setAdaptiveWpm(getDecoderAutoWpm());
+  }
+}
+
+async function populateAudioInputDevices() {
+  if (
+    !decoderDeviceSelect ||
+    typeof navigator === "undefined" ||
+    !navigator.mediaDevices ||
+    !navigator.mediaDevices.enumerateDevices
+  ) {
+    return;
+  }
+  try {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const audioInputs = devices.filter(d => d.kind === "audioinput");
+    const previousValue = decoderDeviceSelect.value;
+
+    decoderDeviceSelect.innerHTML = "";
+    const defaultOpt = doc.createElement("option");
+    defaultOpt.value = "";
+    defaultOpt.textContent = "Default Microphone";
+    decoderDeviceSelect.appendChild(defaultOpt);
+
+    audioInputs.forEach((device, idx) => {
+      const opt = doc.createElement("option");
+      opt.value = device.deviceId;
+      opt.textContent = device.label || `Microphone ${idx + 1}`;
+      decoderDeviceSelect.appendChild(opt);
+    });
+
+    if (previousValue) {
+      decoderDeviceSelect.value = previousValue;
+    }
+  } catch {
+    // Gracefully keep Default Microphone option
   }
 }
 
@@ -714,19 +788,34 @@ async function startListening() {
       startDecoderBtn.disabled = true;
     }
 
+    const selectedDeviceId = decoderDeviceSelect
+      ? decoderDeviceSelect.value
+      : "";
+    const audioConstraints = {
+      echoCancellation: false,
+      noiseSuppression: false,
+      autoGainControl: false,
+    };
+    if (selectedDeviceId) {
+      audioConstraints.deviceId = { exact: selectedDeviceId };
+    }
+
     decoderStream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false,
-      },
+      audio: audioConstraints,
     });
+
+    populateAudioInputDevices();
 
     if (!audioContext || audioContext.state === "closed") {
       ensureAudioContext();
     }
 
     decoderSourceNode = audioContext.createMediaStreamSource(decoderStream);
+    decoderGainNode = audioContext.createGain();
+    decoderGainNode.gain.setValueAtTime(
+      getDecoderGain(),
+      audioContext.currentTime
+    );
     decoderFilterNode = audioContext.createBiquadFilter();
     decoderFilterNode.type = "bandpass";
     decoderFilterNode.frequency.setValueAtTime(
@@ -739,13 +828,15 @@ async function startListening() {
     decoderAnalyserNode.fftSize = 1024;
     decoderAnalyserNode.smoothingTimeConstant = 0.2;
 
-    decoderSourceNode.connect(decoderFilterNode);
+    decoderSourceNode.connect(decoderGainNode);
+    decoderGainNode.connect(decoderFilterNode);
     decoderFilterNode.connect(decoderAnalyserNode);
     // Note: Do NOT connect to audioContext.destination to avoid acoustic feedback!
 
     streamDecoder = engine
       ? engine.createMorseStreamDecoder({
           wpm: getDecoderWpm(),
+          adaptiveWpm: getDecoderAutoWpm(),
           onSymbol: (_symbol, buffer) => {
             if (liveMorseBuffer) {
               liveMorseBuffer.textContent = buffer || "—";
@@ -769,6 +860,12 @@ async function startListening() {
           onUpdate: state => {
             if (liveMorseBuffer && !state.buffer) {
               liveMorseBuffer.textContent = "—";
+            }
+            if (getDecoderAutoWpm() && decoderWpmValue) {
+              decoderWpmValue.textContent = `${state.wpm} WPM`;
+              if (decoderWpmSlider) {
+                decoderWpmSlider.value = String(state.wpm);
+              }
             }
           },
         })
@@ -817,6 +914,15 @@ function stopListening() {
       // Ignored
     }
     decoderSourceNode = null;
+  }
+
+  if (decoderGainNode) {
+    try {
+      decoderGainNode.disconnect();
+    } catch {
+      // Ignored
+    }
+    decoderGainNode = null;
   }
 
   if (decoderFilterNode) {
@@ -944,6 +1050,17 @@ if (decoderThresholdSlider)
   decoderThresholdSlider.addEventListener("input", updateDecoderThreshold);
 if (decoderWpmSlider)
   decoderWpmSlider.addEventListener("input", updateDecoderWpm);
+if (decoderGainSlider)
+  decoderGainSlider.addEventListener("input", updateDecoderGain);
+if (decoderAutoWpmToggle)
+  decoderAutoWpmToggle.addEventListener("change", updateDecoderAutoWpm);
+if (decoderDeviceSelect)
+  decoderDeviceSelect.addEventListener("change", () => {
+    if (isListening) {
+      stopListening();
+      startListening();
+    }
+  });
 if (copyDecodedBtn) copyDecodedBtn.addEventListener("click", copyDecodedText);
 if (clearDecodedBtn)
   clearDecodedBtn.addEventListener("click", clearDecodedText);
@@ -957,6 +1074,7 @@ if (farnsworthToggle) updateFarnsworth();
 if (decoderFreqSlider && decoderFreqValue) updateDecoderFreq();
 if (decoderThresholdSlider && decoderThresholdValue) updateDecoderThreshold();
 if (decoderWpmSlider && decoderWpmValue) updateDecoderWpm();
+if (decoderGainSlider && decoderGainValue) updateDecoderGain();
 
 if (win) {
   win.addEventListener("pagehide", handlePageExit);
@@ -989,6 +1107,7 @@ if (win) {
       isListening,
       decoderStream,
       decoderSourceNode,
+      decoderGainNode,
       decoderFilterNode,
       decoderAnalyserNode,
       streamDecoder,
@@ -1056,6 +1175,7 @@ if (typeof module !== "undefined" && module.exports) {
       isListening,
       decoderStream,
       decoderSourceNode,
+      decoderGainNode,
       decoderFilterNode,
       decoderAnalyserNode,
       streamDecoder,

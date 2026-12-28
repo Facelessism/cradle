@@ -398,13 +398,15 @@
   function createMorseStreamDecoder(options = {}) {
     let wpm = Math.max(5, Math.min(60, Number(options.wpm) || 20));
     let ditMs = getDitDurationMs(wpm);
+    let adaptiveWpm = Boolean(options.adaptiveWpm);
+    let recentDits = [];
+    const MAX_DIT_SAMPLES = 8;
 
     let currentBuffer = "";
     let decodedText = "";
     let isToneActive = false;
     let toneStartTime = 0;
     let toneEndTime = 0;
-    let lastCharDecodedTime = 0;
     let lastWordAppended = false;
 
     const onSymbol =
@@ -424,8 +426,25 @@
           isToneActive,
           wpm,
           ditMs,
+          adaptiveWpm,
         });
       }
+    }
+
+    function recordPulseForAdaptive(durationMs) {
+      if (!adaptiveWpm || durationMs < 20 || durationMs > 750) return;
+      // Treat pulses < 2.0x current ditMs as dit candidates; otherwise normalize dah / 3
+      const ditEstimate =
+        durationMs < ditMs * 2.0 ? durationMs : durationMs / 3;
+      recentDits.push(ditEstimate);
+      if (recentDits.length > MAX_DIT_SAMPLES) {
+        recentDits.shift();
+      }
+      const avgDit =
+        recentDits.reduce((sum, val) => sum + val, 0) / recentDits.length;
+      const estimatedWpm = Math.max(5, Math.min(60, Math.round(1200 / avgDit)));
+      wpm = estimatedWpm;
+      ditMs = getDitDurationMs(wpm);
     }
 
     function flushBuffer() {
@@ -462,6 +481,7 @@
     function feedTone(durationMs) {
       const symbol = classifyPulse(durationMs, ditMs);
       if (symbol) {
+        recordPulseForAdaptive(durationMs);
         currentBuffer += symbol;
         if (onSymbol) {
           onSymbol(symbol, currentBuffer);
@@ -505,6 +525,7 @@
         const pulseMs = timestamp - toneStartTime;
         const symbol = classifyPulse(pulseMs, ditMs);
         if (symbol) {
+          recordPulseForAdaptive(pulseMs);
           currentBuffer += symbol;
           if (onSymbol) {
             onSymbol(symbol, currentBuffer);
@@ -533,6 +554,14 @@
       notifyUpdate();
     }
 
+    function setAdaptiveWpm(enabled) {
+      adaptiveWpm = Boolean(enabled);
+      if (!adaptiveWpm) {
+        recentDits = [];
+      }
+      notifyUpdate();
+    }
+
     function reset() {
       currentBuffer = "";
       decodedText = "";
@@ -540,6 +569,7 @@
       toneStartTime = 0;
       toneEndTime = 0;
       lastWordAppended = false;
+      recentDits = [];
       notifyUpdate();
     }
 
@@ -551,6 +581,8 @@
       appendSpace,
       reset,
       setWpm,
+      setAdaptiveWpm,
+      isAdaptiveWpm: () => adaptiveWpm,
       getBuffer: () => currentBuffer,
       getText: () => decodedText,
       getWpm: () => wpm,

@@ -370,6 +370,62 @@
                 aria-valuetext="20 WPM"
               />
             </div>
+
+            <div class="control-group">
+              <div class="speed-header">
+                <label id="dec-device-label" for="decoderDeviceSelect"
+                  >Audio Input Device</label
+                >
+              </div>
+              <select
+                id="decoderDeviceSelect"
+                aria-label="Select microphone or audio input device"
+              >
+                <option value="">Default Microphone</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="speed-header">
+                <label id="dec-gain-label" for="decoderGainSlider"
+                  >Input Gain</label
+                >
+                <span id="decoderGainValue" role="status" aria-live="polite"
+                  >100%</span
+                >
+              </div>
+              <input
+                type="range"
+                id="decoderGainSlider"
+                aria-label="Decoder Input Gain Percentage"
+                title="Microphone input gain (50% to 300%)"
+                min="0.5"
+                max="3.0"
+                value="1.0"
+                step="0.1"
+                aria-valuemin="0.5"
+                aria-valuemax="3.0"
+                aria-valuenow="1.0"
+                aria-valuetext="100%"
+              />
+            </div>
+
+            <div class="control-group">
+              <div class="speed-header">
+                <label class="toggle-container" for="decoderAutoWpmToggle">
+                  <input
+                    type="checkbox"
+                    id="decoderAutoWpmToggle"
+                    aria-label="Enable Adaptive WPM Calibration"
+                  />
+                  <span class="toggle-text">Auto-WPM Calibration</span>
+                </label>
+              </div>
+              <span class="control-hint"
+                >Automatically adjusts decoder speed from incoming CW
+                pulses.</span
+              >
+            </div>
           </div>
 
           <!-- Live Decoded Text Stream -->
