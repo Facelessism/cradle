@@ -1,4 +1,4 @@
-                        /* =========================================================
+/* =========================================================
    MORSE CODE STUDIO — ENGINE MODULE
    Modular Morse code translation dictionary, signal generator,
    Web Audio synth tone timing, Paris/Farnsworth velocity calculator,
