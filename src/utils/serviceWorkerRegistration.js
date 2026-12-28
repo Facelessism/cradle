@@ -1,11 +1,12 @@
 /**
- * Cradle â€” Service Worker Registration & Lifecycle Management
- * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+ * Cradle — Service Worker Registration & Lifecycle Management
+ * ───────────────────────────────────────────────────────────
  * Manages service worker lifecycle, installation detection,
  * and user prompt for new deploys.
  */
 
 const UPDATE_TOAST_ID = "cradle-update-toast";
+export const UPDATE_CHECK_THROTTLE_MS = 60 * 1000;
 
 /**
  * Creates and displays an accessible prompt asking the user to refresh
@@ -27,7 +28,7 @@ export function showUpdatePrompt(waitingWorker) {
 
   toast.innerHTML = `
     <div class="cradle-update-content">
-      <span class="cradle-update-icon" aria-hidden="true">ðŸš€</span>
+      <span class="cradle-update-icon" aria-hidden="true">🚀</span>
       <span class="cradle-update-message">A new update is available!</span>
     </div>
     <div class="cradle-update-actions">
@@ -35,7 +36,7 @@ export function showUpdatePrompt(waitingWorker) {
         Refresh
       </button>
       <button id="cradle-update-dismiss-btn" class="cradle-update-btn cradle-update-btn--dismiss" aria-label="Dismiss update notification">
-        âœ•
+        ✕
       </button>
     </div>
   `;
@@ -129,7 +130,63 @@ export function initializeConnectionStatus() {
     window.removeEventListener("online", handleOnline);
   };
 }
-export async function registerServiceWorker(swUrl = "./sw.js") {
+/**
+ * Checks for service worker updates when a backgrounded tab becomes visible,
+ * throttled to avoid redundant network requests on rapid tab switches.
+ *
+ * @param {ServiceWorkerRegistration} registration
+ * @param {object} [options]
+ * @param {number} [options.throttleMs=UPDATE_CHECK_THROTTLE_MS]
+ * @param {() => number} [options.now=Date.now]
+ * @returns {() => void} Cleanup function to remove the listener
+ */
+export function attachVisibilityUpdateCheck(
+  registration,
+  { throttleMs = UPDATE_CHECK_THROTTLE_MS, now = () => Date.now() } = {}
+) {
+  if (
+    typeof document === "undefined" ||
+    typeof document.addEventListener !== "function" ||
+    !registration ||
+    typeof registration.update !== "function"
+  ) {
+    return () => {};
+  }
+
+  let lastCheckAt = now();
+
+  const handleVisibilityChange = () => {
+    if (document.visibilityState !== "visible") return;
+
+    const currentTime = now();
+    if (currentTime - lastCheckAt < throttleMs) return;
+
+    lastCheckAt = currentTime;
+    Promise.resolve(registration.update()).catch(error => {
+      console.warn("[SW] Update check failed:", error);
+    });
+  };
+
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  return () => {
+    document.removeEventListener?.("visibilitychange", handleVisibilityChange);
+  };
+}
+
+/**
+ * Registers the service worker and hooks into update events.
+ *
+ * @param {string} [swUrl="./sw.js"]
+ * @param {object} [options]
+ * @param {number} [options.updateThrottleMs]
+ * @param {() => number} [options.now]
+ * @returns {Promise<ServiceWorkerRegistration|undefined>}
+ */
+export async function registerServiceWorker(
+  swUrl = "./sw.js",
+  { updateThrottleMs = UPDATE_CHECK_THROTTLE_MS, now = () => Date.now() } = {}
+) {
   initializeConnectionStatus();
   if (
     typeof window === "undefined" ||
@@ -151,11 +208,10 @@ export async function registerServiceWorker(swUrl = "./sw.js") {
   try {
     const registration = await navigator.serviceWorker.register(swUrl);
 
-    // If an updated worker is already waiting, prompt immediately
-    if (registration.waiting) {
-      showUpdatePrompt(registration.waiting);
-      return registration;
-    }
+    attachVisibilityUpdateCheck(registration, {
+      throttleMs: updateThrottleMs,
+      now,
+    });
 
     // Listen for new worker updates
     registration.addEventListener("updatefound", () => {
@@ -172,6 +228,11 @@ export async function registerServiceWorker(swUrl = "./sw.js") {
         }
       });
     });
+
+    // If an updated worker is already waiting, prompt immediately
+    if (registration.waiting) {
+      showUpdatePrompt(registration.waiting);
+    }
 
     return registration;
   } catch (error) {

@@ -760,3 +760,214 @@ test("Service Worker fetch handler serves fresh runtime copy offline, not the st
     global.fetch = previousFetch;
   }
 });
+
+test("showUpdatePrompt renders clean UTF-8 without mojibake and handles refresh/dismiss", async () => {
+  const { showUpdatePrompt } = await import(
+    "../src/utils/serviceWorkerRegistration.js"
+  );
+
+  const previousDocument = global.document;
+  const elementsById = new Map();
+  const appended = [];
+
+  function createMockElement(tagName) {
+    const listeners = {};
+    let html = "";
+    const el = {
+      tagName,
+      id: "",
+      className: "",
+      attributes: new Map(),
+      removed: false,
+      setAttribute(name, value) {
+        this.attributes.set(name, value);
+      },
+      addEventListener(type, fn) {
+        listeners[type] = fn;
+      },
+      click() {
+        listeners.click?.();
+      },
+      remove() {
+        this.removed = true;
+        if (this.id) elementsById.delete(this.id);
+      },
+      querySelector(selector) {
+        if (selector === "#cradle-update-refresh-btn") {
+          return this._refreshBtn;
+        }
+        if (selector === "#cradle-update-dismiss-btn") {
+          return this._dismissBtn;
+        }
+        return null;
+      },
+      get innerHTML() {
+        return html;
+      },
+      set innerHTML(value) {
+        html = value;
+        this._refreshBtn = createMockElement("button");
+        this._dismissBtn = createMockElement("button");
+      },
+    };
+    return el;
+  }
+
+  global.document = {
+    createElement: tag => createMockElement(tag),
+    getElementById: id => elementsById.get(id) || null,
+    body: {
+      appendChild(node) {
+        appended.push(node);
+        if (node.id) elementsById.set(node.id, node);
+      },
+    },
+  };
+
+  try {
+    const posted = [];
+    const waitingWorker = {
+      postMessage: msg => posted.push(msg),
+    };
+
+    const toast = showUpdatePrompt(waitingWorker);
+    assert.ok(toast, "showUpdatePrompt must return the created toast");
+    assert.equal(appended.length, 1);
+
+    // Must contain clean UTF-8 characters and never mojibake
+    assert.ok(toast.innerHTML.includes("🚀"), "Toast must render 🚀");
+    assert.ok(toast.innerHTML.includes("✕"), "Toast must render ✕");
+    assert.equal(toast.innerHTML.includes("ðŸš€"), false);
+    assert.equal(toast.innerHTML.includes("âœ•"), false);
+
+    // Refresh posts SKIP_WAITING and removes toast
+    toast.querySelector("#cradle-update-refresh-btn").click();
+    assert.deepEqual(posted, [{ type: "SKIP_WAITING" }]);
+    assert.equal(toast.removed, true);
+
+    // Dismiss removes toast without posting SKIP_WAITING
+    const secondToast = showUpdatePrompt(waitingWorker);
+    secondToast.querySelector("#cradle-update-dismiss-btn").click();
+    assert.equal(posted.length, 1);
+    assert.equal(secondToast.removed, true);
+  } finally {
+    if (previousDocument === undefined) delete global.document;
+    else global.document = previousDocument;
+  }
+});
+
+test("registerServiceWorker triggers throttled registration.update() on visibilitychange", async () => {
+  const { registerServiceWorker, UPDATE_CHECK_THROTTLE_MS } = await import(
+    "../src/utils/serviceWorkerRegistration.js"
+  );
+
+  const previousWindow = global.window;
+  const previousDocument = global.document;
+  const previousNavigatorDesc = Object.getOwnPropertyDescriptor(
+    globalThis,
+    "navigator"
+  );
+
+  const docListeners = {};
+  const swListeners = {};
+  let visibilityState = "visible";
+  let currentTime = 1_000_000;
+  let updateCalls = 0;
+  let shouldReject = false;
+
+  const registration = {
+    waiting: null,
+    installing: null,
+    addEventListener() {},
+    update() {
+      updateCalls += 1;
+      if (shouldReject) {
+        return Promise.reject(new Error("network offline"));
+      }
+      return Promise.resolve();
+    },
+  };
+
+  global.window = {
+    navigator: { onLine: true },
+    location: { reload() {} },
+    addEventListener() {},
+    removeEventListener() {},
+    setTimeout,
+  };
+  global.document = {
+    get visibilityState() {
+      return visibilityState;
+    },
+    getElementById: () => null,
+    addEventListener(type, handler) {
+      docListeners[type] = handler;
+    },
+    removeEventListener(type, handler) {
+      if (docListeners[type] === handler) delete docListeners[type];
+    },
+  };
+  Object.defineProperty(globalThis, "navigator", {
+    value: {
+      onLine: true,
+      serviceWorker: {
+        controller: {},
+        addEventListener(type, handler) {
+          swListeners[type] = handler;
+        },
+        register: async () => registration,
+      },
+    },
+    configurable: true,
+    writable: true,
+  });
+
+  try {
+    await registerServiceWorker("./sw.js", {
+      updateThrottleMs: UPDATE_CHECK_THROTTLE_MS,
+      now: () => currentTime,
+    });
+
+    assert.equal(
+      typeof docListeners.visibilitychange,
+      "function",
+      "Must register a visibilitychange listener"
+    );
+
+    // Within throttle window right after registration -> no update call
+    docListeners.visibilitychange();
+    assert.equal(updateCalls, 0);
+
+    // Hidden tab -> ignored even after throttle window
+    currentTime += UPDATE_CHECK_THROTTLE_MS;
+    visibilityState = "hidden";
+    docListeners.visibilitychange();
+    assert.equal(updateCalls, 0);
+
+    // Visible tab after throttle window -> triggers update()
+    visibilityState = "visible";
+    docListeners.visibilitychange();
+    assert.equal(updateCalls, 1);
+
+    // Immediate repeat -> throttled
+    docListeners.visibilitychange();
+    assert.equal(updateCalls, 1);
+
+    // After another throttle interval, even a rejected update() is caught safely
+    currentTime += UPDATE_CHECK_THROTTLE_MS;
+    shouldReject = true;
+    docListeners.visibilitychange();
+    assert.equal(updateCalls, 2);
+    await new Promise(resolve => setImmediate(resolve));
+  } finally {
+    if (previousWindow === undefined) delete global.window;
+    else global.window = previousWindow;
+    if (previousDocument === undefined) delete global.document;
+    else global.document = previousDocument;
+    if (previousNavigatorDesc) {
+      Object.defineProperty(globalThis, "navigator", previousNavigatorDesc);
+    } else {
+      delete globalThis.navigator;
+    }
+  }
+});
