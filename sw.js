@@ -14,6 +14,7 @@
 const CACHE_VERSION = "cradle-v2";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
+const MAX_RUNTIME_CACHE_ENTRIES = 100;
 
 const SHELL_ASSETS = [
   "./",
@@ -215,30 +216,65 @@ function getUrlVariants(urlString) {
   }
 }
 
+/**
+ * Enforces an upper bound on the number of entries in a cache by evicting
+ * the oldest entries first (FIFO).
+ *
+ * @param {Cache} cache
+ * @param {number} maxEntries
+ * @returns {Promise<void>}
+ */
+async function trimCache(cache, maxEntries) {
+  if (
+    !cache ||
+    typeof cache.keys !== "function" ||
+    typeof cache.delete !== "function" ||
+    maxEntries <= 0
+  ) {
+    return;
+  }
+  const keys = await cache.keys();
+  if (keys.length <= maxEntries) return;
+  const excessCount = keys.length - maxEntries;
+  await Promise.all(keys.slice(0, excessCount).map(key => cache.delete(key)));
+}
+
 async function persistResponse(request, response) {
   if (!isCacheableResponse(response)) return;
-  const targets = [RUNTIME_CACHE];
-  if (isShellAsset(request.url)) targets.push(SHELL_CACHE);
-  await Promise.all(
-    targets.map(async name => {
-      try {
-        const copy = response.clone();
-        const cache = await caches.open(name);
-        await cache.put(request, copy);
-      } catch (error) {
-        console.warn("[SW] Cache write failed:", name, error);
-      }
-    })
-  );
+  const isShell = isShellAsset(request.url);
+  const targetCache = isShell ? SHELL_CACHE : RUNTIME_CACHE;
+  try {
+    const copy = response.clone();
+    const cache = await caches.open(targetCache);
+    await cache.put(request, copy);
+    if (!isShell) {
+      await trimCache(cache, MAX_RUNTIME_CACHE_ENTRIES);
+    }
+  } catch (error) {
+    console.warn("[SW] Cache write failed:", targetCache, error);
+  }
 }
 
 function isShellAsset(url) {
   try {
-    const path = new URL(url).pathname.replace(/^\//, "");
-    return SHELL_ASSETS.some(asset => {
-      const clean = asset.replace(/^\.\//, "");
-      return clean === path || (clean !== "" && path.endsWith("/" + clean));
-    });
+    const parsed = new URL(url);
+    const scopeLocation = typeof swScope !== "undefined" ? swScope.location : undefined;
+    if (scopeLocation) {
+      if (scopeLocation.origin && parsed.origin !== scopeLocation.origin) {
+        return false;
+      }
+      const basePath = (scopeLocation.pathname || "/").replace(/[^/]*$/, "");
+      if (!parsed.pathname.startsWith(basePath)) {
+        return false;
+      }
+      const relativePath = parsed.pathname.slice(basePath.length);
+      return SHELL_ASSETS.some(
+        asset => asset.replace(/^\.\//, "") === relativePath
+      );
+    }
+
+    const path = parsed.pathname.replace(/^\//, "");
+    return SHELL_ASSETS.some(asset => asset.replace(/^\.\//, "") === path);
   } catch {
     return false;
   }
@@ -366,6 +402,7 @@ if (typeof module !== "undefined" && module.exports) {
     CACHE_VERSION,
     SHELL_CACHE,
     RUNTIME_CACHE,
+    MAX_RUNTIME_CACHE_ENTRIES,
     SHELL_ASSETS,
     isCacheableRequest,
     isCacheableResponse,

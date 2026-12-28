@@ -3,7 +3,11 @@ const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const { readFileSync } = require("node:fs");
 const { runInNewContext } = require("node:vm");
-const { SHELL_CACHE, RUNTIME_CACHE } = require("../sw.js");
+const {
+  SHELL_CACHE,
+  RUNTIME_CACHE,
+  MAX_RUNTIME_CACHE_ENTRIES,
+} = require("../sw.js");
 
 const source = readFileSync(require.resolve("../sw.js"), "utf8");
 const gallery = "./src/utils/galleryUrlState.js";
@@ -49,6 +53,14 @@ function worker() {
         },
         async put(request, response) {
           store.set(request.url, response);
+        },
+        async keys() {
+          return Array.from(store.keys(), url => new Request(url));
+        },
+        async delete(requestOrUrl) {
+          const url =
+            typeof requestOrUrl === "string" ? requestOrUrl : requestOrUrl.url;
+          return store.delete(url);
         },
       };
     },
@@ -171,3 +183,105 @@ for (const failure of ["open", "put"]) {
     }
   );
 }
+
+test("shell assets are stored only in SHELL_CACHE and never duplicated in RUNTIME_CACHE", async () => {
+  const { dispatch, scope, stores } = worker();
+  scope.fetch = async req => new Response(`fresh:${req.url}`);
+
+  const shellPaths = [
+    "./",
+    "./index.html",
+    "./script.js",
+    gallery,
+    "./data/projects.json",
+  ];
+  for (const path of shellPaths) {
+    const { response, done } = dispatch("fetch", path);
+    assert.equal(await (await response).text(), `fresh:${absolute(path)}`);
+    await done;
+  }
+
+  const shellStore = stores.get(SHELL_CACHE);
+  assert.ok(shellStore, "SHELL_CACHE should be populated");
+  for (const path of shellPaths) {
+    assert.ok(
+      shellStore.has(absolute(path)),
+      `${path} should be stored in SHELL_CACHE`
+    );
+  }
+  assert.equal(
+    stores.get(RUNTIME_CACHE)?.size ?? 0,
+    0,
+    "SHELL_ASSETS must not be duplicated in RUNTIME_CACHE"
+  );
+});
+
+test("mini-project assets with shell-like filenames are routed to RUNTIME_CACHE only", async () => {
+  const { dispatch, scope, stores } = worker();
+  scope.fetch = async req => new Response(`mini:${req.url}`);
+
+  const miniPaths = [
+    "./projects/games/snake-game/index.html",
+    "./projects/games/snake-game/style.css",
+    "./projects/games/snake-game/script.js",
+  ];
+  for (const path of miniPaths) {
+    const { response, done } = dispatch("fetch", path);
+    assert.equal(await (await response).text(), `mini:${absolute(path)}`);
+    await done;
+  }
+
+  const runtimeStore = stores.get(RUNTIME_CACHE);
+  const shellStore = stores.get(SHELL_CACHE);
+  assert.equal(runtimeStore?.size, miniPaths.length);
+  for (const path of miniPaths) {
+    assert.ok(runtimeStore.has(absolute(path)));
+    assert.equal(shellStore?.has(absolute(path)) ?? false, false);
+  }
+});
+
+test("RUNTIME_CACHE enforces MAX_RUNTIME_CACHE_ENTRIES by evicting oldest entries", async () => {
+  const { dispatch, scope, stores } = worker();
+  scope.fetch = async req => new Response(`body:${req.url}`);
+
+  // Pre-populate SHELL_CACHE to verify runtime eviction never touches shell entries
+  const shellRes = dispatch("fetch", "./index.html");
+  await shellRes.response;
+  await shellRes.done;
+
+  const extra = 5;
+  const total = MAX_RUNTIME_CACHE_ENTRIES + extra;
+  for (let i = 0; i < total; i++) {
+    const path = `./projects/mini-${i}/index.html`;
+    const { response, done } = dispatch("fetch", path);
+    await response;
+    await done;
+  }
+
+  const runtimeStore = stores.get(RUNTIME_CACHE);
+  assert.equal(
+    runtimeStore.size,
+    MAX_RUNTIME_CACHE_ENTRIES,
+    "RUNTIME_CACHE must not exceed MAX_RUNTIME_CACHE_ENTRIES"
+  );
+
+  for (let i = 0; i < extra; i++) {
+    assert.equal(
+      runtimeStore.has(absolute(`./projects/mini-${i}/index.html`)),
+      false,
+      `oldest entry mini-${i} should be evicted`
+    );
+  }
+  for (let i = extra; i < total; i++) {
+    assert.equal(
+      runtimeStore.has(absolute(`./projects/mini-${i}/index.html`)),
+      true,
+      `newer entry mini-${i} should be retained`
+    );
+  }
+  assert.equal(
+    stores.get(SHELL_CACHE)?.has(absolute("./index.html")),
+    true,
+    "SHELL_CACHE entries must remain intact during runtime eviction"
+  );
+});
