@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Convert UTF-8 text across Base64, Base64URL, Base32 (RFC 4648), and Hex with live bit-chunk grouping diagnostics, zero-padding bits, and size-overhead metrics." />
+    <title>Base64, Base32 & Hex Streaming Codec Lab — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="codec-app">
+        <section class="codec-hero">
+            <h1>Base64, Base32 & Hex Streaming Codec Lab</h1>
+            <p>
+                Encode and decode UTF-8 byte streams across <strong>Base64</strong>,
+                <strong>Base64URL</strong>, <strong>Base32 (RFC 4648)</strong>, and
+                <strong>Hex</strong> with step-by-step bit-chunk grouping and padding-bit
+                diagnostics.
+            </p>
+        </section>
+
+        <section class="codec-card" aria-label="Presets and Codec Options">
+            <div class="toolbar-row">
+                <div class="preset-group" role="group" aria-label="Preset Samples">
+                    <button type="button" class="chip" data-preset="rfc">foobar (RFC 4648)</button>
+                    <button type="button" class="chip" data-preset="hello">Hello, Cradle!</button>
+                    <button type="button" class="chip" data-preset="utf8">Multibyte UTF-8</button>
+                    <button type="button" class="chip" data-preset="token">API Scope</button>
+                </div>
+
+                <div class="options-row">
+                    <label for="codec-select">Active Bit-Chunk View</label>
+                    <select id="codec-select">
+                        <option value="base64" selected>Base64 (6-bit)</option>
+                        <option value="base64url">Base64URL (6-bit)</option>
+                        <option value="base32">Base32 (5-bit)</option>
+                        <option value="hex">Hex (4-bit)</option>
+                    </select>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="omit-padding-toggle" />
+                        Omit <code>=</code> Padding
+                    </label>
+                </div>
+            </div>
+
+            <div class="field-group input-block">
+                <label for="utf8-input">UTF-8 Plain Text Input</label>
+                <textarea id="utf8-input" rows="3" spellcheck="false"></textarea>
+            </div>
+
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="outputs-grid" aria-label="Synchronized Codec Outputs">
+            <article class="codec-card">
+                <div class="card-header">
+                    <h2>Base64</h2>
+                    <span id="meta-base64" class="badge">0 chars</span>
+                </div>
+                <label for="out-base64" class="sr-only">Base64 encoded text</label>
+                <textarea id="out-base64" rows="2" spellcheck="false"></textarea>
+            </article>
+
+            <article class="codec-card">
+                <div class="card-header">
+                    <h2>Base64URL</h2>
+                    <span id="meta-base64url" class="badge">0 chars</span>
+                </div>
+                <label for="out-base64url" class="sr-only">Base64URL encoded text</label>
+                <textarea id="out-base64url" rows="2" spellcheck="false"></textarea>
+            </article>
+
+            <article class="codec-card">
+                <div class="card-header">
+                    <h2>Base32 (RFC 4648)</h2>
+                    <span id="meta-base32" class="badge">0 chars</span>
+                </div>
+                <label for="out-base32" class="sr-only">Base32 encoded text</label>
+                <textarea id="out-base32" rows="2" spellcheck="false"></textarea>
+            </article>
+
+            <article class="codec-card">
+                <div class="card-header">
+                    <h2>Hexadecimal (Base16)</h2>
+                    <span id="meta-hex" class="badge">0 chars</span>
+                </div>
+                <label for="out-hex" class="sr-only">Hex encoded text</label>
+                <textarea id="out-hex" rows="2" spellcheck="false"></textarea>
+            </article>
+        </section>
+
+        <section class="codec-card diag-card" aria-label="Bit-Chunk Grouping Diagnostics">
+            <div class="card-header">
+                <h2>Bit-Chunk Grouping Diagnostics</h2>
+                <span id="diag-summary" class="badge">0 bytes • 0 bits</span>
+            </div>
+            <div id="chunks-grid" class="chunks-grid"></div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
