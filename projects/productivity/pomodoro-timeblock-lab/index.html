@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Drift-corrected Pomodoro focus timer with customizable work/break intervals, daily time-block queue, Web Audio chime alerts, and localStorage session logging under cradle:pomodoro-timeblock-lab:state." />
+    <title>Pomodoro & Time-Block Session Planner — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="pomo-app">
+        <section class="pomo-hero">
+            <h1>Pomodoro & Time-Block Session Planner</h1>
+            <p>
+                Stay focused with a <strong>drift-corrected</strong> timer state machine,
+                customizable work/break intervals, Web Audio chime notifications, and session
+                logs persisted under <code>cradle:pomodoro-timeblock-lab:state</code>.
+            </p>
+        </section>
+
+        <section class="pomo-grid" aria-label="Focus Timer and Time-Block Queue">
+            <article class="pomo-card timer-card">
+                <div class="phase-tabs" role="tablist" aria-label="Timer Phases">
+                    <button type="button" class="phase-tab is-active" data-phase="focus">
+                        Focus
+                    </button>
+                    <button type="button" class="phase-tab" data-phase="shortBreak">
+                        Short Break
+                    </button>
+                    <button type="button" class="phase-tab" data-phase="longBreak">
+                        Long Break
+                    </button>
+                </div>
+
+                <div class="clock-display">
+                    <span id="phase-badge" class="badge">Focus Sprint</span>
+                    <div id="countdown-text" class="countdown" aria-live="polite">25:00</div>
+                    <div id="cycle-indicator" class="cycle-text">Cycle 0 / 4 completed</div>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+
+                <div class="transport-row">
+                    <button type="button" id="start-pause-btn" class="btn-primary">Start</button>
+                    <button type="button" id="reset-btn" class="chip">Reset</button>
+                    <button type="button" id="skip-btn" class="chip">Complete / Skip</button>
+                </div>
+
+                <div class="durations-grid">
+                    <label class="mini-field">
+                        Focus (m)
+                        <input id="dur-focus" type="number" min="1" max="120" value="25" />
+                    </label>
+                    <label class="mini-field">
+                        Short (m)
+                        <input id="dur-short" type="number" min="1" max="60" value="5" />
+                    </label>
+                    <label class="mini-field">
+                        Long (m)
+                        <input id="dur-long" type="number" min="1" max="90" value="15" />
+                    </label>
+                    <label class="mini-field">
+                        Rounds
+                        <input id="dur-rounds" type="number" min="1" max="10" value="4" />
+                    </label>
+                </div>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="sound-toggle" checked />
+                    Play Web Audio chime when a phase finishes
+                </label>
+            </article>
+
+            <aside class="pomo-card queue-card" aria-label="Time-Block Queue and Session Log">
+                <div class="stats-row">
+                    <div class="stat-pill">
+                        <span>Today's Sprints</span>
+                        <strong id="today-count">0</strong>
+                    </div>
+                    <div class="stat-pill">
+                        <span>Focus Minutes</span>
+                        <strong id="today-minutes">0m</strong>
+                    </div>
+                </div>
+
+                <h2>Daily Time-Block Queue</h2>
+                <form id="add-block-form" class="add-block-form">
+                    <input id="block-title-input" type="text" placeholder="New time-block task..." required />
+                    <input id="block-target-input" type="number" min="1" max="12" value="2"
+                        aria-label="Target pomodoros" />
+                    <button type="submit" class="btn-primary">Add</button>
+                </form>
+
+                <div id="blocks-list" class="blocks-list"></div>
+
+                <div class="log-header">
+                    <h3>Recent Completed Sessions</h3>
+                    <button type="button" id="clear-data-btn" class="chip">Clear All Data</button>
+                </div>
+                <div id="sessions-list" class="sessions-list"></div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
