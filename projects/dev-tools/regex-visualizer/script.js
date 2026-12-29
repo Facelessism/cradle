@@ -180,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Update Complexity & Severity Badges
     redosComplexityBadge.textContent = analysis.isUnsafe
-      ? "Risk pattern"
+      ? analysis.complexity
       : "Not detected";
     redosComplexityBadge.title = analysis.isUnsafe
       ? `Heuristic warning: pattern commonly associated with ${analysis.complexity} backtracking`

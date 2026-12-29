@@ -105,6 +105,61 @@
         }
 
         if (char === "\\") {
+          if (
+            !inCharClass &&
+            i + 1 < pattern.length &&
+            /[1-9]/.test(pattern[i + 1])
+          ) {
+            const backrefMatch = pattern
+              .slice(i)
+              .match(
+                /^\\([1-9]\d*)(?:(\+|\*)|\{\s*(\d+)\s*(?:,\s*(\d*)\s*)?\})/
+              );
+            if (backrefMatch) {
+              const simpleQuant = backrefMatch[2];
+              const min =
+                backrefMatch[3] !== undefined
+                  ? parseInt(backrefMatch[3], 10)
+                  : null;
+              const max =
+                backrefMatch[4] !== undefined
+                  ? backrefMatch[4] === ""
+                    ? Infinity
+                    : parseInt(backrefMatch[4], 10)
+                  : min;
+
+              if (
+                simpleQuant ||
+                (min !== null && (max > 1 || max === Infinity))
+              ) {
+                return {
+                  score: 75,
+                  severity: "moderate",
+                  complexity: "O(n²) - Polynomial",
+                  isSafe: false,
+                  isUnsafe: true,
+                  reason: `Potentially catastrophic backtracking: quantified backreference '${backrefMatch[0]}' detected`,
+                  type: "quantified-backreference",
+                  pattern,
+                  vulnerabilities: [
+                    {
+                      type: "quantified-backreference",
+                      title: "Quantified Backreference",
+                      severity: "moderate",
+                      explanation: `Repeating backreference '${backrefMatch[0]}' forces the regex engine to re-evaluate captured substrings repeatedly, which can cause severe backtracking on crafted input.`,
+                      recommendation:
+                        "Avoid quantifying backreferences or bound the repetition with a small fixed upper limit.",
+                    },
+                  ],
+                  recommendations: [
+                    "Remove unbounded quantifiers on backreferences (e.g. avoid '\\1+' or '\\1*').",
+                    "Use a small explicit upper bound if repetition is required.",
+                  ],
+                  attackPayload: "a".repeat(40) + "!",
+                };
+              }
+            }
+          }
           escaped = true;
           i++;
           continue;
@@ -129,15 +184,25 @@
 
         if (char === "(") {
           let isLookaround = false;
+          let advance = 1;
+
           if (pattern[i + 1] === "?") {
+            const next3 = pattern.slice(i + 1, i + 4);
             const next2 = pattern.slice(i + 1, i + 3);
-            if (
-              next2 === "?=" ||
-              next2 === "?!" ||
-              pattern.slice(i + 1, i + 4) === "?<=" ||
-              pattern.slice(i + 1, i + 4) === "?<!"
-            ) {
+            const namedMatch = pattern
+              .slice(i)
+              .match(/^\(\?<([a-zA-Z_$][a-zA-Z0-9_$]*)>/);
+
+            if (next3 === "?<=" || next3 === "?<!") {
               isLookaround = true;
+              advance = 4;
+            } else if (next2 === "?=" || next2 === "?!") {
+              isLookaround = true;
+              advance = 3;
+            } else if (next2 === "?:") {
+              advance = 3;
+            } else if (namedMatch) {
+              advance = namedMatch[0].length;
             }
           }
 
@@ -149,7 +214,7 @@
             currentBranch: "",
             isLookaround,
           });
-          i++;
+          i += advance;
           continue;
         }
 
@@ -178,7 +243,7 @@
                         ? Infinity
                         : parseInt(parts[1], 10)
                       : min;
-                  if (!isNaN(min) && (max > 1 || max === Infinity)) {
+                  if (!isNaN(min) && (max > 10 || max === Infinity)) {
                     groupQuantifier = range;
                   }
                   j = closeBrace + 1;
@@ -228,8 +293,8 @@
                       br1 === br2 ||
                       (br1.length > 0 && br2.startsWith(br1)) ||
                       (br2.length > 0 && br1.startsWith(br2)) ||
-                      br1.includes("?") ||
-                      br2.includes("?")
+                      /(?<!\\)\?/.test(br1) ||
+                      /(?<!\\)\?/.test(br2)
                     ) {
                       return {
                         score: 95,
@@ -304,8 +369,15 @@
         if (char === "{") {
           const closeBrace = pattern.indexOf("}", i);
           if (closeBrace !== -1 && /^{\d+(?:,\d*)?}/.test(pattern.slice(i))) {
+            const range = pattern.slice(i + 1, closeBrace);
+            const parts = range.split(",").map(s => s.trim());
+            const isVariableLength =
+              parts.length > 1 && (parts[1] === "" || parts[0] !== parts[1]);
+
             if (stack.length > 0) {
-              stack[stack.length - 1].hasQuantifier = true;
+              if (isVariableLength) {
+                stack[stack.length - 1].hasQuantifier = true;
+              }
               stack[stack.length - 1].currentBranch += pattern.slice(
                 i,
                 closeBrace + 1
@@ -321,38 +393,6 @@
         }
 
         i++;
-      }
-
-      // Fast check for nested quantifiers regex
-      const nestedQuantifierRegex = /\((?:[^()\\]|\\.)*[+*?{][^()]*\)[+*{]/;
-      if (nestedQuantifierRegex.test(pattern)) {
-        return {
-          score: 100,
-          severity: "critical",
-          complexity: "O(2ⁿ) - Exponential",
-          isSafe: false,
-          isUnsafe: true,
-          reason:
-            "Potentially catastrophic backtracking: nested quantifier detected",
-          type: "nested-quantifier",
-          pattern,
-          vulnerabilities: [
-            {
-              type: "nested-quantifier",
-              title: "Nested Quantifier Detected",
-              severity: "critical",
-              explanation:
-                "Pattern contains nested repetitions that induce exponential backtracking upon trailing match failure.",
-              recommendation:
-                "Flatten nested repetitions into a single quantifier.",
-            },
-          ],
-          recommendations: [
-            "Flatten nested quantifiers into a single non-nested quantifier.",
-            "Use possessive quantifiers or atomic groups if available.",
-          ],
-          attackPayload: "a".repeat(25) + "X",
-        };
       }
 
       // Safe pattern

@@ -483,3 +483,81 @@ test("analyzeReDoS recognizes safe patterns with linear O(n) complexity", () => 
     assert.ok(analysis.score <= 15);
   }
 });
+
+test("analyzeReDoS avoids false positives on valid groups, fixed bounds, escapes, and character classes", () => {
+  const safePatterns = [
+    // Non-capturing, named, and lookaround groups
+    "(?:abc)+",
+    "(?:cat|dog)+",
+    "(?<word>\\w)+",
+    "(?:(?=a)b)+",
+    "(?:(?<=a)b)+",
+    // Literal quantifiers inside character classes or escaped
+    "([a+])+",
+    "([a-z]\\+)+",
+    "(yes\\?|no)+",
+    // Fixed exact repetition counts inside repeated groups
+    "([0-9a-f]{2}:)+",
+    "(\\d{4}-)+",
+    "(\\d{2,2}-)+",
+    // Small fixed outer group repetition (built-in IPv4 template)
+    "\\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\b",
+    // Unquantified or single-count backreferences, and backreference-like chars in [...]
+    "(\\w+)\\1",
+    "(\\w+)\\1{1}",
+    "[\\1+]",
+  ];
+
+  for (const pat of safePatterns) {
+    const analysis = RegexEngine.analyzeReDoS(pat);
+    assert.equal(
+      analysis.isUnsafe,
+      false,
+      `Safe pattern '${pat}' should not be flagged`
+    );
+    assert.equal(analysis.isSafe, true);
+    assert.equal(analysis.severity, "safe");
+  }
+});
+
+test("analyzeReDoS still catches real ReDoS inside non-capturing, named, and variable-bound groups", () => {
+  const vulnerablePatterns = [
+    "(?:a+)+",
+    "(?<val>\\d+)+",
+    "(?:a|aa)+",
+    "(a{1,3})+",
+    "(a+){11}",
+  ];
+
+  for (const pat of vulnerablePatterns) {
+    const analysis = RegexEngine.analyzeReDoS(pat);
+    assert.equal(
+      analysis.isUnsafe,
+      true,
+      `Vulnerable pattern '${pat}' should still be flagged`
+    );
+    assert.equal(analysis.severity, "critical");
+    assert.equal(analysis.complexity, "O(2ⁿ) - Exponential");
+  }
+});
+
+test("analyzeReDoS flags quantified backreferences as O(n^2) Moderate", () => {
+  const backrefPatterns = [
+    "(\\w+)\\1+",
+    "([a-z]+)\\1*",
+    "(a)\\1{2,}",
+    "(a)\\1{2,5}",
+  ];
+
+  for (const pat of backrefPatterns) {
+    const analysis = RegexEngine.analyzeReDoS(pat);
+    assert.equal(
+      analysis.isUnsafe,
+      true,
+      `Quantified backreference '${pat}' should be flagged`
+    );
+    assert.equal(analysis.severity, "moderate");
+    assert.equal(analysis.type, "quantified-backreference");
+    assert.equal(analysis.complexity, "O(n²) - Polynomial");
+  }
+});
