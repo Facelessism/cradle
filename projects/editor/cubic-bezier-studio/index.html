@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Craft CSS cubic-bezier() easing curves by dragging control handles P1 and P2, inspect Newton-Raphson y(x) values, preview live motion, and export CSS or JS snippets." />
+    <title>Bézier Curve & Easing Function Studio — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="bezier-app">
+        <section class="bezier-hero">
+            <h1>Bézier Curve & Easing Function Studio</h1>
+            <p>
+                Drag control handles <strong>P1</strong> and <strong>P2</strong> on the unit
+                grid to design custom CSS <code>cubic-bezier()</code> curves, inspect exact
+                <strong>Newton-Raphson</strong> <code>y(x)</code> lookup values, and export
+                ready-to-use CSS or Web Animations JS snippets.
+            </p>
+        </section>
+
+        <section class="bezier-layout" aria-label="Curve Editor and Live Preview">
+            <article class="bezier-card editor-card">
+                <div class="card-header">
+                    <h2>Interactive Curve Graph</h2>
+                    <span id="bezier-fn-badge" class="badge">cubic-bezier(0.34, 1.56, 0.64, 1)</span>
+                </div>
+
+                <div class="svg-wrap">
+                    <svg id="bezier-svg" viewBox="0 0 320 340" width="320" height="340" role="img"
+                        aria-label="Interactive cubic Bezier curve editor with draggable P1 and P2 handles"></svg>
+                </div>
+
+                <div class="preset-row" role="group" aria-label="Preset Easing Curves">
+                    <button type="button" class="chip" data-preset="ease">Ease</button>
+                    <button type="button" class="chip" data-preset="easeInOut">Ease In-Out</button>
+                    <button type="button" class="chip" data-preset="snappy">Snappy</button>
+                    <button type="button" class="chip" data-preset="overshoot">Overshoot</button>
+                    <button type="button" class="chip" data-preset="anticipate">Anticipate</button>
+                </div>
+            </article>
+
+            <aside class="bezier-card controls-card" aria-label="Preview and Export">
+                <div class="card-header">
+                    <h2>Live Motion Preview</h2>
+                    <button type="button" id="play-preview-btn" class="btn-primary">
+                        Play Motion
+                    </button>
+                </div>
+
+                <div class="preview-track">
+                    <span class="track-label">Custom Curve</span>
+                    <div class="lane">
+                        <div id="ball-custom" class="preview-ball is-custom"></div>
+                    </div>
+                </div>
+
+                <div class="preview-track">
+                    <span class="track-label">Linear Reference</span>
+                    <div class="lane">
+                        <div id="ball-linear" class="preview-ball is-linear"></div>
+                    </div>
+                </div>
+
+                <div class="sliders-grid">
+                    <label class="field-item">
+                        <span>P1 X: <strong id="p1x-val">0.34</strong></span>
+                        <input id="p1x-range" type="range" min="0" max="1" step="0.01" value="0.34" />
+                    </label>
+                    <label class="field-item">
+                        <span>P1 Y: <strong id="p1y-val">1.56</strong></span>
+                        <input id="p1y-range" type="range" min="-0.6" max="1.6" step="0.01" value="1.56" />
+                    </label>
+                    <label class="field-item">
+                        <span>P2 X: <strong id="p2x-val">0.64</strong></span>
+                        <input id="p2x-range" type="range" min="0" max="1" step="0.01" value="0.64" />
+                    </label>
+                    <label class="field-item">
+                        <span>P2 Y: <strong id="p2y-val">1.00</strong></span>
+                        <input id="p2y-range" type="range" min="-0.6" max="1.6" step="0.01" value="1" />
+                    </label>
+                </div>
+
+                <div class="duration-row">
+                    <label for="duration-range">
+                        Duration: <strong id="duration-val">700 ms</strong>
+                    </label>
+                    <input id="duration-range" type="range" min="200" max="2000" step="50" value="700" />
+                </div>
+
+                <div class="export-block">
+                    <div class="export-header">
+                        <h3>CSS Snippet</h3>
+                        <button type="button" id="copy-css-btn" class="chip">Copy CSS</button>
+                    </div>
+                    <pre id="css-output" class="code-box"></pre>
+
+                    <div class="export-header">
+                        <h3>Web Animations API (JS)</h3>
+                        <button type="button" id="copy-js-btn" class="chip">Copy JS</button>
+                    </div>
+                    <pre id="js-output" class="code-box"></pre>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
