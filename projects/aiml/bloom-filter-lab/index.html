@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Interactive Bloom filter lab using double hashing (h1 + i * h2), live bit-array collision visualization, optimal (m, k) parameter solver, and theoretical vs. empirical false-positive rates." />
+    <title>Bloom Filter & False-Positive Rate Lab — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="bloom-app">
+        <section class="bloom-hero">
+            <h1>Bloom Filter & False-Positive Rate Lab</h1>
+            <p>
+                Explore probabilistic set membership with a pure
+                <strong>double-hashing</strong> (<code>h1 + i × h2</code>) bitset Bloom
+                filter. Tune bit-array size <code>m</code> and hash count <code>k</code>,
+                inspect live bit collisions, and compare theoretical vs. empirical
+                false-positive rates.
+            </p>
+        </section>
+
+        <section class="kpi-strip" aria-label="Filter Statistics">
+            <div class="kpi-card">
+                <span>Set Bits (Saturation)</span>
+                <strong id="stat-saturation">0 / 128 (0%)</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Inserted Items (n)</span>
+                <strong id="stat-n">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Theoretical FPR</span>
+                <strong id="stat-theo-fpr">0.00%</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Empirical FPR (500 probes)</span>
+                <strong id="stat-emp-fpr">0.00%</strong>
+            </div>
+        </section>
+
+        <section class="bloom-card" aria-label="Controls and Presets">
+            <div class="toolbar-row">
+                <div class="preset-group" role="group" aria-label="Preset Datasets">
+                    <button type="button" class="chip" data-preset="domains">
+                        Blocked Domains
+                    </button>
+                    <button type="button" class="chip" data-preset="users">
+                        Usernames
+                    </button>
+                    <button type="button" class="chip" data-preset="dense">
+                        High Saturation Demo
+                    </button>
+                </div>
+
+                <div class="param-controls">
+                    <label for="m-range">
+                        Bits (m): <strong id="m-val">128</strong>
+                    </label>
+                    <input id="m-range" type="range" min="16" max="512" step="8" value="128" />
+
+                    <label for="k-range">
+                        Hashes (k): <strong id="k-val">3</strong>
+                    </label>
+                    <input id="k-range" type="range" min="1" max="10" step="1" value="3" />
+                </div>
+            </div>
+        </section>
+
+        <section class="bloom-grid" aria-label="Bit Array and Membership Tester">
+            <article class="bloom-card">
+                <div class="card-header">
+                    <h2>Bitset Grid (<code>m</code> bits)</h2>
+                    <span id="byte-badge" class="badge">16 bytes</span>
+                </div>
+                <div id="bit-grid" class="bit-grid" role="img" aria-label="Bloom filter bit array grid"></div>
+                <p class="hint-text">
+                    Highlighted orange/blue cells show bit indices computed by
+                    <code>(h1 + i · h2) mod m</code> for your active query.
+                </p>
+            </article>
+
+            <aside class="bloom-card">
+                <h2>Add & Query Membership</h2>
+                <form id="add-form" class="inline-form">
+                    <label for="add-input" class="sr-only">Item to insert</label>
+                    <input id="add-input" type="text" placeholder="Insert string (e.g., evil.test)" />
+                    <button type="submit" class="btn-primary">Insert</button>
+                </form>
+
+                <form id="query-form" class="inline-form query-block">
+                    <label for="query-input" class="sr-only">Item to query</label>
+                    <input id="query-input" type="text" placeholder="Query string..." />
+                    <button type="submit" class="chip">Check</button>
+                </form>
+
+                <div id="query-verdict" class="verdict-banner" role="status" aria-live="polite">
+                    Enter a query string to inspect its hash bit positions.
+                </div>
+
+                <h3>Inserted Items</h3>
+                <div id="items-tags" class="tags-wrap"></div>
+
+                <div class="solver-box">
+                    <h3>Optimal (m, k) Solver</h3>
+                    <div class="solver-row">
+                        <label>
+                            Expected n:
+                            <input id="solver-n" type="number" min="1" max="1000000" value="50" />
+                        </label>
+                        <label>
+                            Target p:
+                            <input id="solver-p" type="number" min="0.0001" max="0.5" step="0.005" value="0.01" />
+                        </label>
+                        <button type="button" id="apply-solver-btn" class="chip">Apply</button>
+                    </div>
+                    <div id="solver-output" class="solver-note"></div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
