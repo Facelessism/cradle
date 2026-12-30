@@ -34,13 +34,22 @@
     <loc>https://cradle-zeta.vercel.app/projects/misc/avatar-creator/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/file-tools/base-codec-lab/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/file-tools/binary-hex-inspector/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/aiml/bloom-filter-lab/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/productivity/brain-dump-collector/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/browser-storage-inspector/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/math/btree-index-visualizer/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/games/cannon-shooting/</loc>
@@ -53,6 +62,9 @@
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/cidr-subnet-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/instruments/circle-of-fifths-studio/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/aiml/clustering-explorer/</loc>
@@ -73,6 +85,9 @@
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/cron-expression-visualizer/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/dev-tools/csp-policy-builder/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/css-clamp-calculator/</loc>
   </url>
   <url>
@@ -91,6 +106,9 @@
     <loc>https://cradle-zeta.vercel.app/projects/file-tools/csv-data-cleaner/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/editor/cubic-bezier-studio/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/misc/cyberpunk-pixel-art-generator/</loc>
   </url>
   <url>
@@ -101,6 +119,9 @@
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/encoding-toolkit/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/instruments/euclidean-rhythm-studio/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/file-tools/exif-metadata-stripper/</loc>
@@ -133,7 +154,13 @@
     <loc>https://cradle-zeta.vercel.app/projects/instruments/guzheng/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/productivity/habit-heatmap-tracker/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/http-cors-simulator/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/file-tools/huffman-compression-lab/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/aiml/image-classifier/</loc>
@@ -143,6 +170,9 @@
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/productivity/invoice-generator/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/editor/isometric-voxel-builder/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/json-converter/</loc>
@@ -172,6 +202,9 @@
     <loc>https://cradle-zeta.vercel.app/projects/editor/markdown-resume-generator/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/aiml/markov-text-lab/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/math/matrix-playground/</loc>
   </url>
   <url>
@@ -181,10 +214,19 @@
     <loc>https://cradle-zeta.vercel.app/projects/games/memory-flip-game/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/math/modular-clock-explorer/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/games/monopoly/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/misc/morse-code-studio/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/instruments/morse-telegraph-studio/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/aiml/naive-bayes-text-lab/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/aiml/neural-network-playground/</loc>
@@ -220,6 +262,9 @@
     <loc>https://cradle-zeta.vercel.app/projects/productivity/pomodoro-infinity-timer/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/productivity/pomodoro-timeblock-lab/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/productivity/pomodoro-timer/</loc>
   </url>
   <url>
@@ -232,6 +277,9 @@
     <loc>https://cradle-zeta.vercel.app/projects/file-tools/qr-matrix-encoder/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/games/raycaster-maze-lab/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/productivity/reading-progress-tracker/</loc>
   </url>
   <url>
@@ -239,6 +287,9 @@
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/regex-visualizer/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/aiml/roc-threshold-lab/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/games/snake-game/</loc>
@@ -271,10 +322,16 @@
     <loc>https://cradle-zeta.vercel.app/projects/editor/svg-bezier-playground/</loc>
   </url>
   <url>
+    <loc>https://cradle-zeta.vercel.app/projects/editor/svg-path-inspector/</loc>
+  </url>
+  <url>
     <loc>https://cradle-zeta.vercel.app/projects/productivity/terminal-portfolio-generator/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/dev-tools/text-diff-checker/</loc>
+  </url>
+  <url>
+    <loc>https://cradle-zeta.vercel.app/projects/games/tile-merge-2048/</loc>
   </url>
   <url>
     <loc>https://cradle-zeta.vercel.app/projects/productivity/time-blocking-planner/</loc>

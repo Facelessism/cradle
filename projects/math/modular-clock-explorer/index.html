@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore repeated addition, modular arithmetic, and cycles on an interactive clock.">
+  <title>Modular Clock Explorer — Cradle</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../src/components/ui/tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../../src/components/ui/BackToHome/BackToHome.js" defer></script>
+  <script type="module" src="../../../scripts/theme.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Modular Clock Explorer</h1>
+    <p>Explore how repeated addition wraps around a clock.</p>
+    <div class="controls">
+      <label>Clock size <input id="size" type="range" min="2" max="24" value="12"><output id="sizeValue">12</output></label>
+      <label>Step <input id="step" type="number" min="-24" max="24" value="4"></label>
+      <label>Start <input id="start" type="number" min="0" max="11" value="0"></label>
+      <button id="next" type="button">Next step</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <svg id="clock" viewBox="0 0 360 360" role="img" aria-label="Clock showing visited positions"></svg>
+    <p id="status" aria-live="polite"></p>
+    <p id="sequence"></p>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

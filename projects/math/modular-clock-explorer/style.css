@@ -1,0 +1,102 @@
+:root {
+  color-scheme: dark;
+  font-family: var(--cradle-font-body, system-ui, sans-serif);
+}
+
+:root.light-theme {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--cradle-bg);
+  color: var(--cradle-text);
+  line-height: 1.5;
+}
+
+main {
+  max-width: 680px;
+  margin: auto;
+  padding: 1.5rem;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.controls label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+input[type="number"] {
+  width: 5rem;
+}
+
+input,
+button {
+  padding: 0.4rem;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--cradle-highlight);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  width: min(100%, 390px);
+  margin: 1rem auto;
+}
+
+svg text {
+  fill: currentColor;
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--cradle-border);
+  stroke-width: 1;
+}
+
+.point {
+  fill: var(--cradle-muted);
+}
+
+.visited {
+  fill: var(--cradle-accent-hover);
+}
+
+.current {
+  fill: var(--cradle-warning);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.hand {
+  stroke: var(--cradle-warning);
+  stroke-width: 3;
+}
+
+#sequence {
+  overflow-wrap: anywhere;
+  color: var(--cradle-text-secondary);
+}

@@ -492,29 +492,36 @@ If you like Cradle, please consider leaving a star. It really helps! ⭐
 | Audio Spectrogram Analyzer    | misc         | [projects/misc/audio-spectrogram-analyzer/](projects/misc/audio-spectrogram-analyzer/)                     |
 | Audio Waveform Generator      | misc         | [projects/misc/audio-waveform-generator/](projects/misc/audio-waveform-generator/)                         |
 | Avatar Creator                | misc         | [projects/misc/avatar-creator/](projects/misc/avatar-creator/)                                             |
+| Base Codec Lab                | file-tools   | [projects/file-tools/base-codec-lab/](projects/file-tools/base-codec-lab/)                                 |
 | Binary Hex Inspector          | file-tools   | [projects/file-tools/binary-hex-inspector/](projects/file-tools/binary-hex-inspector/)                     |
+| Bloom Filter Lab              | aiml         | [projects/aiml/bloom-filter-lab/](projects/aiml/bloom-filter-lab/)                                         |
 | Brain Dump Collector          | productivity | [projects/productivity/brain-dump-collector/](projects/productivity/brain-dump-collector/)                 |
 | Browser Storage Inspector     | dev-tools    | [projects/dev-tools/browser-storage-inspector/](projects/dev-tools/browser-storage-inspector/)             |
+| Btree Index Visualizer        | math         | [projects/math/btree-index-visualizer/](projects/math/btree-index-visualizer/)                             |
 | Cannon Shooting               | games        | [projects/games/cannon-shooting/](projects/games/cannon-shooting/)                                         |
 | Cellular Automata Lab         | games        | [projects/games/cellular-automata-lab/](projects/games/cellular-automata-lab/)                             |
 | Chess                         | games        | [projects/games/chess/](projects/games/chess/)                                                             |
 | Cidr Subnet Calculator        | dev-tools    | [projects/dev-tools/cidr-subnet-calculator/](projects/dev-tools/cidr-subnet-calculator/)                   |
+| Circle Of Fifths Studio       | instruments  | [projects/instruments/circle-of-fifths-studio/](projects/instruments/circle-of-fifths-studio/)             |
 | Clustering Explorer           | aiml         | [projects/aiml/clustering-explorer/](projects/aiml/clustering-explorer/)                                   |
 | Collaborative Whiteboard      | misc         | [projects/misc/collaborative-whiteboard/](projects/misc/collaborative-whiteboard/)                         |
 | Color Contrast Checker        | dev-tools    | [projects/dev-tools/color-contrast-checker/](projects/dev-tools/color-contrast-checker/)                   |
 | Color Palette Generator       | editor       | [projects/editor/color-palette-generator/](projects/editor/color-palette-generator/)                       |
 | CPU Emulator                  | dev-tools    | [projects/dev-tools/cpu-emulator/](projects/dev-tools/cpu-emulator/)                                       |
 | Cron Expression Visualizer    | dev-tools    | [projects/dev-tools/cron-expression-visualizer/](projects/dev-tools/cron-expression-visualizer/)           |
+| Csp Policy Builder            | dev-tools    | [projects/dev-tools/csp-policy-builder/](projects/dev-tools/csp-policy-builder/)                           |
 | CSS Clamp Calculator          | dev-tools    | [projects/dev-tools/css-clamp-calculator/](projects/dev-tools/css-clamp-calculator/)                       |
 | CSS Gradient Generator        | editor       | [projects/editor/css-gradient-generator/](projects/editor/css-gradient-generator/)                         |
 | CSS Grid Generator            | dev-tools    | [projects/dev-tools/css-grid-generator/](projects/dev-tools/css-grid-generator/)                           |
 | CSS Layout Sandbox            | editor       | [projects/editor/css-layout-sandbox/](projects/editor/css-layout-sandbox/)                                 |
 | CSS Shape Designer            | editor       | [projects/editor/css-shape-designer/](projects/editor/css-shape-designer/)                                 |
 | CSV Data Cleaner              | file-tools   | [projects/file-tools/csv-data-cleaner/](projects/file-tools/csv-data-cleaner/)                             |
+| Cubic Bezier Studio           | editor       | [projects/editor/cubic-bezier-studio/](projects/editor/cubic-bezier-studio/)                               |
 | Cyberpunk Pixel Art Generator | misc         | [projects/misc/cyberpunk-pixel-art-generator/](projects/misc/cyberpunk-pixel-art-generator/)               |
 | Deep Work Tracker             | productivity | [projects/productivity/deep-work-tracker/](projects/productivity/deep-work-tracker/)                       |
 | Dot Game                      | games        | [projects/games/dot-game/](projects/games/dot-game/)                                                       |
 | Encoding Toolkit              | dev-tools    | [projects/dev-tools/encoding-toolkit/](projects/dev-tools/encoding-toolkit/)                               |
+| Euclidean Rhythm Studio       | instruments  | [projects/instruments/euclidean-rhythm-studio/](projects/instruments/euclidean-rhythm-studio/)             |
 | Exif Metadata Stripper        | file-tools   | [projects/file-tools/exif-metadata-stripper/](projects/file-tools/exif-metadata-stripper/)                 |
 | Feature Flag Playground       | dev-tools    | [projects/dev-tools/feature-flag-playground/](projects/dev-tools/feature-flag-playground/)                 |
 | File Difference Visualizer    | file-tools   | [projects/file-tools/file-difference-visualizer/](projects/file-tools/file-difference-visualizer/)         |
@@ -525,10 +532,13 @@ If you like Cradle, please consider leaving a star. It really helps! ⭐
 | Graph Theory Explorer         | math         | [projects/math/graph-theory-explorer/](projects/math/graph-theory-explorer/)                               |
 | Guitar                        | instruments  | [projects/instruments/guitar/](projects/instruments/guitar/)                                               |
 | Guzheng                       | instruments  | [projects/instruments/guzheng/](projects/instruments/guzheng/)                                             |
+| Habit Heatmap Tracker         | productivity | [projects/productivity/habit-heatmap-tracker/](projects/productivity/habit-heatmap-tracker/)               |
 | Http Cors Simulator           | dev-tools    | [projects/dev-tools/http-cors-simulator/](projects/dev-tools/http-cors-simulator/)                         |
+| Huffman Compression Lab       | file-tools   | [projects/file-tools/huffman-compression-lab/](projects/file-tools/huffman-compression-lab/)               |
 | Image Classifier              | aiml         | [projects/aiml/image-classifier/](projects/aiml/image-classifier/)                                         |
 | Image Metadata Explorer       | file-tools   | [projects/file-tools/image-metadata-explorer/](projects/file-tools/image-metadata-explorer/)               |
 | Invoice Generator             | productivity | [projects/productivity/invoice-generator/](projects/productivity/invoice-generator/)                       |
+| Isometric Voxel Builder       | editor       | [projects/editor/isometric-voxel-builder/](projects/editor/isometric-voxel-builder/)                       |
 | JSON Converter                | dev-tools    | [projects/dev-tools/json-converter/](projects/dev-tools/json-converter/)                                   |
 | JSON Tree Viewer              | dev-tools    | [projects/dev-tools/json-tree-viewer/](projects/dev-tools/json-tree-viewer/)                               |
 | Jwt Token Inspector           | dev-tools    | [projects/dev-tools/jwt-token-inspector/](projects/dev-tools/jwt-token-inspector/)                         |
@@ -538,11 +548,15 @@ If you like Cradle, please consider leaving a star. It really helps! ⭐
 | Ludo Game                     | games        | [projects/games/ludo-game/](projects/games/ludo-game/)                                                     |
 | Markdown Editor               | editor       | [projects/editor/markdown-editor/](projects/editor/markdown-editor/)                                       |
 | Markdown Resume Generator     | editor       | [projects/editor/markdown-resume-generator/](projects/editor/markdown-resume-generator/)                   |
+| Markov Text Lab               | aiml         | [projects/aiml/markov-text-lab/](projects/aiml/markov-text-lab/)                                           |
 | Matrix Playground             | math         | [projects/math/matrix-playground/](projects/math/matrix-playground/)                                       |
 | Meme Generator                | misc         | [projects/misc/meme-generator/](projects/misc/meme-generator/)                                             |
 | Memory Flip Game              | games        | [projects/games/memory-flip-game/](projects/games/memory-flip-game/)                                       |
+| Modular Clock Explorer        | math         | [projects/math/modular-clock-explorer/](projects/math/modular-clock-explorer/)                             |
 | Monopoly                      | games        | [projects/games/monopoly/](projects/games/monopoly/)                                                       |
 | Morse Code Studio             | misc         | [projects/misc/morse-code-studio/](projects/misc/morse-code-studio/)                                       |
+| Morse Telegraph Studio        | instruments  | [projects/instruments/morse-telegraph-studio/](projects/instruments/morse-telegraph-studio/)               |
+| Naive Bayes Text Lab          | aiml         | [projects/aiml/naive-bayes-text-lab/](projects/aiml/naive-bayes-text-lab/)                                 |
 | Neural Network Playground     | aiml         | [projects/aiml/neural-network-playground/](projects/aiml/neural-network-playground/)                       |
 | Newton Basin Explorer         | math         | [projects/math/newton-basin-explorer/](projects/math/newton-basin-explorer/)                               |
 | Nonogram Puzzle               | games        | [projects/games/nonogram-puzzle/](projects/games/nonogram-puzzle/)                                         |
@@ -554,13 +568,16 @@ If you like Cradle, please consider leaving a star. It really helps! ⭐
 | Pitch Spectrogram Studio      | instruments  | [projects/instruments/pitch-spectrogram-studio/](projects/instruments/pitch-spectrogram-studio/)           |
 | Pixel Sprite Editor           | editor       | [projects/editor/pixel-sprite-editor/](projects/editor/pixel-sprite-editor/)                               |
 | Pomodoro Infinity Timer       | productivity | [projects/productivity/pomodoro-infinity-timer/](projects/productivity/pomodoro-infinity-timer/)           |
+| Pomodoro Timeblock Lab        | productivity | [projects/productivity/pomodoro-timeblock-lab/](projects/productivity/pomodoro-timeblock-lab/)             |
 | Pomodoro Timer                | productivity | [projects/productivity/pomodoro-timer/](projects/productivity/pomodoro-timer/)                             |
 | Prime Sieve Visualizer        | math         | [projects/math/prime-sieve-visualizer/](projects/math/prime-sieve-visualizer/)                             |
 | Procedural Dungeon Generator  | games        | [projects/games/procedural-dungeon-generator/](projects/games/procedural-dungeon-generator/)               |
 | QR Matrix Encoder             | file-tools   | [projects/file-tools/qr-matrix-encoder/](projects/file-tools/qr-matrix-encoder/)                           |
+| Raycaster Maze Lab            | games        | [projects/games/raycaster-maze-lab/](projects/games/raycaster-maze-lab/)                                   |
 | Reading Progress Tracker      | productivity | [projects/productivity/reading-progress-tracker/](projects/productivity/reading-progress-tracker/)         |
 | Regex Railroad Debugger       | dev-tools    | [projects/dev-tools/regex-railroad-debugger/](projects/dev-tools/regex-railroad-debugger/)                 |
 | Regex Visualizer              | dev-tools    | [projects/dev-tools/regex-visualizer/](projects/dev-tools/regex-visualizer/)                               |
+| Roc Threshold Lab             | aiml         | [projects/aiml/roc-threshold-lab/](projects/aiml/roc-threshold-lab/)                                       |
 | Snake Game                    | games        | [projects/games/snake-game/](projects/games/snake-game/)                                                   |
 | Sokoban Warehouse             | games        | [projects/games/sokoban-warehouse/](projects/games/sokoban-warehouse/)                                     |
 | Sorting Algorithm Visualizer  | math         | [projects/math/sorting-algorithm-visualizer/](projects/math/sorting-algorithm-visualizer/)                 |
@@ -571,8 +588,10 @@ If you like Cradle, please consider leaving a star. It really helps! ⭐
 | Subnet Cidr Calculator        | dev-tools    | [projects/dev-tools/subnet-cidr-calculator/](projects/dev-tools/subnet-cidr-calculator/)                   |
 | Sudoku Solver                 | games        | [projects/games/sudoku-solver/](projects/games/sudoku-solver/)                                             |
 | Svg Bezier Playground         | editor       | [projects/editor/svg-bezier-playground/](projects/editor/svg-bezier-playground/)                           |
+| Svg Path Inspector            | editor       | [projects/editor/svg-path-inspector/](projects/editor/svg-path-inspector/)                                 |
 | Terminal Portfolio Generator  | productivity | [projects/productivity/terminal-portfolio-generator/](projects/productivity/terminal-portfolio-generator/) |
 | Text Diff Checker             | dev-tools    | [projects/dev-tools/text-diff-checker/](projects/dev-tools/text-diff-checker/)                             |
+| Tile Merge 2048               | games        | [projects/games/tile-merge-2048/](projects/games/tile-merge-2048/)                                         |
 | Time Blocking Planner         | productivity | [projects/productivity/time-blocking-planner/](projects/productivity/time-blocking-planner/)               |
 | Typing Speed Racer            | games        | [projects/games/typing-speed-racer/](projects/games/typing-speed-racer/)                                   |
 | Typing Speed Test             | misc         | [projects/misc/typing-speed-test/](projects/misc/typing-speed-test/)                                       |
