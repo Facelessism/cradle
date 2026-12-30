@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Offline daily habit tracker with current/longest streak calculations, 7-day check-in grid, completion rates, and scoped localStorage persistence under cradle:habit-tracker:state." />
+    <title>Daily Habit Tracker & Streak Lab — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="habit-app">
+        <section class="habit-hero">
+            <h1>Daily Habit Tracker</h1>
+            <p>
+                Build consistency with a <strong>7-day check-in matrix</strong>, live current
+                and longest streak tracking, and weekly completion rates persisted locally under
+                <code>cradle:habit-tracker:state</code>.
+            </p>
+        </section>
+
+        <section class="kpi-strip" aria-label="Habit Summary Metrics">
+            <div class="kpi-card">
+                <span>Completed Today</span>
+                <strong id="stat-today">0 / 0</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Active Habits</span>
+                <strong id="stat-total">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Best Streak</span>
+                <strong id="stat-best-streak">0 days</strong>
+            </div>
+            <div class="kpi-card">
+                <span>7-Day Average</span>
+                <strong id="stat-weekly-rate">0%</strong>
+            </div>
+        </section>
+
+        <section class="habit-card" aria-label="Add New Habit">
+            <form id="add-habit-form" class="add-habit-form">
+                <label for="habit-name-input" class="sr-only">Habit name</label>
+                <input id="habit-name-input" type="text" placeholder="New habit (e.g., Hydrate 2L, Stretch 10m)..."
+                    required />
+
+                <label for="habit-category-select" class="sr-only">Category</label>
+                <select id="habit-category-select">
+                    <option value="Learning">Learning</option>
+                    <option value="Health">Health</option>
+                    <option value="Craft">Craft</option>
+                    <option value="Mindfulness">Mindfulness</option>
+                    <option value="General">General</option>
+                </select>
+
+                <button type="submit" class="btn-primary">+ Add Habit</button>
+                <button type="button" id="clear-data-btn" class="chip">Reset Data</button>
+            </form>
+        </section>
+
+        <section class="habit-card matrix-card" aria-label="7-Day Habit Check-In Grid">
+            <div class="card-header">
+                <h2>7-Day Check-In Matrix</h2>
+                <span id="today-badge" class="badge">Today</span>
+            </div>
+
+            <div class="table-scroll">
+                <table class="habit-table">
+                    <thead id="matrix-head"></thead>
+                    <tbody id="matrix-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
