@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Interactive 8/16/32-bit bitwise calculator with clickable bit-toggle registers, signed/unsigned two's complement conversion, binary/hex/octal formatting, and shift/rotate operations." />
+    <title>Bitwise & Base-Conversion Calculator — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="bit-app">
+        <section class="bit-hero">
+            <h1>Bitwise & Base-Conversion Calculator</h1>
+            <p>
+                Inspect <strong>8-bit, 16-bit, and 32-bit</strong> registers with clickable
+                bit toggles, live <code>DEC / HEX / OCT / BIN</code> conversion, signed two's
+                complement views, and logical/arithmetic shift and rotate operations.
+            </p>
+        </section>
+
+        <section class="bit-card" aria-label="Word Width, Sign Mode, and Presets">
+            <div class="toolbar-row">
+                <div class="control-group">
+                    <label for="width-select">Bit Width</label>
+                    <select id="width-select">
+                        <option value="8" selected>8-bit</option>
+                        <option value="16">16-bit</option>
+                        <option value="32">32-bit</option>
+                    </select>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="signed-toggle" />
+                        Signed (Two's Complement)
+                    </label>
+                </div>
+
+                <div class="preset-group" role="group" aria-label="Preset Examples">
+                    <button type="button" class="chip" data-preset="mask">Flag Mask (AND)</button>
+                    <button type="button" class="chip" data-preset="toggle">Bit Flip (XOR)</button>
+                    <button type="button" class="chip" data-preset="shiftLeft">Shift Left</button>
+                    <button type="button" class="chip" data-preset="twosComp">Signed -42</button>
+                </div>
+            </div>
+
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+                Enter decimal, <code>0x</code> hex, <code>0b</code> binary, or <code>0o</code> octal — or click
+                individual bits below.
+            </div>
+        </section>
+
+        <section class="bit-card op-card" aria-label="Operands and Operation">
+            <div class="operands-grid">
+                <div class="operand-box">
+                    <div class="box-head">
+                        <label for="input-a">Operand A</label>
+                        <span id="meta-a" class="badge">0x00</span>
+                    </div>
+                    <input id="input-a" type="text" value="0b10110110" spellcheck="false" />
+                    <div id="bits-a" class="bit-register" aria-label="Operand A interactive bits"></div>
+                </div>
+
+                <div class="operand-box">
+                    <div class="box-head">
+                        <label for="input-b">Operand B</label>
+                        <span id="meta-b" class="badge">0x00</span>
+                    </div>
+                    <input id="input-b" type="text" value="0b00001111" spellcheck="false" />
+                    <div id="bits-b" class="bit-register" aria-label="Operand B interactive bits"></div>
+                </div>
+            </div>
+
+            <div class="ops-bar">
+                <div id="op-buttons" class="op-buttons" role="group" aria-label="Bitwise Operators">
+                    <button type="button" class="chip is-active" data-op="AND">AND (&)</button>
+                    <button type="button" class="chip" data-op="OR">OR (|)</button>
+                    <button type="button" class="chip" data-op="XOR">XOR (^)</button>
+                    <button type="button" class="chip" data-op="NOT">NOT (~A)</button>
+                    <button type="button" class="chip" data-op="SHL">SHL (<<)< /button>
+                            <button type="button" class="chip" data-op="SHR">SHR (>>>)</button>
+                            <button type="button" class="chip" data-op="SAR">SAR (>>)</button>
+                            <button type="button" class="chip" data-op="ROL">ROL</button>
+                            <button type="button" class="chip" data-op="ROR">ROR</button>
+                </div>
+
+                <label class="shift-control" for="shift-input">
+                    Shift:
+                    <input id="shift-input" type="number" min="0" max="32" value="1" />
+                </label>
+            </div>
+        </section>
+
+        <section class="bit-card result-card" aria-label="Computed Result and Base Conversions">
+            <div class="box-head">
+                <h2>Result: <code id="expr-label">A & B</code></h2>
+                <span id="popcount-badge" class="badge">Popcount: 0</span>
+            </div>
+
+            <div id="bits-result" class="bit-register is-result" aria-label="Result bit register"></div>
+
+            <div class="bases-grid">
+                <div class="base-tile">
+                    <span>Decimal</span>
+                    <code id="res-dec">0</code>
+                </div>
+                <div class="base-tile">
+                    <span>Hexadecimal</span>
+                    <code id="res-hex">0x00</code>
+                </div>
+                <div class="base-tile">
+                    <span>Octal</span>
+                    <code id="res-oct">0o0</code>
+                </div>
+                <div class="base-tile">
+                    <span>Binary (Grouped)</span>
+                    <code id="res-bin">0000 0000</code>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
