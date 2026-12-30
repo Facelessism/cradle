@@ -412,6 +412,7 @@ Before opening a Pull Request, make sure:
 
 - Your branch is up to date.
 - Your Pull Request addresses only one issue or feature.
+- If you add, remove, or update a dependency in `package.json`, run `npm install` and commit the regenerated `package-lock.json` in the same PR so `npm ci` stays in sync.
 - Documentation has been updated when necessary.
 - The project runs successfully after your changes.
 - Link the related issue using:
