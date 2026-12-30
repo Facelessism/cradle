@@ -76,11 +76,25 @@
     "thumbnailHash": "ad86d2f6"
   },
   {
+    "title": "Base Codec Lab",
+    "category": "file-tools",
+    "path": "projects/file-tools/base-codec-lab/",
+    "dateAdded": "2026-12-29T12:28:42+05:30",
+    "thumbnailHash": "6c61750b"
+  },
+  {
     "title": "Binary Hex Inspector",
     "category": "file-tools",
     "path": "projects/file-tools/binary-hex-inspector/",
     "dateAdded": "2026-12-07T15:49:47+05:30",
     "thumbnailHash": "3de3a651"
+  },
+  {
+    "title": "Bloom Filter Lab",
+    "category": "aiml",
+    "path": "projects/aiml/bloom-filter-lab/",
+    "dateAdded": "2026-12-29T12:31:36+05:30",
+    "thumbnailHash": "ba548037"
   },
   {
     "title": "Brain Dump Collector",
@@ -95,6 +109,13 @@
     "path": "projects/dev-tools/browser-storage-inspector/",
     "dateAdded": "2026-07-23T22:19:33+05:30",
     "thumbnailHash": "de32180e"
+  },
+  {
+    "title": "Btree Index Visualizer",
+    "category": "math",
+    "path": "projects/math/btree-index-visualizer/",
+    "dateAdded": "2026-12-26T12:19:34+05:30",
+    "thumbnailHash": "c4a6cdcd"
   },
   {
     "title": "Cannon Shooting",
@@ -128,6 +149,13 @@
     "path": "projects/dev-tools/cidr-subnet-calculator/",
     "dateAdded": "2026-12-13T16:07:55+05:30",
     "thumbnailHash": "c99fbf30"
+  },
+  {
+    "title": "Circle Of Fifths Studio",
+    "category": "instruments",
+    "path": "projects/instruments/circle-of-fifths-studio/",
+    "dateAdded": "2026-12-26T12:13:09+05:30",
+    "thumbnailHash": "b798853b"
   },
   {
     "title": "Clustering Explorer",
@@ -177,6 +205,13 @@
     "thumbnailHash": "bce165f9"
   },
   {
+    "title": "Csp Policy Builder",
+    "category": "dev-tools",
+    "path": "projects/dev-tools/csp-policy-builder/",
+    "dateAdded": "2026-12-26T12:06:37+05:30",
+    "thumbnailHash": "6d5f0293"
+  },
+  {
     "title": "CSS Clamp Calculator",
     "category": "dev-tools",
     "path": "projects/dev-tools/css-clamp-calculator/",
@@ -219,6 +254,13 @@
     "thumbnailHash": "9a41ca34"
   },
   {
+    "title": "Cubic Bezier Studio",
+    "category": "editor",
+    "path": "projects/editor/cubic-bezier-studio/",
+    "dateAdded": "2026-12-29T12:23:00+05:30",
+    "thumbnailHash": "aee2baa2"
+  },
+  {
     "title": "Cyberpunk Pixel Art Generator",
     "category": "misc",
     "path": "projects/misc/cyberpunk-pixel-art-generator/",
@@ -245,6 +287,13 @@
     "path": "projects/dev-tools/encoding-toolkit/",
     "dateAdded": "2026-07-24T13:52:36+05:30",
     "thumbnailHash": "adbf298c"
+  },
+  {
+    "title": "Euclidean Rhythm Studio",
+    "category": "instruments",
+    "path": "projects/instruments/euclidean-rhythm-studio/",
+    "dateAdded": "2026-12-26T11:50:26+05:30",
+    "thumbnailHash": "4adb48c0"
   },
   {
     "title": "Exif Metadata Stripper",
@@ -317,11 +366,25 @@
     "thumbnailHash": "164d1964"
   },
   {
+    "title": "Habit Heatmap Tracker",
+    "category": "productivity",
+    "path": "projects/productivity/habit-heatmap-tracker/",
+    "dateAdded": "2026-12-26T11:59:33+05:30",
+    "thumbnailHash": "318766ee"
+  },
+  {
     "title": "Http Cors Simulator",
     "category": "dev-tools",
     "path": "projects/dev-tools/http-cors-simulator/",
     "dateAdded": "2026-12-06T23:10:58+05:30",
     "thumbnailHash": "bba9125f"
+  },
+  {
+    "title": "Huffman Compression Lab",
+    "category": "file-tools",
+    "path": "projects/file-tools/huffman-compression-lab/",
+    "dateAdded": "2026-12-26T12:09:32+05:30",
+    "thumbnailHash": "04269c58"
   },
   {
     "title": "Image Classifier",
@@ -343,6 +406,13 @@
     "path": "projects/productivity/invoice-generator/",
     "dateAdded": "2026-07-25T23:04:47+05:30",
     "thumbnailHash": "4842d398"
+  },
+  {
+    "title": "Isometric Voxel Builder",
+    "category": "editor",
+    "path": "projects/editor/isometric-voxel-builder/",
+    "dateAdded": "2026-12-26T11:44:31+05:30",
+    "thumbnailHash": "dc977b6f"
   },
   {
     "title": "JSON Converter",
@@ -413,6 +483,13 @@
     "thumbnailHash": "b13904c1"
   },
   {
+    "title": "Markov Text Lab",
+    "category": "aiml",
+    "path": "projects/aiml/markov-text-lab/",
+    "dateAdded": "2026-12-25T20:34:09+05:30",
+    "thumbnailHash": "fd81655e"
+  },
+  {
     "title": "Matrix Playground",
     "category": "math",
     "path": "projects/math/matrix-playground/",
@@ -434,6 +511,20 @@
     "thumbnailHash": "3ece0941"
   },
   {
+    "title": "Modular Clock Explorer",
+    "category": "math",
+    "path": "projects/math/modular-clock-explorer/",
+    "dateAdded": "2026-12-30T04:11:34.643Z",
+    "thumbnailHash": "23c3db78",
+    "description": "Explore how repeated addition wraps around a modular clock.",
+    "tags": [
+      "math",
+      "modular-arithmetic",
+      "visualization",
+      "learning"
+    ]
+  },
+  {
     "title": "Monopoly",
     "category": "games",
     "path": "projects/games/monopoly/",
@@ -446,6 +537,20 @@
     "path": "projects/misc/morse-code-studio/",
     "dateAdded": "2026-07-22T09:29:24+05:30",
     "thumbnailHash": "7c0bb565"
+  },
+  {
+    "title": "Morse Telegraph Studio",
+    "category": "instruments",
+    "path": "projects/instruments/morse-telegraph-studio/",
+    "dateAdded": "2026-12-29T12:20:05+05:30",
+    "thumbnailHash": "9d686546"
+  },
+  {
+    "title": "Naive Bayes Text Lab",
+    "category": "aiml",
+    "path": "projects/aiml/naive-bayes-text-lab/",
+    "dateAdded": "2026-12-25T13:18:53+05:30",
+    "thumbnailHash": "f02e957f"
   },
   {
     "title": "Neural Network Playground",
@@ -540,6 +645,13 @@
     "thumbnailHash": "8f72da43"
   },
   {
+    "title": "Pomodoro Timeblock Lab",
+    "category": "productivity",
+    "path": "projects/productivity/pomodoro-timeblock-lab/",
+    "dateAdded": "2026-12-29T12:25:57+05:30",
+    "thumbnailHash": "9dce2c0b"
+  },
+  {
     "title": "Pomodoro Timer",
     "category": "productivity",
     "path": "projects/productivity/pomodoro-timer/",
@@ -568,6 +680,13 @@
     "thumbnailHash": "3295fe97"
   },
   {
+    "title": "Raycaster Maze Lab",
+    "category": "games",
+    "path": "projects/games/raycaster-maze-lab/",
+    "dateAdded": "2026-12-26T11:47:23+05:30",
+    "thumbnailHash": "950b398c"
+  },
+  {
     "title": "Reading Progress Tracker",
     "category": "productivity",
     "path": "projects/productivity/reading-progress-tracker/",
@@ -587,6 +706,13 @@
     "path": "projects/dev-tools/regex-visualizer/",
     "dateAdded": "2026-07-24T14:57:27+05:30",
     "thumbnailHash": "ccee007b"
+  },
+  {
+    "title": "Roc Threshold Lab",
+    "category": "aiml",
+    "path": "projects/aiml/roc-threshold-lab/",
+    "dateAdded": "2026-12-25T21:43:27+05:30",
+    "thumbnailHash": "14ed1cce"
   },
   {
     "title": "Snake Game",
@@ -670,6 +796,13 @@
     "thumbnailHash": "04702122"
   },
   {
+    "title": "Svg Path Inspector",
+    "category": "editor",
+    "path": "projects/editor/svg-path-inspector/",
+    "dateAdded": "2026-12-26T11:56:27+05:30",
+    "thumbnailHash": "efd45edd"
+  },
+  {
     "title": "Terminal Portfolio Generator",
     "category": "productivity",
     "path": "projects/productivity/terminal-portfolio-generator/",
@@ -682,6 +815,13 @@
     "path": "projects/dev-tools/text-diff-checker/",
     "dateAdded": "2026-08-06T09:32:02+05:30",
     "thumbnailHash": "3a302720"
+  },
+  {
+    "title": "Tile Merge 2048",
+    "category": "games",
+    "path": "projects/games/tile-merge-2048/",
+    "dateAdded": "2026-12-26T11:53:14+05:30",
+    "thumbnailHash": "bf091509"
   },
   {
     "title": "Time Blocking Planner",
