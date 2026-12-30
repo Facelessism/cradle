@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Offline HTTP status codes, methods (safe/idempotent/cacheable), and common request/response headers cheat sheet with instant search and class filtering." />
+    <title>HTTP Status Codes, Methods & Headers Reference — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="http-app">
+        <section class="http-hero">
+            <h1>HTTP Status Codes, Methods & Headers</h1>
+            <p>
+                A fast, offline reference for <strong>1xx–5xx status codes</strong>,
+                <strong>HTTP method semantics</strong> (safe, idempotent, cacheable), and
+                essential request/response headers.
+            </p>
+        </section>
+
+        <section class="http-card" aria-label="Search and Filters">
+            <div class="search-row">
+                <label for="search-input" class="sr-only">Search HTTP codes or headers</label>
+                <input id="search-input" type="search"
+                    placeholder="Search status code, title, use case, or header (e.g., 429, ETag, redirect)..."
+                    autocomplete="off" />
+                <span id="count-badge" class="badge">0 results</span>
+            </div>
+
+            <div id="class-tabs" class="class-tabs" role="tablist" aria-label="Status Code Class Filter"></div>
+        </section>
+
+        <section class="http-section" aria-label="HTTP Status Codes">
+            <h2>Status Codes</h2>
+            <div id="codes-grid" class="codes-grid"></div>
+        </section>
+
+        <section class="http-card http-section" aria-label="HTTP Methods Matrix">
+            <h2>HTTP Methods Matrix</h2>
+            <div class="table-scroll">
+                <table class="ref-table">
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Safe</th>
+                            <th>Idempotent</th>
+                            <th>Cacheable</th>
+                            <th>Request Body</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody id="methods-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="http-card http-section" aria-label="Common HTTP Headers">
+            <h2>Common HTTP Headers</h2>
+            <div class="table-scroll">
+                <table class="ref-table">
+                    <thead>
+                        <tr>
+                            <th>Header</th>
+                            <th>Direction</th>
+                            <th>Example</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody id="headers-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
