@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Build, validate, and decode 5-field cron expressions offline with plain-English summaries, preset schedules, and next execution timestamps."
+    />
+    <title>Cron Expression Builder & Next-Run Inspector — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="mini-header">
+      <nav aria-label="Breadcrumb">
+        <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+          ← Back to Home
+        </a>
+      </nav>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light or dark theme"
+      >
+        Toggle Theme
+      </button>
+    </header>
+
+    <main class="cron-app">
+      <section class="cron-hero">
+        <h1>Cron Expression Builder & Next-Run Inspector</h1>
+        <p>
+          Parse standard <strong>5-field cron expressions</strong> (or aliases like
+          <code>@daily</code> and <code>@hourly</code>), inspect expanded field ranges,
+          and preview the next 10 upcoming execution times in your local timezone.
+        </p>
+      </section>
+
+      <section class="cron-card" aria-label="Cron Expression Input and Presets">
+        <div class="toolbar-row">
+          <div class="preset-group" role="group" aria-label="Preset Schedules">
+            <button type="button" class="chip" data-expr="*/5 * * * *">Every 5 min</button>
+            <button type="button" class="chip" data-expr="0 * * * *">Hourly</button>
+            <button type="button" class="chip" data-expr="0 9 * * 1-5">Weekdays 9 AM</button>
+            <button type="button" class="chip" data-expr="0 0 * * *">Daily Midnight</button>
+            <button type="button" class="chip" data-expr="0 6 1 * *">1st of Month</button>
+            <button type="button" class="chip" data-expr="0 0 1 1,4,7,10 *">Quarterly</button>
+          </div>
+          <button type="button" id="copy-expr-btn" class="btn-primary">Copy Expression</button>
+        </div>
+
+        <div class="expr-row">
+          <label for="cron-input" class="sr-only">Cron expression</label>
+          <input
+            id="cron-input"
+            type="text"
+            value="0 9 * * 1-5"
+            placeholder="* * * * * or @daily"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <span id="status-badge" class="badge is-ok">Valid</span>
+        </div>
+
+        <div class="field-labels" aria-hidden="true">
+          <span>minute (0–59)</span>
+          <span>hour (0–23)</span>
+          <span>day of month (1–31)</span>
+          <span>month (1–12)</span>
+          <span>day of week (0–6)</span>
+        </div>
+
+        <div id="description-banner" class="description-banner" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="cron-grid" aria-label="Field Builder and Next Run Times">
+        <article class="cron-card">
+          <h2>Interactive Field Builder</h2>
+          <div class="builder-grid">
+            <label class="field-group">
+              <span>Minute</span>
+              <input id="f-minute" type="text" value="0" spellcheck="false" />
+            </label>
+            <label class="field-group">
+              <span>Hour</span>
+              <input id="f-hour" type="text" value="9" spellcheck="false" />
+            </label>
+            <label class="field-group">
+              <span>Day of Month</span>
+              <input id="f-dom" type="text" value="*" spellcheck="false" />
+            </label>
+            <label class="field-group">
+              <span>Month</span>
+              <input id="f-month" type="text" value="*" spellcheck="false" />
+            </label>
+            <label class="field-group">
+              <span>Day of Week</span>
+              <input id="f-dow" type="text" value="1-5" spellcheck="false" />
+            </label>
+          </div>
+
+          <h3>Expanded Field Summary</h3>
+          <div id="expanded-fields" class="expanded-fields"></div>
+        </article>
+
+        <aside class="cron-card">
+          <div class="card-header">
+            <h2>Next 10 Executions</h2>
+            <span id="tz-badge" class="badge">Local TZ</span>
+          </div>
+          <ol id="next-runs-list" class="next-runs-list"></ol>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
