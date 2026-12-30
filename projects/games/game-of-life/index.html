@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Play Conway's Game of Life with configurable rules (B3/S23, HighLife, Seeds, Day & Night), toroidal or bounded edges, classic pattern stamps, and live population stats." />
+    <title>Conway's Game of Life Lab — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="life-app">
+        <section class="life-hero">
+            <h1>Conway's Game of Life Lab</h1>
+            <p>
+                Explore cellular automata with switchable birth/survival rules, toroidal vs.
+                bounded edges, classic pattern stamps (Glider, Pulsar, Gosper Glider Gun), and
+                real-time generation metrics.
+            </p>
+        </section>
+
+        <section class="life-card" aria-label="Simulation Controls">
+            <div class="toolbar-row">
+                <div class="btn-group">
+                    <button type="button" id="play-pause-btn" class="btn-primary">Play</button>
+                    <button type="button" id="step-btn" class="chip">Step</button>
+                    <button type="button" id="random-btn" class="chip">Randomize</button>
+                    <button type="button" id="clear-btn" class="chip">Clear</button>
+                </div>
+
+                <div class="control-group">
+                    <label for="rule-select">Rule</label>
+                    <select id="rule-select">
+                        <option value="life" selected>Life (B3/S23)</option>
+                        <option value="highlife">HighLife (B36/S23)</option>
+                        <option value="seeds">Seeds (B2/S)</option>
+                        <option value="daynight">Day & Night</option>
+                    </select>
+
+                    <label for="speed-range">
+                        FPS: <strong id="speed-val">12</strong>
+                        <input id="speed-range" type="range" min="1" max="30" value="12" />
+                    </label>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="wrap-toggle" checked />
+                        Toroidal Wrap
+                    </label>
+                </div>
+            </div>
+
+            <div class="pattern-row">
+                <span>Load Pattern:</span>
+                <button type="button" class="chip" data-pattern="gliderGun">Glider Gun</button>
+                <button type="button" class="chip" data-pattern="pulsar">Pulsar</button>
+                <button type="button" class="chip" data-pattern="glider">Glider</button>
+                <button type="button" class="chip" data-pattern="toad">Toad</button>
+                <button type="button" class="chip" data-pattern="blinker">Blinker</button>
+            </div>
+        </section>
+
+        <section class="kpi-strip" aria-label="Simulation Telemetry">
+            <div class="kpi-card">
+                <span>Generation</span>
+                <strong id="stat-gen">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Population</span>
+                <strong id="stat-pop">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Last Births / Deaths</span>
+                <strong id="stat-delta">+0 / -0</strong>
+            </div>
+            <div class="kpi-card">
+                <span>State Hash</span>
+                <strong id="stat-hash">00000000</strong>
+            </div>
+        </section>
+
+        <section class="life-card stage-card" aria-label="Cellular Automata Grid">
+            <div class="canvas-wrap">
+                <canvas id="life-canvas" width="720" height="432"
+                    aria-label="Interactive Game of Life grid canvas"></canvas>
+            </div>
+            <p class="hint-text">Click or drag across the canvas to toggle live cells.</p>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
