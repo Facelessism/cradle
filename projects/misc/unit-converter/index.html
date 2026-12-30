@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Offline multi-category unit converter for Length, Mass, Temperature, Data Storage (SI vs. binary), Speed, and Time with instant swap and reference conversion table." />
+    <title>Universal Unit Converter — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="uc-app">
+        <section class="uc-hero">
+            <h1>Universal Unit Converter</h1>
+            <p>
+                Convert offline across <strong>Length</strong>, <strong>Mass</strong>,
+                <strong>Temperature</strong>, <strong>Data Storage</strong> (SI vs. binary),
+                <strong>Speed</strong>, and <strong>Time</strong> with an instant comparison
+                table.
+            </p>
+        </section>
+
+        <section class="uc-card" aria-label="Unit Category and Conversion Controls">
+            <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Unit Categories"></div>
+
+            <div class="converter-row">
+                <div class="field-box">
+                    <label for="input-value">From</label>
+                    <div class="input-pair">
+                        <input id="input-value" type="number" step="any" value="5" />
+                        <select id="from-select" aria-label="Source unit"></select>
+                    </div>
+                </div>
+
+                <button type="button" id="swap-btn" class="chip swap-btn" aria-label="Swap units"
+                    title="Swap source and target units">
+                    ↔
+                </button>
+
+                <div class="field-box">
+                    <label for="output-value">To</label>
+                    <div class="input-pair">
+                        <input id="output-value" type="text" readonly aria-live="polite" />
+                        <select id="to-select" aria-label="Target unit"></select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <label class="precision-control" for="precision-range">
+                    Precision: <strong id="precision-val">4</strong> decimals
+                    <input id="precision-range" type="range" min="0" max="8" value="4" />
+                </label>
+                <button type="button" id="copy-btn" class="btn-primary">Copy Result</button>
+            </div>
+
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="uc-card table-card" aria-label="All Units Comparison Table">
+            <div class="card-header">
+                <h2 id="table-heading">All Equivalents</h2>
+                <span id="base-badge" class="badge">Reference</span>
+            </div>
+            <div id="all-units-grid" class="all-units-grid"></div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
