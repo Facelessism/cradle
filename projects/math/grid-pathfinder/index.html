@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Interactive A*, Dijkstra, and BFS grid pathfinding visualizer with walls, weighted terrain, selectable heuristics, animated expansion, and path-cost metrics." />
+    <title>A* & Dijkstra Grid Pathfinding Visualizer — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="pf-app">
+        <section class="pf-hero">
+            <h1>A* & Dijkstra Grid Pathfinding Visualizer</h1>
+            <p>
+                Draw walls and weighted terrain on a 2D grid, then compare
+                <strong>A*</strong> (Manhattan, Euclidean, or Octile heuristics),
+                <strong>Dijkstra</strong>, and <strong>BFS</strong> side-by-side by expanded
+                nodes and total path cost.
+            </p>
+        </section>
+
+        <section class="pf-card" aria-label="Pathfinder Controls">
+            <div class="toolbar-row">
+                <div class="control-group">
+                    <label for="algo-select">Algorithm</label>
+                    <select id="algo-select">
+                        <option value="astar" selected>A* Search</option>
+                        <option value="dijkstra">Dijkstra</option>
+                        <option value="bfs">BFS (Unweighted)</option>
+                    </select>
+
+                    <label for="heuristic-select">Heuristic</label>
+                    <select id="heuristic-select">
+                        <option value="manhattan" selected>Manhattan</option>
+                        <option value="euclidean">Euclidean</option>
+                        <option value="octile">Octile</option>
+                    </select>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="diag-toggle" />
+                        Diagonal Moves
+                    </label>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" id="run-btn" class="btn-primary">Run Search</button>
+                    <button type="button" id="clear-path-btn" class="chip">Clear Path</button>
+                    <button type="button" id="clear-board-btn" class="chip">Clear Board</button>
+                </div>
+            </div>
+
+            <div class="brush-row">
+                <div class="brush-group" role="group" aria-label="Grid Painting Brush">
+                    <span>Brush:</span>
+                    <button type="button" class="chip is-active" data-brush="wall">Wall</button>
+                    <button type="button" class="chip" data-brush="weight">Weight (4×)</button>
+                    <button type="button" class="chip" data-brush="erase">Erase</button>
+                    <button type="button" class="chip" data-brush="start">Move Start</button>
+                    <button type="button" class="chip" data-brush="goal">Move Goal</button>
+                </div>
+
+                <div class="preset-group">
+                    <button type="button" class="chip" data-preset="barrier">Barrier Preset</button>
+                    <button type="button" class="chip" data-preset="swamp">Weighted Swamp</button>
+                </div>
+            </div>
+
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+                Paint walls or weights, then click <strong>Run Search</strong>.
+            </div>
+        </section>
+
+        <section class="pf-card stage-card" aria-label="Interactive Pathfinding Grid">
+            <div class="kpi-strip">
+                <div class="kpi-pill">
+                    <span>Visited Nodes</span>
+                    <strong id="stat-visited">0</strong>
+                </div>
+                <div class="kpi-pill">
+                    <span>Path Length</span>
+                    <strong id="stat-length">0</strong>
+                </div>
+                <div class="kpi-pill">
+                    <span>Total Cost</span>
+                    <strong id="stat-cost">0</strong>
+                </div>
+            </div>
+
+            <div class="grid-scroll">
+                <div id="pf-grid" class="pf-grid" role="grid" aria-label="16 by 24 pathfinding grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
