@@ -1,0 +1,259 @@
+:root {
+    --bg-surface: #05070d;
+    --bg-elevated: #0f1629;
+    --bg-input: #090e1c;
+    --border-color: rgba(148, 163, 184, 0.22);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-color: #38bdf8;
+    --item-bg: rgba(56, 189, 248, 0.14);
+    --item-border: rgba(56, 189, 248, 0.45);
+}
+
+:root[data-theme="light"] {
+    --bg-surface: #f5f7fb;
+    --bg-elevated: #ffffff;
+    --bg-input: #f8fafc;
+    --border-color: rgba(15, 23, 42, 0.14);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-color: #0284c7;
+    --item-bg: rgba(2, 132, 199, 0.12);
+    --item-border: rgba(2, 132, 199, 0.4);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        sans-serif;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.mini-header {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.back-home-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.back-home-link:hover,
+.back-home-link:focus-visible {
+    text-decoration: underline;
+}
+
+.theme-toggle,
+.chip,
+.btn-primary {
+    padding: 0.44rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-toggle:hover,
+.chip:hover {
+    border-color: var(--accent-color);
+}
+
+.btn-primary,
+.chip.is-active {
+    background: var(--accent-color);
+    color: #082f49;
+    border-color: transparent;
+}
+
+.chip {
+    background: var(--bg-input);
+    font-size: 0.8rem;
+    padding: 0.36rem 0.72rem;
+}
+
+.layout-app {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+}
+
+.layout-hero h1 {
+    margin: 0 0 0.4rem;
+    font-size: 1.75rem;
+}
+
+.layout-hero p {
+    margin: 0 0 1.35rem;
+    color: var(--text-secondary);
+}
+
+.layout-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.15rem;
+    min-width: 0;
+}
+
+.layout-card h2 {
+    margin: 0 0 0.85rem;
+    font-size: 1.04rem;
+}
+
+.toolbar-row,
+.card-header,
+.code-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.card-header h2,
+.code-header h3 {
+    margin: 0;
+}
+
+.code-header {
+    margin: 1rem 0 0.45rem;
+}
+
+.code-header h3 {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.mode-group,
+.preset-group,
+.item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.2rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    color: var(--accent-color);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.4fr);
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    align-items: start;
+}
+
+.control-stack,
+.shared-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.shared-controls {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.field-group strong {
+    color: var(--accent-color);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+select,
+input[type="text"] {
+    padding: 0.46rem 0.66rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+}
+
+.stage-frame {
+    margin-top: 0.75rem;
+    border-radius: 10px;
+    border: 1px dashed var(--border-color);
+    background: var(--bg-input);
+    min-height: 290px;
+    overflow: auto;
+}
+
+.preview-container {
+    min-height: 290px;
+    width: 100%;
+}
+
+.preview-item {
+    min-width: 68px;
+    min-height: 54px;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--item-border);
+    background: var(--item-bg);
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.code-box {
+    margin: 0;
+    padding: 0.78rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+}

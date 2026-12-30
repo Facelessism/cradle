@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Interactive CSS Grid and Flexbox layout playground with live property controls, preset layouts, resizable preview stage, and copyable CSS code export." />
+    <title>CSS Grid & Flexbox Layout Lab — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="layout-app">
+        <section class="layout-hero">
+            <h1>CSS Grid & Flexbox Layout Lab</h1>
+            <p>
+                Experiment with <strong>CSS Flexbox</strong> and <strong>CSS Grid</strong>
+                container properties in real time. Load common layout presets, adjust item
+                counts and spacing, and copy the generated stylesheet snippet.
+            </p>
+        </section>
+
+        <section class="layout-card toolbar-card" aria-label="Mode and Presets">
+            <div class="toolbar-row">
+                <div class="mode-group" role="tablist" aria-label="Layout Mode">
+                    <button type="button" class="chip is-active" data-mode="flex">Flexbox</button>
+                    <button type="button" class="chip" data-mode="grid">CSS Grid</button>
+                </div>
+
+                <div class="preset-group" role="group" aria-label="Layout Presets">
+                    <button type="button" class="chip" data-preset="navbar">Navbar</button>
+                    <button type="button" class="chip" data-preset="centered">Centered Card</button>
+                    <button type="button" class="chip" data-preset="cards">Auto Cards</button>
+                    <button type="button" class="chip" data-preset="sidebar">Sidebar Shell</button>
+                </div>
+
+                <div class="item-actions">
+                    <button type="button" id="remove-item-btn" class="chip" aria-label="Remove item">
+                        − Item
+                    </button>
+                    <span id="item-count-badge" class="badge">5 items</span>
+                    <button type="button" id="add-item-btn" class="btn-primary" aria-label="Add item">
+                        + Item
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="workspace-grid" aria-label="Controls, Preview, and Code Output">
+            <aside class="layout-card controls-card" aria-label="Container Properties">
+                <h2>Container Properties</h2>
+
+                <div id="flex-controls" class="control-stack">
+                    <label class="field-group">
+                        <span>flex-direction</span>
+                        <select id="flex-direction">
+                            <option value="row" selected>row</option>
+                            <option value="row-reverse">row-reverse</option>
+                            <option value="column">column</option>
+                            <option value="column-reverse">column-reverse</option>
+                        </select>
+                    </label>
+
+                    <label class="field-group">
+                        <span>flex-wrap</span>
+                        <select id="flex-wrap">
+                            <option value="wrap" selected>wrap</option>
+                            <option value="nowrap">nowrap</option>
+                            <option value="wrap-reverse">wrap-reverse</option>
+                        </select>
+                    </label>
+
+                    <label class="field-group">
+                        <span>justify-content</span>
+                        <select id="justify-content">
+                            <option value="flex-start" selected>flex-start</option>
+                            <option value="center">center</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-around">space-around</option>
+                            <option value="space-evenly">space-evenly</option>
+                        </select>
+                    </label>
+
+                    <label class="field-group">
+                        <span>align-items</span>
+                        <select id="align-items">
+                            <option value="stretch" selected>stretch</option>
+                            <option value="flex-start">flex-start</option>
+                            <option value="center">center</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="baseline">baseline</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div id="grid-controls" class="control-stack" hidden>
+                    <label class="field-group">
+                        <span>grid-template-columns</span>
+                        <input id="grid-cols" type="text" value="repeat(3, minmax(0, 1fr))" spellcheck="false" />
+                    </label>
+
+                    <label class="field-group">
+                        <span>grid-template-rows</span>
+                        <input id="grid-rows" type="text" value="auto" spellcheck="false" />
+                    </label>
+
+                    <label class="field-group">
+                        <span>justify-items</span>
+                        <select id="grid-justify-items">
+                            <option value="stretch" selected>stretch</option>
+                            <option value="start">start</option>
+                            <option value="center">center</option>
+                            <option value="end">end</option>
+                        </select>
+                    </label>
+
+                    <label class="field-group">
+                        <span>align-items</span>
+                        <select id="grid-align-items">
+                            <option value="stretch" selected>stretch</option>
+                            <option value="start">start</option>
+                            <option value="center">center</option>
+                            <option value="end">end</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="shared-controls">
+                    <label class="field-group">
+                        <span>gap: <strong id="gap-val">12px</strong></span>
+                        <input id="gap-range" type="range" min="0" max="40" value="12" />
+                    </label>
+
+                    <label class="field-group">
+                        <span>padding: <strong id="pad-val">16px</strong></span>
+                        <input id="pad-range" type="range" min="0" max="48" value="16" />
+                    </label>
+                </div>
+            </aside>
+
+            <article class="layout-card stage-card" aria-label="Live Layout Preview and CSS">
+                <div class="card-header">
+                    <h2>Live Container Preview</h2>
+                    <span id="mode-badge" class="badge">display: flex</span>
+                </div>
+
+                <div class="stage-frame">
+                    <div id="preview-container" class="preview-container" aria-live="polite"></div>
+                </div>
+
+                <div class="code-header">
+                    <h3>Generated CSS</h3>
+                    <button type="button" id="copy-css-btn" class="chip">Copy CSS</button>
+                </div>
+                <pre id="css-output" class="code-box"></pre>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
