@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Interactive chord and scale finder for piano and guitar with Web Audio polyphonic playback, reverse chord identification from clicked notes, and fretboard diagrams." />
+    <title>Chord & Scale Finder Studio — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="cf-app">
+        <section class="cf-hero">
+            <h1>Chord & Scale Finder Studio</h1>
+            <p>
+                Explore <strong>chords</strong> and <strong>scales</strong> across an
+                interactive piano keyboard and 6-string guitar fretboard, audition notes with
+                the Web Audio API, or click keys to reverse-identify matching chords.
+            </p>
+        </section>
+
+        <section class="cf-card" aria-label="Chord and Scale Controls">
+            <div class="toolbar-row">
+                <div class="mode-tabs" role="tablist" aria-label="Explorer Mode">
+                    <button type="button" class="chip is-active" data-mode="chord">Chord Explorer</button>
+                    <button type="button" class="chip" data-mode="scale">Scale Explorer</button>
+                    <button type="button" class="chip" data-mode="identify">Reverse Identifier</button>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" id="play-btn" class="btn-primary">Play Audio</button>
+                    <button type="button" id="clear-btn" class="chip">Clear Selection</button>
+                </div>
+            </div>
+
+            <div id="builder-controls" class="controls-row">
+                <label class="field-group">
+                    <span>Root Note</span>
+                    <select id="root-select"></select>
+                </label>
+
+                <label id="chord-type-wrap" class="field-group">
+                    <span>Chord Quality</span>
+                    <select id="chord-select"></select>
+                </label>
+
+                <label id="scale-type-wrap" class="field-group" hidden>
+                    <span>Scale Type</span>
+                    <select id="scale-select"></select>
+                </label>
+            </div>
+
+            <div id="result-banner" class="result-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="cf-card" aria-label="Interactive Piano Keyboard">
+            <div class="card-header">
+                <h2>Piano Keyboard (Click keys to play or toggle)</h2>
+                <span id="notes-badge" class="badge">Notes: —</span>
+            </div>
+            <div id="piano-keys" class="piano-wrap"></div>
+        </section>
+
+        <section class="cf-card" aria-label="Guitar Fretboard Diagram">
+            <div class="card-header">
+                <h2>Guitar Fretboard (Standard Tuning E–A–D–G–B–E)</h2>
+                <span class="badge">Frets 0–12</span>
+            </div>
+            <div class="fretboard-scroll">
+                <div id="fretboard" class="fretboard"></div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
