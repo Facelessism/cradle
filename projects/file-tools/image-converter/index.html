@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Convert and compress images offline in your browser between PNG, JPEG, and WebP using HTML5 Canvas with quality tuning, resize controls, and before/after size metrics." />
+    <title>Offline Image Format Converter & Compressor — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="conv-app">
+        <section class="conv-hero">
+            <h1>Offline Image Format Converter & Compressor</h1>
+            <p>
+                Convert images locally between <strong>PNG</strong>, <strong>JPEG</strong>,
+                and <strong>WebP</strong> using HTML5 Canvas—zero uploads required. Adjust
+                compression quality, scale dimensions, and compare exact file sizes before
+                downloading.
+            </p>
+        </section>
+
+        <section class="conv-card" aria-label="Image Drop Zone and Conversion Settings">
+            <div id="drop-zone" class="drop-zone" role="button" tabindex="0"
+                aria-label="Drop an image file here or click to browse">
+                <input type="file" id="file-input"
+                    accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml" hidden />
+                <p class="drop-title">Drop an image here or click to browse</p>
+                <p class="drop-sub">Supports PNG, JPEG, WebP, GIF, BMP, and SVG (processed 100% locally)</p>
+            </div>
+
+            <div class="controls-grid">
+                <label class="field-group">
+                    <span>Output Format</span>
+                    <select id="format-select">
+                        <option value="image/webp" selected>WebP (.webp)</option>
+                        <option value="image/jpeg">JPEG (.jpg)</option>
+                        <option value="image/png">PNG (.png — lossless)</option>
+                    </select>
+                </label>
+
+                <label class="field-group">
+                    <span>Quality: <strong id="quality-val">82%</strong></span>
+                    <input id="quality-range" type="range" min="10" max="100" value="82" />
+                </label>
+
+                <label class="field-group">
+                    <span>Max Width (px, 0 = keep)</span>
+                    <input id="max-width-input" type="number" min="0" max="8000" step="10" value="0" />
+                </label>
+
+                <label class="field-group">
+                    <span>JPEG Background Fill</span>
+                    <input id="bg-color-input" type="color" value="#ffffff" />
+                </label>
+            </div>
+
+            <div class="actions-row">
+                <button type="button" id="download-btn" class="btn-primary" disabled>
+                    Download Converted Image
+                </button>
+                <button type="button" id="reset-btn" class="chip" disabled>Clear Image</button>
+                <span id="status-banner" class="status-text" role="status" aria-live="polite">
+                    Waiting for an image file.
+                </span>
+            </div>
+        </section>
+
+        <section id="metrics-strip" class="kpi-strip" aria-label="Compression Metrics" hidden>
+            <div class="kpi-card">
+                <span>Original Size</span>
+                <strong id="stat-orig-size">—</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Converted Size</span>
+                <strong id="stat-conv-size">—</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Size Change</span>
+                <strong id="stat-savings">—</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Output Dimensions</span>
+                <strong id="stat-dims">—</strong>
+            </div>
+        </section>
+
+        <section id="preview-grid" class="preview-grid" aria-label="Before and After Preview" hidden>
+            <article class="conv-card">
+                <div class="card-header">
+                    <h2>Original</h2>
+                    <span id="orig-badge" class="badge">—</span>
+                </div>
+                <div class="preview-frame">
+                    <img id="orig-preview" alt="Original uploaded image preview" />
+                </div>
+            </article>
+
+            <article class="conv-card">
+                <div class="card-header">
+                    <h2>Converted Output</h2>
+                    <span id="conv-badge" class="badge">—</span>
+                </div>
+                <div class="preview-frame">
+                    <img id="conv-preview" alt="Converted output image preview" />
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
