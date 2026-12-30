@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Race Bubble Sort, Insertion Sort, Merge Sort, and Quick Sort side by side on identical datasets with live comparison and swap/write counters." />
+    <title>Sorting Algorithm Race — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="race-app">
+        <section class="race-hero">
+            <h1>Sorting Algorithm Race</h1>
+            <p>
+                Compare <strong>Bubble Sort</strong>, <strong>Insertion Sort</strong>,
+                <strong>Merge Sort</strong>, and <strong>Quick Sort</strong> side-by-side on
+                identical datasets. Watch comparisons and swaps/writes unfold in real time.
+            </p>
+        </section>
+
+        <section class="race-card" aria-label="Race Controls">
+            <div class="toolbar-row">
+                <div class="control-group">
+                    <label for="dist-select">Distribution</label>
+                    <select id="dist-select">
+                        <option value="random" selected>Random Shuffle</option>
+                        <option value="nearly-sorted">Nearly Sorted</option>
+                        <option value="reversed">Reversed (Worst Case)</option>
+                    </select>
+
+                    <label for="size-range">
+                        Size: <strong id="size-val">28</strong>
+                        <input id="size-range" type="range" min="10" max="60" value="28" />
+                    </label>
+
+                    <label for="speed-range">
+                        Speed: <strong id="speed-val">2x</strong>
+                        <input id="speed-range" type="range" min="1" max="8" value="2" />
+                    </label>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" id="start-btn" class="btn-primary">Start Race</button>
+                    <button type="button" id="reset-btn" class="chip">New Dataset</button>
+                </div>
+            </div>
+
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+                Click <strong>Start Race</strong> to compare all four algorithms on the same input.
+            </div>
+        </section>
+
+        <section id="lanes-grid" class="lanes-grid" aria-label="Sorting Race Lanes"></section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
