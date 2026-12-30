@@ -1,0 +1,311 @@
+:root {
+    --bg-surface: #05070d;
+    --bg-elevated: #0f1629;
+    --bg-input: #090e1c;
+    --border-color: rgba(148, 163, 184, 0.22);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-color: #38bdf8;
+    --bit-on-bg: #10b981;
+    --bit-on-text: #052e16;
+    --error-bg: rgba(239, 68, 68, 0.14);
+    --error-border: rgba(248, 113, 113, 0.45);
+    --error-text: #fca5a5;
+}
+
+:root[data-theme="light"] {
+    --bg-surface: #f5f7fb;
+    --bg-elevated: #ffffff;
+    --bg-input: #f8fafc;
+    --border-color: rgba(15, 23, 42, 0.14);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-color: #0284c7;
+    --bit-on-bg: #059669;
+    --bit-on-text: #ecfdf5;
+    --error-bg: rgba(220, 38, 38, 0.08);
+    --error-border: rgba(220, 38, 38, 0.35);
+    --error-text: #b91c1c;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        sans-serif;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.mini-header {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.back-home-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.back-home-link:hover,
+.back-home-link:focus-visible {
+    text-decoration: underline;
+}
+
+.theme-toggle,
+.chip {
+    padding: 0.42rem 0.82rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-toggle:hover,
+.chip:hover {
+    border-color: var(--accent-color);
+}
+
+.chip {
+    background: var(--bg-input);
+    font-size: 0.78rem;
+    padding: 0.34rem 0.68rem;
+}
+
+.chip.is-active {
+    background: var(--accent-color);
+    color: #082f49;
+    border-color: transparent;
+}
+
+.bit-app {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+}
+
+.bit-hero h1 {
+    margin: 0 0 0.4rem;
+    font-size: 1.75rem;
+}
+
+.bit-hero p {
+    margin: 0 0 1.35rem;
+    color: var(--text-secondary);
+}
+
+.bit-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.15rem;
+    min-width: 0;
+}
+
+.op-card,
+.result-card {
+    margin-top: 1.2rem;
+}
+
+.bit-card h2 {
+    margin: 0;
+    font-size: 1.04rem;
+}
+
+.toolbar-row,
+.box-head,
+.ops-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.control-group,
+.preset-group,
+.op-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.control-group label,
+.box-head label,
+.shift-control {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.checkbox-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
+    cursor: pointer;
+}
+
+select,
+input[type="text"],
+input[type="number"] {
+    padding: 0.44rem 0.68rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86rem;
+}
+
+.shift-control input[type="number"] {
+    width: 68px;
+    margin-left: 0.35rem;
+}
+
+.status-banner {
+    margin-top: 0.75rem;
+    padding: 0.54rem 0.82rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.status-banner.is-error {
+    background: var(--error-bg);
+    border-color: var(--error-border);
+    color: var(--error-text);
+}
+
+.operands-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.operand-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.18rem 0.58rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    color: var(--accent-color);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.bit-register {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0.55rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+}
+
+.is-result {
+    margin-top: 0.75rem;
+}
+
+.bit-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 26px;
+    padding: 0.24rem 0.2rem;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bit-btn.is-on {
+    background: var(--bit-on-bg);
+    color: var(--bit-on-text);
+    border-color: transparent;
+}
+
+.bit-btn.is-readonly {
+    cursor: default;
+}
+
+.bit-idx {
+    font-size: 0.56rem;
+    opacity: 0.72;
+}
+
+.ops-bar {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.bases-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+}
+
+.base-tile {
+    padding: 0.62rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+}
+
+.base-tile span {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+}
+
+.base-tile code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+    .operands-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bases-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
