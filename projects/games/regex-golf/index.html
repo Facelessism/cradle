@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Play Regex Golf: write the shortest regular expression that matches every target string and avoids every decoy string across 6 handcrafted levels." />
+    <title>Regex Golf — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="golf-app">
+        <section class="golf-hero">
+            <h1>Regex Golf</h1>
+            <p>
+                Craft the shortest regular expression that matches every item in
+                <strong>Must Match</strong> and rejects every item in
+                <strong>Must Not Match</strong>. Beat the par character count for bonus points.
+            </p>
+        </section>
+
+        <section class="golf-card" aria-label="Level Selector and Pattern Input">
+            <div class="level-bar">
+                <div id="level-tabs" class="level-tabs" role="tablist" aria-label="Levels"></div>
+                <div class="meta-badges">
+                    <span id="par-badge" class="badge">Par: 10</span>
+                    <span id="len-badge" class="badge">Length: 0</span>
+                    <span id="score-badge" class="badge">Score: 0</span>
+                </div>
+            </div>
+
+            <div class="level-intro">
+                <h2 id="level-title">Level 1</h2>
+                <p id="level-desc"></p>
+            </div>
+
+            <div class="input-row">
+                <span class="slash">/</span>
+                <label for="pattern-input" class="sr-only">Regular expression pattern</label>
+                <input id="pattern-input" type="text" placeholder="Type your regex pattern..." autocomplete="off"
+                    spellcheck="false" />
+                <span class="slash">/</span>
+                <label for="flags-input" class="sr-only">Regex flags</label>
+                <input id="flags-input" type="text" class="flags-input" maxlength="4" aria-label="Regex flags"
+                    spellcheck="false" />
+                <button type="button" id="hint-btn" class="chip">Hint</button>
+            </div>
+
+            <div id="hint-box" class="hint-box" hidden></div>
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+                Enter a regular expression to test against the level strings.
+            </div>
+        </section>
+
+        <section class="cases-grid" aria-label="Level Test Strings">
+            <article class="golf-card">
+                <div class="card-header">
+                    <h2>Must Match</h2>
+                    <span id="match-count" class="badge">0 / 0</span>
+                </div>
+                <ul id="must-match-list" class="case-list"></ul>
+            </article>
+
+            <article class="golf-card">
+                <div class="card-header">
+                    <h2>Must Not Match</h2>
+                    <span id="reject-count" class="badge">0 / 0</span>
+                </div>
+                <ul id="must-not-match-list" class="case-list"></ul>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
