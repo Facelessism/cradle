@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Zero-dependency live Markdown editor and HTML previewer with XSS-safe parsing, split/editor/preview modes, word counts, and HTML/Markdown export." />
+    <title>Markdown Editor & Live Previewer — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="md-app">
+        <section class="md-hero">
+            <h1>Markdown Editor & Live Previewer</h1>
+            <p>
+                Write Markdown with instant <strong>XSS-safe</strong> HTML rendering, switch
+                between rendered preview and raw HTML output, and export your document as
+                <code>.html</code> or <code>.md</code>.
+            </p>
+        </section>
+
+        <section class="md-card toolbar-card" aria-label="Editor Toolbar">
+            <div class="toolbar-row">
+                <div class="view-tabs" role="tablist" aria-label="View Mode">
+                    <button type="button" class="chip is-active" data-view="split">Split</button>
+                    <button type="button" class="chip" data-view="editor">Editor</button>
+                    <button type="button" class="chip" data-view="preview">Preview</button>
+                    <button type="button" class="chip" data-view="html">Raw HTML</button>
+                </div>
+
+                <div class="actions-group">
+                    <span id="doc-stats" class="badge">0 words • 0 chars</span>
+                    <button type="button" id="copy-html-btn" class="chip">Copy HTML</button>
+                    <button type="button" id="download-html-btn" class="btn-primary">Download .html</button>
+                    <button type="button" id="download-md-btn" class="chip">Download .md</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="workspace" class="workspace-grid view-split" aria-label="Markdown Workspace">
+            <article id="editor-pane" class="md-card pane-card">
+                <div class="pane-head">
+                    <h2>Markdown Source</h2>
+                    <button type="button" id="reset-sample-btn" class="chip">Reset Sample</button>
+                </div>
+                <label for="md-input" class="sr-only">Markdown source input</label>
+                <textarea id="md-input" spellcheck="false" placeholder="Write Markdown here..."></textarea>
+            </article>
+
+            <article id="preview-pane" class="md-card pane-card">
+                <div class="pane-head">
+                    <h2 id="preview-heading">Rendered Preview</h2>
+                </div>
+                <div id="html-preview" class="preview-body" aria-live="polite"></div>
+                <pre id="raw-html-output" class="raw-html-box" hidden></pre>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
