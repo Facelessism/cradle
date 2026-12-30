@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Offline Base64 and Base64URL studio for UTF-8 text and file Data URLs with drag-and-drop encoding, padding controls, size overhead metrics, and instant download." />
+    <title>Base64 & Data URL Studio — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="b64-app">
+        <section class="b64-hero">
+            <h1>Base64 & Data URL Studio</h1>
+            <p>
+                Encode and decode <strong>UTF-8 text</strong> or convert local files into
+                <strong>Base64 Data URLs</strong> directly in your browser—no uploads required.
+                Switch between standard and URL-safe Base64, inspect size overhead, and copy or
+                download decoded output.
+            </p>
+        </section>
+
+        <section class="b64-card" aria-label="Mode, Options, and File Drop Zone">
+            <div class="toolbar-row">
+                <div class="mode-tabs" role="tablist" aria-label="Workspace Mode">
+                    <button type="button" class="chip is-active" data-mode="text">Text Codec</button>
+                    <button type="button" class="chip" data-mode="file">File ↔ Data URL</button>
+                </div>
+
+                <div class="options-row">
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="url-safe-toggle" />
+                        URL-Safe (<code>-</code> <code>_</code>)
+                    </label>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="omit-pad-toggle" />
+                        Omit <code>=</code> Padding
+                    </label>
+                    <button type="button" id="swap-btn" class="chip">Clear</button>
+                </div>
+            </div>
+
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+                Ready — type UTF-8 text or paste Base64 below.
+            </div>
+        </section>
+
+        <section id="text-workspace" class="b64-grid" aria-label="Text Base64 Encoder and Decoder">
+            <article class="b64-card">
+                <div class="card-header">
+                    <h2>Plain Text (UTF-8)</h2>
+                    <div class="btn-group">
+                        <span id="plain-bytes-badge" class="badge">0 B</span>
+                        <button type="button" id="copy-plain-btn" class="chip">Copy</button>
+                    </div>
+                </div>
+                <label for="plain-input" class="sr-only">Plain UTF-8 text</label>
+                <textarea id="plain-input" rows="9" spellcheck="false"
+                    placeholder="Type or paste UTF-8 text (supports emoji and international scripts)...">Hello, Cradle! 🚀</textarea>
+            </article>
+
+            <article class="b64-card">
+                <div class="card-header">
+                    <h2>Base64 Output / Input</h2>
+                    <div class="btn-group">
+                        <span id="b64-bytes-badge" class="badge">0 chars (+0%)</span>
+                        <button type="button" id="copy-b64-btn" class="btn-primary">Copy Base64</button>
+                    </div>
+                </div>
+                <label for="b64-input" class="sr-only">Base64 encoded string</label>
+                <textarea id="b64-input" rows="9" spellcheck="false"
+                    placeholder="Paste Base64 or Base64URL string to decode..."></textarea>
+            </article>
+        </section>
+
+        <section id="file-workspace" class="b64-card file-card" aria-label="File Data URL Converter" hidden>
+            <div id="drop-zone" class="drop-zone" role="button" tabindex="0"
+                aria-label="Drop a file here or click to browse">
+                <input type="file" id="file-input" hidden />
+                <p class="drop-title">Drop any file here or click to browse</p>
+                <p class="drop-sub">Converted locally via FileReader into a copyable Base64 Data URL</p>
+            </div>
+
+            <div class="file-meta-row">
+                <span id="file-info-badge" class="badge">No file loaded</span>
+                <div class="btn-group">
+                    <button type="button" id="copy-dataurl-btn" class="btn-primary" disabled>
+                        Copy Data URL
+                    </button>
+                    <button type="button" id="download-dataurl-btn" class="chip" disabled>
+                        Download Decoded File
+                    </button>
+                </div>
+            </div>
+
+            <label for="dataurl-output" class="sr-only">Generated Data URL</label>
+            <textarea id="dataurl-output" rows="7" spellcheck="false"
+                placeholder="data:image/png;base64,..."></textarea>
+
+            <div id="file-preview-wrap" class="file-preview-wrap" hidden>
+                <img id="file-image-preview" alt="Image preview of loaded Data URL" />
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
