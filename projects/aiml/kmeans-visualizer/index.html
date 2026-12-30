@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Interactive K-Means and K-Means++ clustering visualizer with clickable scatter plot canvas, step-by-step centroid updates, inertia readout, and dataset presets." />
+    <title>K-Means Clustering Visualizer — Cradle</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="mini-header">
+        <nav aria-label="Breadcrumb">
+            <a href="../../../index.html" class="back-home-link" aria-label="Back to Home">
+                ← Back to Home
+            </a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"
+            title="Toggle light or dark theme">
+            Toggle Theme
+        </button>
+    </header>
+
+    <main class="km-app">
+        <section class="km-hero">
+            <h1>K-Means Clustering Visualizer</h1>
+            <p>
+                Step through <strong>K-Means</strong> and <strong>K-Means++</strong>
+                initialization on 2D scatter plots. Click anywhere on the canvas to add
+                custom data points, track <strong>inertia (SSE)</strong>, and watch
+                centroids converge.
+            </p>
+        </section>
+
+        <section class="km-card" aria-label="Clustering Controls">
+            <div class="toolbar-row">
+                <div class="control-group">
+                    <label for="preset-select">Dataset</label>
+                    <select id="preset-select">
+                        <option value="blobs" selected>Gaussian Blobs</option>
+                        <option value="uniform">Uniform Scatter</option>
+                        <option value="rings">Concentric Rings</option>
+                    </select>
+
+                    <label for="init-select">Init</label>
+                    <select id="init-select">
+                        <option value="kmeans++" selected>K-Means++</option>
+                        <option value="random">Random</option>
+                    </select>
+
+                    <label for="k-range">
+                        K = <strong id="k-val">3</strong>
+                        <input id="k-range" type="range" min="2" max="6" value="3" />
+                    </label>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" id="step-btn" class="btn-primary">Step</button>
+                    <button type="button" id="run-btn" class="chip">Run to Converge</button>
+                    <button type="button" id="reinit-btn" class="chip">Re-init Centroids</button>
+                    <button type="button" id="regen-btn" class="chip">New Points</button>
+                </div>
+            </div>
+
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+                Click <strong>Step</strong> or <strong>Run to Converge</strong> to begin clustering.
+            </div>
+        </section>
+
+        <section class="km-layout" aria-label="Scatter Plot and Metrics">
+            <article class="km-card stage-card">
+                <div class="card-header">
+                    <h2>2D Feature Space (Click to Add Point)</h2>
+                    <button type="button" id="clear-points-btn" class="chip">Clear Points</button>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="km-canvas" width="640" height="420"
+                        aria-label="K-Means interactive scatter plot canvas"></canvas>
+                </div>
+            </article>
+
+            <aside class="km-card stats-card" aria-label="Clustering Metrics">
+                <h2>Metrics</h2>
+                <div class="kpi-list">
+                    <div class="kpi-pill">
+                        <span>Iteration</span>
+                        <strong id="stat-iter">0</strong>
+                    </div>
+                    <div class="kpi-pill">
+                        <span>Inertia (SSE)</span>
+                        <strong id="stat-inertia">0.000</strong>
+                    </div>
+                    <div class="kpi-pill">
+                        <span>Max Centroid Shift</span>
+                        <strong id="stat-shift">0.0000</strong>
+                    </div>
+                    <div class="kpi-pill">
+                        <span>Status</span>
+                        <strong id="stat-status">Ready</strong>
+                    </div>
+                </div>
+
+                <h3>Cluster Sizes</h3>
+                <div id="cluster-legend" class="cluster-legend"></div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="../../../scripts/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
