@@ -17,6 +17,7 @@
     "validate:mini-projects": "node scripts/validate-mini-projects.js",
     "validate:mini-contract": "node scripts/validate-mini-contract.js",
     "validate:demo-html": "node scripts/validate-demo-html.js",
+    "validate:html-semantics": "node scripts/validate-html-semantics.js",
     "validate:worker-integrity": "node scripts/validate-worker-integrity.js",
     "validate:no-dynamic-eval": "node scripts/validate-no-dynamic-eval.js",
     "validate:projects-sync": "node scripts/validate-projects-sync.js",
