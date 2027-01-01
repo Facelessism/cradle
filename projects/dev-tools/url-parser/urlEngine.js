@@ -190,7 +190,9 @@
       }
 
       // URL() converts valid internationalized labels to ASCII.
-      if (!/^[a-zA-Z0-9-]+$/.test(label)) {
+      // Underscores are allowed for compatibility with service hosts,
+      // even though they are not part of the standard DNS label syntax.
+      if (!/^[a-zA-Z0-9_-]+$/.test(label)) {
         return false;
       }
 
@@ -363,7 +365,7 @@
 
     const str = params.toString();
 
-    return str ? `?${str}` : "";
+    return str ? `?${str.replace(/\+/g, "%20")}` : "";
   }
 
   /**
@@ -437,7 +439,9 @@
       return "Video URL";
     }
 
-    if (url.hostname.includes("api")) {
+    const hostnameLabels = url.hostname.toLowerCase().split(".");
+
+    if (hostnameLabels.includes("api")) {
       return "API Endpoint";
     }
 
