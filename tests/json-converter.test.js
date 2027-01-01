@@ -642,3 +642,21 @@ test("toXml names array items with the singular of the key", () => {
     assert.match(toXml({ [key]: ["x"] }), new RegExp(`<${item}>x</${item}>`));
   }
 });
+
+test("toCsv writes array values instead of [Circular]", () => {
+  assert.equal(
+    toCsv([{ name: "Alice", hobbies: ["reading", "cycling"] }]),
+    'name,hobbies\nAlice,"reading,cycling"'
+  );
+});
+
+test("toCsv writes objects inside arrays as JSON", () => {
+  assert.equal(toCsv([{ h: [{ x: 1 }] }]), 'h\n"{""x"":1}"');
+});
+
+test("toCsv still labels a self-referencing array", () => {
+  const list = [];
+  list.push(list);
+
+  assert.equal(toCsv({ list }), "list\n[Circular]");
+});

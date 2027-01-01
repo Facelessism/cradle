@@ -281,7 +281,7 @@ function safeArrayToString(arr, seen = new Set()) {
           if (Array.isArray(item)) {
             return safeArrayToString(item, seen);
           }
-          return String(item);
+          return JSON.stringify(item);
         }
         return String(item);
       })
@@ -342,12 +342,8 @@ function flattenObj(
       return result;
     }
 
-    seen.add(obj);
-    try {
-      result[prefix || "value"] = safeArrayToString(obj, seen);
-    } finally {
-      seen.delete(obj);
-    }
+    // safeArrayToString does its own cycle tracking.
+    result[prefix || "value"] = safeArrayToString(obj, seen);
     return result;
   }
 
