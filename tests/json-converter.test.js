@@ -606,3 +606,39 @@ test("toXml formats empty root and nested objects/arrays as self-closing tags", 
   assert.match(xmlNested, /<a\/>/);
   assert.match(xmlNested, /<b\/>/);
 });
+
+test("toYaml keeps line breaks in strings", () => {
+  assert.equal(
+    toYaml({ address: "San Francisco\nCA" }).trimStart(),
+    'address: "San Francisco\\nCA"'
+  );
+});
+
+test("toYaml quotes strings that look like other types", () => {
+  for (const value of ["True", "NULL", "1e5", "007", "0x1F", ".inf", "Yes"]) {
+    assert.equal(toYaml({ a: value }).trimStart(), `a: '${value}'`);
+  }
+});
+
+test("toCsv escapes headers", () => {
+  assert.equal(
+    toCsv([{ "name, first": "Bob", age: 20 }]),
+    '"name, first",age\nBob,20'
+  );
+  assert.equal(toCsv({ "a,b": 1 }), '"a,b"\n1');
+});
+
+test("toXml names array items with the singular of the key", () => {
+  const cases = {
+    users: "user",
+    status: "status",
+    statuses: "status",
+    hobbies: "hobby",
+    addresses: "address",
+    movies: "movie",
+  };
+
+  for (const [key, item] of Object.entries(cases)) {
+    assert.match(toXml({ [key]: ["x"] }), new RegExp(`<${item}>x</${item}>`));
+  }
+});
