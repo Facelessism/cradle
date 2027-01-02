@@ -61,6 +61,119 @@
     return -1;
   }
 
+  function parseQuotedString(content) {
+    const quote = content[0];
+    let value = "";
+    let isEscaped = false;
+
+    for (let idx = 1; idx < content.length; idx++) {
+      const char = content[idx];
+      if (isEscaped) {
+        value += char;
+        isEscaped = false;
+      } else if (char === "\\") {
+        isEscaped = true;
+      } else if (char === quote) {
+        if (content.slice(idx + 1).trim()) {
+          throw new SyntaxError(`Invalid quoted expression: [${content}]`);
+        }
+        return value;
+      } else {
+        value += char;
+      }
+    }
+
+    throw new SyntaxError(
+      `Unterminated quote in bracket expression: [${content}]`
+    );
+  }
+
+  function hasUnionSeparator(content) {
+    let inQuote = null;
+    let isEscaped = false;
+
+    for (const char of content) {
+      if (isEscaped) {
+        isEscaped = false;
+      } else if (char === "\\") {
+        isEscaped = true;
+      } else if (inQuote) {
+        if (char === inQuote) inQuote = null;
+      } else if (char === "'" || char === '"') {
+        inQuote = char;
+      } else if (char === ",") {
+        return true;
+      }
+    }
+
+    if (inQuote || isEscaped) {
+      throw new SyntaxError(
+        `Unterminated quote in bracket expression: [${content}]`
+      );
+    }
+    return false;
+  }
+
+  function parseUnionItems(content) {
+    const items = [];
+    let idx = 0;
+
+    while (idx < content.length) {
+      while (/\s/.test(content[idx] || "")) idx++;
+
+      if (content[idx] === "'" || content[idx] === '"') {
+        const quote = content[idx++];
+        let value = "";
+        let isEscaped = false;
+        let closed = false;
+
+        while (idx < content.length) {
+          const char = content[idx++];
+          if (isEscaped) {
+            value += char;
+            isEscaped = false;
+          } else if (char === "\\") {
+            isEscaped = true;
+          } else if (char === quote) {
+            closed = true;
+            break;
+          } else {
+            value += char;
+          }
+        }
+
+        if (!closed || isEscaped) {
+          throw new SyntaxError(
+            `Unterminated quote in bracket expression: [${content}]`
+          );
+        }
+        items.push(value);
+      } else {
+        const match = content.slice(idx).match(/^-?\d+/);
+        if (!match) {
+          throw new SyntaxError(`Invalid union expression: [${content}]`);
+        }
+        items.push(Number(match[0]));
+        idx += match[0].length;
+      }
+
+      while (/\s/.test(content[idx] || "")) idx++;
+      if (idx === content.length) break;
+      if (content[idx] !== ",") {
+        throw new SyntaxError(`Invalid union expression: [${content}]`);
+      }
+      idx++;
+      if (idx === content.length) {
+        throw new SyntaxError(`Invalid union expression: [${content}]`);
+      }
+    }
+
+    if (items.length < 2) {
+      throw new SyntaxError(`Invalid union expression: [${content}]`);
+    }
+    return items;
+  }
+
   /**
    * Tokenize / parse a single bracket content:
    * e.g. "0", "'prop'", '"prop"', "*", "0,1", "1:3", "?(@.price < 10)"
@@ -84,50 +197,41 @@
       return parseFilterExpression(expr);
     }
 
-    // Slice expression: [start:end]
-    if (
-      trimmed.includes(":") &&
-      !trimmed.startsWith("'") &&
-      !trimmed.startsWith('"')
-    ) {
-      const parts = trimmed.split(":");
-      const start = parts[0].trim() === "" ? 0 : parseInt(parts[0].trim(), 10);
-      const end = parts[1].trim() === "" ? null : parseInt(parts[1].trim(), 10);
-      if (isNaN(start) || (end !== null && isNaN(end))) {
-        throw new SyntaxError(`Invalid slice expression: [${trimmed}]`);
-      }
-      return { type: "slice", start, end };
-    }
-
     // Union expression: [0, 1] or ['a', 'b']
-    if (
-      trimmed.includes(",") &&
-      !trimmed.startsWith("'") &&
-      !trimmed.startsWith('"')
-    ) {
-      const rawItems = trimmed
-        .split(",")
-        .map(s => s.trim())
-        .filter(Boolean);
-      const items = rawItems.map(item => {
-        if (/^-?\d+$/.test(item)) return parseInt(item, 10);
-        if (
-          (item.startsWith("'") && item.endsWith("'")) ||
-          (item.startsWith('"') && item.endsWith('"'))
-        ) {
-          return item.slice(1, -1);
-        }
-        return item;
-      });
-      return { type: "union", items };
+    if (hasUnionSeparator(trimmed)) {
+      return { type: "union", items: parseUnionItems(trimmed) };
     }
 
     // Single quoted property: ['key'] or ["key"]
-    if (
-      (trimmed.startsWith("'") && trimmed.endsWith("'")) ||
-      (trimmed.startsWith('"') && trimmed.endsWith('"'))
-    ) {
-      return { type: "property", name: trimmed.slice(1, -1) };
+    if (trimmed.startsWith("'") || trimmed.startsWith('"')) {
+      return { type: "property", name: parseQuotedString(trimmed) };
+    }
+
+    // Slice expression: [start:end:step]
+    if (trimmed.includes(":")) {
+      const parts = trimmed.split(":");
+      if (parts.length > 3) {
+        throw new SyntaxError(`Invalid slice expression: [${trimmed}]`);
+      }
+      const values = parts.map(part => {
+        const value = part.trim();
+        if (!value) return null;
+        if (!/^-?\d+$/.test(value)) {
+          throw new SyntaxError(`Invalid slice expression: [${trimmed}]`);
+        }
+        const number = Number(value);
+        if (!Number.isSafeInteger(number)) {
+          throw new SyntaxError(`Invalid slice expression: [${trimmed}]`);
+        }
+        return number;
+      });
+      const start = values[0];
+      const end = values[1];
+      const step = values.length === 3 && values[2] !== null ? values[2] : 1;
+      if (step === 0) {
+        throw new SyntaxError("Slice step cannot be zero");
+      }
+      return { type: "slice", start, end, step };
     }
 
     // Numeric index: [0], [-1]
@@ -500,15 +604,23 @@
         for (const node of currentNodes) {
           const val = node.value;
           if (Array.isArray(val)) {
+            const step = seg.step || 1;
+            const normalizeBound = (bound, defaultValue, min, max) => {
+              if (bound === null) return defaultValue;
+              const adjusted = bound < 0 ? val.length + bound : bound;
+              return Math.min(max, Math.max(min, adjusted));
+            };
             const start =
-              seg.start < 0 ? Math.max(0, val.length + seg.start) : seg.start;
+              step > 0
+                ? normalizeBound(seg.start, 0, 0, val.length)
+                : normalizeBound(seg.start, val.length - 1, -1, val.length - 1);
             const end =
-              seg.end === null
-                ? val.length
-                : seg.end < 0
-                  ? Math.max(0, val.length + seg.end)
-                  : seg.end;
-            for (let i = start; i < Math.min(end, val.length); i++) {
+              step > 0
+                ? normalizeBound(seg.end, val.length, 0, val.length)
+                : normalizeBound(seg.end, -1, -1, val.length - 1);
+            const inBounds =
+              step > 0 ? index => index < end : index => index > end;
+            for (let i = start; inBounds(i); i += step) {
               nextNodes.push({ path: `${node.path}[${i}]`, value: val[i] });
             }
           }

@@ -128,6 +128,72 @@ test("evaluateJsonPath supports array index access and negative index", () => {
   assert.equal(last.matches[0].value, "Deprecated Mini");
 });
 
+test("evaluateJsonPath supports quoted property unions", () => {
+  const data = { a: 1, b: 2, "a,b": 3, c: 4 };
+  for (const [query, expected] of [
+    ["$['a','b']", [1, 2]],
+    ['$["a", "b"]', [1, 2]],
+    ["$['a,b','c']", [3, 4]],
+  ]) {
+    const result = JsonPathEngine.evaluateJsonPath(data, query);
+    assert.equal(result.isValid, true, query);
+    assert.deepEqual(
+      result.matches.map(match => match.value),
+      expected
+    );
+  }
+
+  const escapedQuote = JsonPathEngine.evaluateJsonPath(
+    { "it's": 5, other: 6 },
+    "$['it\\'s','other']"
+  );
+  assert.equal(escapedQuote.isValid, true);
+  assert.deepEqual(
+    escapedQuote.matches.map(match => match.value),
+    [5, 6]
+  );
+
+  const indices = JsonPathEngine.evaluateJsonPath(
+    ["zero", "one", "two"],
+    "$[0,-1]"
+  );
+  assert.deepEqual(
+    indices.matches.map(match => match.value),
+    ["zero", "two"]
+  );
+});
+
+test("evaluateJsonPath supports positive and negative slice steps", () => {
+  const data = [0, 1, 2, 3, 4, 5];
+  for (const [query, expected] of [
+    ["$[0:10:2]", [0, 2, 4]],
+    ["$[::2]", [0, 2, 4]],
+    ["$[::-1]", [5, 4, 3, 2, 1, 0]],
+    ["$[-4:-1]", [2, 3, 4]],
+    ["$[-1:-4:-1]", [5, 4, 3]],
+  ]) {
+    const result = JsonPathEngine.evaluateJsonPath(data, query);
+    assert.equal(result.isValid, true, query);
+    assert.deepEqual(
+      result.matches.map(match => match.value),
+      expected
+    );
+  }
+});
+
+test("validateJsonPath rejects malformed quoted unions and invalid slice steps", () => {
+  for (const query of ["$['a','b", "$['a',]", "$[::0]", "$[0:1:2:3]"]) {
+    const result = JsonPathEngine.validateJsonPath(query);
+    assert.equal(result.isValid, false, query);
+    assert.equal(typeof result.error, "string");
+    const evaluation = JsonPathEngine.evaluateJsonPath({}, query);
+    assert.equal(evaluation.isValid, false, query);
+    assert.equal(evaluation.count, 0);
+    assert.deepEqual(evaluation.matches, []);
+  }
+  assert.match(JsonPathEngine.validateJsonPath("$[::0]").error, /step.*zero/i);
+});
+
 test("evaluateJsonPath catches and reports syntax errors gracefully", () => {
   const unclosed = JsonPathEngine.evaluateJsonPath(
     SAMPLE_PAYLOAD,
