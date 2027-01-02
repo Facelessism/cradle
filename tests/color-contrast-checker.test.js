@@ -154,3 +154,13 @@ test("getContrastReport includes APCA and CVD simulation data", () => {
   assert.ok(report.cvd);
   assert.ok(report.cvd.protanopia);
 });
+
+require("node:test")("#0081a3 on white fails AA for normal text", () => {
+  const assert = require("node:assert");
+  const engine = require("../projects/dev-tools/color-contrast-checker/contrastEngine.js");
+  const ratio = engine.calculateContrastRatio("#0081a3", "#ffffff");
+
+  assert.strictEqual(engine.getWcagStatus(ratio).normalAA, false);
+  assert.strictEqual(engine.getWcagStatus(ratio).largeAA, true);
+  assert.strictEqual(engine.formatRatio(ratio), "4.49");
+});

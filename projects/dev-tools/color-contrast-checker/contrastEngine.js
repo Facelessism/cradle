@@ -164,7 +164,12 @@ const ContrastEngine = (() => {
     const bg = getRelativeLuminance(background);
     const lighter = Math.max(fg, bg);
     const darker = Math.min(fg, bg);
-    return Number(((lighter + 0.05) / (darker + 0.05)).toFixed(2));
+    return (lighter + 0.05) / (darker + 0.05);
+  }
+
+  function formatRatio(ratio) {
+    // the tiny 1e-9 stops float error turning 21 into 20.99
+    return (Math.floor(ratio * 100 + 1e-9) / 100).toFixed(2);
   }
 
   function getWcagStatus(ratio) {
@@ -455,6 +460,7 @@ const ContrastEngine = (() => {
     APCA_CONSTANTS,
     CVD_TYPES,
     calculateContrastRatio,
+    formatRatio,
     calculateApca,
     getApcaStatus,
     APCAcontrast,
