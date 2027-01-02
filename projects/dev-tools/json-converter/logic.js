@@ -97,18 +97,14 @@ function parseJSON(text) {
 function needsYamlQuote(str) {
   return (
     str === "" ||
-    str === "~" ||
-    str === "null" ||
-    str === "true" ||
-    str === "false" ||
-    str === "yes" ||
-    str === "no" ||
-    str === "on" ||
-    str === "off" ||
-    /^(0|[1-9][0-9]*)(\.\d+)?$/.test(str) ||
-    /[:\-#\[\]{},"'!&*?|>%@`\n\r]/.test(str) ||
-    /^\s|\s$/.test(str) ||
-    /^[ \t]/.test(str)
+    // Words YAML may read as null or boolean, in any letter case.
+    /^(~|null|true|false|yes|no|on|off|y|n)$/i.test(str) ||
+    // Decimal and exponent numbers, such as 007, +5, .5 or 1e5.
+    /^[+-]?(\d[\d_]*(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(str) ||
+    // Hex, octal, binary, infinity and not-a-number.
+    /^[+-]?(0x[\da-f_]+|0o[0-7_]+|0b[01_]+|\.inf|\.nan)$/i.test(str) ||
+    /[:\-#\[\]{},"'!&*?|>%@`\x00-\x1f]/.test(str) ||
+    /^\s|\s$/.test(str)
   );
 }
 
@@ -117,12 +113,12 @@ function quoteYaml(str) {
     return str;
   }
 
-  // Use single quotes when possible.
-  if (!str.includes("'")) {
+  // Single quotes cannot keep line breaks or control characters.
+  if (!str.includes("'") && !/[\x00-\x1f]/.test(str)) {
     return `'${str}'`;
   }
 
-  // Fall back to JSON-style double quotes.
+  // JSON-style double quotes escape them.
   return JSON.stringify(str);
 }
 
@@ -219,9 +215,7 @@ function toYaml(
               seen
             );
 
-            const needsKeyQuote = /[:\-#\[\]{},"'!&*?|>%@`\n\r\s]/.test(key);
-
-            const formattedKey = needsKeyQuote ? quoteYaml(key) : key;
+            const formattedKey = quoteYaml(key);
 
             const valueIsObject =
               typeof obj[key] === "object" &&
@@ -410,7 +404,7 @@ function toCsv(obj) {
     }
 
     const headers = Array.from(allKeys);
-    const lines = [headers.join(",")];
+    const lines = [headers.map(escapeCsv).join(",")];
 
     for (const row of rows) {
       const values = headers.map(header =>
@@ -438,7 +432,7 @@ function toCsv(obj) {
     escapeCsv(flattened[header] !== undefined ? flattened[header] : "")
   );
 
-  return headers.join(",") + "\n" + values.join(",");
+  return headers.map(escapeCsv).join(",") + "\n" + values.join(",");
 }
 
 /* ------------------------------------------------------------------ */
@@ -466,6 +460,33 @@ function sanitizeXmlName(name) {
   }
 
   return sanitized || "item";
+}
+
+/**
+ * Singular form of a list name, used to name its XML items.
+ * English has many exceptions, so this covers the common cases only.
+ * If more exceptions come up, name every item "item" instead of adding
+ * a dependency.
+ */
+function singularName(name) {
+  // Already singular, or the same in both forms.
+  if (
+    /(ss|status|bus|virus|campus|bonus|analysis|basis|axis|news|series|species)$/i.test(
+      name
+    )
+  ) {
+    return name;
+  }
+  if (/(movie|cookie|cache)s$/i.test(name)) {
+    return name.slice(0, -1);
+  }
+  if (/[^aeiou]ies$/i.test(name)) {
+    return name.slice(0, -3) + "y";
+  }
+  if (/(ss|x|ch|sh|status|bus|virus|campus|bonus|alias)es$/i.test(name)) {
+    return name.slice(0, -2);
+  }
+  return name.replace(/s$/i, "") || "item";
 }
 
 /**
@@ -522,11 +543,9 @@ function toXml(
 
     seen.add(obj);
     try {
-      const itemName = name.replace(/s$/, "") || "item";
-
       const items = obj
         .map(item =>
-          toXml(item, itemName, indent + 1, depth + 1, maxDepth, seen)
+          toXml(item, singularName(name), indent + 1, depth + 1, maxDepth, seen)
         )
         .join("\n");
 
