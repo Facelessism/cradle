@@ -120,7 +120,7 @@ function renderSuggestions(report) {
         <span class="swatch" style="background:${item.color}"></span>
         <span>
           <strong>${item.color}</strong>
-          <small>${item.direction} foreground, ${item.ratio}:1</small>
+          <small>${item.direction} foreground, ${ContrastEngine.formatRatio(item.ratio)}:1</small>
         </span>
       </button>
     `
@@ -183,7 +183,7 @@ function updateCvdInfoBar() {
 
   const sim = report.cvd[activeCvd];
   cvdInfoBar.hidden = false;
-  cvdInfoText.innerHTML = `<strong>Simulating ${sim.label}:</strong> Simulated Colors: <code>${sim.simulatedForeground}</code> on <code>${sim.simulatedBackground}</code> • WCAG: <strong>${sim.ratio.toFixed(2)}:1</strong> • APCA: <strong>Lc ${sim.apca.toFixed(1)}</strong>`;
+  cvdInfoText.innerHTML = `<strong>Simulating ${sim.label}:</strong> Simulated Colors: <code>${sim.simulatedForeground}</code> on <code>${sim.simulatedBackground}</code> • WCAG: <strong>${ContrastEngine.formatRatio(sim.ratio)}:1</strong> • APCA: <strong>Lc ${sim.apca.toFixed(1)}</strong>`;
 }
 
 function renderCvdMatrix(report) {
@@ -213,7 +213,7 @@ function renderCvdMatrix(report) {
           <div class="cvd-card-metrics">
             <div>
               <span class="metric-label">WCAG 2.1:</span>
-              <strong>${sim.ratio.toFixed(2)}:1</strong>
+              <strong>${ContrastEngine.formatRatio(sim.ratio)}:1</strong>
             </div>
             <div>
               <span class="metric-label">APCA:</span>
@@ -265,7 +265,7 @@ function updateReport() {
   backgroundPicker.value = report.background;
 
   // WCAG 2.1 ratio meter
-  ratioValue.textContent = `${report.ratio.toFixed(2)}:1`;
+  ratioValue.textContent = `${ContrastEngine.formatRatio(report.ratio)}:1`;
   if (wcagBadge) {
     const isAAA = report.status.normalAAA;
     const isAA = report.status.normalAA;
