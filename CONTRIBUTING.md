@@ -91,7 +91,11 @@ Create a new folder under the appropriate category in the `projects/` directory.
 
 - `projects/aiml/`
 - `projects/dev-tools/`
+- `projects/editor/`
+- `projects/file-tools/`
 - `projects/games/`
+- `projects/instruments/`
+- `projects/math/`
 - `projects/misc/`
 - `projects/productivity/`
 

@@ -116,6 +116,15 @@ test("parseURLComponents accepts valid IPv6 addresses", () => {
   assert.equal(components.port, "8080");
 });
 
+test("parseURLComponents accepts underscores in hostname labels", () => {
+  const { components, error } = URLEngine.parseURLComponents(
+    "http://my_host.example.com"
+  );
+
+  assert.equal(error, null);
+  assert.equal(components.hostname, "my_host.example.com");
+});
+
 test("parseURLComponents rejects malformed URLs", () => {
   const malformedURLs = [
     "https://[invalid",
@@ -265,6 +274,17 @@ test("detectURLType classifies representative URLs", () => {
   );
 });
 
+test("detectURLType matches api only as a complete hostname label", () => {
+  assert.equal(
+    URLEngine.detectURLType(new URL("https://api.example.com"), "None"),
+    "API Endpoint"
+  );
+  assert.equal(
+    URLEngine.detectURLType(new URL("https://capital.com"), "None"),
+    "Website URL"
+  );
+});
+
 test("escapeHTML neutralises markup", () => {
   assert.equal(
     URLEngine.escapeHTML("<img src=x onerror=alert(1)>"),
@@ -339,6 +359,16 @@ test("stripTrackingParams removes tracking params while preserving functional on
   assert.deepEqual(res.removed, ["utm_source", "fbclid"]);
   assert.equal(res.keptCount, 2);
   assert.equal(res.url, "https://example.com/blog?id=42&ref=nav#intro");
+});
+
+test("stripTrackingParams preserves percent-encoded spaces", () => {
+  const res = URLEngine.stripTrackingParams(
+    "https://example.com/search?q=hello%20world&utm_source=twitter"
+  );
+
+  assert.equal(res.error, null);
+  assert.deepEqual(res.removed, ["utm_source"]);
+  assert.equal(res.url, "https://example.com/search?q=hello%20world");
 });
 
 test("stripTrackingParams rejects invalid URLs", () => {

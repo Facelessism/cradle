@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title> Markdown Table Genertor</title>
+        <link
+    rel="canonical"
+    href="https://facelessism.github.io/cradle/projects/dev-tools/markdown-table-generator/"
+  />
+  <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+    <div class="container">
+    <h1>Markdown Table Generator</h1>
+
+    <div class="controls">
+      <label>Rows: <input type="number" id="rows" min="1" max="20" value="3" /></label>
+<label>Columns: <input type="number" id="cols" min="1" max="10" value="3" /></label>
+      <button id="generate-btn">Generate Grid</button>
+    </div>
+
+    <!-- JavaScript will build the editable grid here -->
+    <div id="grid-container"></div>
+
+    <div class="output-section">
+      <textarea id="markdown-output" readonly rows="8"></textarea>
+      <button id="copy-btn">Copy Markdown</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>    
+
