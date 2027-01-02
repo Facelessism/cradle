@@ -143,3 +143,21 @@ test("generateFluidScale validates prefix and ratios", () => {
     ClampCalculator.generateFluidScale({ minRatio: 0.9 });
   }, /Scale ratios/);
 });
+
+for (const [unit, minValue, maxValue, intercept] of [
+  ["px", 16, 32, "10.6667px"],
+  ["rem", 1, 2, "0.6667rem"],
+]) {
+  test(`explanation uses correct units in ${unit} mode`, () => {
+    const { explanation } = ClampCalculator.generateClamp({
+      unit,
+      minViewport: 320,
+      maxViewport: 1280,
+      minValue,
+      maxValue,
+    });
+
+    assert.ok(explanation.includes("changes by 1.6667px for every 100px"));
+    assert.ok(explanation.includes(`intercept of ${intercept}`));
+  });
+}

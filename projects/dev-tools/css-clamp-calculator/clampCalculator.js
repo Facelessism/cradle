@@ -219,9 +219,7 @@
       cssRule: `${result.property}: clamp(${min}, ${preferred}, ${max});`,
       explanation: `The preferred value changes by ${formatNumber(
         result.slope
-      )}${
-        result.unit
-      } for every 100px of viewport width, starting from an intercept of ${formatNumber(
+      )}px for every 100px of viewport width, starting from an intercept of ${formatNumber(
         result.intercept
       )}${result.unit}.`,
     };
